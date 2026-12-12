@@ -10,15 +10,24 @@ const markers = [
 ];
 const settingsId = 'a19fe004-11be-4822-bb18-fb69e369f464';
 const systemVarsId = '01a138a1-2123-7002-9d45-11da92d981d2';
-const choices = new Map([
+const themeGuideId = '01a138a1-2123-7003-b96d-6930f2335bfe';
+const chatChoices = new Map([
     ['sfwLanguage', ['de', 'en']],
     ['sfwProfile', ['standard', 'lite']],
-    ['sfwAtlas', ['full', 'off']], // Minimal requires the future runtime.
+    ['sfwAtlas', ['full', 'off']],
     ['sfwLength', ['compact', 'standard', 'extended']],
     ['sfwVent', ['normal', 'compact']],
     ['sfwEpisodes', ['enabled', 'disabled']],
     ['sfwHints', ['enabled', 'disabled']],
 ]);
+// The six styles also have matching palettes. Vexa's older style names still work.
+const styles = ['Velvet', 'Witchlight', 'Afterglow', 'Scrapbook', 'Undertow', 'Signal'];
+const globalChoices = new Map([
+    ['frankenSIM.mainTheme', [...styles, 'Catppuccin Latte', 'Catppuccin Frappé', 'Catppuccin Frappe',
+        'Catppuccin Macchiato', 'Catppuccin Mocha', 'Nord', 'Dracula', 'Sola', 'Tokyo Night', 'custom']],
+    ['frankenSIM.mainStyle', [...styles, 'Fluent', 'IDE Inspector', 'Material', 'Carbon', 'Field Dossier', 'Tactical HUD']],
+]);
+const settingNames = new Set([...chatChoices.keys(), ...globalChoices.keys()]);
 
 function byId(entries, key, label) {
     const result = new Map();
@@ -51,7 +60,7 @@ for (const [id, entry] of order) {
     assert.doesNotMatch(prompt.name, /Bereinigt\s+\d+\s+\(leer\)/i);
     if (!entry.enabled) continue;
     active.set(id, prompt);
-    // Only check literal chat variables. External global theme settings are separate.
+    // Theme globals are read by display regex rules and checked separately below.
     for (const [, action, name] of prompt.content.matchAll(/\{\{(setvar|getvar)::([^}:]+)(?:::|\}\})/gi)) {
         if (action.toLowerCase() === 'setvar') variables.add(name);
         else assert(variables.has(name), 'Uninitialized variable in ' + prompt.name + ': ' + name);
@@ -60,48 +69,63 @@ for (const [id, entry] of order) {
 for (const id of markers) assert(active.get(id)?.marker, 'Missing or disabled marker: ' + id);
 
 // Keep editable settings separate from runtime initialization and out of the model text.
-assert.deepEqual([...order.keys()].slice(1, 3), [settingsId, systemVarsId],
-    'User Settings must follow Config and precede System Vars');
+assert.deepEqual([...order.keys()].slice(1, 4), [settingsId, systemVarsId, themeGuideId],
+    'Expected User Settings, System Vars and the theme guide after Config');
 assert(active.has(settingsId) && active.has(systemVarsId), 'Both configuration prompts must be enabled');
-for (const id of [settingsId, systemVarsId]) {
-    assert.doesNotMatch(active.get(id).content, /\{\{\/\/\s*\}\}/, 'Empty macro comment in ' + active.get(id).name);
+for (const id of [settingsId, systemVarsId, themeGuideId]) {
+    assert.doesNotMatch(prompts.get(id).content, /\{\{\/\/\s*\}\}/, 'Empty macro comment in ' + prompts.get(id).name);
 }
-const settings = active.get(settingsId).content.replace(/\{\{\/\/[^{}]*\}\}|\{\{trim\}\}/g, '');
+const withoutComments = text => text.replace(/\{\{\/\/[^{}]*\}\}|\{\{trim\}\}/g, '');
+assert.equal(withoutComments(prompts.get(themeGuideId).content).trim(), '', 'The theme guide must be comment-only');
+const settings = withoutComments(active.get(settingsId).content);
 const assigned = new Set();
 for (const line of settings.split('\n').map(s => s.trim()).filter(Boolean)) {
-    const match = /^\{\{setvar::(\w+)::(\w+)\}\}$/.exec(line);
-    assert(match, 'Expected one local setting per line in User Settings');
-    const [, name, value] = match;
-    assert(choices.get(name)?.includes(value), 'Unsupported setting or value: ' + name);
+    const match = /^\{\{(setvar|setglobalvar)::([\w.]+)::([^{}:]+)\}\}$/.exec(line);
+    assert(match, 'Expected one setting per line in User Settings');
+    const [, action, name, value] = match;
+    const options = (action === 'setvar' ? chatChoices : globalChoices).get(name);
+    assert(options, 'Unexpected setting or scope: ' + name);
+    assert(options.includes(value), 'Unsupported value for ' + name + ': ' + value);
     assert(!assigned.has(name), 'Duplicate setting: ' + name);
     assigned.add(name);
 }
-assert.deepEqual(assigned, new Set(choices.keys()), 'Missing user setting');
+assert.deepEqual(assigned, settingNames, 'Missing user setting');
 for (const [id, prompt] of prompts) {
     if (id === settingsId) continue;
-    for (const [, name] of prompt.content.matchAll(/\{\{setvar::([^}:]+)::/gi)) {
-        assert(!choices.has(name), 'Setting overwritten in ' + prompt.name + ': ' + name);
+    for (const [, name] of prompt.content.matchAll(/\{\{set(?:global)?var::([^}:]+)::/gi)) {
+        assert(!settingNames.has(name), 'Setting overwritten in ' + prompt.name + ': ' + name);
     }
 }
 
 const scripts = byId(preset.extensions.regex_scripts, 'id', 'Regex');
 assert.equal(scripts.size, 143, 'Inspect changes to the Vexa v1 regex pack');
+const patterns = new Map();
 for (const rule of scripts.values()) {
     const match = /^\/(.*)\/([a-z]*)$/s.exec(rule.findRegex);
     assert(match, 'Expected a regex literal: ' + rule.scriptName);
     try {
-        new RegExp(match[1], match[2]);
+        patterns.set(rule.id, new RegExp(match[1], match[2]));
     } catch (error) {
         throw new Error('Invalid regex in ' + rule.scriptName, { cause: error });
     }
 }
+// Both the loading indicator and the completed panel must use the same global keys.
+const world = '<internal_states><state:world><ct>1</ct><loc>Hall</loc><time>12:00</time><weather>Rain</weather></state:world>';
+for (const [id, input] of [
+    ['853dc65e-a67f-5859-96e4-0a6714bae950', world],
+    ['f053e22c-389d-5ce2-a7ed-ab054e877bac', world + '<state:vent></state:vent></internal_states>'],
+]) {
+    const rule = scripts.get(id);
+    assert(rule?.markdownOnly && !rule.disabled && rule.placement.includes(2), 'Missing active display rule: ' + id);
+    const panel = input.replace(patterns.get(id), rule.replaceString);
+    assert(panel.includes('data-ist-theme="{{getglobalvar::frankenSIM.mainTheme}}"'), rule.scriptName + ': missing theme');
+    assert(panel.includes('data-ist-style="{{getglobalvar::frankenSIM.mainStyle}}"'), rule.scriptName + ': missing style');
+}
 const vent = scripts.get('49a4384a-7737-59e7-9b80-18b0d25cf6f6');
 assert(vent?.promptOnly && !vent.disabled && vent.placement.includes(2),
     'Vent cleanup must be active on assistant messages in the prompt');
-const pattern = vent.findRegex;
-const end = pattern.lastIndexOf('/');
 const sample = 'scene<state:vent><vent>temporary</vent></state:vent>notes';
-const cleaned = sample.replace(new RegExp(pattern.slice(1, end), pattern.slice(end + 1)), vent.replaceString);
+const cleaned = sample.replace(patterns.get(vent.id), vent.replaceString);
 assert.equal(cleaned, 'scene<state:vent><vent></vent></state:vent>notes');
-console.log('OK: %d definitions, %d active incl. %d markers, %d settings, %d regex rules. Vent check passed.',
+console.log('OK: %d definitions, %d active incl. %d markers, %d settings, %d regex rules. Theme and Vent checks passed.',
     prompts.size, active.size, markers.length, assigned.size, scripts.size);

@@ -207,30 +207,29 @@ carry: Nora remembers how the player character handled the recording.
 
 One preset offers two profiles. Both retain the full relationship system, episodes, Chekhov, Story Notes, Entity State, Entity Memory and NPC Thoughts. The GM Notebook keeps a brief record of progress. We avoid copying the same event across multiple fields.
 
-The dedicated [⚙️ User Settings](PROMPTS.md#user-settings) prompt comes immediately before System Vars. It groups language, profile, atlas, reply length, Vent, episodes and hints. Reasoning effort stays in the model profile. The prompt inventory lists the values and tracks implementation.
+The dedicated [⚙️ User Settings](PROMPTS.md#user-settings) prompt comes immediately before System Vars. It groups language, profile, atlas, reply length, Vent, episodes and hints, along with the global palette and style for Internal States. Reasoning effort stays in the model profile. The prompt inventory lists the values and tracks implementation.
 
 | Feature | Standard | Lite |
 |---|---|---|
 | NPC simulation | Full | Less background activity |
-| Atlas | Full | Minimal with the optional runtime once available |
+| Atlas (recommended) | Full | Off without the runtime, Full with the runtime active |
 | GFX Engine | Full | Simpler presentation |
 | Vent | Normal | Compact |
 
 ### Atlas and optional runtime
 
-**Full and Minimal should display the same complete map.** “Minimal” refers to the amount of data the model reads and writes each turn. The current display uses fields such as `grid` and `dim` to position and scale rooms. Knowing that the kitchen adjoins the living room tells us neither the size of the kitchen nor where its door is.
+The atlas has two settings. The table above recommends a combination for each profile. The player’s choice in `sfwAtlas` takes precedence and persists across profile changes.
 
-| Mode | Who manages the map? | What does the player see? |
+| Setting | Runtime absent or disabled | Atlas runtime active (future) |
 |---|---|---|
-| **Full** | Vexa maintains the full atlas in Internal States as it does today. The existing regex rules render it. | The complete graphical atlas without a runtime extension. |
-| **Minimal** | A future runtime extension manages the entire atlas. The model receives only relevant location details and reports events in the scene. | The same map features as Full, including floors, room dimensions, doors and character positions. |
-| **Off** | The atlas is inactive. The narrative supplies the location details needed for play. | No graphical map. |
+| **Full** | Vexa maintains the complete atlas in Internal States. The existing regex rules draw the map. | The runtime manages the entire atlas and displays the same complete map. |
+| **Off** | No atlas instructions, map data or map display. | The runtime also leaves the atlas off. |
 
-**Architecture decision.** We organize prompts by task and keep the atlas rules in a separate module that can be switched off. A feature moves to the runtime only when the extension can take full responsibility for it. Each mode has a single owner for each feature. This avoids having to update the same rules in two places when the original preset changes. The runtime is a possible future extension, independent of the episode generator.
+The narrative can describe where characters are in either setting. Dice mechanics stay the same. [User Settings](PROMPTS.md#user-settings) already includes both values. We’ll connect them when we revise the atlas prompts and display.
 
-In Minimal, the runtime stores a world map for each save, calculates and validates geometry, routes and positions, and supplies the data for display. If a character walks from the living room to a known kitchen, the model only needs to report the move. The runtime updates the marker and retains the other rooms. When a new building appears, the runtime must be able to build a map itself or load an existing floor plan. Minimal leaves the Full atlas instructions and the complete map block out of the model context.
+**Optional runtime.** We keep atlas rules in a module that can be switched off. The runtime can take over Full once it can build or load a map independently, store it per save and render it in full. It calculates and validates room dimensions, floors, doors, routes and positions. This includes fields such as `grid` and `dim` that the display currently needs. The runtime is independent of the episode generator.
 
-**To test.** Offer Minimal only once the entire workflow passes its tests. Full and Off remain available without the runtime. Missing or stale map data must be apparent. Loading a save, swiping to another reply or switching chat branches must restore the corresponding map.
+When a character walks from the living room to a known kitchen, the model only needs to report the move. The runtime updates the marker and retains the other rooms. The model receives relevant location details. Full geometry and map maintenance instructions stay out of context. Loading a save, swiping to another reply or switching chat branches must restore the corresponding map. Missing or stale data must be apparent.
 
 The **Vent** stays visible in the chat. The existing regex strips its contents before the next model request. Memories that matter to play belong in their designated state fields. Wherever possible, compact data and local regex rules supply the display.
 
@@ -271,6 +270,12 @@ The project builds on [Ryah’s Vexa v1.0](https://github.com/Ryah/ST-Freaky-D20
 5. Try the episode format and ending logic with a prepared case first. Then test the separate generator extension, the default worldbook and the optional Memory Books integration.
 6. Use Gemini 4 Carbon as the reference model and cross-check with other models. Compare how play feels, how well the state carries over, how the game looks and how many tokens it uses. Then finish the documentation and credits, and publish.
 
+### Compatibility with Vexa
+
+- Keep existing prompt IDs, names, variable keys and scopes wherever possible. Check the interfaces with SillyTavern and [AetherKit](../AetherKit-SDK.md) when making changes.
+- Keep new features such as episodes in separate modules so we can incorporate updates from Ryah’s original selectively.
+- Limit regex changes to the rules affected by a change in format or display. Record deviations, affected IDs and test cases in the [prompt inventory](PROMPTS.md). Test older saves when changing fields such as Eros and trust.
+
 ### Acceptance criteria for the first playtests
 
 | Test | Expected behavior |
@@ -284,8 +289,8 @@ The project builds on [Ryah’s Vexa v1.0](https://github.com/Ryah/ST-Freaky-D20
 | The player solves the case early and stays for coffee | The ending appears once, the statistics freeze and free play continues. The usual requirements for tension, loose ends and follow-up events no longer apply. |
 | A long conversation, an OOC break, a hint and a swipe | No automatic failure, lost game state or double-counted turn. |
 | Skip or restart a case | The solution stays hidden. A restart carries over none of the consequences from the discarded run. |
-| Open the same known map in Full and Minimal | Rooms, floors, doors, objects and characters match. In Minimal, the model request and response both omit the full geometry. |
-| Discover a room, leave it and reload the save | In Minimal, the runtime handles the new room in full. Access routes and changes persist on return. Discarded swipes leave no changes behind. |
-| Play without the runtime | Full works as before and Off runs without a map. Minimal is marked as unavailable. Dice mechanics stay the same in all modes. |
+| Test Full and Off in both profiles without the runtime | Full displays the original map. Off omits atlas instructions, map data and the map display. Changing profiles preserves the selection. Dice mechanics remain unchanged. |
+| Later, open the same map with the runtime active | In Full, rooms, floors, doors, objects and characters match. The model request and response both omit full geometry. Off stays off. |
+| Later, discover a room with the runtime active, leave and reload | Access routes and changes persist on return. Discarded swipes leave no changes behind. Each chat branch retains its own map. |
 | An older relationship card, a Vent comment and an image request | The card gains no spurious trust, the old Vent stays out of the model’s context, and the world advances only through play. |
 | A key NPC returns several episodes later | The NPC remembers a plausible consequence of something they experienced. Anyone else who knows about it must have had a credible way of finding out. |

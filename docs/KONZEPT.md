@@ -207,30 +207,29 @@ carry: Nora merkt sich, wie die Spielerfigur mit der Aufnahme umgegangen ist.
 
 Ein Preset bietet zwei Profile. Beide behalten die vollständige Beziehungslogik, Episoden, Chekhov, Story Notes, Entity State, Entity Memory und NPC Thoughts. Das GM Notebook hält den Fortschritt knapp fest. Wir vermeiden parallele Kopien desselben Ereignisses in mehreren Feldern.
 
-Der eigene Prompt [⚙️ User Settings](PROMPTS.md#user-settings) steht direkt vor System Vars. Er bündelt Sprache, Profil, Atlas, Antwortlänge, Vent, Episoden und Tipps. Die Reasoning-Stufe bleibt eine Einstellung des Modellprofils. Das Prompt-Inventar dokumentiert Werte und Umsetzungsstand.
+Der eigene Prompt [⚙️ User Settings](PROMPTS.md#user-settings) steht direkt vor System Vars. Er bündelt Sprache, Profil, Atlas, Antwortlänge, Vent, Episoden und Tipps sowie die globalen Einstellungen für Farbpalette und Stil der Internal States. Die Reasoning-Stufe bleibt eine Einstellung des Modellprofils. Das Prompt-Inventar dokumentiert Werte und Umsetzungsstand.
 
 | Funktion | Standard | Lite |
 |---|---|---|
 | NPC-Simulation | Vollständig | Weniger Hintergrundaktivität |
-| Atlas | Full | Minimal mit optionaler Runtime, sobald verfügbar |
+| Atlas (Empfehlung) | Full | Off ohne Runtime, Full mit aktiver Runtime |
 | GFX Engine | Vollständig | Reduzierte Gestaltung |
 | Vent | Normal | Kompakt |
 
 ### Atlas und optionale Runtime
 
-**Full und Minimal sollen dieselbe vollständige Karte zeigen.** „Minimal“ bezeichnet die Datenmenge, die das Modell pro Zug lesen und schreiben muss. Heute braucht die Anzeige unter anderem `grid` und `dim`, um Räume zu platzieren und zu skalieren. Die Angabe „Küche grenzt ans Wohnzimmer“ allein bestimmt weder die Größe der Küche noch die Lage ihrer Tür.
+Für den Atlas gibt es genau zwei Einstellungen. Die Tabelle oben empfiehlt eine Kombination pro Profil. Die Wahl in `sfwAtlas` hat Vorrang und bleibt bei einem Profilwechsel erhalten.
 
-| Modus | Wer verwaltet die Karte? | Was sieht der Spieler? |
+| Einstellung | Ohne Runtime oder bei deaktivierter Runtime | Mit aktiver Atlas-Runtime (Zukunft) |
 |---|---|---|
-| **Full** | Wie bisher führt Vexa den vollständigen Atlas in den Internal States. Die bestehenden Regex-Regeln erzeugen die Darstellung. | Vollständiger grafischer Atlas ohne Runtime. |
-| **Minimal** | Eine künftige Runtime-Extension übernimmt den Atlas vollständig. Das Modell erhält nur den relevanten Ortskontext und meldet Ereignisse aus der Szene. | Dieselbe Kartenfunktion wie in Full, einschließlich Etagen, Raummaßen, Türen und Personenpositionen. |
-| **Off** | Es läuft kein Atlas. Die Erzählung enthält die nötigen Ortsangaben. | Keine grafische Karte. |
+| **Full** | Vexa führt den vollständigen Atlas in den Internal States. Die vorhandenen Regex-Regeln zeichnen die Karte. | Die Runtime übernimmt den gesamten Atlas und zeigt dieselbe vollständige Karte. |
+| **Off** | Keine Atlas-Anweisungen, Kartendaten oder Kartenansicht. | Auch die Runtime lässt den Atlas ausgeschaltet. |
 
-**Architekturentscheidung.** Wir trennen die Prompts nach Aufgaben und halten die Atlas-Regeln in einem eigenen, abschaltbaren Modul. Eine Funktion wandert erst dann in die Runtime, wenn die Extension sie vollständig übernehmen kann. Pro Modus gibt es genau eine zuständige Stelle. So vermeiden wir doppelte Regelpflege bei Updates des Originals. Die Runtime bleibt eine mögliche spätere Erweiterung und ist vom Episodengenerator unabhängig.
+In beiden Einstellungen kann die Erzählung beschreiben, wo die Figuren sind. Die Würfelmechanik bleibt unverändert. Die [User Settings](PROMPTS.md#user-settings) enthalten bereits beide Werte. Die Anbindung folgt bei der Überarbeitung der Atlas-Prompts und der Anzeige.
 
-In Minimal speichert die Runtime die Weltkarte pro Spielstand, berechnet und prüft Geometrie, Wege und Positionen und liefert die Daten für die Anzeige. Wechselt eine Figur vom Wohnzimmer in die Küche, genügt bei bekannter Karte die Bewegung. Die Runtime aktualisiert den Marker und behält die übrigen Räume. Bei einem neuen Gebäude muss sie die Karte selbst aufbauen oder einen vorbereiteten Grundriss laden können. Die Atlas-Anweisungen für Full und der vollständige Kartenblock entfallen in Minimal aus dem Modellkontext.
+**Optionale Runtime.** Wir halten die Atlas-Regeln in einem abschaltbaren Modul. Die Runtime darf Full erst übernehmen, wenn sie die Karte eigenständig erzeugen oder laden, pro Spielstand speichern und vollständig darstellen kann. Sie berechnet und prüft Raummaße, Etagen, Türen, Wege und Positionen. Dazu gehören die bisher für die Anzeige nötigen Angaben wie `grid` und `dim`. Die Runtime ist unabhängig vom Episodengenerator.
 
-**Prüfauftrag.** Minimal wird erst angeboten, wenn der gesamte Ablauf funktioniert. Ohne Runtime bleiben Full und Off verfügbar. Ein fehlender oder veralteter Kartenstand muss erkennbar sein. Beim Laden, bei einem Swipe oder beim Wechsel des Chat-Zweigs muss die Karte zum gewählten Spielstand passen.
+Wechselt eine Figur vom Wohnzimmer in die bekannte Küche, meldet das Modell nur die Bewegung. Die Runtime versetzt den Marker und behält die übrigen Räume. Das Modell erhält den relevanten Ortskontext. Die vollständige Geometrie und die Anweisungen zur Kartenpflege entfallen. Beim Laden, bei einem Swipe oder beim Wechsel des Chat-Zweigs muss der richtige Kartenstand wiederhergestellt werden. Fehlende oder veraltete Daten müssen erkennbar sein.
 
 **Vent** bleibt im Chat lesbar. Die vorhandene Regex entfernt seinen Inhalt vor der nächsten Modellanfrage. Spielrelevante Erinnerungen gehören in die dafür vorgesehenen Zustandsfelder. Die Darstellung entsteht möglichst aus knappen Daten und lokalen Regex-Regeln.
 
@@ -271,6 +270,12 @@ Die Grundlage ist [Vexa v1.0 von Ryah](https://github.com/Ryah/ST-Freaky-D20-Pre
 5. Episodenformat und Abschlusslogik zuerst mit einem vorbereiteten Fall erproben. Anschließend die separate Generator-Extension, das Standard-Worldbook und die optionale Memory-Books-Anbindung testen.
 6. Gemini 4 Carbon ist das Referenzmodell. Weitere Modelle dienen der Gegenprobe. Spielgefühl, Zustandstreue, Anzeige und Verbrauch vergleichen. Danach folgen Dokumentation, Credits und Veröffentlichung.
 
+### Kompatibilität mit Vexa
+
+- Bestehende Prompt-IDs, Namen und Variablen einschließlich ihres Geltungsbereichs möglichst erhalten. Die Schnittstellen zu SillyTavern und [AetherKit](../AetherKit-SDK.md) bei Änderungen mitprüfen.
+- Neue Funktionen wie Episoden in eigenen Modulen halten. So lassen sich Änderungen aus Ryahs Original gezielt übernehmen.
+- Regex-Regeln nur dort ändern, wo sich Datenformat oder Anzeige ändern. Abweichungen mit betroffenen IDs und Testfällen im [Prompt-Inventar](PROMPTS.md) festhalten. Bei geänderten Feldern wie Eros und Vertrauen auch ältere Spielstände prüfen.
+
 ### Abnahmekriterien für die ersten Spieltests
 
 | Probe | Erwartetes Verhalten |
@@ -284,8 +289,8 @@ Die Grundlage ist [Vexa v1.0 von Ryah](https://github.com/Ryah/ST-Freaky-D20-Pre
 | Der Spieler löst den Fall früh und bleibt zum Kaffee | Einmaliger Abschluss, eingefrorene Statistik, freies Weiterspielen. Die bisherigen Pflichten zu Spannung, offenen Fäden und Folgeereignissen greifen hier nicht. |
 | Lange Unterhaltung, OOC-Pause, Tipp und Swipe | Keine automatische Niederlage, kein verlorener Spielstand, kein doppelt gezählter Zug. |
 | Fall überspringen oder neu starten | Keine preisgegebene Lösung. Ein Neustart übernimmt keine Folgen aus dem verworfenen Durchlauf. |
-| Dieselbe bekannte Karte in Full und Minimal öffnen | Räume, Etagen, Türen, Objekte und Personen stimmen überein. In Minimal fehlen vollständige Geometriedaten in Modellanfrage und -antwort. |
-| Einen Raum entdecken, verlassen und den Spielstand neu laden | In Minimal verwaltet die Runtime den neuen Raum vollständig. Zugänge und Änderungen bleiben beim Zurückkehren erhalten. Ein verworfener Swipe hinterlässt keine Änderungen. |
-| Ohne Runtime spielen | Full funktioniert wie bisher, Off ohne Karte. Minimal ist als nicht verfügbar gekennzeichnet. Die Würfelmechanik bleibt in allen Modi gleich. |
+| Full und Off ohne Runtime in beiden Profilen testen | Full zeigt die gewohnte Karte. Bei Off fehlen Atlas-Anweisungen, Kartenblock und Kartenansicht. Der Profilwechsel respektiert die Auswahl. Die Würfel verhalten sich unverändert. |
+| Später dieselbe Karte mit aktiver Runtime öffnen | In Full stimmen Räume, Etagen, Türen, Objekte und Personen überein. Vollständige Geometriedaten fehlen in Modellanfrage und -antwort. Off bleibt aus. |
+| Später mit Runtime einen Raum entdecken, verlassen und neu laden | Zugänge und Änderungen bleiben beim Zurückkehren erhalten. Ein verworfener Swipe hinterlässt keine Änderungen. Jeder Chat-Zweig erhält seine eigene Karte. |
 | Ältere Beziehungskarte, Vent und Bildauftrag | Keine falschen Vertrauenswerte, kein alter Vent im Modellkontext und kein unbeabsichtigter Weltfortschritt. |
 | Ein Schlüssel-NPC kehrt nach mehreren Episoden zurück | Er erinnert sich an eine plausible Folge seines eigenen Erlebens. Andere Personen erhalten das Wissen nur über einen nachvollziehbaren Weg. |

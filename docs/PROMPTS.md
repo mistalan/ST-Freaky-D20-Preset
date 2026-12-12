@@ -20,9 +20,9 @@ The table follows the current global order `100001`. Track prompts by **ID** as 
 
 ## User Settings
 
-Im Prompt **⚙️ User Settings** bestimmt der letzte Wert jeder `setvar`-Zeile die Auswahl. SillyTavern setzt die sieben Variablen bei jeder Auswertung im jeweiligen Chat. Die Werte sind vorbereitet. Die zuständigen Module lesen sie erst nach ihrer jeweiligen Überarbeitung. Die feste deutsche Sprachregel gilt daher vorerst auch bei `en`.
+In **⚙️ User Settings** jeweils den letzten Wert der Makrozeile ändern. SillyTavern setzt bei jeder Auswertung sieben Werte im Chat (`setvar`) und zwei globale Werte für die Anzeige (`setglobalvar`). Farbpalette und Stil wirken bereits. Die sieben Spieloptionen binden wir schrittweise an. Bis dahin bleibt etwa die deutsche Sprachregel auch bei `en` aktiv und `off` schaltet den Atlas noch nicht ab.
 
-In **⚙️ User Settings**, edit the last value on each `setvar` line. SillyTavern sets all seven chat-local variables each time it processes the prompt. Each module will start using its settings when we revise it. For now, the existing German language rule still applies even with `en` selected.
+In **⚙️ User Settings**, edit the last value on each macro line. SillyTavern sets seven chat-local values (`setvar`) and two global display values (`setglobalvar`) on each pass. The palette and style already apply. We’ll connect the seven gameplay settings module by module. For now, the German language rule still applies with `en` selected and `off` does not yet disable the atlas.
 
 | Variable | Vorgabe · Default | Auswahl · Choices | Zuständiges Modul · Target |
 |---|---|---|---|
@@ -33,10 +33,16 @@ In **⚙️ User Settings**, edit the last value on each `setvar` line. SillyTav
 | `sfwVent` | `normal` | `normal`, `compact` | Vent |
 | `sfwEpisodes` | `enabled` | `enabled`, `disabled` | Episodes |
 | `sfwHints` | `enabled` | `enabled`, `disabled` | Episode hints |
+| `frankenSIM.mainTheme` | `Sola` | 04 · Colors, `custom` | Internal States (global) |
+| `frankenSIM.mainStyle` | `Afterglow` | 04 · Styles | Internal States (global) |
 
-`minimal` bleibt für die künftige Atlas-Runtime reserviert. `sfwEpisodes` erlaubt Episoden, ein Spiel ohne Episodenplan bleibt frei. Die Reasoning-Stufe gehört zum jeweiligen Modellprofil. Aus System Vars entfallen fünf ungenutzte Initialisierungen. Direkte Vorgaben für die Modellausgabe prüfen wir separat.
+**Anzeige.** Prompt 04 behält die Anleitung, die alten Stilnamen und die Liste der eigenen Farben unter `frankenSIM.custom.*`. Prompt 02 setzt beide globalen Vorgaben für alle Chats, die diese Schlüssel lesen. Nach einer Änderung Prompt 02 erneut auswerten und das Panel neu anzeigen lassen. Die Auswahl direkt im Panel gilt nur für diese Ansicht.
 
-`minimal` is reserved for the future atlas runtime. Enabling episodes still allows free play without an episode plan. Reasoning effort belongs in the model profile. We removed five unused initializers from System Vars. Direct instructions about model output remain under separate review.
+**Display.** Prompt 04 retains the guide, legacy style names and the list of custom colors under `frankenSIM.custom.*`. Prompt 02 sets both global defaults for every chat that reads those keys. After editing, run prompt 02 again and re-render the panel. Dropdown choices apply only to that view.
+
+`sfwAtlas` kennt nur `full` und `off`. Die optionale Runtime könnte später die Kartenpflege in `full` übernehmen. `sfwEpisodes` erlaubt Episoden, ein Spiel ohne Episodenplan bleibt frei. Die Reasoning-Stufe gehört zum Modellprofil. Aus System Vars entfallen fünf ungenutzte Initialisierungen. Direkte Vorgaben für die Modellausgabe prüfen wir separat.
+
+`sfwAtlas` accepts only `full` and `off`. A future optional runtime could manage the map in `full`. Enabling episodes still allows free play without an episode plan. Reasoning effort belongs in the model profile. We removed five unused initializers from System Vars. Direct instructions about model output remain under separate review.
 
 ## Reihenfolge · Order
 
@@ -45,7 +51,7 @@ In **⚙️ User Settings**, edit the last value on each `setvar` line. SillyTav
 | 01 | ━Config | Divider | On | Same | `01a138a1-2123-7001-a505-ea3ccad61a67` |
 | 02 | ⚙️ User Settings | System | On | New | `a19fe004-11be-4822-bb18-fb69e369f464` |
 | 03 | DO NOT DISABLE - System Vars | System | On | Text | `01a138a1-2123-7002-9d45-11da92d981d2` |
-| 04 | Internal States Themes + Styling | System | On | Same | `01a138a1-2123-7003-b96d-6930f2335bfe` |
+| 04 | Internal States Themes + Styling | System | On | Text | `01a138a1-2123-7003-b96d-6930f2335bfe` |
 | 05 | NPC↔NPC Tracking Toggle | System | Off | Text | `01a1d1f7-6958-7000-b6d4-d0233d13999e` |
 | 06 | ━System | Divider | On | Same | `01a138a1-2123-7004-a512-aec4ab4b2913` |
 | 07 | Rigid Rules | System | On | Text | `01a138a1-2123-7006-97e9-8310313533d3` |
@@ -117,9 +123,9 @@ In **⚙️ User Settings**, edit the last value on each `setvar` line. SillyTav
 | # | Deutsch | English |
 |---|---|---|
 | 01 | `━Config` ist ein leerer Abschnittstrenner. Er bleibt zur Orientierung erhalten. | Keep the empty section divider for navigation. |
-| 02 | Bei jeder Auswertung die sieben Einstellungen vor den technischen Initialisierungen setzen. | Set the seven preferences before runtime initialization on each pass. |
+| 02 | Sieben lokale und zwei globale Werte vor System Vars setzen. Bei Profilwechsel und Rückkehr die Werte beider Bereiche prüfen. | Set seven local and two global values before System Vars. Check both scopes when switching profiles and back. |
 | 03 | System Vars initialisiert 40 Werte. Würfe, Paarbeziehungen und Erweiterungen haben hier ihre Ausgangswerte. Vor dem Kürzen Leser und Schreiber prüfen. | System Vars initializes 40 values. Check readers and writers for dice, relationships and extension hooks before pruning. |
-| 04 | Die globalen Variablen für Theme und Stil erreichen die Regex-Regeln `01 - Streaming Guard` und `03 - Wrapper`. Mit beiden Profilen prüfen. | The theme and style globals feed the streaming guard and wrapper. Test both profiles. |
+| 04 | Reine Anleitung. Von `Sola` und `Afterglow` zu `Catppuccin Frappé` und `IDE Inspector` wechseln und zurück. `01 - Streaming Guard` und `03 - Wrapper` müssen die Werte aus 02 lesen. | Guide only. Switch from `Sola` and `Afterglow` to `Catppuccin Frappé` and `IDE Inspector` and back. The streaming guard and wrapper must read the values from 02. |
 | 05 | NPC↔NPC bleibt optional. Bei ausgeschaltetem Modul müssen `dualPairTracking` und `dualDamTracking` im Template 45 leer bleiben, auch nach einem Wechsel. | NPC↔NPC stays optional. When disabled, both tracking slots in template 45 must remain empty even after a toggle. |
 | 07 | Erster erzählerischer Regelblock. Persona, Sprache, Wissen und Szenenabschluss gemeinsam mit 13, 15, 45, 59 und 64 prüfen. | First narrative rules. Check persona, language, knowledge and scene endings against 13, 15, 45, 59 and 64. |
 
@@ -129,6 +135,6 @@ In **⚙️ User Settings**, edit the last value on each `setvar` line. SillyTav
 node tools/check-preset.mjs
 ```
 
-Der [Prüfer](../tools/check-preset.mjs) kontrolliert IDs, Reihenfolge, Schalter, Marker, die sieben Einstellungen und ihre zulässigen Werte, direkte Variablenzugriffe, bekannte Verbindungsfelder und Regex-Syntax. Er testet den Vent-Cleaner mit einer künstlichen Nachricht. Import, Anzeige und Modellverhalten erfordern eigene Tests.
+Der [Prüfer](../tools/check-preset.mjs) kontrolliert IDs, Reihenfolge, Schalter, Marker, Werte und Geltungsbereich der neun Einstellungen, direkte Variablenzugriffe, bekannte Verbindungsfelder und Regex-Syntax. An künstlichen Nachrichten prüft er die globalen Makros in Ladeanzeige und Panel sowie die Vent-Bereinigung. Makroauswertung, Import, Darstellung im Browser und Modellverhalten erfordern eigene Tests.
 
-The [check](../tools/check-preset.mjs) verifies IDs, ordering, toggles, markers, the seven settings and their allowed values, literal variable reads, known connection fields and regex syntax. It tests the Vent cleaner on synthetic text. Import, rendering and model behavior require separate tests.
+The [check](../tools/check-preset.mjs) verifies IDs, ordering, toggles, markers, values and scopes of all nine settings, literal variable reads, known connection fields and regex syntax. Synthetic messages test the global macro references in the loading indicator and panel, as well as Vent cleanup. Macro evaluation, import, browser rendering and model behavior require separate tests.
