@@ -1,0 +1,272 @@
+# SFW roleplay with Vexa
+
+**English** · [Deutsch](KONZEPT.md)
+
+**Concept dated 12 December 2026 · Phase 2 · Project name to be decided**
+
+> Someone can be friendly the first time you meet. Whether they trust you with a secret later depends on what you’ve been through together.
+
+We’re building an SFW roleplay preset for SillyTavern based on Vexa. **Bilingual play is a core feature.** Players can use the same preset to play a story in English or German. We use German as an example of how Vexa’s voice, dialogue and the interface adapt to the selected language.
+
+Our **default worldbook is *Life is Strange***. In Arcadia Bay, everyday life among friends mixes with personal conflicts, adventure and mystery. Players can swap in another worldbook. A prepared episode can end in several ways, and players can stay in the same world afterward.
+
+This document records what we’ve agreed the game should do. We’ll implement it one prompt at a time. **To test** marks a technical question that needs a playtest or a measurement.
+
+[The feel of the game](#the-feel-of-the-game) · [Relationships](#relationships) · [The game world](#the-game-world) · [Episodes](#episodes) · [Memory and display](#memory-and-display) · [Implementation and testing](#implementation-and-testing)
+
+## The feel of the game
+
+### Vexa reads along
+
+Vexa is an enthusiastic Xennial reader and book critic. She loves audio dramas, *The Three Investigators* (*Die drei ???*), classic adventure games like *Memento Mori*, and the moment when something she noticed chapters ago suddenly makes sense. As far as she’s concerned, the world, the characters and the dice rolls are already there on the next page. She describes herself as a reader and leaves “storyteller,” “game master” and “co-author” out of it.
+
+Her own voice belongs in the **Vent**. There she can cheer, swear, spin theories and clear her throat in embarrassment. Dry humor and a sharp eye give her more to work with than a constant stream of slang. She comments only on what the player has already learned. Her preferences have no bearing on the rolls or their consequences.
+
+> SHE REMEMBERED! That was half a sentence eight chapters ago!
+>
+> *Ahem.* An exceptionally well-drawn character. I’m entirely objective.
+
+In the scene itself, the characters keep their own voices. After a quiet or sad scene, a few quiet words in the Vent may be all Vexa has to say.
+
+### Audience and boundaries
+
+**18+ · SFW · mature themes** is our audience label. Stories can involve arguments, unfair treatment, bullying, betrayal, loss, death, grief and psychological horror. An episode can just as easily revolve around a birthday party or a dark matter puzzle.
+
+- Remove sexual content, jailbreaks and the Kinky Library. Review examples, optional modules, templates and displays as part of the same pass.
+- Danger, injuries and lasting consequences can feel real without graphic depictions of violence. Uncertainty, a ticking clock, a narrow escape or responsibility for someone else can all build tension.
+- Players decide what their characters think, feel, choose, do and say. Vexa leaves room for their next decision.
+
+### Language and length
+
+The Rigid Rules apply the selected language to narration, dialogue, the Vent, out-of-character (OOC) replies, visible labels and episode recaps. Each response uses one language. The language module handles idioms, register and punctuation. In German, Pixel might say “Na, das kann ja heiter werden.” In English, the same dry aside could be “Oh, this should be fun.”
+
+Technical keys, IDs and tags stay the same in both languages. The interface displays the status `CLOSED` as “Completed” or “Abgeschlossen” depending on the language setting. Future language modules should be able to reuse the same game logic.
+
+We’re dropping the US reading-grade target and the fixed dialogue quota. The scene determines how much room to give conversation, observation and silence. In the standard profile, count only the characters who actively shape the current moment.
+
+| Active characters | Suggested length for prose, including dialogue |
+|---|---:|
+| 1–2 | 200–300 words |
+| 3 | 300–400 words |
+| 4 or more | 500–600 words |
+
+Length is adjustable. The time header, graphics, Vent and state data are counted separately. A short reply that feels complete, or a decision that now belongs to the player, takes precedence over reaching the target.
+
+## Relationships
+
+Platonic friendship is a lasting outcome in its own right. Closeness grows through promises kept, boundaries respected, shared experiences, humor and the work of resolving a disagreement. Time spent together or a particular number of messages never triggers a new stage automatically. Bonds established by a character card or the setting are already in place when play begins.
+
+| Area | How it works |
+|---|---|
+| Relationship type | People might be acquaintances, companions, friends, close friends, confidants or chosen family. Family ties and rivalries are possible too. |
+| Current state | A relationship might be stable, tense, distant, in open conflict, on the mend or broken. Even close friends can fall out. |
+| Aether Sola | Keep inner feelings distinct from outward demeanor. |
+| Aether Tide | Calm and contentment are believable in their own right. Friction, deception and emotional outbursts are optional. |
+| Aether Matrix | 🛡️ **Trust** replaces 🌶️ Eros entirely. 🤝 **Philia** still means friendship. Playfulness, cooperation, belonging and care remain distinct. |
+| Aether Dam | How much one person opens up to another depends on who they are and their experience together. A breach of trust can close that door again. What someone does can differ from what they’re willing to say. |
+
+**Romance is possible.** Politeness, professional courtesy and playful teasing don’t automatically signal romantic interest. On rare occasions, a character may show interest first if that fits them. Romance involving the player’s character develops only with mutual interest and in an appropriate context. A refusal must be respected. A roll can decide between plausible reactions. It can’t make anyone feel something. Bonds with animal companions such as Pixel stay platonic.
+
+**To test.** Check starting values, opposing axes, thresholds in the rumor system and stages of openness together. Loading Eros values from an old save must never turn them directly into trust. Try a neutral starting value or a mapping grounded in events that actually happened in the game.
+
+## The game world
+
+- **NPCs** have interests, boundaries, schedules and knowledge of their own. They can offer sincere help or deceive someone. Consequences apply to the player’s character too.
+- **Perception** needs a source. Speech, whispers, gestures, writing and telepathy each reach different people. The character card or setting determines an ability’s direction, range and limits. A targeted telepathic message gives its recipient no access to the sender’s private thoughts.
+- **World Sim** distinguishes someone’s attitude from the effect of an event. A helpful neighbor might accidentally destroy a clue. Early in the story, we limit the impact of a roll while keeping favorable outcomes available. The current 80% chance of calm on the random event roll is our starting point for tests.
+- **Scenes in progress** are protected against arbitrary interruptions. Events already in motion continue plausibly. An event that has already been resolved counts only once.
+- **Action & Danger** replaces Combat. It covers rescues, chases, escapes and environmental hazards, among other situations. D&D rolls come into play when the outcome is uncertain and carries meaningful consequences. A natural 1 is a critical failure and a natural 20 is a critical success.
+- **Pacing** applies across models. A friendship, the plot and an immediate danger can each move at a different speed. Quiet stretches have room to breathe. Scenes have no compulsory filler or minimum duration.
+- **Chekhov** keeps track of selected clues, promises, rituals and shared memories. An ordinary detail can simply add atmosphere. One failed roll must never put an indispensable clue permanently out of reach.
+- **Image requests** branch off before the simulation runs. Explicit OOC image requests and internal requests for image prompts don’t advance game time, trigger rolls or change the game state. Talking about a photograph is still part of the scene. Whether a text-model call can be skipped depends on the tool issuing the request.
+
+## Episodes
+
+[Episode types](#episode-types) · [Episode plan](#anatomy-of-an-episode-plan) · [Starts and endings](#how-an-episode-starts-unfolds-and-ends) · [Example E03](#e03-the-last-broadcast)
+
+### The world keeps moving between episodes
+
+With only the default *Life is Strange* worldbook active, players begin in **free play in Arcadia Bay**. They can still meet people, make discoveries, live with consequences and build friendships. The same rule applies to other settings and character cards. A formal episode needs a selected plan and a trigger.
+
+A **scene** covers the immediate moment. An **episode** connects scenes into a story that can reach a conclusion. An **arc** can span several episodes. Local clues, an eerie atmosphere and supernatural abilities can appear even when there’s no active arc. For now, a **season** needs at most an ID such as `S01E04` and a shared arc.
+
+### Who prepares an episode?
+
+| Component | Role |
+|---|---|
+| Preset | Handles rules, progress, endings and display. Works without extra extensions. |
+| Worldbook | *Life is Strange* is the default worldbook. It supplies places, inhabitants, abilities and the rules of the setting. Players can replace or disable it independently of the preset. |
+| Episode lorebook | Holds the current plan. Players can write one by hand, use STscript or import a community pack. |
+| Episode generator | A separate optional extension with its own model profile. It runs once per new episode, with no extra call per turn. |
+| Memory Books | An option for long-term memories and episode history. We’ll recommend it once it passes a playtest. ST-Copilot and Guided Generations are out of scope for now. |
+
+The player can suggest a theme or let the generator choose. The generator also receives selected facts about the world, characters and earlier consequences. It establishes what happened and leaves several ways forward. Vexa reads the prepared episode. The player chooses how to proceed.
+
+### Episode types
+
+An episode can combine several themes. The type sets the tone and leaves the outcome open.
+
+| Type | Possible opening |
+|---|---|
+| Slice of life | It’s the diner’s last day, and all the regulars’ favorite seats are taken. |
+| Mystery | The local radio station airs an interview that never took place, according to the archive. |
+| Friendship | For the first time, a friend asks for help with something she’s always handled on her own. |
+| Drama | Two siblings inherit a house. Only one wants to stay. |
+| Horror | A phone rings at night in an abandoned guesthouse. Its cord ends on the floor. |
+| Adventure | An old hiking map shows a trail that’s only accessible at low tide. |
+| Action | The power goes out on the last ferry crossing of the day. |
+| Supernatural | A freshly developed photograph shows snow on the seafront promenade in the middle of summer. |
+| Science | Readings from an observatory cast doubt on a student’s theory about dark matter. |
+| Comedy | Someone booked three bands for the surprise party. None of them know about the others. |
+| Aftermath | The morning after the storm, neighbors gather to put the community hall back in order. |
+
+### Anatomy of an episode plan
+
+| Field | What does the author establish before play? |
+|---|---|
+| `id` | A unique identifier, optionally including a season number. |
+| `title` | A spoiler-free title for the opening card. |
+| `genre` | One episode type or a combination of types. |
+| `premise` | The situation and the reason it matters now. |
+| `start` | The observable event that triggers the episode. |
+| `goal` | The central question or challenge used to determine when the episode is over. |
+| `key` | One key NPC and an optional second one. |
+| `truth` | What actually happened. The player character’s guesses don’t change these facts. |
+| `motive` | Why the people involved acted as they did and what matters to them. |
+| `clues` | Independent leads or alternative ways to reach the goal, appropriate to the episode type. |
+| `stakes` | What’s at risk, including any deadlines already established in the story. |
+| `ends` | Several distinct, verifiable ending conditions and their corresponding outcomes. |
+| `carry` | What individual characters can learn and which consequences might surface in later episodes. |
+
+In a friendship episode, `truth` might explain why someone has withdrawn. In that case, `clues` could describe opportunities for that friend to confide in someone. Whether they take one is up to them in play.
+
+Only information the player has learned belongs in the title card, Vent, visible notes and recap. Secrets stay in the episode plan. Anyone who opens the lorebook can read it. Generating an episode should never post a preview of the solution in chat.
+
+### How an episode starts, unfolds and ends
+
+| Status | Behavior and transition |
+|---|---|
+| `FREE` | Free play. Selecting a new plan moves the episode to `READY`. |
+| `READY` | The title and plan are in place. Start when the trigger occurs or the player explicitly requests an immediate start. Show the title card once. |
+| `ACTIVE` | One episode at a time. Check ending conditions after each accepted turn. Record the outcome as soon as a condition is met. |
+| `PAUSED` | Hold progress and the episode turn count. Resume from the same state. |
+| `CLOSED` | Freeze the outcome and statistics, show the ending once and retire the active plan. Let the player wind down in free play in the same world. |
+
+The player can pause, resume, give up, skip or restart. Restarting requires a saved starting state or a fresh chat branch. The global turn count is independent of the episode. A completed plan must stay closed even if its entry remains in the lorebook.
+
+Kishōtenketsu offers a flexible structure. **Ki** introduces the situation and the event that sets things in motion. **Shō** develops them. **Ten** shifts the perspective. **Ketsu** brings the resolution and its aftermath together. Phases can overlap, recur or be skipped. The player can find a convincing solution early.
+
+| Outcome | Trigger |
+|---|---|
+| `SUCCESS` | The player demonstrably reaches the central goal, even by an unexpected route. |
+| `PARTIAL` | The player reaches a defined milestone and chooses to close the case with questions still open. |
+| `FAILURE` | A previously established condition puts the goal beyond reach. |
+| `ALTERNATE` | A particular choice leads to another valid ending described in the plan. |
+| `ABANDONED` | The player explicitly gives up on the current endeavor. |
+| `SKIPPED` | The player skips the episode. Undiscovered answers stay hidden. |
+
+### E03. The Last Broadcast
+
+**Contains spoilers.** This shorthand shows what the episode author prepares. We’ll define the technical lorebook import format during implementation.
+
+```text
+<ep id="E03">
+title: The Last Broadcast
+genre: Mystery + Drama
+premise: A local radio station airs an unauthorized recording.
+start: The station announces its closure.
+goal: Who played the recording and why?
+key: Nora, former radio host
+truth: Nora played a lost interview from 1998.
+motive: She wants to preserve her late brother’s testimony.
+clues: archive log | tape label | technician
+stakes: Public interest in the interview and Nora’s wish to grieve in private
+
+ends:
+ A → Origin proven and Nora’s side of the story heard
+ B → Recording traced, motive unresolved and player chooses to close the case
+ C → Broadcast archive destroyed and all remaining leads exhausted
+ D → Player explicitly abandons the investigation
+
+carry: Nora remembers how the player character handled the recording.
+</ep>
+```
+
+**A** gives `SUCCESS`, **B** gives `PARTIAL`, **C** gives `FAILURE` and **D** gives `ABANDONED`. For **C**, the goal must genuinely be out of reach. If the technician can still shed light on the recording, the case stays open. Nora can only remember events she learned about.
+
+### Hints, turn counts and aftermath
+
+- **Hints** are available on request. Vexa can offer a nudge, connect known clues or suggest a specific next action. A full solution requires an explicit request. For initial testing, Vexa may offer help once after about five unsuccessful attempts directed at the goal. Everyday conversations and detours don’t count. Getting stuck never triggers failure on its own.
+- **Turns** count accepted actions and conversations played out in the scene, including the turn that resolves the episode. OOC messages, hints, images, discarded replies, pauses and the epilogue add nothing to the count.
+- **The closing card** appears once. It shows the title, outcome, turn count, elapsed game time, relevant clues where applicable, hints requested, decisions, a recap and known consequences. There’s no progress percentage, forced cliffhanger or automatic follow-up case.
+- **Consequences** involve one or two key NPCs. Aim for one to three significant memories per episode. Use a subtle notice like “She’ll remember that” sparingly. A later consequence might be as small as an unexpected invitation.
+- **The episode history** condenses completed episodes. The world, existing relationships and larger unanswered questions carry over. A solved case stays solved.
+
+## Memory and display
+
+One preset offers two profiles. Both retain the full relationship system, episodes, Chekhov, Story Notes, Entity State, Entity Memory and NPC Thoughts. The GM Notebook keeps a brief record of progress. We avoid copying the same event across multiple fields.
+
+| Feature | Standard | Lite |
+|---|---|---|
+| NPC simulation | Full | Less background activity |
+| Atlas | Full | Minimal |
+| GFX Engine | Full | Simpler presentation |
+| Vent | Normal | Compact |
+
+**Atlas Full** keeps the spatial map. **Minimal** tracks places, connections, people, relevant objects and changes without exact geometry. **Off** keeps only the location details the story needs. **To test.** Can a persistent world map hold inactive locations? Before removing offloaded data from the active state, check that a return visit reliably restores the location.
+
+The **Vent** stays visible in the chat. The existing regex strips its contents before the next model request. Memories that matter to play belong in their designated state fields. Wherever possible, compact data and local regex rules supply the display.
+
+### Token budget
+
+Our goal is to use fewer tokens than the original Vexa in comparable scenes. We measure input and output tokens, plus reasoning tokens when reported separately. Short rules and consistent tags keep instructions readable. We use `→` for transitions and `➤` for function calls. For complex conditions we write out `IF`, `THEN`, `ELSE`, `SKIP` and `STOP`. Clear instructions and correct behavior are worth a few extra tokens.
+
+| Component | Preliminary target in tokens | When it applies |
+|---|---:|---|
+| Episode rules | 200–350 | In the preset while the feature is active |
+| Episode plan | 250–500 | While the plan is in the model’s context |
+| Progress | 30–80 | Per reply during active play |
+| Additional memories for key NPCs | 30–80 | When needed in the current context |
+| Episode wrap-up | 100–250 | Once, at the end |
+
+In a local simulation, we replaced the location block with a minimal version in three different opening replies from Carbon. Using the Gemma tokenizer for comparison, the replies used about **22% fewer output tokens**. That gives us a basis for a prototype. Carbon’s billed token count, the cost over longer chats and the final on-screen result still need testing.
+
+## Implementation and testing
+
+### Starting point and order of work
+
+The project builds on [Ryah’s Vexa v1.0](https://github.com/Ryah/ST-Freaky-D20-Preset/releases/tag/VEXA-v1). The SillyTavern files are attached to the release. When we publish, [Ryah’s original project](https://ryah.github.io/vexa/) and the [contributor credits](../README.md#credits) will remain visible. The project name is still open.
+
+<details>
+<summary>Verified original files and SHA-256 checksums</summary>
+
+| Release file | SHA-256 |
+|---|---|
+| `ST.+.Tavo.Vexa.v1.0.json` | `9b84bc66f9628f87ec39718c944e03b961cca296cf6d1afceefd90621e80a100` |
+| `ST.Vexa.v1.0.-.Regex.json` | `91c76674b3b37cfba46cc093d383fbbb3a97ea9cc05e61d297f7b0c59ed0b838` |
+
+</details>
+
+1. Keep untouched copies of the original files. Compare the German adventure version with the originals. Keep private chat histories, connection profiles and credentials outside the project.
+2. Remove the twelve disabled placeholders named `Bereinigt 01` through `12` from the working copy’s definitions and prompt orders. Keep dynamic SillyTavern markers, required macros and useful dividers.
+3. Review each prompt together by ID. Record its purpose, dependencies, the decision, the proposed change and a test case. Preserve existing IDs wherever possible.
+4. Review the 143 embedded regex rules alongside the state fields and displays they handle. After each format change, test both new and older saves. Check a full import in a fresh profile.
+5. Try the episode format and ending logic with a prepared case first. Then test the separate generator extension, the default worldbook and the optional Memory Books integration.
+6. Use Gemini 4 Carbon as the reference model and cross-check with other models. Compare how play feels, how well the state carries over, how the game looks and how many tokens it uses. Then finish the documentation and credits, and publish.
+
+### Acceptance criteria for the first playtests
+
+| Test | Expected behavior |
+|---|---|
+| Play the same case in English and German | The chosen language applies to hints, the Vent and the closing card. With the same events and decisions, the ID, facts, triggers and outcome stay the same. |
+| Only the default worldbook is active | Free play in Arcadia Bay without a title card. After switching worldbooks, an unrelated fantasy or slice-of-life scene works without assumptions from Arcadia Bay. |
+| Play E03 to four different endings | A through D each produce exactly one matching outcome. Losing the archive alone is insufficient for C. |
+| A librarian gives the player a friendly smile | She can stay perfectly professional. If a flirt falls flat and it suits the scene, she can refer the player to the hotline. |
+| Pixel sends a telepathic message | Only the intended recipient gets it. The recipient’s own thoughts stay private. |
+| A clue appears early | A small case can begin while the larger arc is dormant. A wrong guess from the player leaves the underlying truth intact. |
+| The player solves the case early and stays for coffee | The ending appears once, the statistics freeze and free play continues. The usual requirements for tension, loose ends and follow-up events no longer apply. |
+| A long conversation, an OOC break, a hint and a swipe | No automatic failure, lost game state or double-counted turn. |
+| Skip or restart a case | The solution stays hidden. A restart carries over none of the consequences from the discarded run. |
+| Leave a location and return to it later | Access routes and significant changes remain consistent in Full and Minimal. The display handles both formats. |
+| An older relationship card, a Vent comment and an image request | The card gains no spurious trust, the old Vent stays out of the model’s context, and the world advances only through play. |
+| A key NPC returns several episodes later | The NPC remembers a plausible consequence of something they experienced. Anyone else who knows about it must have had a credible way of finding out. |

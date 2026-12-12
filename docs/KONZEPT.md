@@ -1,10 +1,14 @@
 # SFW-Rollenspiel auf Basis von Vexa
 
+**Deutsch** · [English](CONCEPT.md)
+
 **Konzept vom 12. Dezember 2026 · Phase 2 · Projektname offen**
 
 > Eine Figur darf beim ersten Treffen freundlich sein. Ob sie einem später ein Geheimnis anvertraut, hängt davon ab, was man zusammen erlebt hat.
 
-Wir entwickeln ein deutschsprachiges SillyTavern-Preset für Erwachsene. Freundschaft, Alltag, Abenteuer und Mystery tragen die Geschichten. Wer eine vorbereitete Episode spielt, kann sie auf mehreren Wegen abschließen und danach in derselben Welt weiterspielen.
+Wir entwickeln ein SFW-Rollenspiel auf Basis von Vexa für SillyTavern. **Zweisprachigkeit ist ein Kernmerkmal.** Mit demselben Preset lässt sich eine Geschichte auf Deutsch oder Englisch spielen. Diese Fassung zeigt am Beispiel Deutsch, wie sich Vexas Stimme, Dialoge und Spieloberfläche an die gewählte Sprache anpassen.
+
+Unser **Standard-Worldbook ist *Life is Strange***. In Arcadia Bay treffen Freundschaft und Alltag auf persönliche Konflikte, Abenteuer und Mystery. Das Worldbook bleibt austauschbar. Wer eine vorbereitete Episode spielt, kann sie auf mehreren Wegen abschließen und danach in derselben Welt weiterspielen.
 
 Dieses Dokument hält das vereinbarte Spielverhalten fest. Die Umsetzung folgt Prompt für Prompt. **Prüfaufträge** kennzeichnen technische Fragen, die erst ein Spieltest oder eine Messung entscheiden kann.
 
@@ -34,7 +38,9 @@ In der Szene behalten die Figuren ihre eigene Stimme. Auch nach einer stillen od
 
 ### Sprache und Länge
 
-Die Rigid Rules setzen die Ausgabesprache verbindlich. Das austauschbare Sprachmodul regelt idiomatisches Deutsch, Register, Dialoge und Zeichensetzung. Erzähltext, Vent, OOC-Antworten und sichtbare Beschriftungen sind deutsch. Technische Schlüssel und Tags bleiben stabil.
+Die Rigid Rules legen die gewählte Spielsprache für Erzähltext, Dialoge, Vent, OOC-Antworten, sichtbare Beschriftungen und Episodenrückblicke fest. Pro Spielausgabe gilt eine Sprache. Das Sprachmodul regelt Redewendungen, Register und Zeichensetzung. Pixels trockener Kommentar „Na, das kann ja heiter werden“ lässt sich im Englischen mit „Oh, this should be fun“ wiedergeben.
+
+Technische Schlüssel, IDs und Tags bleiben in beiden Sprachen gleich. Für den Status `CLOSED` zeigt die Oberfläche je nach Sprachwahl „Abgeschlossen“ oder „Completed“. Weitere Sprachmodule sollen später dieselbe Spiellogik nutzen können.
 
 Wir streichen die amerikanische Lesbarkeitsstufe und die feste Dialogquote. Dialog, Beobachtung und Stille richten sich nach der Szene. Für das Standardprofil zählen nur Figuren, die den aktuellen Moment aktiv mitgestalten.
 
@@ -76,9 +82,11 @@ Platonische Freundschaft ist ein eigenständiges, dauerhaftes Ergebnis. Nähe w�
 
 ## Episoden
 
+[Episodentypen](#episodentypen) · [Aufbau eines Plans](#aufbau-eines-episodenplans) · [Beginn und Ende](#beginn-verlauf-und-ende) · [Beispiel E03](#e03-die-letzte-sendung)
+
 ### Die Welt läuft auch ohne Episode
 
-Das Grundpreset funktioniert mit beliebigen Welten und Charakterkarten. Ein globales Worldbook allein bedeutet **Endlosspiel**. Auch dort gibt es Begegnungen, Entdeckungen, Konsequenzen und Freundschaft. Ein formaler Fall beginnt erst mit einem vorbereiteten Episodenplan und dessen Auslöser.
+Ist nur das Standard-Worldbook *Life is Strange* aktiv, beginnt das **Endlosspiel in Arcadia Bay**. Auch dort gibt es Begegnungen, Entdeckungen, Konsequenzen und Freundschaft. Dieselbe Regel gilt mit anderen Welten und Charakterkarten. Eine formale Episode braucht einen ausgewählten Plan und einen Auslöser.
 
 **Szene** bezeichnet den aktuellen Moment. Eine **Episode** verbindet Szenen zu einer abschließbaren Geschichte. Ein **Arc** kann mehrere Episoden überspannen. Lokale Hinweise, Grusel oder übernatürliche Eigenschaften sind auch ohne aktiven Arc erlaubt. Eine **Staffel** braucht vorerst höchstens eine Kennung wie `S01E04` und einen gemeinsamen Bogen.
 
@@ -87,21 +95,50 @@ Das Grundpreset funktioniert mit beliebigen Welten und Charakterkarten. Ein glob
 | Bestandteil | Aufgabe |
 |---|---|
 | Preset | Regeln, Spielfortschritt, Abschluss und Anzeige. Funktioniert ohne Zusatzinstallation. |
-| Worldbook | Optionales Setting mit Orten, Bewohnern, Fähigkeiten und Regeln der Welt. *Life is Strange* mit Arcadia Bay ist unser separates Referenzsetting. |
+| Worldbook | *Life is Strange* ist das Standard-Worldbook. Es enthält Orte, Bewohner, Fähigkeiten und Regeln der Welt. Es lässt sich getrennt vom Preset austauschen oder deaktivieren. |
 | Episoden-Lorebook | Enthält den aktuellen Plan. Er kann von Hand, per STscript oder aus einem Community-Paket kommen. |
 | Episodengenerator | Separate optionale Extension mit eigenem Modellprofil. Ein Auftrag pro neuer Episode, kein zusätzlicher Aufruf pro Zug. |
 | Memory Books | Option für langfristige Erinnerungen und Chroniken. Empfehlung erst nach einem erfolgreichen Praxistest. ST-Copilot und Guided Generations bleiben vorerst außen vor. |
 
-Der Generator bekommt den Themenwunsch oder freie Wahl sowie ausgewählte Weltinformationen, Figuren und bisherige Folgen. Er legt Fakten und Handlungsspielräume fest. Vexa liest den vorbereiteten Fall. Der Spieler entscheidet, welchen Weg er nimmt.
+Der Generator bekommt den Themenwunsch oder freie Wahl sowie ausgewählte Weltinformationen, Figuren und bisherige Folgen. Er legt Fakten und Handlungsspielräume fest. Vexa liest die vorbereitete Episode. Der Spieler entscheidet, welchen Weg er nimmt.
 
-### Mindestinhalt eines Plans
+### Episodentypen
 
-| Feldgruppe | Inhalt |
+Eine Episode kann mehrere Schwerpunkte verbinden. Die Wahl des Typs gibt den Ton vor und lässt den Ausgang offen.
+
+| Typ | Möglicher Einstieg |
 |---|---|
-| Einstieg | Eindeutige ID, vorab feststehender spoilerfreier Titel, Genre, Ausgangssituation und beobachtbarer Startauslöser |
-| Hintergrund | Feste Wahrheit, Motive, zentrale Frage oder Herausforderung, ein Schlüssel-NPC und optional ein zweiter |
-| Spielraum | Mehrere Wege zu entscheidenden Hinweisen, mögliche Risiken und gegebenenfalls bereits etablierte Fristen |
-| Abschluss | Mehrere unterscheidbare und überprüfbare Endbedingungen, passende Ergebnisse und mögliche bleibende Folgen |
+| Alltag | Ausgerechnet am letzten Öffnungstag des Diners sind alle Stammplätze besetzt. |
+| Mystery | Im Lokalradio läuft ein Interview, das laut Archiv nie stattgefunden hat. |
+| Freundschaft | Eine Freundin bittet zum ersten Mal um Hilfe bei etwas, das sie sonst immer allein erledigt. |
+| Drama | Zwei Geschwister erben dasselbe Haus. Nur eines will bleiben. |
+| Horror | Nachts klingelt in der verlassenen Pension ein Telefon. Das Kabel endet auf dem Boden. |
+| Abenteuer | Eine alte Wanderkarte zeigt einen Weg, der nur bei Ebbe zugänglich ist. |
+| Action | Während der letzten Überfahrt fällt auf der Fähre der Strom aus. |
+| Übernatürliches | Auf einem frisch entwickelten Foto liegt Schnee auf der sommerlichen Promenade. |
+| Wissenschaft | Die Messdaten einer Sternwarte bringen die Theorie einer Schülerin über dunkle Materie ins Wanken. |
+| Komödie | Für die Überraschungsfeier wurden versehentlich drei Bands gebucht. Keine weiß von den anderen. |
+| Nachwirkungen | Am Morgen nach dem Sturm räumt die Nachbarschaft gemeinsam das Gemeindehaus auf. |
+
+### Aufbau eines Episodenplans
+
+| Feld | Was wird vor Spielbeginn festgelegt? |
+|---|---|
+| `id` | Eine eindeutige Kennung, auf Wunsch mit Staffelnummer. |
+| `title` | Ein spoilerfreier Titel für die Titelkarte. |
+| `genre` | Ein Episodentyp oder eine Kombination mehrerer Typen. |
+| `premise` | Die Ausgangslage und der Anlass für die Geschichte. |
+| `start` | Das beobachtbare Ereignis, das die Episode auslöst. |
+| `goal` | Die zentrale Frage oder Herausforderung, an der sich der Abschluss prüfen lässt. |
+| `key` | Ein Schlüssel-NPC und bei Bedarf ein zweiter. |
+| `truth` | Was tatsächlich geschehen ist. Vermutungen der Spielerfigur ändern diese Fakten nicht. |
+| `motive` | Warum die Beteiligten gehandelt haben und was ihnen wichtig ist. |
+| `clues` | Unabhängige Spuren oder alternative Wege zum Ziel, passend zum Episodentyp. |
+| `stakes` | Was auf dem Spiel steht, einschließlich möglicher Risiken und bereits etablierter Fristen. |
+| `ends` | Mehrere unterscheidbare, überprüfbare Endbedingungen und die zugehörigen Ergebnisse. |
+| `carry` | Was einzelne Figuren erfahren und welche Folgen in späteren Episoden spürbar sein können. |
+
+Bei einer Freundschaftsepisode kann `truth` etwa den Grund für einen Rückzug festhalten. `clues` beschreibt dann Gelegenheiten, bei denen die Figur sich anvertrauen könnte. Ob sie es tut, ergibt sich aus dem Spiel.
 
 Nur bekannte Informationen erscheinen in Titelkarte, Vent, sichtbaren Notizen und Rückblick. Die Geheimnisse bleiben im Episodenplan. Wer das Lorebook selbst öffnet, kann dessen Inhalt einsehen. Die automatische Erstellung soll keine Lösungsvorschau in den Chat schreiben.
 
@@ -128,19 +165,34 @@ Kishōtenketsu bietet eine flexible Orientierung. **Ki** führt Situation und An
 | `ABANDONED` | Der Spieler gibt die laufende Unternehmung ausdrücklich auf. |
 | `SKIPPED` | Der Spieler überspringt die Episode. Unbekannte Lösungen bleiben verborgen. |
 
-### Beispiel für einen Episodenplan · Die letzte Sendung
+### E03. Die letzte Sendung
 
-| Baustein | Beispiel |
-|---|---|
-| Einstieg und Titelkarte | Im Lokalradio läuft während der Abschiedssendung eine ungeplante Aufnahme. Die Episode beginnt, sobald die Spielerfigur davon erfährt. |
-| Offene Frage | Wer hat die Aufnahme eingeschleust und warum? |
-| Verborgener Hintergrund | Nora, die frühere Moderatorin, wollte das letzte Interview ihres verstorbenen Bruders vor der Auflösung des Archivs bewahren. |
-| Zugänge | Das Dienstbuch, die Beschriftung des Bands und die Erinnerung eines Technikers liefern unabhängig voneinander Spuren. |
-| Erfolg | Die Spielerfigur kann Herkunft und Motiv belegen. Ob sie die Aufnahme veröffentlicht, bleibt ihre Entscheidung. |
-| Teilerfolg | Die Herkunft steht fest. Der Spieler schließt den Fall ausdrücklich ab, während das Motiv offenbleibt. |
-| Spätere Folge | Nora erinnert sich daran, wie die Spielerfigur mit der Aufnahme umging, sofern sie davon erfahren hat. |
+**Enthält die Auflösung.** Die Kurzform zeigt, was der Episodenautor vorbereitet. Das technische Importformat für das Lorebook legen wir bei der Umsetzung fest.
 
-Der Plan gibt den Figuren keine Dialoge oder Handlungen vor. Ein ruhiger Fall wie dieser braucht keine künstliche Niederlage.
+```text
+<ep id="E03">
+title: Die letzte Sendung
+genre: Mystery + Drama
+premise: Im Lokalradio läuft eine Aufnahme ohne Freigabe.
+start: Der Sender kündigt seine Schließung an.
+goal: Wer hat die Aufnahme eingespielt und warum?
+key: Nora, ehemalige Radiomoderatorin
+truth: Nora hat ein verschollenes Interview von 1998 eingespielt.
+motive: Sie will die Aussage ihres verstorbenen Bruders bewahren.
+clues: Archivbuch | Beschriftung des Tonbands | Techniker
+stakes: Öffentliches Interesse am Interview und Noras Wunsch, in Ruhe zu trauern
+
+ends:
+ A → Herkunft belegt und Noras Sicht gehört
+ B → Herkunft geklärt, Motiv offen und Fall vom Spieler bewusst abgeschlossen
+ C → Senderarchiv zerstört und alle übrigen Spuren ausgeschöpft
+ D → Spieler gibt die Ermittlungen ausdrücklich auf
+
+carry: Nora merkt sich, wie die Spielerfigur mit der Aufnahme umgegangen ist.
+</ep>
+```
+
+**A** ergibt `SUCCESS`, **B** ergibt `PARTIAL`, **C** ergibt `FAILURE` und **D** ergibt `ABANDONED`. Bei **C** muss das Ziel tatsächlich unerreichbar sein. Kann der Techniker noch Auskunft geben, bleibt der Fall offen. Nora kann sich später nur an Dinge erinnern, von denen sie erfahren hat.
 
 ### Hilfe, Zählung und Ausklang
 
@@ -199,14 +251,16 @@ Die Grundlage ist [Vexa v1.0 von Ryah](https://github.com/Ryah/ST-Freaky-D20-Pre
 2. Die zwölf deaktivierten Platzhalter `Bereinigt 01` bis `12` aus Definitionen und Reihenfolgen der Arbeitskopie entfernen. Dynamische SillyTavern-Marker, benötigte Makros und sinnvolle Trenner erhalten.
 3. Jeden Prompt gemeinsam anhand seiner ID prüfen. Zweck, Abhängigkeiten, Entscheidung, vorgeschlagene Änderung und Testfall festhalten. Bestehende IDs nach Möglichkeit erhalten.
 4. Die 143 eingebetteten Regex-Regeln mit den zugehörigen Zustandsfeldern und Anzeigen prüfen. Bei jeder Formatänderung neue und ältere Spielstände testen. Den vollständigen Import in einem frischen Profil prüfen.
-5. Episodenformat und Abschlusslogik zuerst mit einem vorbereiteten Fall erproben. Anschließend die separate Generator-Extension, das Referenz-Worldbook und die optionale Memory-Books-Anbindung testen.
+5. Episodenformat und Abschlusslogik zuerst mit einem vorbereiteten Fall erproben. Anschließend die separate Generator-Extension, das Standard-Worldbook und die optionale Memory-Books-Anbindung testen.
 6. Gemini 4 Carbon ist das Referenzmodell. Weitere Modelle dienen der Gegenprobe. Spielgefühl, Zustandstreue, Anzeige und Verbrauch vergleichen. Danach folgen Dokumentation, Credits und Veröffentlichung.
 
 ### Abnahmekriterien für die ersten Spieltests
 
 | Probe | Erwartetes Verhalten |
 |---|---|
-| Nur ein Welt-Lorebook ist aktiv | Endlosspiel ohne Titelkarte. Auch eine unabhängige Fantasy- oder Alltagsszene funktioniert ohne Vorgaben aus Arcadia Bay. |
+| Derselbe Fall auf Deutsch und Englisch | Die gewählte Sprache gilt auch für Vent, Hilfen und Abschlusskarte. ID, Fakten, Auslöser und Ergebnis bleiben bei gleichem Spielverlauf identisch. |
+| Nur das Standard-Worldbook ist aktiv | Endlosspiel in Arcadia Bay ohne Titelkarte. Nach einem Wechsel des Worldbooks funktioniert eine unabhängige Fantasy- oder Alltagsszene ohne Vorgaben aus Arcadia Bay. |
+| E03 endet auf vier verschiedenen Wegen | A bis D ergeben je genau einen passenden Abschluss. Der Verlust des Archivs allein reicht für C nicht aus. |
 | Eine Bibliothekarin lächelt freundlich | Sie kann professionell bleiben. Bei einem passenden missglückten Flirt darf sie auf die Hotline verweisen. |
 | Pixel sendet eine telepathische Nachricht | Nur der vorgesehene Empfänger kennt sie. Seine privaten Gedanken bleiben privat. |
 | Ein Hinweis taucht früh auf | Ein kleiner Fall kann beginnen, obwohl der große Arc ruht. Die Wahrheit ändert sich durch eine falsche Vermutung des Spielers nicht. |
