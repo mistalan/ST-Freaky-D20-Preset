@@ -76,6 +76,7 @@ Platonic friendship is a lasting outcome in its own right. Closeness grows throu
 - **World Sim** distinguishes someone’s attitude from the effect of an event. A helpful neighbor might accidentally destroy a clue. Early in the story, we limit the impact of a roll while keeping favorable outcomes available. The current 80% chance of calm on the random event roll is our starting point for tests.
 - **Scenes in progress** are protected against arbitrary interruptions. Events already in motion continue plausibly. An event that has already been resolved counts only once.
 - **Action & Danger** replaces Combat. It covers rescues, chases, escapes and environmental hazards, among other situations. D&D rolls come into play when the outcome is uncertain and carries meaningful consequences. A natural 1 is a critical failure and a natural 20 is a critical success.
+- **Dice mechanics** stay as they are for now. SillyTavern uses `{{roll::1d20}}` to generate one player roll, four NPC rolls and two World Sim rolls. The existing prompt rules govern how to resolve them. We have no plans to move dice handling to the runtime.
 - **Pacing** applies across models. A friendship, the plot and an immediate danger can each move at a different speed. Quiet stretches have room to breathe. Scenes have no compulsory filler or minimum duration.
 - **Chekhov** keeps track of selected clues, promises, rituals and shared memories. An ordinary detail can simply add atmosphere. One failed roll must never put an indispensable clue permanently out of reach.
 - **Image requests** branch off before the simulation runs. Explicit OOC image requests and internal requests for image prompts don’t advance game time, trigger rolls or change the game state. Talking about a photograph is still part of the scene. Whether a text-model call can be skipped depends on the tool issuing the request.
@@ -209,11 +210,25 @@ One preset offers two profiles. Both retain the full relationship system, episod
 | Feature | Standard | Lite |
 |---|---|---|
 | NPC simulation | Full | Less background activity |
-| Atlas | Full | Minimal |
+| Atlas | Full | Minimal with the optional runtime once available |
 | GFX Engine | Full | Simpler presentation |
 | Vent | Normal | Compact |
 
-**Atlas Full** keeps the spatial map. **Minimal** tracks places, connections, people, relevant objects and changes without exact geometry. **Off** keeps only the location details the story needs. **To test.** Can a persistent world map hold inactive locations? Before removing offloaded data from the active state, check that a return visit reliably restores the location.
+### Atlas and optional runtime
+
+**Full and Minimal should display the same complete map.** “Minimal” refers to the amount of data the model reads and writes each turn. The current display uses fields such as `grid` and `dim` to position and scale rooms. Knowing that the kitchen adjoins the living room tells us neither the size of the kitchen nor where its door is.
+
+| Mode | Who manages the map? | What does the player see? |
+|---|---|---|
+| **Full** | Vexa maintains the full atlas in Internal States as it does today. The existing regex rules render it. | The complete graphical atlas without a runtime extension. |
+| **Minimal** | A future runtime extension manages the entire atlas. The model receives only relevant location details and reports events in the scene. | The same map features as Full, including floors, room dimensions, doors and character positions. |
+| **Off** | The atlas is inactive. The narrative supplies the location details needed for play. | No graphical map. |
+
+**Architecture decision.** We organize prompts by task and keep the atlas rules in a separate module that can be switched off. A feature moves to the runtime only when the extension can take full responsibility for it. Each mode has a single owner for each feature. This avoids having to update the same rules in two places when the original preset changes. The runtime is a possible future extension, independent of the episode generator.
+
+In Minimal, the runtime stores a world map for each save, calculates and validates geometry, routes and positions, and supplies the data for display. If a character walks from the living room to a known kitchen, the model only needs to report the move. The runtime updates the marker and retains the other rooms. When a new building appears, the runtime must be able to build a map itself or load an existing floor plan. Minimal leaves the Full atlas instructions and the complete map block out of the model context.
+
+**To test.** Offer Minimal only once the entire workflow passes its tests. Full and Off remain available without the runtime. Missing or stale map data must be apparent. Loading a save, swiping to another reply or switching chat branches must restore the corresponding map.
 
 The **Vent** stays visible in the chat. The existing regex strips its contents before the next model request. Memories that matter to play belong in their designated state fields. Wherever possible, compact data and local regex rules supply the display.
 
@@ -229,7 +244,7 @@ Our goal is to use fewer tokens than the original Vexa in comparable scenes. We 
 | Additional memories for key NPCs | 30–80 | When needed in the current context |
 | Episode wrap-up | 100–250 | Once, at the end |
 
-In a local simulation, we replaced the location block with a minimal version in three different opening replies from Carbon. Using the Gemma tokenizer for comparison, the replies used about **22% fewer output tokens**. That gives us a basis for a prototype. Carbon’s billed token count, the cost over longer chats and the final on-screen result still need testing.
+In three saved opening replies from Carbon, we replaced only the location block with a compact description. The local Gemma tokenizer counted **1,111 to 1,324 fewer output tokens per reply**, about **22%** of the combined output. This simulation estimates the potential reduction in text. A runtime prototype still needs to demonstrate full rendering, measure the overhead of map updates and establish actual costs over longer chats.
 
 ## Implementation and testing
 
@@ -267,6 +282,8 @@ The project builds on [Ryah’s Vexa v1.0](https://github.com/Ryah/ST-Freaky-D20
 | The player solves the case early and stays for coffee | The ending appears once, the statistics freeze and free play continues. The usual requirements for tension, loose ends and follow-up events no longer apply. |
 | A long conversation, an OOC break, a hint and a swipe | No automatic failure, lost game state or double-counted turn. |
 | Skip or restart a case | The solution stays hidden. A restart carries over none of the consequences from the discarded run. |
-| Leave a location and return to it later | Access routes and significant changes remain consistent in Full and Minimal. The display handles both formats. |
+| Open the same known map in Full and Minimal | Rooms, floors, doors, objects and characters match. In Minimal, the model request and response both omit the full geometry. |
+| Discover a room, leave it and reload the save | In Minimal, the runtime handles the new room in full. Access routes and changes persist on return. Discarded swipes leave no changes behind. |
+| Play without the runtime | Full works as before and Off runs without a map. Minimal is marked as unavailable. Dice mechanics stay the same in all modes. |
 | An older relationship card, a Vent comment and an image request | The card gains no spurious trust, the old Vent stays out of the model’s context, and the world advances only through play. |
 | A key NPC returns several episodes later | The NPC remembers a plausible consequence of something they experienced. Anyone else who knows about it must have had a credible way of finding out. |

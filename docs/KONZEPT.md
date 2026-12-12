@@ -76,6 +76,7 @@ Platonische Freundschaft ist ein eigenständiges, dauerhaftes Ergebnis. Nähe w�
 - **World Sim** trennt die Haltung einer Person von der Wirkung eines Ereignisses. Ein hilfsbereiter Nachbar kann versehentlich eine Spur beseitigen. Im Einstieg begrenzen wir die Tragweite eines Wurfs und erhalten günstige Ergebnisse. Die bisherigen 80 Prozent Ruhe beim Zufallsimpuls sind der Ausgangspunkt für Tests.
 - **Laufende Szenen** schützen wir vor beliebigen Unterbrechungen. Bereits etablierte Vorgänge laufen plausibel weiter. Ein schon ausgewertetes Ereignis wird nur einmal verbucht.
 - **Action & Danger** ersetzt Combat und unterstützt unter anderem Rettung, Verfolgung, Flucht und Umweltgefahren. D&D greift bei ungewissem Ausgang mit bedeutsamen Folgen. Eine natürliche 1 ist ein kritischer Fehlschlag, eine natürliche 20 ein kritischer Erfolg.
+- **Würfelsystem** bleibt vorerst unverändert. SillyTavern erzeugt mit `{{roll::1d20}}` einen Wurf für den Spieler, vier für NPCs und zwei für den World Sim. Die bestehenden Promptregeln steuern die Auswertung. Dafür planen wir keine Runtime-Anbindung.
 - **Tempo** gilt modellübergreifend. Freundschaft, Handlung und unmittelbare Gefahr dürfen verschieden schnell voranschreiten. Ruhige Phasen haben Platz, erzwungenes Füllmaterial und feste Mindestlaufzeiten entfallen.
 - **Chekhov** merkt sich gezielt Spuren, Versprechen, Rituale und gemeinsame Erinnerungen. Gewöhnliche Details dürfen Atmosphäre bleiben. Ein einzelner Fehlwurf darf einen unverzichtbaren Hinweis nicht dauerhaft unerreichbar machen.
 - **Bildaufträge** zweigen vor der Simulation ab. Eindeutige OOC-Bildaufträge und interne Bildprompt-Anfragen lösen keine Spielzeit, Würfe oder Zustandsänderung aus. Ein Gespräch über ein Foto bleibt Teil der Szene. Ob ein Textmodellaufruf entfällt, hängt vom aufrufenden Werkzeug ab.
@@ -209,11 +210,25 @@ Ein Preset bietet zwei Profile. Beide behalten die vollständige Beziehungslogik
 | Funktion | Standard | Lite |
 |---|---|---|
 | NPC-Simulation | Vollständig | Weniger Hintergrundaktivität |
-| Atlas | Full | Minimal |
+| Atlas | Full | Minimal mit optionaler Runtime, sobald verfügbar |
 | GFX Engine | Vollständig | Reduzierte Gestaltung |
 | Vent | Normal | Kompakt |
 
-**Atlas Full** erhält die räumliche Karte. **Minimal** führt Orte, Verbindungen, Personen, relevante Objekte und Veränderungen ohne exakte Geometrie. **Off** beschränkt sich auf erzählerisch notwendige Ortsangaben. Eine persistente Weltkarte für inaktive Orte bleibt ein Prüfauftrag. Erst wenn der Rückweg zuverlässig funktioniert, dürfen wir ausgelagerte Daten aus dem laufenden Zustand entfernen.
+### Atlas und optionale Runtime
+
+**Full und Minimal sollen dieselbe vollständige Karte zeigen.** „Minimal“ bezeichnet die Datenmenge, die das Modell pro Zug lesen und schreiben muss. Heute braucht die Anzeige unter anderem `grid` und `dim`, um Räume zu platzieren und zu skalieren. Die Angabe „Küche grenzt ans Wohnzimmer“ allein bestimmt weder die Größe der Küche noch die Lage ihrer Tür.
+
+| Modus | Wer verwaltet die Karte? | Was sieht der Spieler? |
+|---|---|---|
+| **Full** | Wie bisher führt Vexa den vollständigen Atlas in den Internal States. Die bestehenden Regex-Regeln erzeugen die Darstellung. | Vollständiger grafischer Atlas ohne Runtime. |
+| **Minimal** | Eine künftige Runtime-Extension übernimmt den Atlas vollständig. Das Modell erhält nur den relevanten Ortskontext und meldet Ereignisse aus der Szene. | Dieselbe Kartenfunktion wie in Full, einschließlich Etagen, Raummaßen, Türen und Personenpositionen. |
+| **Off** | Es läuft kein Atlas. Die Erzählung enthält die nötigen Ortsangaben. | Keine grafische Karte. |
+
+**Architekturentscheidung.** Wir trennen die Prompts nach Aufgaben und halten die Atlas-Regeln in einem eigenen, abschaltbaren Modul. Eine Funktion wandert erst dann in die Runtime, wenn die Extension sie vollständig übernehmen kann. Pro Modus gibt es genau eine zuständige Stelle. So vermeiden wir doppelte Regelpflege bei Updates des Originals. Die Runtime bleibt eine mögliche spätere Erweiterung und ist vom Episodengenerator unabhängig.
+
+In Minimal speichert die Runtime die Weltkarte pro Spielstand, berechnet und prüft Geometrie, Wege und Positionen und liefert die Daten für die Anzeige. Wechselt eine Figur vom Wohnzimmer in die Küche, genügt bei bekannter Karte die Bewegung. Die Runtime aktualisiert den Marker und behält die übrigen Räume. Bei einem neuen Gebäude muss sie die Karte selbst aufbauen oder einen vorbereiteten Grundriss laden können. Die Atlas-Anweisungen für Full und der vollständige Kartenblock entfallen in Minimal aus dem Modellkontext.
+
+**Prüfauftrag.** Minimal wird erst angeboten, wenn der gesamte Ablauf funktioniert. Ohne Runtime bleiben Full und Off verfügbar. Ein fehlender oder veralteter Kartenstand muss erkennbar sein. Beim Laden, bei einem Swipe oder beim Wechsel des Chat-Zweigs muss die Karte zum gewählten Spielstand passen.
 
 **Vent** bleibt im Chat lesbar. Die vorhandene Regex entfernt seinen Inhalt vor der nächsten Modellanfrage. Spielrelevante Erinnerungen gehören in die dafür vorgesehenen Zustandsfelder. Die Darstellung entsteht möglichst aus knappen Daten und lokalen Regex-Regeln.
 
@@ -229,7 +244,7 @@ Ziel ist ein geringerer Verbrauch als bei der ursprünglichen Vexa-Fassung in ve
 | Zusätzliche Erinnerungen der Schlüssel-NPCs | 30–80 | Soweit sie im aktuellen Kontext gebraucht werden |
 | Abschluss | 100–250 | Einmalig beim Ende |
 
-Eine lokale Simulation mit drei unterschiedlichen ersten Carbon-Antworten ergab beim Ersatz des Ortsblocks durch eine Minimalfassung rund **22 % weniger Ausgabetokens** im Gemma-Vergleichstokenizer. Das ist ein Anhaltspunkt für einen Prototyp. Abgerechnete Carbon-Tokens, Kosten über längere Chats und die spätere Anzeige sind damit noch offen.
+In drei gespeicherten ersten Carbon-Antworten haben wir testweise nur den Ortsblock durch eine knappe Ortsbeschreibung ersetzt. Der lokale Gemma-Tokenizer zählte **1.111 bis 1.324 Ausgabetokens weniger pro Antwort**, insgesamt rund **22 %** der untersuchten Ausgabe. Die Simulation misst den möglichen Platzgewinn. Ein Runtime-Prototyp muss die vollständige Anzeige, den Aufwand für Änderungen und die tatsächlichen Kosten über längere Chats erst belegen.
 
 ## Umsetzung und Tests
 
@@ -267,6 +282,8 @@ Die Grundlage ist [Vexa v1.0 von Ryah](https://github.com/Ryah/ST-Freaky-D20-Pre
 | Der Spieler löst den Fall früh und bleibt zum Kaffee | Einmaliger Abschluss, eingefrorene Statistik, freies Weiterspielen. Die bisherigen Pflichten zu Spannung, offenen Fäden und Folgeereignissen greifen hier nicht. |
 | Lange Unterhaltung, OOC-Pause, Tipp und Swipe | Keine automatische Niederlage, kein verlorener Spielstand, kein doppelt gezählter Zug. |
 | Fall überspringen oder neu starten | Keine preisgegebene Lösung. Ein Neustart übernimmt keine Folgen aus dem verworfenen Durchlauf. |
-| Einen Ort verlassen und später zurückkehren | Zugänge und wichtige Veränderungen bleiben in Full und Minimal konsistent. Die Anzeige verarbeitet beide Formate. |
+| Dieselbe bekannte Karte in Full und Minimal öffnen | Räume, Etagen, Türen, Objekte und Personen stimmen überein. In Minimal fehlen vollständige Geometriedaten in Modellanfrage und -antwort. |
+| Einen Raum entdecken, verlassen und den Spielstand neu laden | In Minimal verwaltet die Runtime den neuen Raum vollständig. Zugänge und Änderungen bleiben beim Zurückkehren erhalten. Ein verworfener Swipe hinterlässt keine Änderungen. |
+| Ohne Runtime spielen | Full funktioniert wie bisher, Off ohne Karte. Minimal ist als nicht verfügbar gekennzeichnet. Die Würfelmechanik bleibt in allen Modi gleich. |
 | Ältere Beziehungskarte, Vent und Bildauftrag | Keine falschen Vertrauenswerte, kein alter Vent im Modellkontext und kein unbeabsichtigter Weltfortschritt. |
 | Ein Schlüssel-NPC kehrt nach mehreren Episoden zurück | Er erinnert sich an eine plausible Folge seines eigenen Erlebens. Andere Personen erhalten das Wissen nur über einen nachvollziehbaren Weg. |
