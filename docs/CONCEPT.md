@@ -207,6 +207,8 @@ carry: Nora remembers how the player character handled the recording.
 
 One preset offers two profiles. Both retain the full relationship system, episodes, Chekhov, Story Notes, Entity State, Entity Memory and NPC Thoughts. The GM Notebook keeps a brief record of progress. We avoid copying the same event across multiple fields.
 
+The dedicated [⚙️ User Settings](PROMPTS.md#user-settings) prompt comes immediately before System Vars. It groups language, profile, atlas, reply length, Vent, episodes and hints. Reasoning effort stays in the model profile. The prompt inventory lists the values and tracks implementation.
+
 | Feature | Standard | Lite |
 |---|---|---|
 | NPC simulation | Full | Less background activity |

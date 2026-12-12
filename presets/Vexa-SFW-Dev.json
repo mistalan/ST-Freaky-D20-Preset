@@ -16,10 +16,24 @@
       "injection_trigger": []
     },
     {
+      "identifier": "a19fe004-11be-4822-bb18-fb69e369f464",
+      "name": "⚙️ User Settings",
+      "role": "system",
+      "content": "{{// ⚙️ User Settings · Vexa SFW}}{{trim}}\n{{// Nur den letzten Wert pro Zeile ändern. Die Module werden schrittweise angebunden.}}{{trim}}\n{{// Edit only the last value on each line. Modules are being connected one at a time.}}{{trim}}\n\n{{// Sprache / Language · de | en}}{{trim}}\n{{setvar::sfwLanguage::de}}{{trim}}\n\n{{// Profil / Profile · standard | lite}}{{trim}}\n{{setvar::sfwProfile::standard}}{{trim}}\n\n{{// Atlas · full | off · minimal erst mit Runtime / minimal requires the future runtime}}{{trim}}\n{{setvar::sfwAtlas::full}}{{trim}}\n\n{{// Antwortlänge / Reply length · compact | standard | extended}}{{trim}}\n{{setvar::sfwLength::standard}}{{trim}}\n\n{{// Vent · normal | compact}}{{trim}}\n{{setvar::sfwVent::normal}}{{trim}}\n\n{{// Episoden / Episodes · enabled | disabled}}{{trim}}\n{{setvar::sfwEpisodes::enabled}}{{trim}}\n\n{{// Tipps / Hints · enabled | disabled}}{{trim}}\n{{setvar::sfwHints::enabled}}{{trim}}",
+      "enabled": true,
+      "system_prompt": false,
+      "marker": false,
+      "injection_position": 0,
+      "injection_depth": 4,
+      "injection_order": 100,
+      "forbid_overrides": false,
+      "injection_trigger": []
+    },
+    {
       "identifier": "01a138a1-2123-7002-9d45-11da92d981d2",
       "name": "DO NOT DISABLE - System Vars",
       "role": "system",
-      "content": "{{// Clear all call slots before rechecking enabled blocks:}}{{trim}}\n  {{// A lot of these are placeholder variables that were left over before the rewrite to Vexa/FrankenSIM Mini. I'm planning on introducing them over the next few updates, so they're staying here for now. None of this block is injected into context, so there's no loss with it being in the preset. This also sets up for full AetherKit integration for VEXA v2 (shhh DM me for more info if you want in 😉).}}{{trim}}\n  {{setvar::forcedReasoningCoT1::{{noop}}}}\n  {{setvar::forcedReasoningCoT3::{{noop}}}}\n  {{setvar::fastReasoning::{{noop}}}}\n  {{setvar::evenFasterReasoning::- ALL PAGES AND ALL STEPS ARE STILL MANDATORY. SHOW YOUR WORK.}}\n  {{setvar::bondsTemplate::{{noop}}}}\n  {{setvar::invTemplate::{{noop}}}}\n  {{setvar::statsDisplayTemplate::{{noop}}}}\n  {{setvar::npcKnowledgeTemplate::{{noop}}}}\n  {{setvar::dndTemplate::{{noop}}}}\n  {{setvar::gmNotebookTemplate::{{noop}}}}\n  {{setvar::chekhovTemplate::{{noop}}}}\n  {{setvar::thoughtsTemplate::{{noop}}}}\n  {{setvar::absurdityToggle::{{noop}}}}\n  {{setvar::stopOverthinkingOOC::{{noop}}}}\n  {{setvar::strataTemplate::{{noop}}}}\n  {{setvar::d&dRolls::{{noop}}}}\n  {{setvar::worldSimRolls::{{noop}}}}\n\n{{//Internal States Optimization:}}{{trim}}\n    {{setvar::dualPairTracking::{{noop}}}}\n    {{setvar::dualDamTracking::{{noop}}}}\n\n{{// ARC}}{{trim}}\n  {{setvar::arcTurnCall::∅.}}\n  {{setvar::arcSpoilerCall::∅.}}\n  {{setvar::arcRevealCall::∅.}}\n  {{setvar::arcTemplate::∅.}}\n  {{setvar::arcEngineQuestsTemplate::∅.}}\n\n{{// DND}}{{trim}}\n  {{setvar::userDiceCall::∅.}}\n  {{setvar::npcDiceCall::∅.}}\n\n{{// Core emotion loop}}{{trim}}\n  {{setvar::npcLoopBody::∅.}}\n\n{{// plugin slots — flags, hooks, spec, output}}{{trim}}\n  {{setvar::flag1::∅}}\n  {{setvar::flag2::∅}}\n  {{setvar::flag3::∅}}\n  {{setvar::flag4::∅}}\n  {{setvar::flag5::∅}}\n  {{setvar::hookCall1::∅.}}\n  {{setvar::hookCall2::∅.}}\n  {{setvar::hookCall3::∅.}}\n  {{setvar::hookCall4::∅.}}\n  {{setvar::hookCall5::∅.}}\n  {{setvar::pluginArcSpec::{{noop}}}}\n  {{setvar::pluginTracksSpec::{{noop}}}}\n  {{setvar::pluginStateTemplate::{{noop}}}}\n  {{setvar::pluginDice1::{{noop}}}}\n  {{setvar::pluginDice2::{{noop}}}}\n  {{setvar::pluginDice3::{{noop}}}}\n  {{setvar::pluginDice4::{{noop}}}}\n  {{setvar::pluginDice5::{{noop}}}}\n{{//}}{{trim}}",
+      "content": "{{// Initialize runtime slots before optional modules and AetherKit hooks run.}}{{trim}}\n{{setvar::bondsTemplate::{{noop}}}}\n{{setvar::invTemplate::{{noop}}}}\n{{setvar::statsDisplayTemplate::{{noop}}}}\n{{setvar::npcKnowledgeTemplate::{{noop}}}}\n{{setvar::dndTemplate::{{noop}}}}\n{{setvar::gmNotebookTemplate::{{noop}}}}\n{{setvar::chekhovTemplate::{{noop}}}}\n{{setvar::thoughtsTemplate::{{noop}}}}\n{{setvar::absurdityToggle::{{noop}}}}\n{{setvar::strataTemplate::{{noop}}}}\n{{setvar::d&dRolls::{{noop}}}}\n{{setvar::worldSimRolls::{{noop}}}}\n\n{{//Internal States Optimization:}}{{trim}}\n{{setvar::dualPairTracking::{{noop}}}}\n{{setvar::dualDamTracking::{{noop}}}}\n\n{{// ARC}}{{trim}}\n{{setvar::arcTurnCall::∅.}}\n{{setvar::arcSpoilerCall::∅.}}\n{{setvar::arcRevealCall::∅.}}\n{{setvar::arcTemplate::∅.}}\n{{setvar::arcEngineQuestsTemplate::∅.}}\n\n{{// DND}}{{trim}}\n{{setvar::userDiceCall::∅.}}\n{{setvar::npcDiceCall::∅.}}\n\n{{// Core emotion loop}}{{trim}}\n{{setvar::npcLoopBody::∅.}}\n\n{{// plugin slots — flags, hooks, spec, output}}{{trim}}\n{{setvar::flag1::∅}}\n{{setvar::flag2::∅}}\n{{setvar::flag3::∅}}\n{{setvar::flag4::∅}}\n{{setvar::flag5::∅}}\n{{setvar::hookCall1::∅.}}\n{{setvar::hookCall2::∅.}}\n{{setvar::hookCall3::∅.}}\n{{setvar::hookCall4::∅.}}\n{{setvar::hookCall5::∅.}}\n{{setvar::pluginArcSpec::{{noop}}}}\n{{setvar::pluginTracksSpec::{{noop}}}}\n{{setvar::pluginStateTemplate::{{noop}}}}\n{{setvar::pluginDice1::{{noop}}}}\n{{setvar::pluginDice2::{{noop}}}}\n{{setvar::pluginDice3::{{noop}}}}\n{{setvar::pluginDice4::{{noop}}}}\n{{setvar::pluginDice5::{{noop}}}}\n{{trim}}",
       "enabled": true,
       "system_prompt": false,
       "marker": false,
@@ -952,6 +966,10 @@
       "order": [
         {
           "identifier": "01a138a1-2123-7001-a505-ea3ccad61a67",
+          "enabled": true
+        },
+        {
+          "identifier": "a19fe004-11be-4822-bb18-fb69e369f464",
           "enabled": true
         },
         {
