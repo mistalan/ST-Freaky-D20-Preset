@@ -6,7 +6,7 @@
 
 **Entwicklungsstand · kein fertiges SFW-Release.** Vexas Persona, die Sprachwahl und die Regeln für OOC und Bildwünsche sind eingebaut. Spieltests, die Überarbeitung von Aether und Kampf, die Übersetzung fester Anzeigen und die Episodenmechanik stehen noch aus.
 
-Ryahs vollständiges SillyTavern-Preset liefert die allgemeinen Einstellungen, acht dynamische Marker und 143 eingebettete Regex-Regeln. Der Prompt-Manager-Export `Vexa-v1.1-Deutsch-Abenteuer-Fix.json` liefert die Prompttexte und die Reihenfolge. Die zwölf deaktivierten Platzhalter `Bereinigt 01` bis `12` entfallen in Definitionen und Reihenfolge. Die 60 übrigen Definitionen stimmten vor der ersten Überarbeitung nach ID mit dem früheren Abenteuer-Export überein. Bei `Combat` haben wir zusätzlich das Feld `enabled` an den ausgeschalteten Eintrag der Reihenfolge angeglichen. Der Text bleibt bis zur Überarbeitung unverändert.
+Ryahs vollständiges SillyTavern-Preset liefert die allgemeinen Einstellungen, acht dynamische Marker und 143 eingebettete Regex-Regeln. Der Prompt-Manager-Export `Vexa-v1.1-Deutsch-Abenteuer-Fix.json` liefert die Prompttexte und die Reihenfolge. Die zwölf deaktivierten Platzhalter `Bereinigt 01` bis `12` entfallen in Definitionen und Reihenfolge. Die 60 übrigen Definitionen stimmten vor der ersten Überarbeitung nach ID mit dem früheren Abenteuer-Export überein. Bei `Combat` haben wir zusätzlich das Feld `enabled` an den ausgeschalteten Eintrag der Reihenfolge angeglichen. 20 setzt jetzt auch den optionalen Aufruf für 61. Die Szenenregeln in 20 bleiben deaktiviert.
 
 Die Tabelle zeigt die aktuelle Reihenfolge im globalen Profil `100001`. Maßgeblich ist die **ID**, die Position dient nur zur Orientierung. `On` zählt auch leere Trenner und dynamische Marker. Die Vergleichsspalte bezieht sich auf Ryahs VEXA-v1. Die Abenteuerfassung brachte 20 Textänderungen und zwei zusätzliche Blöcke mit. Der Fork ergänzt User Settings und Background Task. Der Vergleich der Texte lässt die Aufruftypen aus. `On` bedeutet aktiviert, die Auswahl für jede Anfrage beschreibt Abschnitt 07.3.
 
@@ -14,7 +14,7 @@ Die Tabelle zeigt die aktuelle Reihenfolge im globalen Profil `100001`. Maßgebl
 
 **Work in progress · pending SFW review.** The preset includes Vexa’s persona, a choice of English or German and rules for OOC and image requests. Playtests, Aether and combat revisions, fixed interface labels and episode mechanics remain on the roadmap.
 
-Ryah’s full SillyTavern preset supplies the general settings, eight dynamic markers and 143 embedded regex rules. The adventure fix supplies the prompts and their order. After removing the twelve disabled placeholders from both lists, the 60 remaining definitions initially matched the earlier adventure export by ID. The `Combat` definition now mirrors the disabled toggle in the prompt order. Its text is unchanged.
+Ryah’s full SillyTavern preset supplies the general settings, eight dynamic markers and 143 embedded regex rules. The adventure fix supplies the prompts and their order. After removing the twelve disabled placeholders from both lists, the 60 remaining definitions initially matched the earlier adventure export by ID. The `Combat` definition now mirrors the disabled toggle in the prompt order. 20 now also supplies the optional call for 61. Its scene rules remain disabled.
 
 The table follows the current global order `100001`. Track prompts by **ID** as positions can change. `On` includes dividers and dynamic markers. The comparison is against Ryah’s VEXA-v1. The adventure version already contained 20 text changes and two additions. The fork adds User Settings and Background Task. The text comparison excludes generation triggers. `On` means enabled. Section 07.3 explains which prompts run for each request.
 
@@ -68,7 +68,7 @@ In **⚙️ User Settings**, edit the last value on each macro line. SillyTavern
 | 17 | Prose Lint Functions | System | On | Text | `01a1b855-924b-7000-9dd8-86ea3e1b3d5f` |
 | 18 | Banned Vocab | System | On | Text | `01a138a1-2123-700d-a73a-6c980c196cfc` |
 | 19 | Output Length | System | On | Text | `01a138a1-2123-700e-8fbb-227d2868d8ff` |
-| 20 | Combat | System | Off | Toggle | `01a138a1-2123-700f-8ce4-757c0a001c8f` |
+| 20 | Combat | System | Off | Text + Toggle | `01a138a1-2123-700f-8ce4-757c0a001c8f` |
 | 21 | ━World/Off-Screen | Divider | On | Same | `01a138a1-2123-7013-8308-6a06547963ec` |
 | 22 | Time Header | System | On | Text | `01a138a1-2123-7014-b64f-85ac1ee60d49` |
 | 23 | World Sim | System | On | Text | `01a19f3b-6560-7000-8e3d-8e4ec8ad866f` |
@@ -92,7 +92,7 @@ In **⚙️ User Settings**, edit the last value on each macro line. SillyTavern
 | 41 | Chekhov's Gun | System | On | Same | `01a138a1-2123-7024-84c7-55bb7197f477` |
 | 42 | 📒 GM's Notebook | System | On | Text | `01a138a1-2123-7025-aeb0-a4532689891c` |
 | 43 | 🌍 Atlas | System | On | Text | `01a1432f-0c7e-7000-a1a6-cf93f9b34dd8` |
-| 44 | D&D Sim | System | On | Same | `01a138a1-2123-7026-a69a-aa140b961fdd` |
+| 44 | D&D Sim | System | On | Text | `01a138a1-2123-7026-a69a-aa140b961fdd` |
 | 45 | Internal States Template | User | On | Text | `01a138a1-2123-7027-a6e6-2b54afa6bcb4` |
 | 46 | ━Markers | Divider | On | Same | `01a138a1-2123-7028-9dec-189ce7823087` |
 | 47 | World Info (Before) | Marker | On | Same | `worldInfoBefore` |
@@ -108,7 +108,7 @@ In **⚙️ User Settings**, edit the last value on each macro line. SillyTavern
 | 57 | ━Chain of Thought | Divider | On | Same | `01a138a1-2123-7033-b90b-375379086879` |
 | 58 | ╒══ ALL OF THIS IS COT ══╕ | System | On | Text | `01a1d1ce-5e8f-7000-b25f-e20e5b760650` |
 | 59 | Antithesis - Boot | User | On | Text | `01a138a1-2123-7035-bc48-3003c00f10c4` |
-| 60 | Antithesis - Mechanics | User | On | Same | `01a138a1-2123-7036-b552-8bf36d3eb226` |
+| 60 | Antithesis - Mechanics | User | On | Text | `01a138a1-2123-7036-b552-8bf36d3eb226` |
 | 61 | Antithesis - Router | User | On | Text | `01a138a1-2123-7037-9ee4-b577bcac95d3` |
 | 62 | Antithesis - Helper Functions | User | On | Text | `01a138a1-2123-7038-8207-f5c2fc795f6d` |
 | 63 | Antithesis - Pages | User | On | Text | `01a138a1-2123-7039-8742-d0e6af5aef71` |
@@ -126,7 +126,7 @@ In **⚙️ User Settings**, edit the last value on each macro line. SillyTavern
 |---|---|---|
 | 01 | `━Config` ist ein leerer Abschnittstrenner. Er bleibt zur Orientierung erhalten. | Keep the empty section divider for navigation. |
 | 02 | Acht lokale und zwei globale Werte vor System Vars setzen. Bei Profilwechsel und Rückkehr die Werte beider Bereiche prüfen. | Set eight local and two global values before System Vars. Check both scopes when switching profiles and back. |
-| 03 | System Vars initialisiert 40 Werte. Würfe, Paarbeziehungen und Erweiterungen haben hier ihre Ausgangswerte. Vor dem Kürzen Leser und Schreiber prüfen. | System Vars initializes 40 values. Check readers and writers for dice, relationships and extension hooks before pruning. |
+| 03 | System Vars initialisiert 42 Werte. Würfe, Paarbeziehungen und Erweiterungen haben hier ihre Ausgangswerte. Vor dem Kürzen Leser und Schreiber prüfen. | System Vars initializes 42 values. Check readers and writers for dice, relationships and extension hooks before pruning. |
 | 04 | Reine Anleitung. Von `Sola` und `Afterglow` zu `Catppuccin Frappé` und `IDE Inspector` wechseln und zurück. `01 - Streaming Guard` und `03 - Wrapper` müssen die Werte aus 02 lesen. | Guide only. Switch from `Sola` and `Afterglow` to `Catppuccin Frappé` and `IDE Inspector` and back. The streaming guard and wrapper must read the values from 02. |
 | 05 | Separater Schalter im Prompt Manager, standardmäßig aus. Aus → Ein → Aus im selben Chat prüfen. | Separate Prompt Manager toggle, off by default. Test off → on → off in the same chat. |
 | 06 | `━System` trennt Konfiguration und Spielregeln. Unverändert. | Keep `━System` as the divider between configuration and play rules. |
@@ -202,12 +202,30 @@ Disabling 05 removes both extra instructions. NPCs can still interact and the mo
 
 **Limits.** The check assumes one complete state block at the end of each play reply. In groups it uses the latest assistant reply across the entire chat. Longer pauses, extra tool messages or context truncation can hide the last save. In that case 59 asks for the last save and keeps the counter intact.
 
+### Würfel und Aufrufe · Dice and dispatch
+
+**Deutsch.** 03 setzt alle Aufrufe und Würfel zurück. 23 und 44 liefern die aktiven Funktionen und Werte. 60 ruft die D&D-Proben über `userDiceCall` und `npcDiceCall` auf, danach folgt der World Sim über `worldSimCall`. 69 bündelt die aktuellen Würfe in `<diceRolls>`. Jede Figur behält ihren Platz, auch wenn frühere Figuren aussetzen. Pro Ereignis gilt höchstens eine Probe. Bei Überredung mit begründetem Verdacht prüft nur der NPC. Die Szene zeigt die Folgen. Der Vent verrät keine Zahlen oder Urteile.
+
+**English.** 03 resets calls and rolls. 23 and 44 supply active functions and values. 60 dispatches D&D checks through `userDiceCall` and `npcDiceCall`, then calls World Sim through `worldSimCall`. 69 collects the current rolls in `<diceRolls>`. Each character keeps their slot even if an earlier character skips a check. Resolve each event at most once. Only the NPC checks persuasion when there are grounds for suspicion. The scene shows consequences. The Vent keeps scores and verdicts private.
+
+| Test | Erwartung | Expected |
+|---|---|---|
+| `userRoll` 14, DC 12, +1 | Gesamt 15, Differenz +3, Erfolg. | Total 15, margin +3, success. |
+| `npcRoll` 9, 13, 16, 2 | Der erste NPC setzt aus. Der zweite behält die 13. | The first NPC skips. The second keeps 13. |
+| `chaos_trigger` 11, `chaos_band` 17 | Bei zulässigem Zufallsereignis greift CALM. Die 17 bleibt ungenutzt. | If an event is eligible, CALM applies. The 17 goes unused. |
+| 44 / 23 | Beide aktiv ergeben sieben Würfe, nur 44 fünf, nur 23 zwei. Sind beide aus, entfällt der Würfelblock. | Both on give seven rolls, 44 alone five, 23 alone two. Both off omit the dice block. |
+| 20 / 61 | Nur aktives Combat liefert einen Aufruf. AetherKit-Flags werden vor Hooks geprüft. | Only active Combat supplies a call. AetherKit flags are checked before hooks. |
+
+**Grenzen.** SillyTavern setzt die Würfelwerte ein. Das Modell wendet die Regeln an. Fehlende Werte dürfen weder erfunden noch durch andere Würfe ersetzt werden. Bei der Überarbeitung der Gerüchte klären, wann `gossip_cycle` laufen soll. 23 schließt den Aufruf bei der Ereigniserzeugung explizit aus. Die [Diagnoseanzeige](KONZEPT.md#verarbeitung-und-diagnose) ist geplant.
+
+**Limits.** SillyTavern supplies the rolls. The model applies the rules. Missing values cannot be invented or borrowed from another slot. When reviewing rumors, decide when `gossip_cycle` should run. 23 explicitly excludes it during event generation. The [diagnostic display](CONCEPT.md#processing-and-diagnostics) is planned.
+
 ## Lokale Prüfung · Local check
 
 ```sh
 node tools/check-preset.mjs
 ```
 
-Der [Prüfer](../tools/check-preset.mjs) kontrolliert IDs, Reihenfolge, Schalter, Marker, Werte und Geltungsbereich der zehn Einstellungen, Aufruftypen, direkte Variablenzugriffe, Sprachprofile, den Aufruf von `language_prose`, bekannte Verbindungsfelder und Regex-Syntax. An künstlichen Nachrichten prüft er die globalen Makros in Ladeanzeige und Panel, die Vent-Bereinigung und die Auswahl des Spielstands nach einer Pause. Makroauswertung, Import, Darstellung im Browser und Modellverhalten erfordern eigene Tests.
+Der [Prüfer](../tools/check-preset.mjs) kontrolliert IDs, Reihenfolge, Schalter, Marker, Werte und Geltungsbereich der zehn Einstellungen, Aufruftypen, direkte Variablenzugriffe, Würfelplätze und Funktionsaufrufe, Sprachprofile, den Aufruf von `language_prose`, bekannte Verbindungsfelder und Regex-Syntax. An künstlichen Nachrichten prüft er die globalen Makros in Ladeanzeige und Panel, die Vent-Bereinigung und die Auswahl des Spielstands nach einer Pause. Makroauswertung, Import, Darstellung im Browser und Modellverhalten erfordern eigene Tests.
 
-The [check](../tools/check-preset.mjs) verifies IDs, ordering, toggles, markers, values and scopes of all ten settings, generation triggers, literal variable reads, language profiles, the `language_prose` call, known connection fields and regex syntax. Synthetic messages test the global macro references in the loading indicator and panel, Vent cleanup and state selection after a pause. Macro evaluation, import, browser rendering and model behavior require separate tests.
+The [check](../tools/check-preset.mjs) verifies IDs, ordering, toggles, markers, values and scopes of all ten settings, generation triggers, literal variable reads, dice slots and dispatch, language profiles, the `language_prose` call, known connection fields and regex syntax. Synthetic messages test the global macro references in the loading indicator and panel, Vent cleanup and state selection after a pause. Macro evaluation, import, browser rendering and model behavior require separate tests.

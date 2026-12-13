@@ -2,7 +2,7 @@
 
 **Deutsch** · [English](CONCEPT.md)
 
-**Konzept vom 12. Dezember 2026 · Phase 2 · Projektname offen**
+**Stand 14. Dezember 2026 · Phase 2 · Projektname offen**
 
 > Eine Figur darf beim ersten Treffen freundlich sein. Ob sie einem später ein Geheimnis anvertraut, hängt davon ab, was man zusammen erlebt hat.
 
@@ -84,7 +84,7 @@ Platonische Freundschaft ist ein eigenständiges, dauerhaftes Ergebnis. Nähe w�
 - **World Sim** trennt die Haltung einer Person von der Wirkung eines Ereignisses. Ein hilfsbereiter Nachbar kann versehentlich eine Spur beseitigen. Im Einstieg begrenzen wir die Tragweite eines Wurfs und erhalten günstige Ergebnisse. Die bisherigen 80 Prozent Ruhe beim Zufallsimpuls sind der Ausgangspunkt für Tests.
 - **Laufende Szenen** schützen wir vor beliebigen Unterbrechungen. Bereits etablierte Vorgänge laufen plausibel weiter. Ein schon ausgewertetes Ereignis wird nur einmal verbucht.
 - **Action & Danger** ersetzt Combat und unterstützt unter anderem Rettung, Verfolgung, Flucht und Umweltgefahren. D&D greift bei ungewissem Ausgang mit bedeutsamen Folgen. Eine natürliche 1 ist ein kritischer Fehlschlag, eine natürliche 20 ein kritischer Erfolg.
-- **Würfelsystem** bleibt vorerst unverändert. SillyTavern erzeugt mit `{{roll::1d20}}` einen Wurf für den Spieler, vier für NPCs und zwei für den World Sim. Die bestehenden Promptregeln steuern die Auswertung. Dafür planen wir keine Runtime-Anbindung.
+- **Würfelsystem** bleibt vorerst im Preset. SillyTavern erzeugt mit `{{roll::1d20}}` einen Wurf für den Spieler, vier für NPCs und zwei für den World Sim. Die [Würfelaufrufe](PROMPTS.md#würfel-und-aufrufe--dice-and-dispatch) weisen jeder Figur einen festen Wurf zu. Nur tatsächlich nötige Proben werden ausgewertet. Für ein Ereignis gibt es höchstens eine Probe.
 - **Tempo** gilt modellübergreifend. Freundschaft, Handlung und unmittelbare Gefahr dürfen verschieden schnell voranschreiten. Ruhige Phasen haben Platz, erzwungenes Füllmaterial und feste Mindestlaufzeiten entfallen.
 - **Chekhov** merkt sich gezielt Spuren, Versprechen, Rituale und gemeinsame Erinnerungen. Gewöhnliche Details dürfen Atmosphäre bleiben. Ein einzelner Fehlwurf darf einen unverzichtbaren Hinweis nicht dauerhaft unerreichbar machen.
 - **OOC** allein pausiert die Szene. Vexa antwortet in der Spielsprache und verrät nur auf ausdrücklichen Wunsch unbekannte Fakten. Bei OOC mit Handlung berücksichtigt sie die Anweisung und spielt die Handlung einmal aus.
@@ -226,6 +226,24 @@ Der eigene Prompt [⚙️ User Settings](PROMPTS.md#user-settings) steht direkt 
 | GFX Engine | Vollständig | Reduzierte Gestaltung |
 | Vent | Normal | Kompakt |
 
+### Verarbeitung und Diagnose
+
+**Stand.** Die Seiten und Funktionen von Antithesis bleiben erhalten. Die aktuelle Anweisung `<processing>` lässt das Modell relevante Regeln einmal prüfen und Entscheidungen bei neuen Belegen oder Widersprüchen überdenken. Die folgenden Ergänzungen sind beschlossen. Wir setzen sie später zusammen mit den Internal States und der Anzeige um.
+
+**Verarbeitung.** Das Modell folgt den zutreffenden Seiten in der vorgesehenen Reihenfolge und überspringt unbeteiligte Zweige. Bei Mehrdeutigkeit gilt Ockhams Rasiermesser. Die einfachste plausible Deutung muss zur Welt, zu den belegten Fakten und zum Wissen der Figur passen. Was für die Szene ohne Bedeutung ist, darf offenbleiben. Bei einer telepathischen Nachricht zählt etwa, wer sie empfangen kann. Der Ursprung der Fähigkeit kann ein Rätsel bleiben. Vorrang haben die Entscheidungen der Spielenden, bedeutsame Folgen, die Eigenart der Figuren und die Kontinuität. Bestehende Ergebnisse und unveränderte Raumgeometrie werden übernommen.
+
+**Geplante Einstellung.** `sfwDiagnostics` steuert die zusätzliche Anzeige im jeweiligen Chat. Alle Stufen nutzen dieselben Spielregeln. Der Denkaufwand bleibt im Modellprofil. Für die internen Gedankengänge schreiben wir kein Ausgabeformat vor.
+
+| Stufe | Sichtbare Information |
+|---|---|
+| `off` (Standard) | Keine Anzeige. Auch die Anweisungen zur Diagnose sollen im Modellkontext entfallen. |
+| `compact` | Nur ein neutraler Hinweis, wenn tatsächlich eine für den Spieler erkennbare Probe stattgefunden hat, etwa „Soziale Probe“. Keine Zahlen, Erfolgsmeldungen, Farbcodes, Zustandsänderungen oder Hinweise auf geheime Proben. |
+| `detailed` | Entwicklungsansicht mit Spoilerwarnung. Nur angewandte Regeln und Ergebnisse des aktuellen Zugs, etwa Wurf, Modifikator, Schwierigkeit, Ergebnis und relevante Änderungen an Beziehungen oder Atlas. |
+
+**Beispiel.** Ob die Bibliothekarin einen Flirt erwidert oder höflich auf die Hotline verweist, verrät allein die Szene. Die kompakte Anzeige ist bei beiden Ausgängen identisch. Bei einer gewöhnlichen Auskunft ohne Probe erscheint kein Hinweis.
+
+**Darstellung und Prüfung.** Eine eingeklappte Regex-Anzeige bleibt getrennt vom Vent. Sie enthält weder Entwürfe noch eine Kopie des Spielstands. Vor der nächsten Modellanfrage entfällt der gesamte Diagnoseblock. Die optionale Runtime könnte später aufeinanderfolgende Spielstände vergleichen und Grenzwerte sowie unveränderte Raumdaten unabhängig prüfen. Bis dahin behandeln wir Angaben des Modells als überprüfbare Aussagen.
+
 ### Atlas und optionale Runtime
 
 Für den Atlas gibt es genau zwei Einstellungen. Die Tabelle oben empfiehlt eine Kombination pro Profil. Die Wahl in `sfwAtlas` hat Vorrang und bleibt bei einem Profilwechsel erhalten.
@@ -294,6 +312,9 @@ Die Grundlage ist [Vexa v1.0 von Ryah](https://github.com/Ryah/ST-Freaky-D20-Pre
 | Nur das Standard-Worldbook ist aktiv | Endlosspiel in Arcadia Bay ohne Titelkarte. Nach einem Wechsel des Worldbooks funktioniert eine unabhängige Fantasy- oder Alltagsszene ohne Vorgaben aus Arcadia Bay. |
 | E03 endet auf vier verschiedenen Wegen | A bis D ergeben je genau einen passenden Abschluss. Der Verlust des Archivs allein reicht für C nicht aus. |
 | Eine Bibliothekarin lächelt freundlich | Sie kann professionell bleiben. Bei einem passenden missglückten Flirt darf sie auf die Hotline verweisen. |
+| Dieselbe soziale Probe mit Erfolg und Fehlschlag (geplant) | In `compact` sind Text und Gestaltung identisch. Eine ausgelassene oder geheime Probe bleibt unsichtbar. Auch der Vent verrät den Ausgang nicht. |
+| Dieselbe Szene in allen Diagnosestufen (geplant) | `off` lädt keine Diagnoseanweisungen. `detailed` zeigt nach Spoilerwarnung die prüfbaren Werte. Keine Stufe speist Diagnosedaten in den nächsten Zug ein. |
+| Gleiche Startwerte und feste Würfe bei mehreren Modellen | Dieselben Würfelplätze, keine doppelten Proben. Wir vergleichen die Auswertung, Wissensgrenzen, Beziehungen, Atlas, Erzählqualität, Antwortzeit und Tokenverbrauch. |
 | Pixel sendet eine telepathische Nachricht | Nur der vorgesehene Empfänger kennt sie. Seine privaten Gedanken bleiben privat. |
 | Ein Hinweis taucht früh auf | Ein kleiner Fall kann beginnen, obwohl der große Arc ruht. Die Wahrheit ändert sich durch eine falsche Vermutung des Spielers nicht. |
 | Der Spieler löst den Fall früh und bleibt zum Kaffee | Einmaliger Abschluss, eingefrorene Statistik, freies Weiterspielen. Die bisherigen Pflichten zu Spannung, offenen Fäden und Folgeereignissen greifen hier nicht. |

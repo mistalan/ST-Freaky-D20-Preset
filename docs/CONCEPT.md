@@ -2,7 +2,7 @@
 
 **English** · [Deutsch](KONZEPT.md)
 
-**Concept dated 12 December 2026 · Phase 2 · Project name to be decided**
+**Updated 14 December 2026 · Phase 2 · Project name to be decided**
 
 > Someone can be friendly the first time you meet. Whether they trust you with a secret later depends on what you’ve been through together.
 
@@ -84,7 +84,7 @@ Platonic friendship is a lasting outcome in its own right. Closeness grows throu
 - **World Sim** distinguishes someone’s attitude from the effect of an event. A helpful neighbor might accidentally destroy a clue. Early in the story, we limit the impact of a roll while keeping favorable outcomes available. The current 80% chance of calm on the random event roll is our starting point for tests.
 - **Scenes in progress** are protected against arbitrary interruptions. Events already in motion continue plausibly. An event that has already been resolved counts only once.
 - **Action & Danger** replaces Combat. It covers rescues, chases, escapes and environmental hazards, among other situations. D&D rolls come into play when the outcome is uncertain and carries meaningful consequences. A natural 1 is a critical failure and a natural 20 is a critical success.
-- **Dice mechanics** stay as they are for now. SillyTavern uses `{{roll::1d20}}` to generate one player roll, four NPC rolls and two World Sim rolls. The existing prompt rules govern how to resolve them. We have no plans to move dice handling to the runtime.
+- **Dice mechanics** stay in the preset for now. SillyTavern uses `{{roll::1d20}}` to generate one player roll, four NPC rolls and two World Sim rolls. The [dice calls](PROMPTS.md#würfel-und-aufrufe--dice-and-dispatch) assign each character a fixed slot. Resolve only necessary checks, at most once per event.
 - **Pacing** applies across models. A friendship, the plot and an immediate danger can each move at a different speed. Quiet stretches have room to breathe. Scenes have no compulsory filler or minimum duration.
 - **Chekhov** keeps track of selected clues, promises, rituals and shared memories. An ordinary detail can simply add atmosphere. One failed roll must never put an indispensable clue permanently out of reach.
 - **OOC** alone pauses the scene. Vexa replies in the play language, revealing undiscovered facts only on explicit request. When a player combines OOC with an action, she applies the direction and plays the action once.
@@ -226,6 +226,24 @@ The dedicated [⚙️ User Settings](PROMPTS.md#user-settings) prompt comes imme
 | GFX Engine | Full | Simpler presentation |
 | Vent | Normal | Compact |
 
+### Processing and diagnostics
+
+**Status.** Antithesis keeps its pages and functions. The current `<processing>` instruction asks the model to apply relevant checks once and revisit decisions on new evidence or contradictions. We agreed on the additions below for a later pass on Internal States and the display.
+
+**Processing.** The model follows applicable pages in order and skips irrelevant branches. For ambiguity, apply Occam’s razor. The simplest plausible interpretation must fit the setting, established facts and the character’s knowledge. Questions that have no bearing on the scene can stay open. For a telepathic message, what matters is who can receive it. The origin of the ability can remain a mystery. Prioritize player agency, meaningful consequences, character consistency and continuity. Reuse established outcomes and unchanged room geometry.
+
+**Planned setting.** `sfwDiagnostics` controls the additional display for each chat. All levels use the same game rules. Reasoning effort stays in the model profile. We prescribe no output format for internal reasoning.
+
+| Level | Visible information |
+|---|---|
+| `off` (default) | No display. Omit the diagnostic instructions from the model context as well. |
+| `compact` | Only a neutral label when a player-visible check actually took place, such as “Social check”. No numbers, verdicts, color cues, state changes or hints about secret checks. |
+| `detailed` | Developer view with a spoiler warning. Show only rules applied and results for the current turn, such as roll, modifier, difficulty, outcome and relevant relationship or atlas changes. |
+
+**Example.** The scene alone tells the player whether the librarian flirts back or politely refers them to the hotline. The compact display is identical for both outcomes. An ordinary request for information without a check shows no label.
+
+**Display and verification.** A collapsed regex panel stays separate from the Vent. It contains neither drafts nor a copy of the game state. Strip the entire diagnostic block before the next model request. The optional runtime could later compare consecutive saves and independently check value limits and unchanged room data. Until then, treat the model’s reports as claims to verify.
+
 ### Atlas and optional runtime
 
 The atlas has two settings. The table above recommends a combination for each profile. The player’s choice in `sfwAtlas` takes precedence and persists across profile changes.
@@ -294,6 +312,9 @@ The project builds on [Ryah’s Vexa v1.0](https://github.com/Ryah/ST-Freaky-D20
 | Only the default worldbook is active | Free play in Arcadia Bay without a title card. After switching worldbooks, an unrelated fantasy or slice-of-life scene works without assumptions from Arcadia Bay. |
 | Play E03 to four different endings | A through D each produce exactly one matching outcome. Losing the archive alone is insufficient for C. |
 | A librarian gives the player a friendly smile | She can stay perfectly professional. If a flirt falls flat and it suits the scene, she can refer the player to the hotline. |
+| Repeat a social check with success and failure (planned) | In `compact` the wording and styling are identical. Skipped and secret checks stay invisible. The Vent also keeps the outcome private. |
+| Replay the same scene at every diagnostic level (planned) | `off` loads no diagnostic instructions. `detailed` shows verifiable values after a spoiler warning. No level feeds diagnostics into the next turn. |
+| Give multiple models identical starting states and fixed rolls | Use the same dice slots with no duplicate checks. Compare resolution, knowledge boundaries, relationships, atlas, prose quality, response time and token use. |
 | Pixel sends a telepathic message | Only the intended recipient gets it. The recipient’s own thoughts stay private. |
 | A clue appears early | A small case can begin while the larger arc is dormant. A wrong guess from the player leaves the underlying truth intact. |
 | The player solves the case early and stays for coffee | The ending appears once, the statistics freeze and free play continues. The usual requirements for tension, loose ends and follow-up events no longer apply. |

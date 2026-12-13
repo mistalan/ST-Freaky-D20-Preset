@@ -15,6 +15,12 @@ const npcTrackingId = '01a1d1f7-6958-7000-b6d4-d0233d13999e';
 const rigidRulesId = '01a138a1-2123-7006-97e9-8310313533d3';
 const backgroundId = 'ee6dc341-3af8-4ccc-a4bc-986894df5581';
 const bootId = '01a138a1-2123-7035-bc48-3003c00f10c4';
+const combatId = '01a138a1-2123-700f-8ce4-757c0a001c8f';
+const worldSimId = '01a19f3b-6560-7000-8e3d-8e4ec8ad866f';
+const dndId = '01a138a1-2123-7026-a69a-aa140b961fdd';
+const mechanicsId = '01a138a1-2123-7036-b552-8bf36d3eb226';
+const routerId = '01a138a1-2123-7037-9ee4-b577bcac95d3';
+const diceId = '01a138a1-2123-7034-85b4-ef6bd8f5014c';
 const languageId = '35be7b21-558e-4e46-9406-01a5c1be3bb4';
 const languageSelector = '{{getvar::sfwVoice_{{getvar::sfwLanguage}}}}';
 const statesId = '01a138a1-2123-7027-a6e6-2b54afa6bcb4';
@@ -79,7 +85,10 @@ const profileReads = [...profiles].map(code => '{{getvar::sfwVoice_' + code + '}
 
 const variables = new Set();
 const active = new Map();
-const trackingUses = new Map([['dualPairTracking', []], ['dualDamTracking', []]]);
+const slotUses = new Map([
+    'dualPairTracking', 'dualDamTracking', 'userDiceCall', 'npcDiceCall',
+    'worldSimCall', 'combatCall', 'd&dRolls', 'worldSimRolls',
+].map(name => [name, []]));
 for (const [id, entry] of order) {
     const prompt = prompts.get(id);
     assert(prompt, 'Undefined prompt: ' + id);
@@ -94,7 +103,7 @@ for (const [id, entry] of order) {
         : prompt.content;
     for (const [, action, name] of content.matchAll(/\{\{(setvar|getvar)::([^}:]+)(?:::|\}\})/gi)) {
         const op = action.toLowerCase();
-        trackingUses.get(name)?.push([id, op]);
+        slotUses.get(name)?.push([id, op]);
         if (!entry.enabled) continue;
         if (op === 'setvar') variables.add(name);
         else assert(variables.has(name), 'Uninitialized variable in ' + prompt.name + ': ' + name);
@@ -125,7 +134,6 @@ assert.match(rules, /^<sys>\s*<request>[\s\S]*OOC alone → PAUSE[\s\S]*\{\{getv
 assert.match(active.get(bootId)?.content ?? '', /<request> FIRST[\s\S]*<page:boot>[\s\S]*ct=1/);
 assert.equal(enabledText.match(/➤ <fn:first_turn_init>/g)?.length, 1, 'Expected one first-turn dispatch');
 assert.doesNotMatch(enabledText, /show your work|reasoning: bullets only|step-by-step pipeline execution/i);
-assert.equal(enabledText.match(/\{\{roll::1d20\}\}/g)?.length, 7, 'Inspect changes to roll macros');
 assert(!enabledText.includes('fn:german_prose'), 'Obsolete German-only language check');
 assert.equal(enabledText.match(/^<fn:language_prose>$/gm)?.length, 1, 'Expected one language check');
 assert.equal(enabledText.match(/^<\/fn:language_prose>$/gm)?.length, 1, 'Unclosed language check');
@@ -160,6 +168,63 @@ for (const [id, prompt] of prompts) {
     }
 }
 
+// Ignore comment examples such as the AetherKit placeholder <fn:x>.
+const executable = withoutComments(enabledText).replace(/^[ \t]*\/\/.*$/gm, '');
+const functions = new Set([...executable.matchAll(/<\/fn:([\w-]+)>/g)].map(m => m[1]));
+for (const [, name] of executable.matchAll(/➤\s*(?:\w+:\s*)?<fn:([\w-]+)\b/g)) {
+    assert(functions.has(name), 'Dispatch to missing or disabled function: ' + name);
+}
+for (const [, name] of executable.matchAll(/\{\{setvar::([^:}]+)::\s*➤\s*<fn:/g)) {
+    assert(executable.includes('{{getvar::' + name + '}}'), 'Unused function slot: ' + name);
+}
+
+// The model sees expanded call sites, not the setvar definitions. Check both ends,
+// including the empty defaults used after switching a module off in the same chat.
+const d20 = '{{roll::1d20}}';
+const routeSlots = [
+    ['userDiceCall', dndId, mechanicsId, 'user_dice'],
+    ['npcDiceCall', dndId, mechanicsId, 'npc_dice'],
+    ['worldSimCall', worldSimId, mechanicsId, 'world_sim'],
+    ['combatCall', combatId, routerId, 'combat'],
+];
+function checkSlot(slot, owner, reader, reset, value) {
+    assert.deepEqual(slotUses.get(slot), [[systemVarsId, 'setvar'], [owner, 'setvar'], [reader, 'getvar']],
+        'Expected one reset, assignment and read in order: ' + slot);
+    const setter = '{{setvar::' + slot + '::';
+    assert(active.get(systemVarsId).content.includes(setter + reset + '}}'), 'Wrong reset: ' + slot);
+    assert(prompts.get(owner)?.content.includes(setter + value + '}}'), 'Wrong assignment: ' + slot);
+    assert(active.get(reader)?.content.includes('{{getvar::' + slot + '}}'), 'Inactive or missing reader: ' + slot);
+}
+for (const [slot, owner, reader, fn] of routeSlots) {
+    const call = '➤ <fn:' + fn + '>';
+    checkSlot(slot, owner, reader, owner === combatId ? '∅.' : '{{noop}}', call);
+    const module = prompts.get(owner).content;
+    assert(module.includes('\n<fn:' + fn + '>\n') && module.includes('\n</fn:' + fn + '>'), 'Missing function: ' + fn);
+    assert.equal(enabledText.split(call).length - 1, Number(active.has(owner)), 'Unexpected extra dispatch: ' + fn);
+}
+checkSlot('d&dRolls', dndId, diceId, '{{noop}}', 'userRoll: ' + d20 + '\nnpcRoll: ' + Array(4).fill(d20).join(' | '));
+checkSlot('worldSimRolls', worldSimId, diceId, '{{noop}}', 'chaos_trigger: ' + d20 + '\nchaos_band: ' + d20);
+const rollBlock = active.get(diceId).content;
+assert(rollBlock.startsWith('{{if {{.userDiceCall}}{{.worldSimCall}}}}<diceRolls>') &&
+    rollBlock.endsWith('</diceRolls>{{/if}}'), 'Show the dice block only when at least one dice module is on');
+const dnd = prompts.get(dndId).content;
+const worldSim = prompts.get(worldSimId).content;
+assert.doesNotMatch(dnd + worldSim, /<dice_rolls>|\.seed\[|\.chaosRolls|<fn:message_react>/);
+for (const [module, fn, fields] of [
+    [dnd, 'user_dice', ['userRoll']],
+    [dnd, 'npc_dice', ['npcRoll']],
+    [worldSim, 'world_sim', ['chaos_trigger', 'chaos_band']],
+]) {
+    const body = module.split('<fn:' + fn + '>')[1].split('</fn:' + fn + '>')[0];
+    assert(module.includes('<diceRolls>') && fields.every(field => body.includes(field)), 'Wrong dice input: ' + fn);
+}
+const mechanics = active.get(mechanicsId).content;
+assert.match(mechanics, /\{\{if \.userDiceCall\}\}.*userDiceCall.*npcDiceCall.*\{\{\/if\}\}/);
+assert.match(mechanics, /<fn:world_turns>[\s\S]*\{\{if \.worldSimCall\}\}.*worldSimCall.*\{\{\/if\}\}[\s\S]*<page:router>/);
+assert.match(active.get(routerId).content, /➤ <fn:pluginFlagChk>[\s\S]*➤ <fn:pluginHookChk>/);
+assert.equal(enabledText.split(d20).length - 1, (active.has(dndId) ? 5 : 0) + (active.has(worldSimId) ? 2 : 0),
+    'Unexpected number of pre-rolled dice');
+
 // The optional tracking prompt is off by default. Check its wiring even when skipped.
 assert(prompts.has(npcTrackingId), 'Missing NPC tracking prompt');
 const template = active.get(statesId)?.content;
@@ -168,7 +233,7 @@ const tracking = withoutComments(prompts.get(npcTrackingId).content);
 for (const [slot, section, arrow] of [['dualPairTracking', 'pair', '↔'], ['dualDamTracking', 'dam', '→']]) {
     const setter = '{{setvar::' + slot + '::';
     const getter = '{{getvar::' + slot + '}}';
-    assert.deepEqual(trackingUses.get(slot), [[systemVarsId, 'setvar'], [npcTrackingId, 'setvar'], [statesId, 'getvar']],
+    assert.deepEqual(slotUses.get(slot), [[systemVarsId, 'setvar'], [npcTrackingId, 'setvar'], [statesId, 'getvar']],
         'Expected exactly one reset, optional assignment and template read in order: ' + slot);
     assert(active.get(systemVarsId).content.includes(setter + '{{noop}}}}'), 'Missing empty reset: ' + slot);
     const line = tracking.split('\n').find(s => s.trim().startsWith(setter));
