@@ -126,8 +126,19 @@ In **⚙️ User Settings**, edit the last value on each macro line. SillyTavern
 | 02 | Sieben lokale und zwei globale Werte vor System Vars setzen. Bei Profilwechsel und Rückkehr die Werte beider Bereiche prüfen. | Set seven local and two global values before System Vars. Check both scopes when switching profiles and back. |
 | 03 | System Vars initialisiert 40 Werte. Würfe, Paarbeziehungen und Erweiterungen haben hier ihre Ausgangswerte. Vor dem Kürzen Leser und Schreiber prüfen. | System Vars initializes 40 values. Check readers and writers for dice, relationships and extension hooks before pruning. |
 | 04 | Reine Anleitung. Von `Sola` und `Afterglow` zu `Catppuccin Frappé` und `IDE Inspector` wechseln und zurück. `01 - Streaming Guard` und `03 - Wrapper` müssen die Werte aus 02 lesen. | Guide only. Switch from `Sola` and `Afterglow` to `Catppuccin Frappé` and `IDE Inspector` and back. The streaming guard and wrapper must read the values from 02. |
-| 05 | NPC↔NPC bleibt optional. Bei ausgeschaltetem Modul müssen `dualPairTracking` und `dualDamTracking` im Template 45 leer bleiben, auch nach einem Wechsel. | NPC↔NPC stays optional. When disabled, both tracking slots in template 45 must remain empty even after a toggle. |
+| 05 | Separater Schalter im Prompt Manager, standardmäßig aus. Aus → Ein → Aus im selben Chat prüfen. | Separate Prompt Manager toggle, off by default. Test off → on → off in the same chat. |
+| 06 | `━System` trennt Konfiguration und Spielregeln. Unverändert. | Keep `━System` as the divider between configuration and play rules. |
 | 07 | Erster erzählerischer Regelblock. Persona, Sprache, Wissen und Szenenabschluss gemeinsam mit 13, 15, 45, 59 und 64 prüfen. | First narrative rules. Check persona, language, knowledge and scene endings against 13, 15, 45, 59 and 64. |
+
+### 05 · NPC↔NPC Tracking Toggle
+
+**Deutsch.** Prompt 03 leert beide Variablen vor jedem Durchlauf. Ist 05 aktiv, fordert 45 in jeder Spielantwort alle Beziehungen zur Spielerfigur und wichtige Beziehungen zwischen NPCs an (`dualPairTracking`, `state:pair`). Für wichtige Verbindungen erfasst `dualDamTracking` in `state:dam` die Offenheit pro Richtung. Nora kann einem Kollegen etwas anvertrauen, während er ihr gegenüber verschlossen bleibt. Die Beziehung darf stabil bleiben.
+
+Bei ausgeschaltetem Prompt 05 entfallen beide Zusatzanweisungen. NPCs können weiter miteinander agieren und das Modell darf Beziehungen festhalten. Beim Prüfen von 09 und 24 die Simulation von der Ausgabe in 45 trennen. Die vier Anzeige-Regeln 22, 24, 25 und 27 lesen weiterhin dasselbe Format.
+
+**English.** Prompt 03 clears both variables on each pass. With 05 enabled, 45 requests all ties to the player character and key NPC relationships every turn (`dualPairTracking`, `state:pair`). For key connections, `dualDamTracking` records openness in each direction in `state:dam`. Nora might confide in a colleague who stays guarded with her. A relationship may remain stable.
+
+Disabling 05 removes both extra instructions. NPCs can still interact and the model may record relationships. When reviewing 09 and 24, distinguish simulation from the records in 45. Display rules 22, 24, 25 and 27 still read the same format.
 
 ## Lokale Prüfung · Local check
 

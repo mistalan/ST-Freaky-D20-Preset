@@ -11,6 +11,8 @@ const markers = [
 const settingsId = 'a19fe004-11be-4822-bb18-fb69e369f464';
 const systemVarsId = '01a138a1-2123-7002-9d45-11da92d981d2';
 const themeGuideId = '01a138a1-2123-7003-b96d-6930f2335bfe';
+const npcTrackingId = '01a1d1f7-6958-7000-b6d4-d0233d13999e';
+const statesId = '01a138a1-2123-7027-a6e6-2b54afa6bcb4';
 const chatChoices = new Map([
     ['sfwLanguage', ['de', 'en']],
     ['sfwProfile', ['standard', 'lite']],
@@ -52,17 +54,20 @@ const order = byId(preset.prompt_order[0].order, 'identifier', 'Order');
 assert.equal(order.size, prompts.size, 'Definitions and order differ in size');
 const variables = new Set();
 const active = new Map();
+const trackingUses = new Map([['dualPairTracking', []], ['dualDamTracking', []]]);
 for (const [id, entry] of order) {
     const prompt = prompts.get(id);
     assert(prompt, 'Undefined prompt: ' + id);
     assert.equal(typeof entry.enabled, 'boolean', 'Missing toggle: ' + id);
     assert.equal(prompt.enabled, entry.enabled, 'Conflicting toggle: ' + prompt.name);
     assert.doesNotMatch(prompt.name, /Bereinigt\s+\d+\s+\(leer\)/i);
-    if (!entry.enabled) continue;
-    active.set(id, prompt);
+    if (entry.enabled) active.set(id, prompt);
     // Theme globals are read by display regex rules and checked separately below.
     for (const [, action, name] of prompt.content.matchAll(/\{\{(setvar|getvar)::([^}:]+)(?:::|\}\})/gi)) {
-        if (action.toLowerCase() === 'setvar') variables.add(name);
+        const op = action.toLowerCase();
+        trackingUses.get(name)?.push([id, op]);
+        if (!entry.enabled) continue;
+        if (op === 'setvar') variables.add(name);
         else assert(variables.has(name), 'Uninitialized variable in ' + prompt.name + ': ' + name);
     }
 }
@@ -97,6 +102,25 @@ for (const [id, prompt] of prompts) {
     }
 }
 
+// The optional tracking prompt is off by default. Check its wiring even when skipped.
+assert(prompts.has(npcTrackingId), 'Missing NPC tracking prompt');
+const template = active.get(statesId)?.content;
+assert(template, 'Missing active Internal States template');
+const tracking = withoutComments(prompts.get(npcTrackingId).content);
+for (const [slot, section, arrow] of [['dualPairTracking', 'pair', '↔'], ['dualDamTracking', 'dam', '→']]) {
+    const setter = '{{setvar::' + slot + '::';
+    const getter = '{{getvar::' + slot + '}}';
+    assert.deepEqual(trackingUses.get(slot), [[systemVarsId, 'setvar'], [npcTrackingId, 'setvar'], [statesId, 'getvar']],
+        'Expected exactly one reset, optional assignment and template read in order: ' + slot);
+    assert(active.get(systemVarsId).content.includes(setter + '{{noop}}}}'), 'Missing empty reset: ' + slot);
+    const line = tracking.split('\n').find(s => s.trim().startsWith(setter));
+    assert(line?.includes('NPC' + arrow + '{{user}}') && line.includes('NPC' + arrow + 'NPC') && line.endsWith('}}'),
+        'Invalid tracking directions or missing assignment: ' + slot);
+    const start = template.indexOf('<state:' + section + '>');
+    const end = template.indexOf('</state:' + section + '>', start);
+    assert(start >= 0 && end > start && template.slice(start, end).includes(getter), 'Misplaced slot: ' + slot);
+}
+
 const scripts = byId(preset.extensions.regex_scripts, 'id', 'Regex');
 assert.equal(scripts.size, 143, 'Inspect changes to the Vexa v1 regex pack');
 const patterns = new Map();
@@ -127,5 +151,5 @@ assert(vent?.promptOnly && !vent.disabled && vent.placement.includes(2),
 const sample = 'scene<state:vent><vent>temporary</vent></state:vent>notes';
 const cleaned = sample.replace(patterns.get(vent.id), vent.replaceString);
 assert.equal(cleaned, 'scene<state:vent><vent></vent></state:vent>notes');
-console.log('OK: %d definitions, %d active incl. %d markers, %d settings, %d regex rules. Theme and Vent checks passed.',
+console.log('OK: %d definitions, %d active incl. %d markers, %d settings, %d regex rules. NPC tracking, theme and Vent checks passed.',
     prompts.size, active.size, markers.length, assigned.size, scripts.size);
