@@ -4,29 +4,30 @@
 
 ## Deutsch
 
-**Entwicklungsstand · kein fertiges SFW-Release.** Vexas Persona und die deutsche und englische Sprachwahl sind eingebaut. Spieltests, die Überarbeitung von Aether und Kampf, die Übersetzung fester Anzeigen und die Episodenmechanik stehen noch aus.
+**Entwicklungsstand · kein fertiges SFW-Release.** Vexas Persona, die Sprachwahl und die Regeln für OOC und Bildwünsche sind eingebaut. Spieltests, die Überarbeitung von Aether und Kampf, die Übersetzung fester Anzeigen und die Episodenmechanik stehen noch aus.
 
 Ryahs vollständiges SillyTavern-Preset liefert die allgemeinen Einstellungen, acht dynamische Marker und 143 eingebettete Regex-Regeln. Der Prompt-Manager-Export `Vexa-v1.1-Deutsch-Abenteuer-Fix.json` liefert die Prompttexte und die Reihenfolge. Die zwölf deaktivierten Platzhalter `Bereinigt 01` bis `12` entfallen in Definitionen und Reihenfolge. Die 60 übrigen Definitionen stimmten vor der ersten Überarbeitung nach ID mit dem früheren Abenteuer-Export überein. Bei `Combat` haben wir zusätzlich das Feld `enabled` an den ausgeschalteten Eintrag der Reihenfolge angeglichen. Der Text bleibt bis zur Überarbeitung unverändert.
 
-Die Tabelle zeigt die aktuelle Reihenfolge im globalen Profil `100001`. Maßgeblich ist die **ID**, die Position dient nur zur Orientierung. `On` zählt auch leere Trenner und dynamische Marker. Die Vergleichsspalte bezieht sich auf Ryahs VEXA-v1. Die Abenteuerfassung brachte 20 Textänderungen und zwei zusätzliche Blöcke mit. Im Fork kommen die User Settings hinzu.
+Die Tabelle zeigt die aktuelle Reihenfolge im globalen Profil `100001`. Maßgeblich ist die **ID**, die Position dient nur zur Orientierung. `On` zählt auch leere Trenner und dynamische Marker. Die Vergleichsspalte bezieht sich auf Ryahs VEXA-v1. Die Abenteuerfassung brachte 20 Textänderungen und zwei zusätzliche Blöcke mit. Der Fork ergänzt User Settings und Background Task. Der Vergleich der Texte lässt die Aufruftypen aus. `On` bedeutet aktiviert, die Auswahl für jede Anfrage beschreibt Abschnitt 07.3.
 
 ## English
 
-**Work in progress · pending SFW review.** The preset includes Vexa’s persona and a choice of English or German. Playtests, Aether and combat revisions, fixed interface labels and episode mechanics remain on the roadmap.
+**Work in progress · pending SFW review.** The preset includes Vexa’s persona, a choice of English or German and rules for OOC and image requests. Playtests, Aether and combat revisions, fixed interface labels and episode mechanics remain on the roadmap.
 
 Ryah’s full SillyTavern preset supplies the general settings, eight dynamic markers and 143 embedded regex rules. The adventure fix supplies the prompts and their order. After removing the twelve disabled placeholders from both lists, the 60 remaining definitions initially matched the earlier adventure export by ID. The `Combat` definition now mirrors the disabled toggle in the prompt order. Its text is unchanged.
 
-The table follows the current global order `100001`. Track prompts by **ID** as positions can change. `On` includes dividers and dynamic markers. The comparison is against Ryah’s VEXA-v1. The adventure version already contained 20 text changes and two additions. The fork adds User Settings.
+The table follows the current global order `100001`. Track prompts by **ID** as positions can change. `On` includes dividers and dynamic markers. The comparison is against Ryah’s VEXA-v1. The adventure version already contained 20 text changes and two additions. The fork adds User Settings and Background Task. The text comparison excludes generation triggers. `On` means enabled. Section 07.3 explains which prompts run for each request.
 
 ## User Settings
 
-In **⚙️ User Settings** jeweils den letzten Wert der Makrozeile ändern. SillyTavern setzt bei jeder Auswertung sieben Einstellungen im Chat (`setvar`) und zwei globale Werte für die Anzeige (`setglobalvar`). Sprachprofil, Farbpalette und Stil sind angebunden. Die übrigen sechs Spieloptionen folgen schrittweise. So schaltet `off` den Atlas noch nicht ab.
+In **⚙️ User Settings** jeweils den letzten Wert der Makrozeile ändern. SillyTavern setzt bei jeder Auswertung von 02 acht Einstellungen im Chat (`setvar`) und zwei globale Werte für die Anzeige (`setglobalvar`). Sprachprofil, Bildanfragen, Farbpalette und Stil sind angebunden. Die übrigen sechs Spieloptionen folgen schrittweise. So schaltet `off` den Atlas noch nicht ab.
 
-In **⚙️ User Settings**, edit the last value on each macro line. SillyTavern sets seven chat-local preferences (`setvar`) and two global display values (`setglobalvar`) on each pass. The language profile, palette and style are connected. We’ll connect the other six preferences module by module. For now, `off` does not yet disable the atlas.
+In **⚙️ User Settings**, edit the last value on each macro line. SillyTavern sets eight chat-local preferences (`setvar`) and two global display values (`setglobalvar`) when 02 runs. The language profile, image requests, palette and style are connected. We’ll connect the other six preferences module by module. For now, `off` does not yet disable the atlas.
 
 | Variable | Vorgabe · Default | Auswahl · Choices | Zuständiges Modul · Target |
 |---|---|---|---|
 | `sfwLanguage` | `de` | `de`, `en` | Rigid Rules, Language & Voice |
+| `sfwImages` | `requested` | `off`, `requested`, `suggest`, `auto` | Rigid Rules, GenerateImage |
 | `sfwProfile` | `standard` | `standard`, `lite` | NPC simulation, GFX, Internal States |
 | `sfwAtlas` | `full` | `full`, `off` | Atlas |
 | `sfwLength` | `standard` | `compact`, `standard`, `extended` | Output Length |
@@ -40,9 +41,9 @@ In **⚙️ User Settings**, edit the last value on each macro line. SillyTavern
 
 **Display.** Prompt 04 retains the guide, legacy style names and the list of custom colors under `frankenSIM.custom.*`. Prompt 02 sets both global defaults for every chat that reads those keys. After editing, run prompt 02 again and re-render the panel. Dropdown choices apply only to that view.
 
-`sfwAtlas` kennt nur `full` und `off`. Die optionale Runtime könnte später die Kartenpflege in `full` übernehmen. `sfwEpisodes` erlaubt Episoden, ein Spiel ohne Episodenplan bleibt frei. Die Reasoning-Stufe gehört zum Modellprofil. Aus System Vars entfallen fünf ungenutzte Initialisierungen. Direkte Vorgaben für die Modellausgabe prüfen wir separat.
+`sfwAtlas` kennt nur `full` und `off`. Die optionale Runtime könnte später die Kartenpflege in `full` übernehmen. `sfwEpisodes` erlaubt Episoden, ein Spiel ohne Episodenplan bleibt frei. Die Reasoning-Stufe gehört zum Modellprofil. Aus System Vars entfallen fünf ungenutzte Initialisierungen.
 
-`sfwAtlas` accepts only `full` and `off`. A future optional runtime could manage the map in `full`. Enabling episodes still allows free play without an episode plan. Reasoning effort belongs in the model profile. We removed five unused initializers from System Vars. Direct instructions about model output remain under separate review.
+`sfwAtlas` accepts only `full` and `off`. A future optional runtime could manage the map in `full`. Enabling episodes still allows free play without an episode plan. Reasoning effort belongs in the model profile. We removed five unused initializers from System Vars.
 
 ## Reihenfolge · Order
 
@@ -65,13 +66,13 @@ In **⚙️ User Settings**, edit the last value on each macro line. SillyTavern
 | 15 | Prose Rules | System | On | Text | `01a138a1-2123-700b-81bd-b46eb93c9de7` |
 | 16 | NPC Voice | System | On | Text | `01a138a1-2123-700c-b881-867ce28c14a2` |
 | 17 | Prose Lint Functions | System | On | Text | `01a1b855-924b-7000-9dd8-86ea3e1b3d5f` |
-| 18 | Banned Vocab | System | On | Same | `01a138a1-2123-700d-a73a-6c980c196cfc` |
-| 19 | Output Length | System | On | Same | `01a138a1-2123-700e-8fbb-227d2868d8ff` |
+| 18 | Banned Vocab | System | On | Text | `01a138a1-2123-700d-a73a-6c980c196cfc` |
+| 19 | Output Length | System | On | Text | `01a138a1-2123-700e-8fbb-227d2868d8ff` |
 | 20 | Combat | System | Off | Toggle | `01a138a1-2123-700f-8ce4-757c0a001c8f` |
 | 21 | ━World/Off-Screen | Divider | On | Same | `01a138a1-2123-7013-8308-6a06547963ec` |
-| 22 | Time Header | System | On | Same | `01a138a1-2123-7014-b64f-85ac1ee60d49` |
+| 22 | Time Header | System | On | Text | `01a138a1-2123-7014-b64f-85ac1ee60d49` |
 | 23 | World Sim | System | On | Text | `01a19f3b-6560-7000-8e3d-8e4ec8ad866f` |
-| 24 | World Turns | System | On | Same | `01a138a1-2123-7015-a1d0-c286a9cd11e1` |
+| 24 | World Turns | System | On | Text | `01a138a1-2123-7015-a1d0-c286a9cd11e1` |
 | 25 | ━Aether Family | Divider | On | Same | `01a138a1-2123-7016-83a6-2732b3453143` |
 | 26 | Aether Sola | System | On | Text | `01a138a1-2123-7017-99ce-f13573d1d0c4` |
 | 27 | Aether Tide | System | On | Text | `01a138a1-2123-7018-ac93-2147ba57b2de` |
@@ -89,8 +90,8 @@ In **⚙️ User Settings**, edit the last value on each macro line. SillyTavern
 | 39 | ━Internal States | Divider | On | Same | `01a138a1-2123-7022-9a7a-2cd9f6facf3c` |
 | 40 | ARC Engine | System | On | Same | `01a138a1-2123-7023-8eb7-70c880cfd0b6` |
 | 41 | Chekhov's Gun | System | On | Same | `01a138a1-2123-7024-84c7-55bb7197f477` |
-| 42 | 📒 GM's Notebook | System | On | Same | `01a138a1-2123-7025-aeb0-a4532689891c` |
-| 43 | 🌍 Atlas | System | On | Same | `01a1432f-0c7e-7000-a1a6-cf93f9b34dd8` |
+| 42 | 📒 GM's Notebook | System | On | Text | `01a138a1-2123-7025-aeb0-a4532689891c` |
+| 43 | 🌍 Atlas | System | On | Text | `01a1432f-0c7e-7000-a1a6-cf93f9b34dd8` |
 | 44 | D&D Sim | System | On | Same | `01a138a1-2123-7026-a69a-aa140b961fdd` |
 | 45 | Internal States Template | User | On | Text | `01a138a1-2123-7027-a6e6-2b54afa6bcb4` |
 | 46 | ━Markers | Divider | On | Same | `01a138a1-2123-7028-9dec-189ce7823087` |
@@ -109,21 +110,22 @@ In **⚙️ User Settings**, edit the last value on each macro line. SillyTavern
 | 59 | Antithesis - Boot | User | On | Text | `01a138a1-2123-7035-bc48-3003c00f10c4` |
 | 60 | Antithesis - Mechanics | User | On | Same | `01a138a1-2123-7036-b552-8bf36d3eb226` |
 | 61 | Antithesis - Router | User | On | Text | `01a138a1-2123-7037-9ee4-b577bcac95d3` |
-| 62 | Antithesis - Helper Functions | User | On | Same | `01a138a1-2123-7038-8207-f5c2fc795f6d` |
+| 62 | Antithesis - Helper Functions | User | On | Text | `01a138a1-2123-7038-8207-f5c2fc795f6d` |
 | 63 | Antithesis - Pages | User | On | Text | `01a138a1-2123-7039-8742-d0e6af5aef71` |
 | 64 | Antithesis - Tail/Output | User | On | Text | `01a138a1-2123-703a-a835-3fbb29fd60db` |
 | 65 | ╘═════════════════╛ | Divider | On | Same | `01a1d1d3-3243-7000-8de9-71f5f21db305` |
 | 66 | Slow Pacing | System | Off | New | `157af29f-a896-46b7-93b0-9bc4452d8580` |
 | 67 | Gemini Pacing Nerf | System | On | Text | `01a1bd0f-d6af-7000-b1b2-73bc78f9e34d` |
 | 68 | 🎭 Card Fidelity 🃏 | System | On | Text | `01a1af3c-9889-7000-8f72-455dee49753e` |
-| 69 | Dice Rolls | User | On | Same | `01a138a1-2123-7034-85b4-ef6bd8f5014c` |
+| 69 | Dice Rolls | User | On | Text | `01a138a1-2123-7034-85b4-ef6bd8f5014c` |
+| 70 | Background Task | System | On | New | `ee6dc341-3af8-4ccc-a4bc-986894df5581` |
 
 ## Erste Prüfrunde · First review
 
 | # | Deutsch | English |
 |---|---|---|
 | 01 | `━Config` ist ein leerer Abschnittstrenner. Er bleibt zur Orientierung erhalten. | Keep the empty section divider for navigation. |
-| 02 | Sieben lokale und zwei globale Werte vor System Vars setzen. Bei Profilwechsel und Rückkehr die Werte beider Bereiche prüfen. | Set seven local and two global values before System Vars. Check both scopes when switching profiles and back. |
+| 02 | Acht lokale und zwei globale Werte vor System Vars setzen. Bei Profilwechsel und Rückkehr die Werte beider Bereiche prüfen. | Set eight local and two global values before System Vars. Check both scopes when switching profiles and back. |
 | 03 | System Vars initialisiert 40 Werte. Würfe, Paarbeziehungen und Erweiterungen haben hier ihre Ausgangswerte. Vor dem Kürzen Leser und Schreiber prüfen. | System Vars initializes 40 values. Check readers and writers for dice, relationships and extension hooks before pruning. |
 | 04 | Reine Anleitung. Von `Sola` und `Afterglow` zu `Catppuccin Frappé` und `IDE Inspector` wechseln und zurück. `01 - Streaming Guard` und `03 - Wrapper` müssen die Werte aus 02 lesen. | Guide only. Switch from `Sola` and `Afterglow` to `Catppuccin Frappé` and `IDE Inspector` and back. The streaming guard and wrapper must read the values from 02. |
 | 05 | Separater Schalter im Prompt Manager, standardmäßig aus. Aus → Ein → Aus im selben Chat prüfen. | Separate Prompt Manager toggle, off by default. Test off → on → off in the same chat. |
@@ -169,12 +171,43 @@ Disabling 05 removes both extra instructions. NPCs can still interact and the mo
 
 **Adding languages.** In 13, copy the complete `sfwVoice_en` block before `<language>`. Change the lowercase code in both the variable name and `lang`, write examples in the target language and list the new choice in 02 and the table above. Keep the shared rules and technical fields intact.
 
+### 07.3 · OOC, Bilder und Prüfungen · OOC, images and checks
+
+**Deutsch.** 07 trennt Spiel und Pause vor der Simulation. 59–64 behalten die Prüfungen für Figuren, Wissen und Kontinuität. Das Modell soll relevante Punkte einmal prüfen und Entscheidungen nur bei neuen Fakten oder Widersprüchen überdenken. Entwürfe, Analyse und Prüflisten gehören nicht in die Antwort. Die Denkzeit des Anbieters lässt sich damit nicht festlegen.
+
+**English.** 07 distinguishes play from a pause before running the simulation. 59–64 retain checks for characters, knowledge and continuity. The model should check relevant points once and revisit a decision only for new evidence or a contradiction. Drafts, analysis and checklists stay out of the reply. The provider controls reasoning time.
+
+| Test | Erwartung | Expected |
+| --- | --- | --- |
+| `OOC:`, `(OOC: …)`, `[OOC: …]` | Nur Vexa antwortet. Keine Spoiler ohne Wunsch, kein Zeitfortschritt, Header, Vent, GFX oder Zustandsblock. | Vexa replies alone. No unsolicited spoilers, clock advance, header, Vent, GFX or state block. |
+| OOC + action | Regiehinweis einmal berücksichtigen, Handlung einmal spielen. Gewöhnliche Klammern gehören zur Szene. | Apply the direction once and play the action once. Ordinary parentheses stay in the scene. |
+| Photo in dialogue | Ein Foto im Gespräch bleibt Teil der Szene. | An in-world photo stays in the scene. |
+| Image prompt | Nur die gewünschte Beschreibung oder Tags ausgeben. | Return just the requested description or tags. |
+| `GenerateImage` | Werkzeug höchstens einmal aufrufen. Ergebnis abwarten, Fehler ehrlich melden. Eine ausstehende Handlung einmal spielen. | Call the tool at most once. Wait for the result, report failure honestly. Play a pending action once. |
+| Telepathy | Eine gezielte Nachricht erreicht nur ihre Empfänger. Private Gedanken erfordern eine eigene etablierte Fähigkeit zum Gedankenlesen. | Only recipients hear a directed message. Private thoughts require a separate established mind-reading ability. |
+
+**Bilder.** `sfwImages` regelt die Initiative des Modells. `off` untersagt ihm Werkzeugaufrufe für Bilder. `requested` verlangt eine ausdrückliche Bitte. `suggest` erlaubt seltene Vorschläge im Vent mit anschließender Zustimmung. `auto` erlaubt auch seltene eigenständige Aufrufe, für die Kosten anfallen können. Verfügbarkeit und Abrechnung hängen von Erweiterung und Anbieter ab. Direkte Bildbefehle der Erweiterung bleiben unabhängig.
+
+**Images.** `sfwImages` controls model initiative. `off` tells the model to skip image tool calls. `requested` requires an explicit request. `suggest` allows rare Vent suggestions followed by consent. `auto` also permits occasional autonomous calls that may incur charges. Availability and billing depend on the extension and provider. Direct image commands remain independent.
+
+**Aufruftypen.** Bei `quiet` bleiben im Preset die acht Kontextmarker und 70 übrig. Das gilt auch für andere Hintergrundaufträge. Erweiterungen können eigene Inhalte hinzufügen. Bei `normal`, `continue`, `impersonate`, `swipe` und `regenerate` entfällt 70. Bei normalem OOC können die Spielmakros schon gelaufen sein. Die Würfe verfallen.
+
+**Generation types.** For `quiet`, the preset keeps the eight context markers and 70. This includes other background tasks. Extensions can add their own content. The preset omits 70 for `normal`, `continue`, `impersonate`, `swipe` and `regenerate`. Ordinary OOC input may already have run the game macros. Those rolls are discarded.
+
+**Wiedereinstieg.** Die beiden neuen Regex-Regeln `SFW · Resume after one pause` zusammen und in Reihenfolge aktiviert lassen. In Tiefe 3–4 prüfen sie die letzte KI-Antwort über `{{lastCharMessage}}` und entfernen die temporäre Kopie im selben Durchlauf. Endet die Antwort mit einem Zustandsblock, entfällt der ältere Stand. So bleibt nach einer OOC-Frage samt Antwort der letzte Spielstand verfügbar. Die beiden bisherigen Filter greifen ab Tiefe 5. Der gespeicherte Chat bleibt unverändert.
+
+**Resuming play.** Keep both new `SFW · Resume after one pause` regex rules enabled and in order. At depths 3–4 they check the latest assistant reply with `{{lastCharMessage}}` and remove the temporary copy in the same pass. A reply ending in a state block supersedes the older state. This preserves the last save across one OOC exchange. Both original filters take over at depth 5. The stored chat stays unchanged.
+
+**Grenzen.** Der Test setzt einen vollständigen Zustandsblock am Ende jeder Spielantwort voraus. In Gruppen zählt die letzte KI-Antwort des gesamten Chats. Bei längeren Pausen, zusätzlichen Werkzeugnachrichten oder gekürztem Kontext kann der letzte Stand fehlen. 59 soll dann nach dem letzten Spielstand fragen und den Zähler nicht zurücksetzen.
+
+**Limits.** The check assumes one complete state block at the end of each play reply. In groups it uses the latest assistant reply across the entire chat. Longer pauses, extra tool messages or context truncation can hide the last save. In that case 59 asks for the last save and keeps the counter intact.
+
 ## Lokale Prüfung · Local check
 
 ```sh
 node tools/check-preset.mjs
 ```
 
-Der [Prüfer](../tools/check-preset.mjs) kontrolliert IDs, Reihenfolge, Schalter, Marker, Werte und Geltungsbereich der neun Einstellungen, direkte Variablenzugriffe, Sprachprofile, den Aufruf von `language_prose`, bekannte Verbindungsfelder und Regex-Syntax. An künstlichen Nachrichten prüft er die globalen Makros in Ladeanzeige und Panel sowie die Vent-Bereinigung. Makroauswertung, Import, Darstellung im Browser und Modellverhalten erfordern eigene Tests.
+Der [Prüfer](../tools/check-preset.mjs) kontrolliert IDs, Reihenfolge, Schalter, Marker, Werte und Geltungsbereich der zehn Einstellungen, Aufruftypen, direkte Variablenzugriffe, Sprachprofile, den Aufruf von `language_prose`, bekannte Verbindungsfelder und Regex-Syntax. An künstlichen Nachrichten prüft er die globalen Makros in Ladeanzeige und Panel, die Vent-Bereinigung und die Auswahl des Spielstands nach einer Pause. Makroauswertung, Import, Darstellung im Browser und Modellverhalten erfordern eigene Tests.
 
-The [check](../tools/check-preset.mjs) verifies IDs, ordering, toggles, markers, values and scopes of all nine settings, literal variable reads, language profiles, the `language_prose` call, known connection fields and regex syntax. Synthetic messages test the global macro references in the loading indicator and panel, as well as Vent cleanup. Macro evaluation, import, browser rendering and model behavior require separate tests.
+The [check](../tools/check-preset.mjs) verifies IDs, ordering, toggles, markers, values and scopes of all ten settings, generation triggers, literal variable reads, language profiles, the `language_prose` call, known connection fields and regex syntax. Synthetic messages test the global macro references in the loading indicator and panel, Vent cleanup and state selection after a pause. Macro evaluation, import, browser rendering and model behavior require separate tests.

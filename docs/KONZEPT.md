@@ -87,7 +87,9 @@ Platonische Freundschaft ist ein eigenständiges, dauerhaftes Ergebnis. Nähe w�
 - **Würfelsystem** bleibt vorerst unverändert. SillyTavern erzeugt mit `{{roll::1d20}}` einen Wurf für den Spieler, vier für NPCs und zwei für den World Sim. Die bestehenden Promptregeln steuern die Auswertung. Dafür planen wir keine Runtime-Anbindung.
 - **Tempo** gilt modellübergreifend. Freundschaft, Handlung und unmittelbare Gefahr dürfen verschieden schnell voranschreiten. Ruhige Phasen haben Platz, erzwungenes Füllmaterial und feste Mindestlaufzeiten entfallen.
 - **Chekhov** merkt sich gezielt Spuren, Versprechen, Rituale und gemeinsame Erinnerungen. Gewöhnliche Details dürfen Atmosphäre bleiben. Ein einzelner Fehlwurf darf einen unverzichtbaren Hinweis nicht dauerhaft unerreichbar machen.
-- **Bildaufträge** zweigen vor der Simulation ab. Eindeutige OOC-Bildaufträge und interne Bildprompt-Anfragen lösen keine Spielzeit, Würfe oder Zustandsänderung aus. Ein Gespräch über ein Foto bleibt Teil der Szene. Ob ein Textmodellaufruf entfällt, hängt vom aufrufenden Werkzeug ab.
+- **OOC** allein pausiert die Szene. Vexa antwortet in der Spielsprache und verrät nur auf ausdrücklichen Wunsch unbekannte Fakten. Bei OOC mit Handlung berücksichtigt sie die Anweisung und spielt die Handlung einmal aus.
+- **Bilder** erzeugt das Modell standardmäßig nur auf ausdrückliche Bitte über ein verfügbares Werkzeug. Gespräche über Fotos bleiben Teil der Szene. Reine Bildaufträge lassen Spielzeit und Spielstand unverändert. `sfwImages` regelt die Initiative des Modells. Die Bild-Erweiterung verwaltet die tatsächlichen Aufrufe.
+- **Hintergrundaufträge** mit dem SillyTavern-Typ `quiet` erhalten einen eigenen kurzen Prompt mit den Kontextmarkern. Bei normalen Chatnachrichten kann SillyTavern vor der Erkennung von OOC und Bildaufträgen schon würfeln. Diese Werte verfallen in der Pause.
 
 ## Episoden
 
@@ -215,7 +217,7 @@ carry: Nora merkt sich, wie die Spielerfigur mit der Aufnahme umgegangen ist.
 
 Ein Preset bietet zwei Profile. Beide behalten die vollständige Beziehungslogik, Episoden, Chekhov, Story Notes, Entity State, Entity Memory und NPC Thoughts. Das GM Notebook hält den Fortschritt knapp fest. Wir vermeiden parallele Kopien desselben Ereignisses in mehreren Feldern.
 
-Der eigene Prompt [⚙️ User Settings](PROMPTS.md#user-settings) steht direkt vor System Vars. Er bündelt Sprache, Profil, Atlas, Antwortlänge, Vent, Episoden und Tipps sowie die globalen Einstellungen für Farbpalette und Stil der Internal States. Die Reasoning-Stufe bleibt eine Einstellung des Modellprofils. Das Prompt-Inventar dokumentiert Werte und Umsetzungsstand.
+Der eigene Prompt [⚙️ User Settings](PROMPTS.md#user-settings) steht direkt vor System Vars. Er bündelt Sprache, Bildanfragen, Profil, Atlas, Antwortlänge, Vent, Episoden und Tipps sowie die globalen Einstellungen für Farbpalette und Stil der Internal States. Das Preset fordert alle Modelle auf, nur die relevanten Regeln zu prüfen und das Ergebnis ohne Analyse oder Entwürfe auszugeben. Die Reasoning-Stufe bleibt eine Einstellung des Modellprofils. Das Prompt-Inventar dokumentiert Werte und Umsetzungsstand.
 
 | Funktion | Standard | Lite |
 |---|---|---|
@@ -274,7 +276,7 @@ Die Grundlage ist [Vexa v1.0 von Ryah](https://github.com/Ryah/ST-Freaky-D20-Pre
 1. Originaldateien unverändert sichern. Die deutsche Abenteuerfassung mit den Originalen vergleichen. Private Chatverläufe, Verbindungsprofile und Zugangsdaten bleiben außerhalb des Projekts.
 2. Die zwölf deaktivierten Platzhalter `Bereinigt 01` bis `12` aus Definitionen und Reihenfolgen der Arbeitskopie entfernen. Dynamische SillyTavern-Marker, benötigte Makros und sinnvolle Trenner erhalten.
 3. Jeden Prompt gemeinsam anhand seiner ID prüfen. Zweck, Abhängigkeiten, Entscheidung, vorgeschlagene Änderung und Testfall festhalten. Bestehende IDs nach Möglichkeit erhalten.
-4. Die 143 eingebetteten Regex-Regeln mit den zugehörigen Zustandsfeldern und Anzeigen prüfen. Bei jeder Formatänderung neue und ältere Spielstände testen. Den vollständigen Import in einem frischen Profil prüfen.
+4. Die 145 eingebetteten Regex-Regeln mit den zugehörigen Zustandsfeldern und Anzeigen prüfen. Bei jeder Formatänderung neue und ältere Spielstände testen. Den vollständigen Import in einem frischen Profil prüfen.
 5. Episodenformat und Abschlusslogik zuerst mit einem vorbereiteten Fall erproben. Anschließend die separate Generator-Extension, das Standard-Worldbook und die optionale Memory-Books-Anbindung testen.
 6. Gemini 4 Carbon ist das Referenzmodell. Weitere Modelle dienen der Gegenprobe. Spielgefühl, Zustandstreue, Anzeige und Verbrauch vergleichen. Danach folgen Dokumentation, Credits und Veröffentlichung.
 

@@ -87,7 +87,9 @@ Platonic friendship is a lasting outcome in its own right. Closeness grows throu
 - **Dice mechanics** stay as they are for now. SillyTavern uses `{{roll::1d20}}` to generate one player roll, four NPC rolls and two World Sim rolls. The existing prompt rules govern how to resolve them. We have no plans to move dice handling to the runtime.
 - **Pacing** applies across models. A friendship, the plot and an immediate danger can each move at a different speed. Quiet stretches have room to breathe. Scenes have no compulsory filler or minimum duration.
 - **Chekhov** keeps track of selected clues, promises, rituals and shared memories. An ordinary detail can simply add atmosphere. One failed roll must never put an indispensable clue permanently out of reach.
-- **Image requests** branch off before the simulation runs. Explicit OOC image requests and internal requests for image prompts don’t advance game time, trigger rolls or change the game state. Talking about a photograph is still part of the scene. Whether a text-model call can be skipped depends on the tool issuing the request.
+- **OOC** alone pauses the scene. Vexa replies in the play language, revealing undiscovered facts only on explicit request. When a player combines OOC with an action, she applies the direction and plays the action once.
+- **Images** require an explicit request and an available tool by default. Talking about a photograph stays in the scene. Image-only requests leave the clock and game state unchanged. `sfwImages` guides model initiative. The image extension manages actual calls.
+- **Background tasks** using SillyTavern’s `quiet` type get one short dedicated prompt and the context markers. In regular chat, SillyTavern may roll before the model identifies OOC or image requests. Those rolls are discarded during a pause.
 
 ## Episodes
 
@@ -215,7 +217,7 @@ carry: Nora remembers how the player character handled the recording.
 
 One preset offers two profiles. Both retain the full relationship system, episodes, Chekhov, Story Notes, Entity State, Entity Memory and NPC Thoughts. The GM Notebook keeps a brief record of progress. We avoid copying the same event across multiple fields.
 
-The dedicated [⚙️ User Settings](PROMPTS.md#user-settings) prompt comes immediately before System Vars. It groups language, profile, atlas, reply length, Vent, episodes and hints, along with the global palette and style for Internal States. Reasoning effort stays in the model profile. The prompt inventory lists the values and tracks implementation.
+The dedicated [⚙️ User Settings](PROMPTS.md#user-settings) prompt comes immediately before System Vars. It groups language, image requests, profile, atlas, reply length, Vent, episodes and hints, along with the global palette and style for Internal States. The preset asks all models to apply the relevant checks and return the result without analysis or drafts. Reasoning effort stays in the model profile. The prompt inventory lists the values and tracks implementation.
 
 | Feature | Standard | Lite |
 |---|---|---|
@@ -274,7 +276,7 @@ The project builds on [Ryah’s Vexa v1.0](https://github.com/Ryah/ST-Freaky-D20
 1. Keep untouched copies of the original files. Compare the German adventure version with the originals. Keep private chat histories, connection profiles and credentials outside the project.
 2. Remove the twelve disabled placeholders named `Bereinigt 01` through `12` from the working copy’s definitions and prompt orders. Keep dynamic SillyTavern markers, required macros and useful dividers.
 3. Review each prompt together by ID. Record its purpose, dependencies, the decision, the proposed change and a test case. Preserve existing IDs wherever possible.
-4. Review the 143 embedded regex rules alongside the state fields and displays they handle. After each format change, test both new and older saves. Check a full import in a fresh profile.
+4. Review the 145 embedded regex rules alongside the state fields and displays they handle. After each format change, test both new and older saves. Check a full import in a fresh profile.
 5. Try the episode format and ending logic with a prepared case first. Then test the separate generator extension, the default worldbook and the optional Memory Books integration.
 6. Use Gemini 4 Carbon as the reference model and cross-check with other models. Compare how play feels, how well the state carries over, how the game looks and how many tokens it uses. Then finish the documentation and credits, and publish.
 

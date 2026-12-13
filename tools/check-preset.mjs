@@ -13,10 +13,13 @@ const systemVarsId = '01a138a1-2123-7002-9d45-11da92d981d2';
 const themeGuideId = '01a138a1-2123-7003-b96d-6930f2335bfe';
 const npcTrackingId = '01a1d1f7-6958-7000-b6d4-d0233d13999e';
 const rigidRulesId = '01a138a1-2123-7006-97e9-8310313533d3';
+const backgroundId = 'ee6dc341-3af8-4ccc-a4bc-986894df5581';
+const bootId = '01a138a1-2123-7035-bc48-3003c00f10c4';
 const languageId = '35be7b21-558e-4e46-9406-01a5c1be3bb4';
 const languageSelector = '{{getvar::sfwVoice_{{getvar::sfwLanguage}}}}';
 const statesId = '01a138a1-2123-7027-a6e6-2b54afa6bcb4';
 const chatChoices = new Map([
+    ['sfwImages', ['off', 'requested', 'suggest', 'auto']],
     ['sfwProfile', ['standard', 'lite']],
     ['sfwAtlas', ['full', 'off']],
     ['sfwLength', ['compact', 'standard', 'extended']],
@@ -100,7 +103,29 @@ for (const [id, entry] of order) {
 for (const id of markers) assert(active.get(id)?.marker, 'Missing or disabled marker: ' + id);
 assert(active.has(languageId) && active.get(rigidRulesId)?.content.includes('{{getvar::sfwLanguage}}'),
     'Rigid Rules and Language & Voice must use the play language');
-const enabledText = [...active.values()].map(p => p.content).join('\n');
+// SillyTavern filters by generation type before expanding macros. Empty trigger lists match all.
+const playTriggers = ['normal', 'continue', 'impersonate', 'swipe', 'regenerate'];
+for (const [id, prompt] of prompts) {
+    const expected = markers.includes(id) ? [] : id === backgroundId ? ['quiet'] : playTriggers;
+    assert.deepEqual(new Set(prompt.injection_trigger ?? []), new Set(expected), 'Wrong generation types: ' + prompt.name);
+}
+const forTrigger = type => [...active.values()].filter(p =>
+    !p.injection_trigger?.length || p.injection_trigger.includes(type));
+const quiet = forTrigger('quiet');
+assert.deepEqual(quiet.map(p => p.identifier), [...markers, backgroundId], 'Unexpected background prompts');
+assert.equal(active.get(backgroundId).role, 'system');
+assert.match(active.get(backgroundId).content, /^<background_task>[\s\S]+<\/background_task>$/);
+assert.doesNotMatch(quiet.map(p => p.content).join('\n'), /\{\{|<page:/, 'Background preset runs game macros or pages');
+
+const play = forTrigger('normal');
+const enabledText = play.map(p => p.content).join('\n');
+const rules = active.get(rigidRulesId).content;
+assert.match(rules, /^<sys>\s*<request>[\s\S]*OOC alone → PAUSE[\s\S]*\{\{getvar::sfwImages\}\}[\s\S]*GenerateImage[\s\S]*<\/request>/,
+    'Missing early OOC or image handling');
+assert.match(active.get(bootId)?.content ?? '', /<request> FIRST[\s\S]*<page:boot>[\s\S]*ct=1/);
+assert.equal(enabledText.match(/➤ <fn:first_turn_init>/g)?.length, 1, 'Expected one first-turn dispatch');
+assert.doesNotMatch(enabledText, /show your work|reasoning: bullets only|step-by-step pipeline execution/i);
+assert.equal(enabledText.match(/\{\{roll::1d20\}\}/g)?.length, 7, 'Inspect changes to roll macros');
 assert(!enabledText.includes('fn:german_prose'), 'Obsolete German-only language check');
 assert.equal(enabledText.match(/^<fn:language_prose>$/gm)?.length, 1, 'Expected one language check');
 assert.equal(enabledText.match(/^<\/fn:language_prose>$/gm)?.length, 1, 'Unclosed language check');
@@ -155,7 +180,7 @@ for (const [slot, section, arrow] of [['dualPairTracking', 'pair', '↔'], ['dua
 }
 
 const scripts = byId(preset.extensions.regex_scripts, 'id', 'Regex');
-assert.equal(scripts.size, 143, 'Inspect changes to the Vexa v1 regex pack');
+assert.equal(scripts.size, 145, 'Expected Vexa v1 rules plus the two pause rules');
 const patterns = new Map();
 for (const rule of scripts.values()) {
     const match = /^\/(.*)\/([a-z]*)$/s.exec(rule.findRegex);
@@ -184,5 +209,43 @@ assert(vent?.promptOnly && !vent.disabled && vent.placement.includes(2),
 const sample = 'scene<state:vent><vent>temporary</vent></state:vent>notes';
 const cleaned = sample.replace(patterns.get(vent.id), vent.replaceString);
 assert.equal(cleaned, 'scene<state:vent><vent></vent></state:vent>notes');
-console.log('OK: %d definitions, %d active incl. %d markers, %d settings, %d regex rules. Language, NPC tracking, theme and Vent checks passed.',
-    prompts.size, active.size, markers.length, assigned.size, scripts.size);
+
+// Simulate the depth filters on a synthetic single-character chat. The paired rules
+// insert a temporary comparison string, then remove it on that same message.
+const pauseRules = ['ecc3d76c-8a1b-4746-8a56-855040fae86e', 'e5b930a6-f622-4ea6-92da-58061319f8f6'];
+const ids = [...scripts.keys()];
+const first = ids.indexOf(pauseRules[0]);
+assert.deepEqual(ids.slice(first, first + 2), pauseRules, 'Keep the two pause rules together and in order');
+const cleaners = ['1a801217-6854-5946-9638-e608cda0e2c3', '133c1f1b-1fab-5235-9b44-5934383b8a70'];
+const stateRules = [...cleaners, ...pauseRules].map(id => {
+    const rule = scripts.get(id);
+    assert(rule?.promptOnly && !rule.markdownOnly && !rule.disabled, 'Inactive prompt-only cleanup: ' + id);
+    assert.deepEqual(rule.placement, [2]);
+    assert.deepEqual([rule.minDepth, rule.maxDepth], cleaners.includes(id) ? [5, null] : [3, 4]);
+    return rule;
+});
+function filterStates(input, depth, latest) {
+    for (const rule of stateRules) {
+        if (depth < rule.minDepth || (rule.maxDepth !== null && depth > rule.maxDepth)) continue;
+        input = input.replace(patterns.get(rule.id), () =>
+            rule.replaceString.replace('{{lastCharMessage}}', () => latest));
+    }
+    return input;
+}
+const state = world + '\n<state:vent><vent></vent></state:vent></internal_states>';
+const scene = 'Play\n<!-- GFX_START -->\n' + state + '\n<!-- GFX_END -->';
+const next = scene.replace('<ct>1', '<ct>2');
+const prose = scene.replace(state, '');
+for (const depth of [0, 1, 2]) assert.equal(filterStates(scene, depth, next), scene);
+for (const depth of [3, 4]) {
+    assert.equal(filterStates(scene, depth, next), prose);
+    assert.equal(filterStates(scene, depth, 'Play\n' + state), prose);
+    assert.equal(filterStates(scene, depth, 'OOC: keep this private $1 {{user}}'), scene);
+    assert.equal(filterStates(scene, depth, 'Example\n' + state + '\nEnd example'), scene);
+    assert.equal(filterStates('No state', depth, next), 'No state');
+    assert.equal(filterStates(scene + 'between' + scene, depth, 'Pause'), scene + 'between' + scene);
+}
+assert.equal(filterStates(scene, 5, 'Pause'), prose);
+assert.equal(filterStates('Play' + state.replace('\n', ''), 6, 'Pause'), 'Play');
+console.log('OK: %d definitions, %d active in normal play, %d in quiet (incl. %d markers), %d settings, %d regex rules.',
+    prompts.size, play.length, quiet.length, markers.length, assigned.size, scripts.size);
