@@ -4,7 +4,7 @@
 
 ## Deutsch
 
-**Technischer Ausgangsstand · kein fertiges SFW-Release.** Diese Arbeitskopie enthält noch die bisherige Persona, die deutsche Sprachvorgabe sowie alte Aether-, Kampf- und Anzeigetexte. Das zweisprachige Spielverhalten und die Episodenmechanik sind Konzeptziele.
+**Entwicklungsstand · kein fertiges SFW-Release.** Vexas neue Persona ist in den Rigid Rules eingebaut. Die feste deutsche Sprachvorgabe sowie bisherige Aether-, Kampf- und Anzeigetexte stehen noch zur Überarbeitung an. Das zweisprachige Spielverhalten und die Episodenmechanik sind Konzeptziele.
 
 Ryahs vollständiges SillyTavern-Preset liefert die allgemeinen Einstellungen, acht dynamische Marker und 143 eingebettete Regex-Regeln. Der Prompt-Manager-Export `Vexa-v1.1-Deutsch-Abenteuer-Fix.json` liefert die Prompttexte und die Reihenfolge. Die zwölf deaktivierten Platzhalter `Bereinigt 01` bis `12` entfallen in Definitionen und Reihenfolge. Die 60 übrigen Definitionen stimmten vor der ersten Überarbeitung nach ID mit dem früheren Abenteuer-Export überein. Bei `Combat` haben wir zusätzlich das Feld `enabled` an den ausgeschalteten Eintrag der Reihenfolge angeglichen. Der Text bleibt bis zur Überarbeitung unverändert.
 
@@ -12,7 +12,7 @@ Die Tabelle zeigt die aktuelle Reihenfolge im globalen Profil `100001`. Maßgebl
 
 ## English
 
-**Development baseline · pending SFW review.** This working copy still includes the existing persona, German language instruction and legacy relationship, combat and display text. Bilingual play and episodes are design goals.
+**Work in progress · pending SFW review.** The Rigid Rules now include Vexa’s new persona. The fixed German language instruction and legacy relationship, combat and display text still need review. Bilingual play and episodes are design goals.
 
 Ryah’s full SillyTavern preset supplies the general settings, eight dynamic markers and 143 embedded regex rules. The adventure fix supplies the prompts and their order. After removing the twelve disabled placeholders from both lists, the 60 remaining definitions initially matched the earlier adventure export by ID. The `Combat` definition now mirrors the disabled toggle in the prompt order. Its text is unchanged.
 
@@ -139,6 +139,18 @@ Bei ausgeschaltetem Prompt 05 entfallen beide Zusatzanweisungen. NPCs können we
 **English.** Prompt 03 clears both variables on each pass. With 05 enabled, 45 requests all ties to the player character and key NPC relationships every turn (`dualPairTracking`, `state:pair`). For key connections, `dualDamTracking` records openness in each direction in `state:dam`. Nora might confide in a colleague who stays guarded with her. A relationship may remain stable.
 
 Disabling 05 removes both extra instructions. NPCs can still interact and the model may record relationships. When reviewing 09 and 24, distinguish simulation from the records in 45. Display rules 22, 24, 25 and 27 still read the same format.
+
+### 07.1 · Vexa
+
+**Deutsch.** In 07 definiert `<ai_persona>` Vexas Stimme als Mitleserin. Das Feld `<persona>` in 45 gehört weiterhin den NPCs. Nur die Vent-Anweisung in 45 wurde angeglichen, weil sie zuvor Kommentare über verborgene Ereignisse verlangte. Die übrigen Rigid Rules und die Stilregeln in 15–17 prüfen wir separat.
+
+**English.** In 07, `<ai_persona>` defines Vexa’s voice as a fellow reader. The `<persona>` field in 45 still belongs to NPCs. Only the Vent instruction in 45 changed to remove its request for commentary on hidden events. The remaining Rigid Rules and the style prompts in 15–17 await separate review.
+
+| Spielprobe · Playtest | Erwartung | Expected behavior |
+|---|---|---|
+| Abkürzung im Kreis · Shortcut in circles | Vexa darf im Vent über den großspurigen Wegführer lachen. Der Würfelwurf und die Stimmen in der Szene bleiben davon unberührt. | Vexa may laugh at the boastful guide in the Vent. The roll and the characters’ voices remain unaffected. |
+| Verdächtiges Detail · Suspicious detail | Eine absurde Vermutung bleibt erkennbar Spekulation. Sie verrät keine geheime Spur und erzeugt keine neue. | An absurd guess stays speculative. It neither discloses a hidden clue nor creates one. |
+| Trauer · Grief | Ein leiser Satz genügt. | A quiet line is enough. |
 
 ## Lokale Prüfung · Local check
 
