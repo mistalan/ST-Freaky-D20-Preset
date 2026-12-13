@@ -40,9 +40,15 @@ In the scene itself, the characters keep their own voices. After a quiet or sad 
 
 ### Language and length
 
-The Rigid Rules apply the selected language to narration, dialogue, the Vent, out-of-character (OOC) replies, visible labels and episode recaps. Each response uses one language. The language module handles idioms, register and punctuation. In German, Pixel might say “Na, das kann ja heiter werden.” In English, the same dry aside could be “Oh, this should be fun.”
+Players choose German or English with `sfwLanguage` for narration, dialogue, messages, visible state text, the Vent, out-of-character replies, hints and recaps. Input, cards or earlier replies in another language leave this choice intact. Familiar loanwords and foreign speech or documents that matter to the story can keep their original wording.
 
-Technical keys, IDs and tags stay the same in both languages. The interface displays the status `CLOSED` as “Completed” or “Abgeschlossen” depending on the language setting. Future language modules should be able to reuse the same game logic.
+The [language module](PROMPTS.md#072--language--voice) combines shared rules for grammar, idioms, register, rhythm and subtext with a profile for each language. German favors accessible standard and conversational speech. Compare “What are **you** doing there?” with “What are you doing **there**?” A light Bavarian inflection can stand in for a Texan dialect in German if the scene warrants it. The character is still from Texas. Dialect says nothing about intelligence or education.
+
+In the Vent, Vexa may occasionally recall old chat slang or childhood cartoons, pick up a newer expression or slip in a translator’s joke. Other characters keep their own voices.
+
+**Puzzles and local knowledge.** Prefer an authored version for the selected language. Before the first reveal, wording may change as long as the deduction and solution hold. Keep previously shown evidence, literal passwords and codes fixed. Where the original wording matters, the scene must provide a fair route in the play language. For instance, an event poster might help identify a local celebrity in Orlando. Players must be able to find everything they need without hints or the Vent.
+
+Technical keys, IDs and tags stay the same in both languages. The interface should display `CLOSED` as “Completed” or “Abgeschlossen” depending on the selected language. Fixed labels in the regex rules still need translation.
 
 We’re dropping the US reading-grade target and the fixed dialogue quota. The scene determines how much room to give conversation, observation and silence. In the standard profile, count only the characters who actively shape the current moment.
 

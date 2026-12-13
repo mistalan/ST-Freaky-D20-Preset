@@ -40,9 +40,15 @@ In der Szene behalten die Figuren ihre eigene Stimme. Auch nach einer stillen od
 
 ### Sprache und Länge
 
-Die Rigid Rules legen die gewählte Spielsprache für Erzähltext, Dialoge, Vent, OOC-Antworten, sichtbare Beschriftungen und Episodenrückblicke fest. Pro Spielausgabe gilt eine Sprache. Das Sprachmodul regelt Redewendungen, Register und Zeichensetzung. Pixels trockener Kommentar „Na, das kann ja heiter werden“ lässt sich im Englischen mit „Oh, this should be fun“ wiedergeben.
+Über `sfwLanguage` wählen wir Deutsch oder Englisch für Erzählung, Dialoge, Nachrichten, sichtbare Zustandstexte, Vent, OOC, Tipps und Rückblicke. Anderssprachige Eingaben, Karten und frühere Antworten ändern die Auswahl nicht. Geläufige Lehnwörter und erzählerisch wichtige fremdsprachige Äußerungen oder Dokumente dürfen im Original bleiben.
 
-Technische Schlüssel, IDs und Tags bleiben in beiden Sprachen gleich. Für den Status `CLOSED` zeigt die Oberfläche je nach Sprachwahl „Abgeschlossen“ oder „Completed“. Weitere Sprachmodule sollen später dieselbe Spiellogik nutzen können.
+Das [Sprachmodul](PROMPTS.md#072--language--voice) verbindet gemeinsame Regeln für Grammatik, Idiomatik, Register, Rhythmus und Subtext mit einem Profil je Sprache. Auf Deutsch überwiegen Hochdeutsch und natürliche Umgangssprache. Betonung verändert den Sinn von „Was machst **du** denn da?!“ zu „Was machst du denn **da**?!“. Eine leichte bayerische Färbung kann einen texanischen Dialekt wiedergeben, wenn sie der Szene dient. Die Figur bleibt aus Texas. Dialekt sagt nichts über Bildung oder Intelligenz aus.
+
+Vexa darf sich im Vent gelegentlich an alte Chatkürzel oder Kinderserien erinnern, neueren Slang aufgreifen und sich einen Übersetzerwitz erlauben. Die übrigen Figuren behalten ihre eigene Ausdrucksweise.
+
+**Rätsel und Ortswissen.** Eine vorbereitete Sprachfassung hat Vorrang. Vor der ersten Enthüllung darf sich der Wortlaut ändern, solange Lösungsweg und Ergebnis erhalten bleiben. Bereits gezeigte Belege, wörtliche Passwörter und Codes bleiben fest. Wo das Original unverzichtbar ist, muss die Szene einen fairen Zugang in der Spielsprache bieten. Eine lokale Bekanntheit aus Orlando kann etwa auf einem zugänglichen Veranstaltungsplakat zu erkennen sein. Alles Nötige muss auch ohne Vent oder Tipp auffindbar sein.
+
+Technische Schlüssel, IDs und Tags bleiben in beiden Sprachen gleich. Für den Status `CLOSED` soll die Oberfläche je nach Sprachwahl „Abgeschlossen“ oder „Completed“ zeigen. Die Übersetzung fester Regex-Beschriftungen steht noch aus.
 
 Wir streichen die amerikanische Lesbarkeitsstufe und die feste Dialogquote. Dialog, Beobachtung und Stille richten sich nach der Szene. Für das Standardprofil zählen nur Figuren, die den aktuellen Moment aktiv mitgestalten.
 

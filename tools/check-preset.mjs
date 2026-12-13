@@ -12,9 +12,11 @@ const settingsId = 'a19fe004-11be-4822-bb18-fb69e369f464';
 const systemVarsId = '01a138a1-2123-7002-9d45-11da92d981d2';
 const themeGuideId = '01a138a1-2123-7003-b96d-6930f2335bfe';
 const npcTrackingId = '01a1d1f7-6958-7000-b6d4-d0233d13999e';
+const rigidRulesId = '01a138a1-2123-7006-97e9-8310313533d3';
+const languageId = '35be7b21-558e-4e46-9406-01a5c1be3bb4';
+const languageSelector = '{{getvar::sfwVoice_{{getvar::sfwLanguage}}}}';
 const statesId = '01a138a1-2123-7027-a6e6-2b54afa6bcb4';
 const chatChoices = new Map([
-    ['sfwLanguage', ['de', 'en']],
     ['sfwProfile', ['standard', 'lite']],
     ['sfwAtlas', ['full', 'off']],
     ['sfwLength', ['compact', 'standard', 'extended']],
@@ -29,7 +31,6 @@ const globalChoices = new Map([
         'Catppuccin Macchiato', 'Catppuccin Mocha', 'Nord', 'Dracula', 'Sola', 'Tokyo Night', 'custom']],
     ['frankenSIM.mainStyle', [...styles, 'Fluent', 'IDE Inspector', 'Material', 'Carbon', 'Field Dossier', 'Tactical HUD']],
 ]);
-const settingNames = new Set([...chatChoices.keys(), ...globalChoices.keys()]);
 
 function byId(entries, key, label) {
     const result = new Map();
@@ -52,6 +53,27 @@ assert.deepEqual(preset.prompt_order.map(group => group.character_id), [100001],
 const prompts = byId(preset.prompts, 'identifier', 'Prompt');
 const order = byId(preset.prompt_order[0].order, 'identifier', 'Order');
 assert.equal(order.size, prompts.size, 'Definitions and order differ in size');
+
+// Each language has one literal, chat-local profile before the shared rules.
+const guide = prompts.get(languageId)?.content;
+assert(guide, 'Missing Language & Voice');
+const profiles = new Set();
+const languageBody = guide.replace(/\{\{setvar::sfwVoice_([a-z]+)::([^{}]+)\}\}\{\{trim\}\}/g, (macro, code, body) => {
+    assert(!profiles.has(code), 'Duplicate language profile: ' + code);
+    const profile = /^<custom lang="([a-z]+)">([\s\S]+)<\/custom>$/.exec(body);
+    assert(profile?.[1] === code && profile[2].trim() && !body.includes('::'), 'Invalid language profile: ' + code);
+    assert(guide.indexOf(macro) < guide.indexOf('<language>'), 'Late language profile: ' + code);
+    profiles.add(code);
+    return '';
+}).trim();
+assert(profiles.has('de') && profiles.has('en'), 'Both German and English profiles are required');
+assert(languageBody.startsWith('<language>') && languageBody.endsWith('</language>') &&
+    languageBody.split(languageSelector).length === 2 && !/<\/?custom\b|\{\{/.test(languageBody.replace(languageSelector, '')),
+    'Expected shared language rules with one profile selector');
+chatChoices.set('sfwLanguage', [...profiles]);
+const settingNames = new Set([...chatChoices.keys(), ...globalChoices.keys()]);
+const profileReads = [...profiles].map(code => '{{getvar::sfwVoice_' + code + '}}').join('');
+
 const variables = new Set();
 const active = new Map();
 const trackingUses = new Map([['dualPairTracking', []], ['dualDamTracking', []]]);
@@ -63,7 +85,11 @@ for (const [id, entry] of order) {
     assert.doesNotMatch(prompt.name, /Bereinigt\s+\d+\s+\(leer\)/i);
     if (entry.enabled) active.set(id, prompt);
     // Theme globals are read by display regex rules and checked separately below.
-    for (const [, action, name] of prompt.content.matchAll(/\{\{(setvar|getvar)::([^}:]+)(?:::|\}\})/gi)) {
+    // Expand the nested lookup into all possible literal reads for the order check.
+    const content = id === languageId
+        ? prompt.content.replace(languageSelector, '{{getvar::sfwLanguage}}' + profileReads)
+        : prompt.content;
+    for (const [, action, name] of content.matchAll(/\{\{(setvar|getvar)::([^}:]+)(?:::|\}\})/gi)) {
         const op = action.toLowerCase();
         trackingUses.get(name)?.push([id, op]);
         if (!entry.enabled) continue;
@@ -72,6 +98,13 @@ for (const [id, entry] of order) {
     }
 }
 for (const id of markers) assert(active.get(id)?.marker, 'Missing or disabled marker: ' + id);
+assert(active.has(languageId) && active.get(rigidRulesId)?.content.includes('{{getvar::sfwLanguage}}'),
+    'Rigid Rules and Language & Voice must use the play language');
+const enabledText = [...active.values()].map(p => p.content).join('\n');
+assert(!enabledText.includes('fn:german_prose'), 'Obsolete German-only language check');
+assert.equal(enabledText.match(/^<fn:language_prose>$/gm)?.length, 1, 'Expected one language check');
+assert.equal(enabledText.match(/^<\/fn:language_prose>$/gm)?.length, 1, 'Unclosed language check');
+assert.equal(enabledText.match(/➤ <fn:language_prose>/g)?.length, 1, 'Missing or repeated language check call');
 
 // Keep editable settings separate from runtime initialization and out of the model text.
 assert.deepEqual([...order.keys()].slice(1, 4), [settingsId, systemVarsId, themeGuideId],
@@ -151,5 +184,5 @@ assert(vent?.promptOnly && !vent.disabled && vent.placement.includes(2),
 const sample = 'scene<state:vent><vent>temporary</vent></state:vent>notes';
 const cleaned = sample.replace(patterns.get(vent.id), vent.replaceString);
 assert.equal(cleaned, 'scene<state:vent><vent></vent></state:vent>notes');
-console.log('OK: %d definitions, %d active incl. %d markers, %d settings, %d regex rules. NPC tracking, theme and Vent checks passed.',
+console.log('OK: %d definitions, %d active incl. %d markers, %d settings, %d regex rules. Language, NPC tracking, theme and Vent checks passed.',
     prompts.size, active.size, markers.length, assigned.size, scripts.size);

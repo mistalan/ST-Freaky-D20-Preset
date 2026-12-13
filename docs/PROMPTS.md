@@ -4,7 +4,7 @@
 
 ## Deutsch
 
-**Entwicklungsstand · kein fertiges SFW-Release.** Vexas neue Persona ist in den Rigid Rules eingebaut. Die feste deutsche Sprachvorgabe sowie bisherige Aether-, Kampf- und Anzeigetexte stehen noch zur Überarbeitung an. Das zweisprachige Spielverhalten und die Episodenmechanik sind Konzeptziele.
+**Entwicklungsstand · kein fertiges SFW-Release.** Vexas Persona und die deutsche und englische Sprachwahl sind eingebaut. Spieltests, die Überarbeitung von Aether und Kampf, die Übersetzung fester Anzeigen und die Episodenmechanik stehen noch aus.
 
 Ryahs vollständiges SillyTavern-Preset liefert die allgemeinen Einstellungen, acht dynamische Marker und 143 eingebettete Regex-Regeln. Der Prompt-Manager-Export `Vexa-v1.1-Deutsch-Abenteuer-Fix.json` liefert die Prompttexte und die Reihenfolge. Die zwölf deaktivierten Platzhalter `Bereinigt 01` bis `12` entfallen in Definitionen und Reihenfolge. Die 60 übrigen Definitionen stimmten vor der ersten Überarbeitung nach ID mit dem früheren Abenteuer-Export überein. Bei `Combat` haben wir zusätzlich das Feld `enabled` an den ausgeschalteten Eintrag der Reihenfolge angeglichen. Der Text bleibt bis zur Überarbeitung unverändert.
 
@@ -12,7 +12,7 @@ Die Tabelle zeigt die aktuelle Reihenfolge im globalen Profil `100001`. Maßgebl
 
 ## English
 
-**Work in progress · pending SFW review.** The Rigid Rules now include Vexa’s new persona. The fixed German language instruction and legacy relationship, combat and display text still need review. Bilingual play and episodes are design goals.
+**Work in progress · pending SFW review.** The preset includes Vexa’s persona and a choice of English or German. Playtests, Aether and combat revisions, fixed interface labels and episode mechanics remain on the roadmap.
 
 Ryah’s full SillyTavern preset supplies the general settings, eight dynamic markers and 143 embedded regex rules. The adventure fix supplies the prompts and their order. After removing the twelve disabled placeholders from both lists, the 60 remaining definitions initially matched the earlier adventure export by ID. The `Combat` definition now mirrors the disabled toggle in the prompt order. Its text is unchanged.
 
@@ -20,13 +20,13 @@ The table follows the current global order `100001`. Track prompts by **ID** as 
 
 ## User Settings
 
-In **⚙️ User Settings** jeweils den letzten Wert der Makrozeile ändern. SillyTavern setzt bei jeder Auswertung sieben Werte im Chat (`setvar`) und zwei globale Werte für die Anzeige (`setglobalvar`). Farbpalette und Stil wirken bereits. Die sieben Spieloptionen binden wir schrittweise an. Bis dahin bleibt etwa die deutsche Sprachregel auch bei `en` aktiv und `off` schaltet den Atlas noch nicht ab.
+In **⚙️ User Settings** jeweils den letzten Wert der Makrozeile ändern. SillyTavern setzt bei jeder Auswertung sieben Einstellungen im Chat (`setvar`) und zwei globale Werte für die Anzeige (`setglobalvar`). Sprachprofil, Farbpalette und Stil sind angebunden. Die übrigen sechs Spieloptionen folgen schrittweise. So schaltet `off` den Atlas noch nicht ab.
 
-In **⚙️ User Settings**, edit the last value on each macro line. SillyTavern sets seven chat-local values (`setvar`) and two global display values (`setglobalvar`) on each pass. The palette and style already apply. We’ll connect the seven gameplay settings module by module. For now, the German language rule still applies with `en` selected and `off` does not yet disable the atlas.
+In **⚙️ User Settings**, edit the last value on each macro line. SillyTavern sets seven chat-local preferences (`setvar`) and two global display values (`setglobalvar`) on each pass. The language profile, palette and style are connected. We’ll connect the other six preferences module by module. For now, `off` does not yet disable the atlas.
 
 | Variable | Vorgabe · Default | Auswahl · Choices | Zuständiges Modul · Target |
 |---|---|---|---|
-| `sfwLanguage` | `de` | `de`, `en` | Rigid Rules, Language & Voice, UI |
+| `sfwLanguage` | `de` | `de`, `en` | Rigid Rules, Language & Voice |
 | `sfwProfile` | `standard` | `standard`, `lite` | NPC simulation, GFX, Internal States |
 | `sfwAtlas` | `full` | `full`, `off` | Atlas |
 | `sfwLength` | `standard` | `compact`, `standard`, `extended` | Output Length |
@@ -58,11 +58,11 @@ In **⚙️ User Settings**, edit the last value on each macro line. SillyTavern
 | 08 | POV | System | On | Same | `01a138a1-2123-7007-aed2-eb6e8a323711` |
 | 09 | First Turn Init | System | On | Same | `01a138a1-2123-7005-83bc-9db829137f4a` |
 | 10 | Realistic Bold NPCs | System | On | Text | `01a138a1-2123-7008-acc7-e4e5b2a59b02` |
-| 11 | HQ NPC Creation | System | On | Same | `01a138a1-2123-7009-8881-1a7b970515d1` |
+| 11 | HQ NPC Creation | System | On | Text | `01a138a1-2123-7009-8881-1a7b970515d1` |
 | 12 | ━Prose | Divider | On | Same | `01a138a1-2123-700a-8dbb-e2fcaeeccea3` |
-| 13 | German Language & Voice | System | On | New | `35be7b21-558e-4e46-9406-01a5c1be3bb4` |
+| 13 | Language & Voice | System | On | New | `35be7b21-558e-4e46-9406-01a5c1be3bb4` |
 | 14 | Anti-Parrot/Anti-Echo | System | On | Same | `01a138a1-2123-7012-a45d-d28c3494158d` |
-| 15 | Prose Rules | System | On | Same | `01a138a1-2123-700b-81bd-b46eb93c9de7` |
+| 15 | Prose Rules | System | On | Text | `01a138a1-2123-700b-81bd-b46eb93c9de7` |
 | 16 | NPC Voice | System | On | Text | `01a138a1-2123-700c-b881-867ce28c14a2` |
 | 17 | Prose Lint Functions | System | On | Text | `01a1b855-924b-7000-9dd8-86ea3e1b3d5f` |
 | 18 | Banned Vocab | System | On | Same | `01a138a1-2123-700d-a73a-6c980c196cfc` |
@@ -152,12 +152,29 @@ Disabling 05 removes both extra instructions. NPCs can still interact and the mo
 | Verdächtiges Detail · Suspicious detail | Eine absurde Vermutung bleibt erkennbar Spekulation. Sie verrät keine geheime Spur und erzeugt keine neue. | An absurd guess stays speculative. It neither discloses a hidden clue nor creates one. |
 | Trauer · Grief | Ein leiser Satz genügt. | A quiet line is enough. |
 
+### 07.2 · Language & Voice
+
+**Deutsch.** In 02 `{{setvar::sfwLanguage::de}}` für Englisch auf `en` stellen. 07 setzt die Priorität. 13 behält seine ID und bündelt gemeinsame Regeln und sprachspezifische Profile. Die neue SillyTavern-Makroengine löst `{{getvar::sfwVoice_{{getvar::sfwLanguage}}}}` vor der Anfrage auf. Nur das ausgewählte Profil wird eingesetzt. Der alte Parser unterstützt diese Verschachtelung nicht. Die festen UI-Texte der Regex-Regeln bleiben vorerst Englisch.
+
+**English.** In 02, change the last value of `{{setvar::sfwLanguage::de}}` to `en` for English. 07 sets language priority. 13 keeps its ID and combines shared rules with a profile per language. SillyTavern’s new macro engine resolves `{{getvar::sfwVoice_{{getvar::sfwLanguage}}}}` before the request, inserting only the selected profile. The legacy parser does not support this nesting. Fixed regex UI labels remain in English for now.
+
+| # | Deutsch | English |
+|---|---|---|
+| 11, 15, 16 | Dialekt gezielt einsetzen. Ein betontes Wort im farbigen Dialog testen. | Use dialect selectively. Check contrastive stress on a single word in colored dialogue. |
+| 17, 59, 64 | 59 liest die Sprachvorgabe. 64 ruft einmal `<fn:language_prose>` aus 17 auf. Die pauschale Anglizismenprüfung entfällt. | 59 follows language priority. 64 calls `<fn:language_prose>` from 17 once. Familiar loanwords are allowed. |
+| DE → EN → DE | Im selben Chat jeweils genau ein passendes `<custom>` ohne Reste der anderen Sprache prüfen. | Check for exactly one matching `<custom>` in the same chat with no leftover text from the other profile. |
+| Rätsel · Puzzle | „Nora ordnet rote Dias.“ ergibt NORD. Bei einem Buchstabenschloss mit dem Kennwort `NORTH` muss dagegen der exakte Code erreichbar bleiben. | “Nora organizes red transparencies here.” yields NORTH. If a lock requires the literal password `NORTH`, players must still be able to recover the exact code in German. |
+
+**Weitere Sprachen.** In 13 einen vollständigen `sfwVoice_de`-Block vor `<language>` kopieren. Das Kürzel in Variablenname und `lang` anpassen, Beispiele in der Zielsprache schreiben und die Auswahl in 02 sowie in der Tabelle oben ergänzen. Gemeinsame Regeln und technische Felder bleiben gleich.
+
+**Adding languages.** In 13, copy the complete `sfwVoice_en` block before `<language>`. Change the lowercase code in both the variable name and `lang`, write examples in the target language and list the new choice in 02 and the table above. Keep the shared rules and technical fields intact.
+
 ## Lokale Prüfung · Local check
 
 ```sh
 node tools/check-preset.mjs
 ```
 
-Der [Prüfer](../tools/check-preset.mjs) kontrolliert IDs, Reihenfolge, Schalter, Marker, Werte und Geltungsbereich der neun Einstellungen, direkte Variablenzugriffe, bekannte Verbindungsfelder und Regex-Syntax. An künstlichen Nachrichten prüft er die globalen Makros in Ladeanzeige und Panel sowie die Vent-Bereinigung. Makroauswertung, Import, Darstellung im Browser und Modellverhalten erfordern eigene Tests.
+Der [Prüfer](../tools/check-preset.mjs) kontrolliert IDs, Reihenfolge, Schalter, Marker, Werte und Geltungsbereich der neun Einstellungen, direkte Variablenzugriffe, Sprachprofile, den Aufruf von `language_prose`, bekannte Verbindungsfelder und Regex-Syntax. An künstlichen Nachrichten prüft er die globalen Makros in Ladeanzeige und Panel sowie die Vent-Bereinigung. Makroauswertung, Import, Darstellung im Browser und Modellverhalten erfordern eigene Tests.
 
-The [check](../tools/check-preset.mjs) verifies IDs, ordering, toggles, markers, values and scopes of all nine settings, literal variable reads, known connection fields and regex syntax. Synthetic messages test the global macro references in the loading indicator and panel, as well as Vent cleanup. Macro evaluation, import, browser rendering and model behavior require separate tests.
+The [check](../tools/check-preset.mjs) verifies IDs, ordering, toggles, markers, values and scopes of all nine settings, literal variable reads, language profiles, the `language_prose` call, known connection fields and regex syntax. Synthetic messages test the global macro references in the loading indicator and panel, as well as Vent cleanup. Macro evaluation, import, browser rendering and model behavior require separate tests.
