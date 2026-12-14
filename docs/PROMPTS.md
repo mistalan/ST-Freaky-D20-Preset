@@ -305,6 +305,22 @@ node tools/scene-probes.mjs full play
 
 **Limits.** Complete state sections do not guarantee correct rendering. A non-thinking DeepSeek rerun lacked the GFX closing marker. The final additions for hidden events were tested in short probes. An end-to-end browser playtest with the final preset remains open.
 
+### 07.7 · Detailgrad und Uhrzeiten · Detail and time
+
+**Deutsch.** 07 führt die Auswahl in `<detail>`. Eine knappe Auskunft, ein stiller Moment und die Untersuchung eines Beweisstücks vertragen unterschiedlich viel Beschreibung. Eine feste Anzahl von Details entfällt. Uhrzeiten dürfen im Dialog präzise sein. Maßgeblich für die Weltzeit bleiben 22 und 45. [Spielbeispiel](KONZEPT.md#detailgrad-und-fokus)
+
+**English.** 07 handles selection in `<detail>`. A quick answer, a quiet moment and close inspection of evidence call for different amounts of description. There is no detail quota. Dialogue may include precise times. 22 and 45 still carry world time. [Play example](CONCEPT.md#detail-and-focus)
+
+| Prompts | Aufgabe | Responsibility |
+|---|---|---|
+| 07, 15 | Wahrnehmbare Einzelheiten passend zu Handlung, Stimmung und Spielerinteresse auswählen. Wiederholung bei Wiedererkennen, Veränderung oder erneuter Aufmerksamkeit. | Select observable details around action, atmosphere and player focus. Revisit them for recognition, change or renewed attention. |
+| 11, 45 | Erscheinungsbild für Kontinuität festhalten. Besonderheiten und persönliche Gegenstände sind optional. `<look>` bleibt im bestehenden Format. | Keep an appearance record for continuity. Distinctive features and personal objects are optional. Preserve the existing `<look>` format. |
+| 17, 64 | `detailsChk` prüft Wahrnehmbarkeit, Relevanz und Kontinuität. Die pauschale Schuh- und Sockenprüfung entfällt. | `detailsChk` checks perception, relevance and continuity. This replaces the blanket footwear check. |
+
+**Noch zu spielen.** Im selben Lesesaal zuerst nach der Öffnungszeit fragen, dann das Foto vergleichen. Eine genaue Zeit darf auch bei gesprochener Alltagssprache vorkommen. Eine absichtlich falsche Aussage verändert die Uhr in der Kopfzeile nicht.
+
+**Pending playtest.** In the same reading room, ask about closing time and then compare the photo. Casual dialogue can include an exact time. A deliberate lie leaves the header clock intact.
+
 ## Lokale Prüfung · Local check
 
 ```sh

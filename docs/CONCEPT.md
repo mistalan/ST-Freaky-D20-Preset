@@ -77,6 +77,16 @@ We’re dropping the US reading-grade target and the fixed dialogue quota. The s
 
 Length profiles are planned. The default word targets already serve as guidelines. The time header, graphics, Vent and state data are counted separately. A short reply that feels complete, or a decision that now belongs to the player, takes precedence over reaching the target.
 
+### Detail and focus
+
+The scene determines what deserves attention. A detail can orient the player, make someone recognizable, inform a choice or simply convey the mood. A small action often suffices for a first impression. Looking closer can reveal more.
+
+> “Until six.” Eva wiped a drop of rain from the cover of the crime novel. “And please, no spoilers. I’ve still got twelve pages to go.”
+
+A crooked canine might stand out when comparing a smile with an old photograph. What magazines Eva reads and how much she knows about fashion remain open questions. A familiar detail can return for recognition or as a deliberate callback. Established features persist even when the scene focuses elsewhere.
+
+The header clock and saved time agree. Characters speak as precisely as their knowledge and the situation warrant. “Sometime this evening” works for an estimate. “At 6:07 p.m.” might matter for the last train. A slow watch can be part of a puzzle.
+
 ## Relationships
 
 Platonic friendship is a lasting outcome in its own right. Closeness grows through promises kept, boundaries respected, shared experiences, humor and the work of resolving a disagreement. Time spent together or a particular number of messages never triggers a new stage automatically. Bonds established by a character card or the setting are already in place when play begins.
@@ -135,7 +145,7 @@ A time jump resumes at the requested point or just before an earlier established
 
 ## Episodes
 
-[Episode types](#episode-types) · [Episode plan](#anatomy-of-an-episode-plan) · [Starts and endings](#how-an-episode-starts-unfolds-and-ends) · [Example E03](#e03-the-last-broadcast)
+[Episode types](#episode-types) · [Episode plan](#anatomy-of-an-episode-plan) · [Simple+](#simple-for-episodes) · [Starts and endings](#how-an-episode-starts-unfolds-and-ends) · [Example E03](#e03-the-last-broadcast)
 
 ### The world keeps moving between episodes
 
@@ -150,7 +160,7 @@ A **scene** covers the immediate moment. An **episode** connects scenes into a s
 | Preset | Handles rules, progress, endings and display. Works without extra extensions. |
 | Worldbook | *Life is Strange* is the default worldbook. It supplies places, inhabitants, abilities and the rules of the setting. Players can replace or disable it independently of the preset. |
 | Episode lorebook | Holds the current plan. Players can write one by hand, use STscript or import a community pack. |
-| Episode generator | A separate optional extension with its own model profile. It runs once per new episode, with no extra call per turn. |
+| Story Creator (episode generator) | A separate optional extension with its own model profile. It runs once per new episode, with no extra call per turn. |
 | Memory Books | An option for long-term memories and episode history. We’ll recommend it once it passes a playtest. ST-Copilot and Guided Generations are out of scope for now. |
 
 The player can suggest a theme or let the generator choose. The generator also receives selected facts about the world, characters and earlier consequences. It establishes what happened and leaves several ways forward. Vexa reads the prepared episode. The player chooses how to proceed.
@@ -188,6 +198,7 @@ An episode can combine several themes. The type sets the tone and leaves the out
 | `truth` | What actually happened. The player character’s guesses don’t change these facts. |
 | `motive` | Why the people involved acted as they did and what matters to them. |
 | `clues` | Independent leads or alternative ways to reach the goal, appropriate to the episode type. |
+| `requires` | Optional. Only essential prerequisites for a finding or an opportunity. |
 | `stakes` | What’s at risk, including any deadlines already established in the story. |
 | `ends` | Several distinct, verifiable ending conditions and their corresponding outcomes. |
 | `carry` | What individual characters can learn and which consequences might surface in later episodes. |
@@ -196,23 +207,43 @@ In a friendship episode, `truth` might explain why someone has withdrawn. In tha
 
 Only information the player has learned belongs in the title card, Vent, visible notes and recap. Secrets stay in the episode plan. Anyone who opens the lorebook can read it. Generating an episode should never post a preview of the solution in chat.
 
-### Draft for branching episodes
+### Simple+ for episodes
 
-An authoring tool could show puzzle dependencies as a diagram. The model only needs the prerequisites for each event, what becomes available and what changes when the action takes place. References include [Ron Gilbert’s puzzle dependency charts](https://blog.thimbleweedpark.com/act_123_puzzles.html), [Emily Short’s storylets](https://emshort.blog/2019/11/29/storylets-you-want-them/) and [conditions in Ink](https://github.com/inkle/ink/blob/master/Documentation/WritingWithInk.md). This sketch extends E03 and stays outside the active preset.
+The first version covers **the goal, clues, endings, essential dependencies and a check for dead ends**. Free scenes and conversations need no nodes. The remaining fields in the [episode plan](#anatomy-of-an-episode-plan) provide setting and character context. A short case may need no extra dependencies.
 
-```text
-proof = (log_matches AND label_matches) OR technician_confirms OR equivalent_proof
-IF proof THEN unlock ask_nora_about_evidence
-ON nora_gives_account SET nora_heard
-A = proof AND nora_heard
-B = proof AND motive_open AND player_closes
-C = NOT proof AND archive_destroyed AND leads_exhausted
-D = player_abandons
+The planned **Story Creator** extension asks about the goal, possible evidence, consequential choices and endings. It builds an episode plan, checks the paths and draws the dependencies as a [Mermaid diagram in Markdown](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams). Both the lorebook and the diagram derive from the same plan. The author preview and its spoilers stay out of the model context during play. Players preparing a surprise for themselves can let the generator fill in the details and keep the preview closed.
+
+The diagram draws on [Ron Gilbert’s puzzle dependency charts](https://blog.thimbleweedpark.com/act_123_puzzles.html). A key encounter can use [Emily Short’s storylet structure](https://emshort.blog/2019/11/29/storylets-you-want-them/). For the few conditions we need, `AND` and `OR` as used in [Ink](https://github.com/inkle/ink/blob/master/Documentation/WritingWithInk.md) suffice. Simple+ needs no custom scripting language or Ink runtime.
+
+| Storylet in E03 | At the mixing desk |
+|---|---|
+| Prerequisite | The recording’s origin has been proven. |
+| Opportunity | The player may show Nora the evidence. She can answer, stay silent or dispute it. |
+| Effect | A credible account or equally strong evidence establishes her motive. An earlier statement still counts if proof of origin arrives later. |
+
+<details>
+<summary>E03 · The Last Broadcast – evidence paths to A and B (spoilers)</summary>
+
+```mermaid
+flowchart TD
+    Log["Archive log"] --> Both{"AND"}
+    Tape["Tape label"] --> Both
+    Both --> Any{"OR"}
+    Tech["Technician confirms"] --> Any
+    Other["Equivalent evidence"] --> Any
+    Any --> Proof["Origin proven"]
+    Proof --> Motive{"Nora’s motive proven?"}
+    Motive -->|Yes| A(["A · Case solved"])
+    Motive -->|Still open| Close{"Player closes case?"}
+    Close -->|Yes| B(["B · Partial success"])
+    Close -->|No| Play["Keep playing"]
 ```
 
-Evidence can arrive in any order. Alex may speak to Nora early. Once he has proof, he can confront her with it. She still decides whether to respond. If Nora volunteered her account earlier, it still counts when the proof arrives later. `equivalent_proof` requires equally strong evidence established in play.
+The archive log and label must match. Credible confirmation from the technician or equivalent proof each suffice on their own. Arrows show logical dependencies. Conversations and investigation can happen in any order. **C** requires an unproven origin, a destroyed archive and exhausted alternatives. **D** remains the player’s explicit decision to abandon the investigation. [All E03 endings](#e03-the-last-broadcast)
 
-`OR` allows several routes to coexist. Missing proof leaves the question open. Use `ELSE` for a concrete alternative, such as a letter instead of a visit. If facts are uncertain, establish the prerequisite first. Only one ending counts. Freeze the episode on the first confirmed ending. This draft uses A through D in order when conditions coincide. Skip these checks in free play.
+</details>
+
+**Dead-end check.** Walk through the important routes before export. Can play start without a circular dependency? What remains after a failed check, a silent witness or a lost object? Established facts persist. While the episode is active, at least one substantive ending must remain reachable. Quitting and skipping do not count. An unexpected solution from the player can be equally valid. The check still needs a concrete route in the plan.
 
 ### Protecting episode characters
 
@@ -265,12 +296,15 @@ protect:
 truth: Nora played a lost interview from 1998.
 motive: She wants to preserve her late brother’s testimony.
 clues: archive log | tape label | technician
+requires:
+  origin: (log_matches AND label_matches) OR technician_confirms OR equivalent_proof
+  motive: nora_explains_credibly OR equivalent_motive_evidence
 stakes: Public interest in the interview and Nora’s wish to grieve in private
 
 ends:
- A → Origin proven and Nora’s side of the story heard
+ A → Origin and Nora’s motive proven
  B → Recording traced, motive unresolved and player chooses to close the case
- C → Broadcast archive destroyed and all remaining leads exhausted
+ C → Origin unresolved, broadcast archive destroyed and all remaining leads exhausted
  D → Player explicitly abandons the investigation
 
 carry: Nora remembers how the player character handled the recording.
@@ -279,7 +313,7 @@ carry: Nora remembers how the player character handled the recording.
 
 **A** gives `SUCCESS`, **B** gives `PARTIAL`, **C** gives `FAILURE` and **D** gives `ABANDONED`. For **C**, the goal must genuinely be out of reach. If the technician can still shed light on the recording, the case stays open. Nora can only remember events she learned about.
 
-In E03 Nora stays alive. If she becomes unreachable before she can tell her story, B can still work. The technician must remain reachable while that lead matters to tracing the recording. Whether the technician helps is an open question.
+In E03 Nora stays alive. An authenticated letter from her can still tell her side if she becomes unreachable. If her motive remains open, the player can choose B. The technician must remain reachable while that lead matters to tracing the recording. Whether the technician helps is an open question.
 
 ### Hints, turn counts and aftermath
 
@@ -339,7 +373,7 @@ The **Vent** stays visible in the chat. The existing regex strips its contents b
 
 ### Token budget
 
-Our goal is to use fewer tokens than the original Vexa in comparable scenes. We measure input and output tokens, plus reasoning tokens when reported separately. Short rules and consistent tags keep instructions readable. We use `→` for transitions and `➤` for function calls. For complex conditions we write out `IF`, `THEN`, `ELSE`, `SKIP` and `STOP`. Clear instructions and correct behavior are worth a few extra tokens.
+**Order of work.** Finish the complete preset and test the modules together first. Track usage along the way. Optimize token use at the end, comparing identical scenes before and after each change. The ranges below are provisional benchmarks. Our goal is to use fewer tokens than the original Vexa in comparable scenes. We measure input and output tokens, plus reasoning tokens when reported separately. Short rules and consistent tags keep instructions readable. We use `→` for transitions and `➤` for function calls. For complex conditions we write out `IF`, `THEN`, `ELSE`, `SKIP` and `STOP`. Clear instructions and correct behavior are worth a few extra tokens.
 
 | Component | Preliminary target in tokens | When it applies |
 |---|---:|---|
@@ -372,7 +406,7 @@ The project builds on [Ryah’s Vexa v1.0](https://github.com/Ryah/ST-Freaky-D20
 3. Review each prompt together by ID. Record its purpose, dependencies, the decision, the proposed change and a test case. Preserve existing IDs wherever possible.
 4. Review the 145 embedded regex rules alongside the state fields and displays they handle. After each format change, test both new and older saves. Check a full import in a fresh profile.
 5. Try the episode format and ending logic with a prepared case first. Then test the separate generator extension, the default worldbook and the optional Memory Books integration.
-6. Use Gemini 4 Carbon as the reference model and cross-check with other models. Compare how play feels, how well the state carries over, how the game looks and how many tokens it uses. Then finish the documentation and credits, and publish.
+6. Tune the complete preset for **Gemini 4 Carbon** first, followed by **Kimi** and then **DeepSeek**. Compare how play feels, how well the state carries over, how the game looks and how many tokens it uses. Optimize token use, retest, then finish the documentation and credits for release.
 
 ### Compatibility with Vexa
 
@@ -391,6 +425,9 @@ The project builds on [Ryah’s Vexa v1.0](https://github.com/Ryah/ST-Freaky-D20
 | Alex feels cold outside the library and opens the door | Cold fingers make sense. The model invents neither fear nor a greeting. |
 | Pixel rolls a natural 1 in danger | The failure has consequences. Pixel survives. Any injury carries over consistently. |
 | E03 with the technician in prison | A contact route remains available while protection applies. Testimony is voluntary. Expiry triggers no automatic event. |
+| “How late are you open today?” at a first meeting | Give the known time early. A relevant detail can convey atmosphere. The character profile stays in the background. |
+| Eva kneels behind the desk. Later Alex compares her smile with a photo. | Describe only visible details. A known feature can recur. Her appearance leaves her reading habits open. |
+| E03 evidence in reverse order | The letter can arrive first. Proof of origin can then trigger A. With no proven motive or explicit choice to close, the case stays open. |
 | A librarian gives the player a friendly smile | She can stay perfectly professional. If a flirt falls flat and it suits the scene, she can refer the player to the hotline. |
 | Repeat a social check with success and failure (planned) | In `compact` the wording and styling are identical. Skipped and secret checks stay invisible. The Vent also keeps the outcome private. |
 | Replay the same scene at every diagnostic level (planned) | `off` loads no diagnostic instructions. `detailed` shows verifiable values after a spoiler warning. No level feeds diagnostics into the next turn. |

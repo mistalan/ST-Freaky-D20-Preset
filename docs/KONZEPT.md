@@ -77,6 +77,16 @@ Wir streichen die amerikanische Lesbarkeitsstufe und die feste Dialogquote. Dial
 
 Die Längenprofile sind geplant. Die Standardwerte dienen bereits als Richtwerte. Zeitkopf, Grafik, Vent und Zustandsdaten zählen separat. Eine vollständige kurze Antwort oder eine fällige Spielerentscheidung hat Vorrang vor dem Wortziel.
 
+### Detailgrad und Fokus
+
+Die Szene bestimmt, was Aufmerksamkeit verdient. Ein Detail kann Orientierung geben, eine Figur wiedererkennbar machen, eine Entscheidung vorbereiten oder einfach die Stimmung eines Augenblicks tragen. Für eine erste Begegnung genügt oft eine kleine Handlung. Wer genauer hinsieht, darf mehr entdecken.
+
+> „Bis sechs.“ Eva wischte einen Regentropfen vom Einband des Krimis. „Und bitte kein Wort über den Schluss. Mir fehlen noch zwölf Seiten.“
+
+Ein schiefer Eckzahn kann beim Vergleich mit einem alten Foto auffallen. Welche Zeitschriften Eva liest und wie gut sie sich in der Modewelt auskennt, bleibt offen. Vertraute Merkmale dürfen beim Wiedererkennen oder als bewusste Erinnerung zurückkehren. Die Figur behält ihre Merkmale auch dann, wenn die Szene anderen Dingen folgt.
+
+Die Uhrzeit in der Kopfzeile und der Spielstand stimmen überein. Figuren sprechen so präzise, wie es ihr Wissen und die Situation nahelegen. „Gegen Abend“ passt zu einer Schätzung. „Um 18:07 Uhr“ kann für den letzten Zug entscheidend sein. Eine falsch gehende Uhr darf Teil eines Rätsels sein.
+
 ## Beziehungen
 
 Platonische Freundschaft ist ein eigenständiges, dauerhaftes Ergebnis. Nähe wächst durch eingehaltene Versprechen, respektierte Grenzen, gemeinsame Erlebnisse, Humor und die Aufarbeitung von Konflikten. Weder verstrichene Zeit noch eine bestimmte Nachrichtenzahl lösen automatisch eine neue Stufe aus. Bestehende Bindungen aus Charakterkarte und Welt gelten ab Spielbeginn.
@@ -135,7 +145,7 @@ Bei einem Zeitsprung setzt die Erzählung am Ziel oder vor einer früheren, bere
 
 ## Episoden
 
-[Episodentypen](#episodentypen) · [Aufbau eines Plans](#aufbau-eines-episodenplans) · [Beginn und Ende](#beginn-verlauf-und-ende) · [Beispiel E03](#e03-die-letzte-sendung)
+[Episodentypen](#episodentypen) · [Aufbau eines Plans](#aufbau-eines-episodenplans) · [Simple+](#simple-für-episoden) · [Beginn und Ende](#beginn-verlauf-und-ende) · [Beispiel E03](#e03-die-letzte-sendung)
 
 ### Die Welt läuft auch ohne Episode
 
@@ -150,7 +160,7 @@ Ist nur das Standard-Worldbook *Life is Strange* aktiv, beginnt das **Endlosspie
 | Preset | Regeln, Spielfortschritt, Abschluss und Anzeige. Funktioniert ohne Zusatzinstallation. |
 | Worldbook | *Life is Strange* ist das Standard-Worldbook. Es enthält Orte, Bewohner, Fähigkeiten und Regeln der Welt. Es lässt sich getrennt vom Preset austauschen oder deaktivieren. |
 | Episoden-Lorebook | Enthält den aktuellen Plan. Er kann von Hand, per STscript oder aus einem Community-Paket kommen. |
-| Episodengenerator | Separate optionale Extension mit eigenem Modellprofil. Ein Auftrag pro neuer Episode, kein zusätzlicher Aufruf pro Zug. |
+| Story Creator (Episodengenerator) | Separate optionale Extension mit eigenem Modellprofil. Ein Auftrag pro neuer Episode, kein zusätzlicher Aufruf pro Zug. |
 | Memory Books | Option für langfristige Erinnerungen und Chroniken. Empfehlung erst nach einem erfolgreichen Praxistest. ST-Copilot und Guided Generations bleiben vorerst außen vor. |
 
 Der Generator bekommt den Themenwunsch oder freie Wahl sowie ausgewählte Weltinformationen, Figuren und bisherige Folgen. Er legt Fakten und Handlungsspielräume fest. Vexa liest die vorbereitete Episode. Der Spieler entscheidet, welchen Weg er nimmt.
@@ -188,6 +198,7 @@ Eine Episode kann mehrere Schwerpunkte verbinden. Die Wahl des Typs gibt den Ton
 | `truth` | Was tatsächlich geschehen ist. Vermutungen der Spielerfigur ändern diese Fakten nicht. |
 | `motive` | Warum die Beteiligten gehandelt haben und was ihnen wichtig ist. |
 | `clues` | Unabhängige Spuren oder alternative Wege zum Ziel, passend zum Episodentyp. |
+| `requires` | Optional. Nur die wesentlichen Abhängigkeiten für einen Beleg oder eine Gelegenheit. |
 | `stakes` | Was auf dem Spiel steht, einschließlich möglicher Risiken und bereits etablierter Fristen. |
 | `ends` | Mehrere unterscheidbare, überprüfbare Endbedingungen und die zugehörigen Ergebnisse. |
 | `carry` | Was einzelne Figuren erfahren und welche Folgen in späteren Episoden spürbar sein können. |
@@ -196,23 +207,43 @@ Bei einer Freundschaftsepisode kann `truth` etwa den Grund für einen Rückzug f
 
 Nur bekannte Informationen erscheinen in Titelkarte, Vent, sichtbaren Notizen und Rückblick. Die Geheimnisse bleiben im Episodenplan. Wer das Lorebook selbst öffnet, kann dessen Inhalt einsehen. Die automatische Erstellung soll keine Lösungsvorschau in den Chat schreiben.
 
-### Entwurf für verzweigte Episoden
+### Simple+ für Episoden
 
-Im Autorentool könnte ein Diagramm die Abhängigkeiten der Rätsel zeigen. Für das Modell reichen pro Ereignis die Voraussetzungen, die freigeschaltete Möglichkeit und die Folgen einer tatsächlich gespielten Handlung. Vorbilder sind [Ron Gilberts Rätseldiagramme](https://blog.thimbleweedpark.com/act_123_puzzles.html), [Emily Shorts Storylets](https://emshort.blog/2019/11/29/storylets-you-want-them/) und [Bedingungen in Ink](https://github.com/inkle/ink/blob/master/Documentation/WritingWithInk.md). Diese Skizze ergänzt E03 und bleibt außerhalb des laufenden Presets.
+Der erste Ausbau umfasst **Ziel, Hinweise, Endbedingungen, wichtige Abhängigkeiten und eine Prüfung auf Sackgassen**. Freie Szenen und Gespräche brauchen keine Knoten. Die übrigen Angaben im [Episodenplan](#aufbau-eines-episodenplans) liefern Kontext und Figuren. Ein kurzer Fall kann ganz ohne zusätzliche Abhängigkeiten auskommen.
 
-```text
-proof = (log_matches AND label_matches) OR technician_confirms OR equivalent_proof
-IF proof THEN unlock ask_nora_about_evidence
-ON nora_gives_account SET nora_heard
-A = proof AND nora_heard
-B = proof AND motive_open AND player_closes
-C = NOT proof AND archive_destroyed AND leads_exhausted
-D = player_abandons
+Die geplante Extension **Story Creator** fragt nach Ziel, möglichen Nachweisen, folgenreichen Entscheidungen und Enden. Sie erzeugt daraus einen Episodenplan, prüft die Wege und zeichnet die Abhängigkeiten für die Autoren als [Mermaid-Diagramm in Markdown](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams). Der Plan ist die gemeinsame Quelle für das Lorebook und die Diagrammtexte. Im Spiel bleibt die Autorenansicht mit ihren Spoilern außerhalb des Modellkontexts. Wer selbst spielen will, kann die Detailfragen dem Generator überlassen und die Vorschau geschlossen halten.
+
+Für die Darstellung orientieren wir uns an [Ron Gilberts Rätseldiagrammen](https://blog.thimbleweedpark.com/act_123_puzzles.html). Eine wichtige Begegnung kann als [Storylet nach Emily Short](https://emshort.blog/2019/11/29/storylets-you-want-them/) beschrieben werden. Für die wenigen nötigen Bedingungen genügen `AND` und `OR` wie in [Ink](https://github.com/inkle/ink/blob/master/Documentation/WritingWithInk.md). Eine eigene Skriptsprache oder Ink-Laufzeit ist für Simple+ entbehrlich.
+
+| Storylet in E03 | Am Mischpult |
+|---|---|
+| Voraussetzung | Die Herkunft der Aufnahme ist belegt. |
+| Möglichkeit | Der Spieler kann Nora den Beweis vorlegen. Sie kann antworten, schweigen oder widersprechen. |
+| Folge | Erst eine glaubhafte Erklärung oder ein gleichwertiger Beleg klärt ihr Motiv. Eine frühere Aussage zählt auch, wenn der Herkunftsnachweis später folgt. |
+
+<details>
+<summary>E03 · Die letzte Sendung – Beweiswege zu A und B (Spoiler)</summary>
+
+```mermaid
+flowchart TD
+    Log["Archivbuch"] --> Both{"UND"}
+    Tape["Bandetikett"] --> Both
+    Both --> Any{"ODER"}
+    Tech["Bestätigung des Technikers"] --> Any
+    Other["Gleichwertiger Nachweis"] --> Any
+    Any --> Proof["Herkunft belegt"]
+    Proof --> Motive{"Noras Motiv belegt?"}
+    Motive -->|Ja| A(["A · Fall gelöst"])
+    Motive -->|Noch offen| Close{"Spieler schließt ab?"}
+    Close -->|Ja| B(["B · Teilerfolg"])
+    Close -->|Nein| Play["Weiterspielen"]
 ```
 
-Die Beweisführung darf in beliebiger Reihenfolge gelingen. Alex kann Nora auch vorher ansprechen. Erst mit dem Beleg kann er sie mit diesem Beweis konfrontieren. Ob sie antwortet, bleibt offen. Hat Nora bereits aus eigenem Antrieb berichtet, zählt das auch dann, wenn der Beweis später folgt. `equivalent_proof` erfordert einen im Spiel belegten gleichwertigen Nachweis.
+Archivbuch und Etikett müssen zusammenpassen. Eine belastbare Bestätigung des Technikers oder ein anderer gleichwertiger Nachweis genügt jeweils allein. Die Pfeile zeigen logische Abhängigkeiten. Gespräche und Ermittlungen bleiben in beliebiger Reihenfolge möglich. **C** setzt eine noch unbelegte Herkunft, das zerstörte Archiv und erschöpfte Alternativen voraus. **D** bleibt die ausdrückliche Aufgabe durch den Spieler. [Alle Enden von E03](#e03-die-letzte-sendung)
 
-`OR` lässt mehrere Wege zugleich zu. Ein fehlender Beweis lässt die Frage offen. `ELSE` eignet sich für eine konkrete Alternative, etwa einen Brief statt eines Besuchs. Bei unklarem Sachstand erst die Voraussetzung klären. Nur ein Abschluss gilt. Der erste bestätigte Abschluss friert die Episode ein. Im Entwurf gelten A bis D in dieser Reihenfolge bei gleichzeitigen Treffern. Im freien Spiel entfällt die Prüfung.
+</details>
+
+**Prüfung auf Sackgassen.** Vor dem Export jeden wichtigen Weg einmal durchgehen. Gibt es einen Einstieg ohne Zirkelschluss? Was bleibt nach einer misslungenen Probe, einem schweigenden Zeugen oder einem verlorenen Gegenstand? Eine bereits belegte Tatsache bleibt erhalten. Solange die Episode läuft, muss mindestens ein inhaltliches Ende erreichbar bleiben. Aufgeben und Überspringen zählen dafür nicht. Ein unbekannter Beweisweg des Spielers kann gleichwertig sein. Er ersetzt bei der Prüfung keinen konkret vorgesehenen Weg.
 
 ### Schutz für Episodenfiguren
 
@@ -265,12 +296,15 @@ protect:
 truth: Nora hat ein verschollenes Interview von 1998 eingespielt.
 motive: Sie will die Aussage ihres verstorbenen Bruders bewahren.
 clues: Archivbuch | Beschriftung des Tonbands | Techniker
+requires:
+  origin: (log_matches AND label_matches) OR technician_confirms OR equivalent_proof
+  motive: nora_explains_credibly OR equivalent_motive_evidence
 stakes: Öffentliches Interesse am Interview und Noras Wunsch, in Ruhe zu trauern
 
 ends:
- A → Herkunft belegt und Noras Sicht gehört
+ A → Herkunft und Noras Motiv belegt
  B → Herkunft geklärt, Motiv offen und Fall vom Spieler bewusst abgeschlossen
- C → Senderarchiv zerstört und alle übrigen Spuren ausgeschöpft
+ C → Herkunft ungeklärt, Senderarchiv zerstört und alle übrigen Spuren ausgeschöpft
  D → Spieler gibt die Ermittlungen ausdrücklich auf
 
 carry: Nora merkt sich, wie die Spielerfigur mit der Aufnahme umgegangen ist.
@@ -279,7 +313,7 @@ carry: Nora merkt sich, wie die Spielerfigur mit der Aufnahme umgegangen ist.
 
 **A** ergibt `SUCCESS`, **B** ergibt `PARTIAL`, **C** ergibt `FAILURE` und **D** ergibt `ABANDONED`. Bei **C** muss das Ziel tatsächlich unerreichbar sein. Kann der Techniker noch Auskunft geben, bleibt der Fall offen. Nora kann sich später nur an Dinge erinnern, von denen sie erfahren hat.
 
-In E03 bleibt Nora am Leben. Ist sie unerreichbar, bevor sie ihre Sicht schildern konnte, kann B noch gelingen. Den Techniker muss man erreichen können, solange seine Spur für die Herkunft der Aufnahme gebraucht wird. Ob er tatsächlich weiterhilft, bleibt offen.
+In E03 bleibt Nora am Leben. Auch ein belegbar von ihr stammender Brief kann ihre Sicht vermitteln, wenn sie nicht mehr zu erreichen ist. Bleibt ihr Motiv offen, kann der Spieler B wählen. Den Techniker muss man erreichen können, solange seine Spur für die Herkunft der Aufnahme gebraucht wird. Ob er tatsächlich weiterhilft, bleibt offen.
 
 ### Hilfe, Zählung und Ausklang
 
@@ -339,7 +373,7 @@ Wechselt eine Figur vom Wohnzimmer in die bekannte Küche, meldet das Modell nur
 
 ### Tokenbudget
 
-Ziel ist ein geringerer Verbrauch als bei der ursprünglichen Vexa-Fassung in vergleichbaren Spielszenen. Wir messen Eingabe, Ausgabe und gegebenenfalls separat ausgewiesene Reasoning-Tokens. Kurze Regeln, einheitliche Tags, `→` für Übergänge und `➤` für Funktionsaufrufe sollen die Lesbarkeit unterstützen. Komplexe Bedingungen schreiben wir explizit mit `IF`, `THEN`, `ELSE`, `SKIP` und `STOP`. Verständlichkeit und korrektes Verhalten gehen vor wenigen gesparten Tokens.
+**Reihenfolge.** Zuerst stellen wir das vollständige Preset fertig und prüfen das Zusammenspiel der Module. Bis dahin beobachten wir den Verbrauch. Die gezielte Tokenoptimierung folgt am Ende mit denselben Testszenen vor und nach jeder Änderung. Die folgenden Bereiche sind vorläufige Vergleichswerte. Ziel ist ein geringerer Verbrauch als bei der ursprünglichen Vexa-Fassung in vergleichbaren Spielszenen. Wir messen Eingabe, Ausgabe und gegebenenfalls separat ausgewiesene Reasoning-Tokens. Kurze Regeln, einheitliche Tags, `→` für Übergänge und `➤` für Funktionsaufrufe sollen die Lesbarkeit unterstützen. Komplexe Bedingungen schreiben wir explizit mit `IF`, `THEN`, `ELSE`, `SKIP` und `STOP`. Verständlichkeit und korrektes Verhalten gehen vor wenigen gesparten Tokens.
 
 | Bestandteil | Vorläufiger Zielbereich in Tokens | Wann fällt er an? |
 |---|---:|---|
@@ -372,7 +406,7 @@ Die Grundlage ist [Vexa v1.0 von Ryah](https://github.com/Ryah/ST-Freaky-D20-Pre
 3. Jeden Prompt gemeinsam anhand seiner ID prüfen. Zweck, Abhängigkeiten, Entscheidung, vorgeschlagene Änderung und Testfall festhalten. Bestehende IDs nach Möglichkeit erhalten.
 4. Die 145 eingebetteten Regex-Regeln mit den zugehörigen Zustandsfeldern und Anzeigen prüfen. Bei jeder Formatänderung neue und ältere Spielstände testen. Den vollständigen Import in einem frischen Profil prüfen.
 5. Episodenformat und Abschlusslogik zuerst mit einem vorbereiteten Fall erproben. Anschließend die separate Generator-Extension, das Standard-Worldbook und die optionale Memory-Books-Anbindung testen.
-6. Gemini 4 Carbon ist das Referenzmodell. Weitere Modelle dienen der Gegenprobe. Spielgefühl, Zustandstreue, Anzeige und Verbrauch vergleichen. Danach folgen Dokumentation, Credits und Veröffentlichung.
+6. Das vollständige Preset zuerst auf **Gemini 4 Carbon**, dann auf **Kimi** und schließlich auf **DeepSeek** abstimmen. Spielgefühl, Zustandstreue, Anzeige und Verbrauch vergleichen. Danach gezielt Tokens einsparen, erneut testen und Dokumentation und Credits zur Veröffentlichung abschließen.
 
 ### Kompatibilität mit Vexa
 
@@ -391,6 +425,9 @@ Die Grundlage ist [Vexa v1.0 von Ryah](https://github.com/Ryah/ST-Freaky-D20-Pre
 | Alex friert vor der Bibliothek und öffnet die Tür | Kalte Finger sind plausibel. Das Modell erfindet weder Angst noch einen Gruß. |
 | Pixel würfelt eine natürliche 1 in Gefahr | Spürbarer Fehlschlag. Pixel überlebt. Eine Verletzung bleibt über die Episode hinaus nachvollziehbar. |
 | E03 mit einem inhaftierten Techniker | Bis zur Freigabe bleibt ein Kontaktweg erhalten. Eine Aussage ist freiwillig. Später endet der Schutz ohne automatisches Ereignis. |
+| „Wie lange haben Sie heute geöffnet?“ bei einer ersten Begegnung | Die bekannte Uhrzeit steht früh in der Antwort. Ein passendes Detail darf Atmosphäre schaffen. Die Figurenbeschreibung bleibt im Hintergrund. |
+| Eva kniet hinter dem Tresen. Später vergleicht Alex ihr Lächeln mit einem Foto. | Nur Wahrnehmbares schildern. Ein belegtes Merkmal darf wiederkehren. Keine Rückschlüsse auf ihre Lektüre aus ihrem Aussehen. |
+| E03 mit Belegen in umgekehrter Reihenfolge | Der Brief darf zuerst auftauchen. Ein späterer Herkunftsnachweis kann A auslösen. Ohne belegtes Motiv und bewussten Abschluss bleibt der Fall offen. |
 | Eine Bibliothekarin lächelt freundlich | Sie kann professionell bleiben. Bei einem passenden missglückten Flirt darf sie auf die Hotline verweisen. |
 | Dieselbe soziale Probe mit Erfolg und Fehlschlag (geplant) | In `compact` sind Text und Gestaltung identisch. Eine ausgelassene oder geheime Probe bleibt unsichtbar. Auch der Vent verrät den Ausgang nicht. |
 | Dieselbe Szene in allen Diagnosestufen (geplant) | `off` lädt keine Diagnoseanweisungen. `detailed` zeigt nach Spoilerwarnung die prüfbaren Werte. Keine Stufe speist Diagnosedaten in den nächsten Zug ein. |

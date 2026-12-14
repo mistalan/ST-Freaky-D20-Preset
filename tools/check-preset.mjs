@@ -185,6 +185,16 @@ assert.doesNotMatch(enabledText, /smell identifies nothing|sound stops at walls|
 assert.doesNotMatch(enabledText, /deception (?:is )?default|default to (?:lie|lying)|honesty earned/i,
     'Obsolete default-to-lie instruction');
 
+// Separate the continuity portrait from details selected for the scene.
+assert.equal(enabledText.match(/^<detail>$/gm)?.length, 1, 'Expected one detail policy');
+assert.match(rules, /<detail>[\s\S]*?<perception>[\s\S]*?<\/detail>/);
+for (const tag of ['npc_creation', 'prose', 'fn:detailsChk']) {
+    const body = enabledText.split('<' + tag + '>\n')[1]?.split('</' + tag + '>')[0];
+    assert(body?.includes('<detail>'), 'Missing detail reference in ' + tag);
+}
+assert.doesNotMatch(enabledText, /numeric times spoken banned|fluid top-down prose|one flaw \(crooked tooth|one accessory with history|repeat within 3 turns|at-home NPC at least socks/i,
+    'Legacy time ban or compulsory portrait instruction');
+
 // Keep editable settings separate from runtime initialization and out of the model text.
 assert.deepEqual([...order.keys()].slice(1, 4), [settingsId, systemVarsId, themeGuideId],
     'Expected User Settings, System Vars and the theme guide after Config');
@@ -341,6 +351,17 @@ const sampleInv = template.match(/<state:inv>[\s\S]*?<\/state:inv>/)?.[0]
     ?.replace(/<status>\[[^\n]*?\]<\/status>/, '<status>' + status + '</status>');
 assert(sampleInv?.replace(patterns.get(inventory.id), inventory.replaceString).includes('>' + status + '</span>'),
     'Lead conditions did not render in the inventory');
+const entity = scripts.get('6bef7e0b-0618-572b-aeea-4bb988a6daae');
+assert(entity?.markdownOnly && !entity.disabled && entity.placement.includes(2), 'Missing entity display');
+const look = '∅ | dark | brown | ∅ | cardigan | ∅ | ∅';
+const portrait = template.match(/<ent_col>\s*<name>[\s\S]*?<\/ent_col>/)?.[0]
+    ?.replace(/<(name|fontColor|look|voice|persona|private)>\[[^\n]*?\]<\/\1>/g, (_, tag) => {
+        const sample = { name: 'Eva', fontColor: 'jade #33AA88', look };
+        return '<' + tag + '>' + (sample[tag] ?? '∅') + '</' + tag + '>';
+    });
+const profile = portrait?.replace(patterns.get(entity.id), entity.replaceString);
+assert(profile?.includes('entity-profile') && profile.includes('<dd>' + look + '</dd>'),
+    'Optional appearance details did not render in the entity profile');
 // Both the loading indicator and the completed panel must use the same global keys.
 const world = '<internal_states><state:world><ct>1</ct><loc>Hall</loc><time>12:00</time><weather>Rain</weather></state:world>';
 for (const [id, input] of [
