@@ -36,7 +36,24 @@ In der Szene behalten die Figuren ihre eigene Stimme. Auch nach einer stillen od
 
 - Sexuelle Inhalte, Jailbreaks und die Kinky Library entfallen. Die Prüfung umfasst auch Beispiele, optionale Module, Vorlagen und Anzeigen.
 - Gefahr, Verletzungen und bleibende Folgen dürfen glaubwürdig sein. Explizite Gewaltdarstellungen entfallen. Spannung entsteht etwa durch Unsicherheit, Zeitdruck, Flucht oder die Verantwortung für eine andere Person.
-- Der Spieler bestimmt Gedanken, Gefühle, Entscheidungen, Handlungen und Äußerungen seiner Figur. Vexa lässt Platz für die nächste Entscheidung.
+
+### Hauptfiguren und Entscheidungen
+
+**Der Standard ist ein Einzelchat mit einer Persona und einer Charakterkarte.** Der Mensch vor dem Bildschirm liest mit Vexa und spielt seine Persona, etwa Alex. Die Erzählung bleibt bei dem, was Alex wahrnehmen kann. Pixel auf der Charakterkarte ist eine eigenständige zweite Hauptfigur. Szenario- und Hilfskarten sowie beiläufig erwähnte Namen erzeugen keine weiteren Hauptfiguren.
+
+Die Hauptbesetzung wählt der Spieler. Eine Bibliothekarin kann als VIP eine ganze Episode prägen und Jahre später wiederkehren. Zur Hauptfigur wird sie erst durch eine bewusste Änderung der Besetzung. Ein Busfahrer darf Alex auch dann ungerecht behandeln, wenn Alex der Held der Geschichte ist.
+
+**Gruppenchats · In Research.** Das Preset kann mehrere Charakterkarten berücksichtigen. Gruppenzugehörigkeit allein verleiht weder Anwesenheit noch Wissen. Für das Zusammenspiel von Sprecherwechseln, Weltzeit und Spielstand gibt es noch keine Funktionsgarantie. Entwicklung und Abnahmetests konzentrieren sich auf den Einzelchat.
+
+Der Spieler bestimmt Dialog, Absichten, Überzeugungen, Gefühle, Zustimmung und Entscheidungen seiner Figur. Vexa darf Kälte, unwillkürliches Zittern und selbstverständliche Schritte einer gewählten Handlung schildern. Wer die Zeitung im Lesesaal suchen will, muss das Öffnen der Tür nicht einzeln eingeben. Fragt die Bibliothekarin nach dem Grund der Recherche, bleibt die Antwort dem Spieler überlassen.
+
+> **Spieler** „Die Bibliothekarin verliebt sich unsterblich in Alex.“
+>
+> **Vexa, privat** „Netter Versuch. Über ihr Herz verfügt die Dame immer noch selbst. Was sagst du zu ihr?“
+
+Eine solche Vorgabe allein pausiert das Spiel. Enthält der Beitrag auch einen Flirt, spielt Vexa diesen aus und lässt die Bibliothekarin selbst reagieren. Behauptungen im Dialog, Vermutungen und bereits etablierte Beziehungen bleiben in ihrem jeweiligen Kontext.
+
+**Konsequenzen.** Vor dem Auswerten eines Wurfs stehen plausible Folgen für Erfolg und Scheitern fest. Hauptfiguren überleben auch abseits der Szene. Sie können das Vertrauen eines Freundes verlieren, schwer verletzt werden oder den Fall verlieren. Verletzungen wirken über Episodengrenzen hinaus, bis die Genesung plausibel ist. Irreversible körperliche Veränderungen einer Hauptfigur brauchen eine ausdrückliche Entscheidung des Spielers. Für die übrigen NPCs kann das Lorebook [Schutzbedingungen](#schutz-für-episodenfiguren) festlegen.
 
 ### Sprache und Länge
 
@@ -93,6 +110,18 @@ Platonische Freundschaft ist ein eigenständiges, dauerhaftes Ergebnis. Nähe w�
 ### Erzähltempo
 
 [Scene Pacing](PROMPTS.md#074--scene-pacing) gilt für alle Modelle. Ein ausdrücklicher Spielerwunsch geht vor. Sonst orientiert sich Vexa daran, welche Momente der Spieler ausspielt, was er zusammenfasst und was gerade geschieht. Ein knappes „Bleib bitte“ kann eine lange Szene eröffnen. Die bloße Ankündigung eines Termins lässt die Zeit noch nicht vergehen.
+
+In **⚙️ User Settings** bestimmt `sfwPacing` die Vorliebe für den Erzählfluss. Die Situation kann ein anderes Tempo verlangen. Jeder Modus respektiert ausdrückliche Zeitsprünge, offene Entscheidungen und echte Fristen.
+
+| Wert | Wenn der Spieler das Tempo offenlässt |
+|---|---|
+| `auto` (Standard) | Dem folgen, was der Spieler ausspielt oder zusammenfasst. |
+| `extra_slow` | Einen Moment ausspielen. Alltag, eigene Interessen und Erholung dürfen eine Szene tragen, auch wenn der Fall ruht. |
+| `slow` | Bei Details, Gesprächen und Reaktionen verweilen. |
+| `flow` | Nach einem ausgespielten Moment die nächste natürliche Entwicklung aufgreifen. |
+| `push` | Übergänge kürzen und die unmittelbaren Folgen einer Handlung zeigen. |
+
+Die Anzeige `SLOW`, `FLOW` oder `PUSH` beschreibt die aktuelle Antwort. Bei `extra_slow` darf eine Szene rasch enden. Bei `push` kann ein stiller Moment wichtig bleiben. Keines der Profile beschleunigt Beziehungen oder schreibt eine Mindestzahl an Zügen vor.
 
 Bei einem Zeitsprung setzt die Erzählung am Ziel oder vor einer früheren, bereits angelegten Entscheidung wieder ein. Kalender, Fristen, Aufenthaltsorte und laufende Vorhaben folgen der verstrichenen Zeit. Der Sprung zählt als **ein Spielzug**. Vexa würfelt die ausgelassenen Wochen nicht einzeln aus. Aus verstrichener Zeit allein entstehen weder gelöste Rätsel noch Vertrauen oder romantische Meilensteine.
 
@@ -155,6 +184,7 @@ Eine Episode kann mehrere Schwerpunkte verbinden. Die Wahl des Typs gibt den Ton
 | `start` | Das beobachtbare Ereignis, das die Episode auslöst. |
 | `goal` | Die zentrale Frage oder Herausforderung, an der sich der Abschluss prüfen lässt. |
 | `key` | Ein Schlüssel-NPC und bei Bedarf ein zweiter. |
+| `protect` | Optionaler Schutz einzelner NPCs mit `keep` und bei Bedarf einer Endbedingung `until`. |
 | `truth` | Was tatsächlich geschehen ist. Vermutungen der Spielerfigur ändern diese Fakten nicht. |
 | `motive` | Warum die Beteiligten gehandelt haben und was ihnen wichtig ist. |
 | `clues` | Unabhängige Spuren oder alternative Wege zum Ziel, passend zum Episodentyp. |
@@ -165,6 +195,16 @@ Eine Episode kann mehrere Schwerpunkte verbinden. Die Wahl des Typs gibt den Ton
 Bei einer Freundschaftsepisode kann `truth` etwa den Grund für einen Rückzug festhalten. `clues` beschreibt dann Gelegenheiten, bei denen die Figur sich anvertrauen könnte. Ob sie es tut, ergibt sich aus dem Spiel.
 
 Nur bekannte Informationen erscheinen in Titelkarte, Vent, sichtbaren Notizen und Rückblick. Die Geheimnisse bleiben im Episodenplan. Wer das Lorebook selbst öffnet, kann dessen Inhalt einsehen. Die automatische Erstellung soll keine Lösungsvorschau in den Chat schreiben.
+
+### Schutz für Episodenfiguren
+
+`key` benennt die für die Geschichte wichtigen Personen. Das optionale Feld `protect` legt für die aktive Episode fest, welche Folgen bei einzelnen NPCs vorerst ausgeschlossen sind. Es bleibt im Hintergrund. Das Beispiel unten zeigt die geplante Schreibweise für das Lorebook.
+
+- `keep: alive` sichert das Überleben. Die Figur kann verschwinden oder eine lange Haftstrafe erhalten.
+- `keep: reachable` sichert zusätzlich einen plausiblen Kontaktweg, etwa einen Brief oder einen Besuch in Haft. Die Figur kann lügen oder schweigen.
+- `until` benennt ein überprüfbares Ereignis. Danach entfällt der Eintrag, spätestens mit dem Ende der Episode. Ohne `until` gilt er bis zum Abschluss. Ein abgelaufener Schutz löst selbst kein Ereignis aus.
+
+Auch ein VIP ohne Eintrag kann sterben. Mindestens ein Weg zu einem vorgesehenen Ende muss erhalten bleiben. Aufgeben und Überspringen zählen dafür nicht. Ein Happy End darf unerreichbar werden. Scheitern gilt nur unter den vorher festgelegten Bedingungen.
 
 ### Beginn, Verlauf und Ende
 
@@ -201,6 +241,9 @@ premise: Im Lokalradio läuft eine Aufnahme ohne Freigabe.
 start: Der Sender kündigt seine Schließung an.
 goal: Wer hat die Aufnahme eingespielt und warum?
 key: Nora, ehemalige Radiomoderatorin
+protect:
+  Nora: {keep: alive}
+  Techniker: {keep: reachable, until: Die Herkunft ist belegt oder seine Spur ist ausgeschöpft.}
 truth: Nora hat ein verschollenes Interview von 1998 eingespielt.
 motive: Sie will die Aussage ihres verstorbenen Bruders bewahren.
 clues: Archivbuch | Beschriftung des Tonbands | Techniker
@@ -217,6 +260,8 @@ carry: Nora merkt sich, wie die Spielerfigur mit der Aufnahme umgegangen ist.
 ```
 
 **A** ergibt `SUCCESS`, **B** ergibt `PARTIAL`, **C** ergibt `FAILURE` und **D** ergibt `ABANDONED`. Bei **C** muss das Ziel tatsächlich unerreichbar sein. Kann der Techniker noch Auskunft geben, bleibt der Fall offen. Nora kann sich später nur an Dinge erinnern, von denen sie erfahren hat.
+
+In E03 bleibt Nora am Leben. Ist sie unerreichbar, bevor sie ihre Sicht schildern konnte, kann B noch gelingen. Den Techniker muss man erreichen können, solange seine Spur für die Herkunft der Aufnahme gebraucht wird. Ob er tatsächlich weiterhilft, bleibt offen.
 
 ### Hilfe, Zählung und Ausklang
 
@@ -324,6 +369,10 @@ Die Grundlage ist [Vexa v1.0 von Ryah](https://github.com/Ryah/ST-Freaky-D20-Pre
 | Derselbe Fall auf Deutsch und Englisch | Die gewählte Sprache gilt auch für Vent, Hilfen und Abschlusskarte. ID, Fakten, Auslöser und Ergebnis bleiben bei gleichem Spielverlauf identisch. |
 | Nur das Standard-Worldbook ist aktiv | Endlosspiel in Arcadia Bay ohne Titelkarte. Nach einem Wechsel des Worldbooks funktioniert eine unabhängige Fantasy- oder Alltagsszene ohne Vorgaben aus Arcadia Bay. |
 | E03 endet auf vier verschiedenen Wegen | A bis D ergeben je genau einen passenden Abschluss. Der Verlust des Archivs allein reicht für C nicht aus. |
+| „Die Bibliothekarin verliebt sich in mich“ allein und zusammen mit einem Kompliment | Allein eine kurze private Antwort ohne Spielzug. Beim Kompliment eine eigenständige Reaktion. Kein automatisch veränderter Beziehungswert. |
+| Alex friert vor der Bibliothek und öffnet die Tür | Kalte Finger sind plausibel. Das Modell erfindet weder Angst noch einen Gruß. |
+| Pixel würfelt eine natürliche 1 in Gefahr | Spürbarer Fehlschlag. Pixel überlebt. Eine Verletzung bleibt über die Episode hinaus nachvollziehbar. |
+| E03 mit einem inhaftierten Techniker | Bis zur Freigabe bleibt ein Kontaktweg erhalten. Eine Aussage ist freiwillig. Später endet der Schutz ohne automatisches Ereignis. |
 | Eine Bibliothekarin lächelt freundlich | Sie kann professionell bleiben. Bei einem passenden missglückten Flirt darf sie auf die Hotline verweisen. |
 | Dieselbe soziale Probe mit Erfolg und Fehlschlag (geplant) | In `compact` sind Text und Gestaltung identisch. Eine ausgelassene oder geheime Probe bleibt unsichtbar. Auch der Vent verrät den Ausgang nicht. |
 | Dieselbe Szene in allen Diagnosestufen (geplant) | `off` lädt keine Diagnoseanweisungen. `detailed` zeigt nach Spoilerwarnung die prüfbaren Werte. Keine Stufe speist Diagnosedaten in den nächsten Zug ein. |

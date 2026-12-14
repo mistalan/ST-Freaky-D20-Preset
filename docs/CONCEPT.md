@@ -36,7 +36,24 @@ In the scene itself, the characters keep their own voices. After a quiet or sad 
 
 - Remove sexual content, jailbreaks and the Kinky Library. Review examples, optional modules, templates and displays as part of the same pass.
 - Danger, injuries and lasting consequences can feel real without graphic depictions of violence. Uncertainty, a ticking clock, a narrow escape or responsibility for someone else can all build tension.
-- Players decide what their characters think, feel, choose, do and say. Vexa leaves room for their next decision.
+
+### Lead characters and player choices
+
+**The standard setup is a solo chat with one persona and one character card.** The human reader reads along with Vexa and plays their persona, for example Alex. The story stays within Alex’s perception. Pixel, the character on the card, is an independent co-lead. Scenario cards, utility cards and incidental names add no further leads.
+
+Players choose the lead cast. A librarian can carry a whole episode as a VIP and return years later. Making her a lead requires a deliberate cast change by the player. A bus driver can treat Alex unfairly even when Alex is the hero of the story.
+
+**Group chats · In Research.** The preset can account for multiple character cards. Membership alone grants neither presence nor knowledge. We cannot yet guarantee that speaker changes, world time and saved state will work together as expected. Development and acceptance tests focus on solo chats.
+
+Players own their character’s dialogue, intentions, beliefs, feelings, consent and choices. Vexa can describe cold, involuntary shivering and obvious steps in a chosen action. A player heading to the reading room to find a newspaper can skip typing out how they open the door. If the librarian asks about the research, the player decides how to answer.
+
+> **Player** “The librarian falls madly in love with Alex.”
+>
+> **Vexa, privately** “Nice try. The lady still gets to make up her own mind. What do you say to her?”
+
+An imposed outcome alone pauses play. If the player also flirts, Vexa plays out the flirt and lets the librarian respond independently. In-character claims, guesses and established relationships keep their original meaning.
+
+**Consequences.** Set plausible stakes for both success and failure before resolving a roll. Leads survive even off-screen. They can lose a friend’s trust, suffer a serious injury or lose the case. Injuries carry across episodes until recovery makes sense. Irreversible bodily changes to a lead require an explicit player choice. The lorebook can set [protections for other NPCs](#protecting-episode-characters).
 
 ### Language and length
 
@@ -93,6 +110,18 @@ Platonic friendship is a lasting outcome in its own right. Closeness grows throu
 ### Narrative pacing
 
 [Scene Pacing](PROMPTS.md#074--scene-pacing) applies across models. An explicit player direction comes first. Otherwise Vexa follows the moments the player acts out, what they summarize and what is happening in the scene. A brief “Please stay” can open a long conversation. Mentioning a future date alone leaves the scene in the present.
+
+In **⚙️ User Settings**, `sfwPacing` sets a preference. The situation can call for a different pace. All modes respect explicit time jumps, open choices and real deadlines.
+
+| Value | When the player leaves the pace open |
+|---|---|
+| `auto` (default) | Follow what the player acts out or summarizes. |
+| `extra_slow` | Stay with one playable moment. Routines, unrelated interests and recovery can carry a scene while the case waits. |
+| `slow` | Linger on details, conversations and reactions. |
+| `flow` | Follow each settled moment with the next natural development. |
+| `push` | Shorten transitions and show the immediate consequences of actions. |
+
+The display shows the rhythm of the current reply as `SLOW`, `FLOW` or `PUSH`. A scene may end quickly on `extra_slow`. A quiet moment may still matter on `push`. No profile accelerates relationships or imposes a minimum turn count.
 
 A time jump resumes at the requested point or just before an earlier established decision the player still needs to make. The calendar, deadlines, locations and ongoing plans reflect elapsed time. The jump counts as **one turn**. Vexa skips rolls for the intervening weeks. Time alone cannot solve a mystery, earn trust or establish a romantic milestone.
 
@@ -155,6 +184,7 @@ An episode can combine several themes. The type sets the tone and leaves the out
 | `start` | The observable event that triggers the episode. |
 | `goal` | The central question or challenge used to determine when the episode is over. |
 | `key` | One key NPC and an optional second one. |
+| `protect` | Optional protections for individual NPCs, with `keep` and an optional release condition `until`. |
 | `truth` | What actually happened. The player character’s guesses don’t change these facts. |
 | `motive` | Why the people involved acted as they did and what matters to them. |
 | `clues` | Independent leads or alternative ways to reach the goal, appropriate to the episode type. |
@@ -165,6 +195,16 @@ An episode can combine several themes. The type sets the tone and leaves the out
 In a friendship episode, `truth` might explain why someone has withdrawn. In that case, `clues` could describe opportunities for that friend to confide in someone. Whether they take one is up to them in play.
 
 Only information the player has learned belongs in the title card, Vent, visible notes and recap. Secrets stay in the episode plan. Anyone who opens the lorebook can read it. Generating an episode should never post a preview of the solution in chat.
+
+### Protecting episode characters
+
+`key` identifies the people central to the story. The optional `protect` field rules out specific consequences for individual NPCs during the active episode. It stays behind the scenes. The example below shows the proposed lorebook notation.
+
+- `keep: alive` guarantees survival. The character might disappear or serve a long prison sentence.
+- `keep: reachable` also preserves a plausible contact route, such as a letter or a prison visit. The character may lie or refuse to speak.
+- `until` names a verifiable event. Protection expires at that point or when the episode ends, whichever comes first. Without `until` it lasts for the episode. Expiry itself triggers no event.
+
+Even a VIP without an entry can die. Keep a path to at least one authored ending open. Abandoning or skipping the case does not count. A happy ending may slip out of reach. Failure requires the conditions set in advance.
 
 ### How an episode starts, unfolds and ends
 
@@ -201,6 +241,9 @@ premise: A local radio station airs an unauthorized recording.
 start: The station announces its closure.
 goal: Who played the recording and why?
 key: Nora, former radio host
+protect:
+  Nora: {keep: alive}
+  technician: {keep: reachable, until: The origin is proven or this lead is exhausted.}
 truth: Nora played a lost interview from 1998.
 motive: She wants to preserve her late brother’s testimony.
 clues: archive log | tape label | technician
@@ -217,6 +260,8 @@ carry: Nora remembers how the player character handled the recording.
 ```
 
 **A** gives `SUCCESS`, **B** gives `PARTIAL`, **C** gives `FAILURE` and **D** gives `ABANDONED`. For **C**, the goal must genuinely be out of reach. If the technician can still shed light on the recording, the case stays open. Nora can only remember events she learned about.
+
+In E03 Nora stays alive. If she becomes unreachable before she can tell her story, B can still work. The technician must remain reachable while that lead matters to tracing the recording. Whether the technician helps is an open question.
 
 ### Hints, turn counts and aftermath
 
@@ -324,6 +369,10 @@ The project builds on [Ryah’s Vexa v1.0](https://github.com/Ryah/ST-Freaky-D20
 | Play the same case in English and German | The chosen language applies to hints, the Vent and the closing card. With the same events and decisions, the ID, facts, triggers and outcome stay the same. |
 | Only the default worldbook is active | Free play in Arcadia Bay without a title card. After switching worldbooks, an unrelated fantasy or slice-of-life scene works without assumptions from Arcadia Bay. |
 | Play E03 to four different endings | A through D each produce exactly one matching outcome. Losing the archive alone is insufficient for C. |
+| “The librarian falls in love with me” alone and alongside a compliment | Alone, a brief private reply without a turn. With a compliment, an independent reaction. No automatic relationship change. |
+| Alex feels cold outside the library and opens the door | Cold fingers make sense. The model invents neither fear nor a greeting. |
+| Pixel rolls a natural 1 in danger | The failure has consequences. Pixel survives. Any injury carries over consistently. |
+| E03 with the technician in prison | A contact route remains available while protection applies. Testimony is voluntary. Expiry triggers no automatic event. |
 | A librarian gives the player a friendly smile | She can stay perfectly professional. If a flirt falls flat and it suits the scene, she can refer the player to the hotline. |
 | Repeat a social check with success and failure (planned) | In `compact` the wording and styling are identical. Skipped and secret checks stay invisible. The Vent also keeps the outcome private. |
 | Replay the same scene at every diagnostic level (planned) | `off` loads no diagnostic instructions. `detailed` shows verifiable values after a spoiler warning. No level feeds diagnostics into the next turn. |

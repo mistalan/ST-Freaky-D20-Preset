@@ -4,7 +4,7 @@
 
 ## Deutsch
 
-**Entwicklungsstand · kein fertiges SFW-Release.** Vexas Persona, die Sprachwahl, das Erzähltempo und die Regeln für OOC und Bildwünsche sind eingebaut. Spieltests, die Überarbeitung von Aether und Kampf, die Übersetzung fester Anzeigen und die Episodenmechanik stehen noch aus.
+**Entwicklungsstand · kein fertiges SFW-Release.** Vexas Persona, Sprachwahl, Erzähltempo, Hauptrollen und die Regeln für Spielerentscheidungen, OOC und Bildwünsche sind eingebaut. Spieltests, die Überarbeitung von Aether und Kampf, die Übersetzung fester Anzeigen und die Episodenmechanik stehen noch aus.
 
 Ryahs vollständiges SillyTavern-Preset liefert die allgemeinen Einstellungen, acht dynamische Marker und 143 eingebettete Regex-Regeln. Der Prompt-Manager-Export `Vexa-v1.1-Deutsch-Abenteuer-Fix.json` liefert die Prompttexte und die Reihenfolge. Die zwölf deaktivierten Platzhalter `Bereinigt 01` bis `12` entfallen in Definitionen und Reihenfolge. Die 60 übrigen Definitionen stimmten vor der ersten Überarbeitung nach ID mit dem früheren Abenteuer-Export überein. Bei `Combat` haben wir zusätzlich das Feld `enabled` an den ausgeschalteten Eintrag der Reihenfolge angeglichen. 20 setzt jetzt auch den optionalen Aufruf für 61. Die Szenenregeln in 20 bleiben deaktiviert.
 
@@ -12,7 +12,7 @@ Die Tabelle zeigt die aktuelle Reihenfolge im globalen Profil `100001`. Maßgebl
 
 ## English
 
-**Work in progress · pending SFW review.** The preset includes Vexa’s persona, a choice of English or German, adaptive pacing and rules for OOC and image requests. Playtests, Aether and combat revisions, fixed interface labels and episode mechanics remain on the roadmap.
+**Work in progress · pending SFW review.** The preset includes Vexa’s persona, a choice of English or German, pacing profiles, lead roles and rules for player choices, OOC and image requests. Playtests, Aether and combat revisions, fixed interface labels and episode mechanics remain on the roadmap.
 
 Ryah’s full SillyTavern preset supplies the general settings, eight dynamic markers and 143 embedded regex rules. The adventure fix supplies the prompts and their order. After removing the twelve disabled placeholders from both lists, the 60 remaining definitions initially matched the earlier adventure export by ID. The `Combat` definition now mirrors the disabled toggle in the prompt order. 20 now also supplies the optional call for 61. Its scene rules remain disabled.
 
@@ -20,14 +20,15 @@ The table follows the current global order `100001`. Track prompts by **ID** as 
 
 ## User Settings
 
-In **⚙️ User Settings** jeweils den letzten Wert der Makrozeile ändern. SillyTavern setzt bei jeder Auswertung von 02 acht Einstellungen im Chat (`setvar`) und zwei globale Werte für die Anzeige (`setglobalvar`). Sprachprofil, Bildanfragen, Farbpalette und Stil sind angebunden. Die übrigen sechs Spieloptionen folgen schrittweise. So schaltet `off` den Atlas noch nicht ab.
+In **⚙️ User Settings** jeweils den letzten Wert der Makrozeile ändern. SillyTavern setzt bei jeder Auswertung von 02 neun Einstellungen im Chat (`setvar`) und zwei globale Werte für die Anzeige (`setglobalvar`). Sprachprofil, Bildanfragen, Erzähltempo, Farbpalette und Stil sind angebunden. Die übrigen sechs Spieloptionen folgen schrittweise. So schaltet `off` den Atlas noch nicht ab.
 
-In **⚙️ User Settings**, edit the last value on each macro line. SillyTavern sets eight chat-local preferences (`setvar`) and two global display values (`setglobalvar`) when 02 runs. The language profile, image requests, palette and style are connected. We’ll connect the other six preferences module by module. For now, `off` does not yet disable the atlas.
+In **⚙️ User Settings**, edit the last value on each macro line. SillyTavern sets nine chat-local preferences (`setvar`) and two global display values (`setglobalvar`) when 02 runs. The language profile, image requests, pacing, palette and style are connected. We’ll connect the other six preferences module by module. For now, `off` does not yet disable the atlas.
 
 | Variable | Vorgabe · Default | Auswahl · Choices | Zuständiges Modul · Target |
 |---|---|---|---|
 | `sfwLanguage` | `de` | `de`, `en` | Rigid Rules, Language & Voice |
 | `sfwImages` | `requested` | `off`, `requested`, `suggest`, `auto` | Rigid Rules, GenerateImage |
+| `sfwPacing` | `auto` | `auto`, `extra_slow`, `slow`, `flow`, `push` | Scene Pacing |
 | `sfwProfile` | `standard` | `standard`, `lite` | NPC simulation, GFX, Internal States |
 | `sfwAtlas` | `full` | `full`, `off` | Atlas |
 | `sfwLength` | `standard` | `compact`, `standard`, `extended` | Output Length |
@@ -124,7 +125,7 @@ In **⚙️ User Settings**, edit the last value on each macro line. SillyTavern
 | # | Deutsch | English |
 |---|---|---|
 | 01 | `━Config` ist ein leerer Abschnittstrenner. Er bleibt zur Orientierung erhalten. | Keep the empty section divider for navigation. |
-| 02 | Acht lokale und zwei globale Werte vor System Vars setzen. Bei Profilwechsel und Rückkehr die Werte beider Bereiche prüfen. | Set eight local and two global values before System Vars. Check both scopes when switching profiles and back. |
+| 02 | Neun lokale und zwei globale Werte vor System Vars setzen. Bei Profilwechsel und Rückkehr die Werte beider Bereiche prüfen. | Set nine local and two global values before System Vars. Check both scopes when switching profiles and back. |
 | 03 | System Vars initialisiert 42 Werte. Würfe, Paarbeziehungen und Erweiterungen haben hier ihre Ausgangswerte. Vor dem Kürzen Leser und Schreiber prüfen. | System Vars initializes 42 values. Check readers and writers for dice, relationships and extension hooks before pruning. |
 | 04 | Reine Anleitung. Von `Sola` und `Afterglow` zu `Catppuccin Frappé` und `IDE Inspector` wechseln und zurück. `01 - Streaming Guard` und `03 - Wrapper` müssen die Werte aus 02 lesen. | Guide only. Switch from `Sola` and `Afterglow` to `Catppuccin Frappé` and `IDE Inspector` and back. The streaming guard and wrapper must read the values from 02. |
 | 05 | Separater Schalter im Prompt Manager, standardmäßig aus. Aus → Ein → Aus im selben Chat prüfen. | Separate Prompt Manager toggle, off by default. Test off → on → off in the same chat. |
@@ -233,9 +234,31 @@ Disabling 05 removes both extra instructions. NPCs can still interact and the mo
 | 28, 67 | Beziehungen und Charakterentwicklung brauchen Belege. Ein Datumswechsel ersetzt diese nicht. | Relationships and character growth require evidence. A date change alone supplies none. |
 | 40, 41, 60 | Voraussetzungen und echte Fristen bleiben gültig. Fällige Termine sind unabhängig vom nächsten Chekhov-Hinweis. | Preserve prerequisites and real deadlines. Scheduled events are independent of the next Chekhov clue. |
 
+**Profilwahl.** In 02 den letzten Wert von `{{setvar::sfwPacing::auto}}` ändern. In 66 ersetzt SillyTavern `{{getvar::sfwPace_{{getvar::sfwPacing}}}}` mit der neuen Makroengine durch genau ein Profil. Die gemeinsamen Regeln bleiben aktiv. `extra_slow` gibt Alltagsmomenten Raum, ohne die alte Mindestdauer des Handlungsbogens zu laden.
+
+**Profile selection.** Change the last value of `{{setvar::sfwPacing::auto}}` in 02. In 66 the new SillyTavern macro engine expands `{{getvar::sfwPace_{{getvar::sfwPacing}}}}` to exactly one profile. The shared rules still apply. `extra_slow` gives everyday moments room without loading the old minimum arc length.
+
 **Anzeige.** In 45 bleibt `<pacing>` das Feld nach `<audio>` in `<state:world>`. Die bestehende Anzeige liest `SLOW`, `FLOW` oder `PUSH`. Der Wert beschreibt die aktuelle Antwort und wird im nächsten Zug neu bestimmt. [Spielproben zum Erzähltempo](KONZEPT.md#erzähltempo)
 
 **Display.** In 45, `<pacing>` still follows `<audio>` in `<state:world>`. The existing display reads `SLOW`, `FLOW` or `PUSH`. The value describes the current reply and is reassessed on the next turn. [Pacing playtests](CONCEPT.md#narrative-pacing)
+
+### 07.5 · Hauptfiguren und Entscheidungen · Leads and agency
+
+**Deutsch.** Ziel für die ersten Tests ist ein Einzelchat mit einer Persona und einer Charakterkarte. `{{user}}` setzt den Namen der Spielerfigur ein, `{{group}}` im Einzelchat den Kartennamen. **Gruppenchats · In Research.** Sprecherwechsel, Spielstand und Zählung in Gruppen sind nicht abgesichert. [Konzept und Beispiele](KONZEPT.md#hauptfiguren-und-entscheidungen)
+
+**English.** Initial tests target a solo chat with one persona and one character card. `{{user}}` supplies the player character’s name. In a solo chat `{{group}}` supplies the card name. **Group chats · In Research.** Speaker changes, state and turn counting in groups remain unverified. [Concept and examples](CONCEPT.md#lead-characters-and-player-choices)
+
+| Prompts | Aufgabe | Responsibility |
+|---|---|---|
+| 07, 59 | Vor der Auflösung Besetzung, Entscheidungsspielraum und Folgen aus `<player_role>`, `<player_agency>` und `<consequences>` anwenden. | Apply `<player_role>`, `<player_agency>` and `<consequences>` before resolving attempts. |
+| 07, 08, 14, 45 | Sinneseindrücke schildern. Dialog, Entscheidungen und private Fakten der Spielerfigur offenlassen, solange sie fehlen. | Describe sensations. Leave unprovided player dialogue, decisions and private facts open. |
+| 07, 10, 62 | „Komm mit!“ ist Spiel. Eine aufgezwungene Reaktion allein pausiert. Bei gemischter Eingabe nur die Handlung ausspielen. | “Come with me!” is play. An imposed reaction alone pauses. With mixed input, resolve only the action. |
+| 45 | Bekannte Folgen von Verletzungen nach Figur im vorhandenen Feld `state:inv.status` fortführen. | Keep known effects of injuries by lead in the existing `state:inv.status` field. |
+| 23, 44 | Vor der Auswertung zulässige Folgen bestimmen. Schutz gilt auch abseits der Szene. | Establish allowed outcomes before resolution. Protections apply off-screen too. |
+
+**Episoden.** 07 erklärt `protect` für einen vorliegenden aktiven Plan. [Beispiel im Konzept](KONZEPT.md#schutz-für-episodenfiguren). Automatische Aktivierung, Zustandsführung und Endprüfung folgen mit der Episodenmechanik.
+
+**Episodes.** 07 explains `protect` for an active plan supplied in context. [Example in the concept](CONCEPT.md#protecting-episode-characters). Automatic activation, state tracking and ending checks await the episode system.
 
 ## Lokale Prüfung · Local check
 
@@ -243,6 +266,6 @@ Disabling 05 removes both extra instructions. NPCs can still interact and the mo
 node tools/check-preset.mjs
 ```
 
-Der [Prüfer](../tools/check-preset.mjs) kontrolliert IDs, Reihenfolge, Schalter, Marker, Werte und Geltungsbereich der zehn Einstellungen, Aufruftypen, direkte Variablenzugriffe, Würfelplätze und Funktionsaufrufe, Sprachprofile, den Aufruf von `language_prose`, bekannte Verbindungsfelder und Regex-Syntax. Er prüft den zentralen Aufruf von Scene Pacing und den Ausschluss alter Temporegeln. An künstlichen Nachrichten prüft er die Tempoanzeige, die globalen Makros in Ladeanzeige und Panel, die Vent-Bereinigung und die Auswahl des Spielstands nach einer Pause. Makroauswertung, Import, Darstellung im Browser und Modellverhalten erfordern eigene Tests.
+Der [Prüfer](../tools/check-preset.mjs) kontrolliert IDs, Reihenfolge, Schalter, Marker, Werte und Geltungsbereich der elf Einstellungen, Aufruftypen, direkte Variablenzugriffe, Würfelplätze und Funktionsaufrufe, Sprachprofile, den Aufruf von `language_prose`, bekannte Verbindungsfelder und Regex-Syntax. Er prüft die fünf Tempoprofile, den zentralen Aufruf von Scene Pacing, die Verweise auf die Rollenregeln und den Ausschluss alter Vorgaben. An künstlichen Nachrichten prüft er die Tempoanzeige, den Status beider Hauptfiguren, die globalen Makros in Ladeanzeige und Panel, die Vent-Bereinigung und die Auswahl des Spielstands nach einer Pause. Makroauswertung, Import, Darstellung im Browser und Modellverhalten erfordern eigene Tests.
 
-The [check](../tools/check-preset.mjs) verifies IDs, ordering, toggles, markers, values and scopes of all ten settings, generation triggers, literal variable reads, dice slots and dispatch, language profiles, the `language_prose` call, known connection fields and regex syntax. It also checks the Scene Pacing call and rejects legacy pacing rules. Synthetic messages test the pace display and the global macro references in the loading indicator and panel, Vent cleanup and state selection after a pause. Macro evaluation, import, browser rendering and model behavior require separate tests.
+The [check](../tools/check-preset.mjs) verifies IDs, ordering, toggles, markers, values and scopes of all eleven settings, generation triggers, literal variable reads, dice slots and dispatch, language profiles, the `language_prose` call, known connection fields and regex syntax. It also checks the five pacing profiles, the central Scene Pacing call and the references to the role rules, and rejects legacy instructions. Synthetic messages test the pace display, the status of both leads, global macro references in the loading indicator and panel, Vent cleanup and state selection after a pause. Macro evaluation, import, browser rendering and model behavior require separate tests.

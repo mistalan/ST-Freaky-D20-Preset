@@ -23,9 +23,10 @@ const routerId = '01a138a1-2123-7037-9ee4-b577bcac95d3';
 const diceId = '01a138a1-2123-7034-85b4-ef6bd8f5014c';
 const pacingId = '01a1bd0f-d6af-7000-b1b2-73bc78f9e34d';
 const languageId = '35be7b21-558e-4e46-9406-01a5c1be3bb4';
-const languageSelector = '{{getvar::sfwVoice_{{getvar::sfwLanguage}}}}';
+const paceOptions = ['auto', 'extra_slow', 'slow', 'flow', 'push'];
 const statesId = '01a138a1-2123-7027-a6e6-2b54afa6bcb4';
 const chatChoices = new Map([
+    ['sfwPacing', paceOptions],
     ['sfwImages', ['off', 'requested', 'suggest', 'auto']],
     ['sfwProfile', ['standard', 'lite']],
     ['sfwAtlas', ['full', 'off']],
@@ -64,25 +65,41 @@ const prompts = byId(preset.prompts, 'identifier', 'Prompt');
 const order = byId(preset.prompt_order[0].order, 'identifier', 'Order');
 assert.equal(order.size, prompts.size, 'Definitions and order differ in size');
 
-// Each language has one literal, chat-local profile before the shared rules.
-const guide = prompts.get(languageId)?.content;
-assert(guide, 'Missing Language & Voice');
-const profiles = new Set();
-const languageBody = guide.replace(/\{\{setvar::sfwVoice_([a-z]+)::([^{}]+)\}\}\{\{trim\}\}/g, (macro, code, body) => {
-    assert(!profiles.has(code), 'Duplicate language profile: ' + code);
+// Check the profiles stored ahead of the common instructions. For the ordering
+// check below, expand each nested selector into all its possible literal reads.
+const profileLookups = new Map();
+function readProfiles(id, setting, prefix, tag, pattern) {
+    const source = prompts.get(id)?.content;
+    assert(source, 'Missing module for ' + setting);
+    const selector = '{{getvar::' + prefix + '{{getvar::' + setting + '}}}}';
+    const profiles = new Map();
+    const common = source.replace(pattern, (macro, code, body) => {
+        assert(!profiles.has(code), 'Duplicate profile: ' + prefix + code);
+        assert(body.trim() && !body.includes('::'), 'Invalid profile: ' + prefix + code);
+        assert(source.indexOf(macro) < source.indexOf('<' + tag + '>'), 'Late profile: ' + prefix + code);
+        profiles.set(code, body);
+        return '';
+    }).trim();
+    assert(common.startsWith('<' + tag + '>\n') && common.endsWith('</' + tag + '>') &&
+        common.split(selector).length === 2 && !/\{\{|<\/?custom\b/.test(common.replace(selector, '')),
+        'Expected shared rules with one profile selector: ' + setting);
+    const reads = [...profiles.keys()].map(code => '{{getvar::' + prefix + code + '}}').join('');
+    profileLookups.set(id, { selector, reads: '{{getvar::' + setting + '}}' + reads });
+    return profiles;
+}
+const voices = readProfiles(languageId, 'sfwLanguage', 'sfwVoice_', 'language',
+    /\{\{setvar::sfwVoice_([a-z]+)::([^{}]+)\}\}\{\{trim\}\}/g);
+assert(voices.has('de') && voices.has('en'), 'Both German and English profiles are required');
+for (const [code, body] of voices) {
     const profile = /^<custom lang="([a-z]+)">([\s\S]+)<\/custom>$/.exec(body);
-    assert(profile?.[1] === code && profile[2].trim() && !body.includes('::'), 'Invalid language profile: ' + code);
-    assert(guide.indexOf(macro) < guide.indexOf('<language>'), 'Late language profile: ' + code);
-    profiles.add(code);
-    return '';
-}).trim();
-assert(profiles.has('de') && profiles.has('en'), 'Both German and English profiles are required');
-assert(languageBody.startsWith('<language>') && languageBody.endsWith('</language>') &&
-    languageBody.split(languageSelector).length === 2 && !/<\/?custom\b|\{\{/.test(languageBody.replace(languageSelector, '')),
-    'Expected shared language rules with one profile selector');
-chatChoices.set('sfwLanguage', [...profiles]);
+    assert(profile?.[1] === code && profile[2].trim(), 'Invalid language profile: ' + code);
+}
+chatChoices.set('sfwLanguage', [...voices.keys()]);
+const paces = readProfiles(pacingId, 'sfwPacing', 'sfwPace_', 'scene_pacing',
+    /\{\{setvar::sfwPace_([a-z_]+)::([^{}]+)\}\}\{\{trim\}\}/g);
+assert.deepEqual(new Set(paces.keys()), new Set(paceOptions), 'Missing or unexpected pacing preference');
+assert.equal(new Set(paces.values()).size, paceOptions.length, 'Duplicate pacing directions');
 const settingNames = new Set([...chatChoices.keys(), ...globalChoices.keys()]);
-const profileReads = [...profiles].map(code => '{{getvar::sfwVoice_' + code + '}}').join('');
 
 const variables = new Set();
 const active = new Map();
@@ -98,10 +115,8 @@ for (const [id, entry] of order) {
     assert.doesNotMatch(prompt.name, /Bereinigt\s+\d+\s+\(leer\)/i);
     if (entry.enabled) active.set(id, prompt);
     // Theme globals are read by display regex rules and checked separately below.
-    // Expand the nested lookup into all possible literal reads for the order check.
-    const content = id === languageId
-        ? prompt.content.replace(languageSelector, '{{getvar::sfwLanguage}}' + profileReads)
-        : prompt.content;
+    const lookup = profileLookups.get(id);
+    const content = lookup ? prompt.content.replace(lookup.selector, lookup.reads) : prompt.content;
     for (const [, action, name] of content.matchAll(/\{\{(setvar|getvar)::([^}:]+)(?:::|\}\})/gi)) {
         const op = action.toLowerCase();
         slotUses.get(name)?.push([id, op]);
@@ -139,6 +154,24 @@ assert(!enabledText.includes('fn:german_prose'), 'Obsolete German-only language 
 assert.equal(enabledText.match(/^<fn:language_prose>$/gm)?.length, 1, 'Expected one language check');
 assert.equal(enabledText.match(/^<\/fn:language_prose>$/gm)?.length, 1, 'Unclosed language check');
 assert.equal(enabledText.match(/➤ <fn:language_prose>/g)?.length, 1, 'Missing or repeated language check call');
+
+// Check the role contract and its call sites. In-story behavior needs playtests.
+assert.match(rules, /<player_role>[\s\S]*\{\{user\}\}[\s\S]*\{\{group\}\}[\s\S]*<\/player_role>/);
+assert.match(rules, /<request>[\s\S]*<player_agency>[\s\S]*PAUSE[\s\S]*<\/request>/);
+for (const tag of ['player_role', 'player_agency', 'consequences']) {
+    assert.equal(rules.split('</' + tag + '>').length, 2, 'Expected one definition for ' + tag);
+    assert(active.get(bootId).content.includes('<' + tag + '>'), 'Missing role check in boot: ' + tag);
+}
+for (const id of [dndId, worldSimId]) {
+    const content = active.get(id)?.content;
+    assert(content?.includes('<player_agency>') && content.includes('<consequences>'),
+        'Missing agency or outcome constraints: ' + id);
+}
+const consequences = rules.match(/^<consequences>\n([\s\S]+?)\n<\/consequences>$/m)?.[1];
+assert(consequences && ['protect', 'keep: alive', 'keep: reachable', 'until'].every(key => consequences.includes(key)),
+    'Missing episode protection field in the outcome rules');
+assert.doesNotMatch(enabledText, /killable|not protagonist|npc protagonist by default|earned attention or protagonism|confusion = immersion|reader possesses user/i,
+    'Legacy protagonist or reader rule');
 
 // Keep editable settings separate from runtime initialization and out of the model text.
 assert.deepEqual([...order.keys()].slice(1, 4), [settingsId, systemVarsId, themeGuideId],
@@ -232,7 +265,10 @@ assert(template, 'Missing active Internal States template');
 const pacing = active.get(pacingId);
 assert(pacing?.role === 'system' && pacing.injection_position === 1 && pacing.injection_depth === 0,
     'Scene Pacing must be active at depth zero');
-assert.match(pacing.content, /^<scene_pacing>\n[\s\S]+<\/scene_pacing>$/);
+for (const [id, prompt] of prompts) {
+    if (id !== pacingId) assert.doesNotMatch(prompt.content, /::sfwPace_|getvar::sfwPacing\b/,
+        'Keep pacing selection in Scene Pacing: ' + prompt.name);
+}
 assert.equal(enabledText.match(/^<scene_pacing>$/gm)?.length, 1, 'Expected one pacing policy');
 assert.equal(enabledText.split('</scene_pacing>').length - 1, 1, 'Duplicate pacing policy');
 assert.match(active.get(bootId).content, /<scene_pacing>[\s\S]*⇥ <page:mechanics>/);
@@ -285,6 +321,14 @@ for (const pace of paceValues) {
     assert(panel.includes('data-pace="' + pace + '"') && panel.includes(values.date) && panel.includes('CT 7'),
         'World tab failed to render date, turn or pace: ' + pace);
 }
+// Co-lead injuries share the existing status field with the player character.
+const inventory = scripts.get('6c7c86e3-2f64-53e7-8d5d-d07db6a5a23f');
+assert(inventory?.markdownOnly && !inventory.disabled && inventory.placement.includes(2), 'Missing inventory display');
+const status = 'Alex – cold | Pixel – recovering';
+const sampleInv = template.match(/<state:inv>[\s\S]*?<\/state:inv>/)?.[0]
+    ?.replace(/<status>\[[^\n]*?\]<\/status>/, '<status>' + status + '</status>');
+assert(sampleInv?.replace(patterns.get(inventory.id), inventory.replaceString).includes('>' + status + '</span>'),
+    'Lead conditions did not render in the inventory');
 // Both the loading indicator and the completed panel must use the same global keys.
 const world = '<internal_states><state:world><ct>1</ct><loc>Hall</loc><time>12:00</time><weather>Rain</weather></state:world>';
 for (const [id, input] of [
