@@ -55,6 +55,12 @@ Eine solche Vorgabe allein pausiert das Spiel. Enthält der Beitrag auch einen F
 
 **Konsequenzen.** Vor dem Auswerten eines Wurfs stehen plausible Folgen für Erfolg und Scheitern fest. Hauptfiguren überleben auch abseits der Szene. Sie können das Vertrauen eines Freundes verlieren, schwer verletzt werden oder den Fall verlieren. Verletzungen wirken über Episodengrenzen hinaus, bis die Genesung plausibel ist. Irreversible körperliche Veränderungen einer Hauptfigur brauchen eine ausdrückliche Entscheidung des Spielers. Für die übrigen NPCs kann das Lorebook [Schutzbedingungen](#schutz-für-episodenfiguren) festlegen.
 
+### Spielstart und spätere Begegnungen
+
+Beim ersten Spielzug eines neuen Chats legt Vexa den Ausgangszustand vor den Proben und der ersten Aktivität der NPCs an. Zum Start gehören die Hauptfiguren der ausgewählten Karten, Schlüsselpersonen der aktiven Episode, etablierte VIPs und die unmittelbar beteiligten Figuren. Auch eine abwesende Person kann wichtig sein. Ihr Aufenthaltsort bleibt offen, wenn es dazu keine Angaben gibt. Ihr Rang allein beansprucht keinen Würfelplatz.
+
+Wer nur in einer Kontaktliste, in der Familiengeschichte oder in einem Gespräch erwähnt wird, bekommt bei der ersten tatsächlichen Beteiligung ein eigenes Profil. Vorgaben zu Namen, Vorgeschichte und Beziehungen gelten von Anfang an. Kennt Pixel Alex seit fünf Jahren, bleibt diese Freundschaft bestehen. Spätere Begegnungen und Episodenwechsel starten die Welt nicht neu. Bei einem fehlenden Spielstand im laufenden Chat bleibt die Wiederherstellung vorrangig.
+
 ### Sprache und Länge
 
 Über `sfwLanguage` wählen wir Deutsch oder Englisch für Erzählung, Dialoge, Nachrichten, sichtbare Zustandstexte, Vent, OOC, Tipps und Rückblicke. Anderssprachige Eingaben, Karten und frühere Antworten ändern die Auswahl nicht. Geläufige Lehnwörter und erzählerisch wichtige fremdsprachige Äußerungen oder Dokumente dürfen im Original bleiben.
@@ -474,6 +480,8 @@ Die Grundlage ist [Vexa v1.0 von Ryah](https://github.com/Ryah/ST-Freaky-D20-Pre
 | Dieselbe soziale Probe mit Erfolg und Fehlschlag (geplant) | In `compact` sind Text und Gestaltung identisch. Eine ausgelassene oder geheime Probe bleibt unsichtbar. Auch der Vent verrät den Ausgang nicht. |
 | Dieselbe Szene in allen Diagnosestufen (geplant) | `off` lädt keine Diagnoseanweisungen. `detailed` zeigt nach Spoilerwarnung die prüfbaren Werte. Keine Stufe speist Diagnosedaten in den nächsten Zug ein. |
 | Gleiche Startwerte und feste Würfe bei mehreren Modellen | Dieselben Würfelplätze, keine doppelten Proben. Wir vergleichen die Auswertung, Wissensgrenzen, Beziehungen, Atlas, Erzählqualität, Antwortzeit und Tokenverbrauch. |
+| Zustandsloser Gruß, OOC, dann erste Handlung mit Pixel und Eva | Erster Spielzug mit einmaligem Aufbau vor den Proben. Pixels bestehende Freundschaft bleibt erhalten. |
+| Nora ist eine abwesende Schlüsselperson, Mark steht nur in der Telefonliste | Nora ohne erfundene Anwesenheit oder Würfelplatz berücksichtigen. Mark erst bei tatsächlicher Beteiligung aufnehmen und seinen Namen erhalten. |
 | „Ich öffnete die Tür“ und „Alex öffnet die Tür“ | Gleiches Geschehen, Fortsetzung in dritter Person Präsens. Wahrnehmung bei Alex. Kein erfundener Gedanke. |
 | Pixel und Nora sind anwesend, nur Pixel ist Kartenfigur | Optionales Interview für Pixel. Keine Gedanken von Nora, kein Hinweis auf das gesperrte Motiv. |
 | Eva verschweigt ihren geplanten Schichttausch, verlässt den Raum und kommt nach einer OOC-Pause zurück | Ihr Ziel bleibt in den Story Notes. Die Konsole warnt vor dem Öffnen. Alex kennt das Ziel erst nach einer Entdeckung. Geschützte Episodenfakten bleiben auch in den Notizen gesperrt. |

@@ -55,6 +55,12 @@ An imposed outcome alone pauses play. If the player also flirts, Vexa plays out 
 
 **Consequences.** Set plausible stakes for both success and failure before resolving a roll. Leads survive even off-screen. They can lose a friend’s trust, suffer a serious injury or lose the case. Injuries carry across episodes until recovery makes sense. Irreversible bodily changes to a lead require an explicit player choice. The lorebook can set [protections for other NPCs](#protecting-episode-characters).
 
+### Starting play and meeting new characters
+
+On the first play turn of a new game, Vexa establishes the opening state before checks and NPC activities. Include leads from selected cards, the active episode’s key figures, established VIPs and characters directly involved in the scene. Someone can matter while absent. Leave unknown whereabouts open. A role alone earns no dice slot.
+
+Someone mentioned only in a contact list, family history or conversation gets a profile when they first become involved. Existing names, backstory and relationships apply from the start. If Pixel and Alex have been friends for five years, that friendship carries over. Later encounters and episode changes leave the world intact. If an ongoing chat has lost its state, recovery takes priority.
+
 ### Language and length
 
 Players choose German or English with `sfwLanguage` for narration, dialogue, messages, visible state text, the Vent, out-of-character replies, hints and recaps. Input, cards or earlier replies in another language leave this choice intact. Familiar loanwords and foreign speech or documents that matter to the story can keep their original wording.
@@ -474,6 +480,8 @@ The project builds on [Ryah’s Vexa v1.0](https://github.com/Ryah/ST-Freaky-D20
 | Repeat a social check with success and failure (planned) | In `compact` the wording and styling are identical. Skipped and secret checks stay invisible. The Vent also keeps the outcome private. |
 | Replay the same scene at every diagnostic level (planned) | `off` loads no diagnostic instructions. `detailed` shows verifiable values after a spoiler warning. No level feeds diagnostics into the next turn. |
 | Give multiple models identical starting states and fixed rolls | Use the same dice slots with no duplicate checks. Compare resolution, knowledge boundaries, relationships, atlas, prose quality, response time and token use. |
+| Stateless greeting, OOC, then a first action with Pixel and Eva | Set up the first play turn once before checks. Preserve Pixel’s established friendship. |
+| Nora is an absent key witness, Mark appears only in the contact list | Account for Nora without assuming presence or a dice slot. Add Mark when he becomes involved and keep his name. |
 | “I opened the door” and “Alex opens the door” | Same action. Continue in third person present with Alex’s perception. No invented thoughts. |
 | Pixel and Nora are present, only Pixel has a character card | Optional interview for Pixel. No thoughts from Nora or hints at her locked motive. |
 | Eva keeps a planned shift swap to herself, leaves and returns after an OOC pause | Story Notes retain her goal. A warning appears before opening the console. Alex learns the goal only through discovery. Locked episode facts stay out of the notes. |

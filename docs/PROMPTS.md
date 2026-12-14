@@ -58,7 +58,7 @@ In **⚙️ User Settings**, edit the last value on each macro line. SillyTavern
 | 06 | ━System | Divider | On | Same | `01a138a1-2123-7004-a512-aec4ab4b2913` |
 | 07 | Rigid Rules | System | On | Text | `01a138a1-2123-7006-97e9-8310313533d3` |
 | 08 | POV | System | On | Text | `01a138a1-2123-7007-aed2-eb6e8a323711` |
-| 09 | First Turn Init | System | On | Same | `01a138a1-2123-7005-83bc-9db829137f4a` |
+| 09 | First Turn Init | System | On | Text | `01a138a1-2123-7005-83bc-9db829137f4a` |
 | 10 | Realistic Bold NPCs | System | On | Text | `01a138a1-2123-7008-acc7-e4e5b2a59b02` |
 | 11 | HQ NPC Creation | System | On | Text | `01a138a1-2123-7009-8881-1a7b970515d1` |
 | 12 | ━Prose | Divider | On | Same | `01a138a1-2123-700a-8dbb-e2fcaeeccea3` |
@@ -366,6 +366,20 @@ Die 16 Abschnitte bleiben erhalten. Ohne passendes Interview genügt `<state:tho
 **Display.** The display-only rule `03 - Wrapper` (`f053e22c-389d-5ce2-a7ed-ab054e877bac`) labels the summary **Internal States · ⚠ Spoiler**. `70 - Default Collapse` keeps the console closed initially. The warning adds no prompt tokens. Malformed state can bypass rendering.
 
 All 16 sections remain. Use `<state:thoughts>∅</state:thoughts>` when there is no suitable interview. Each included character needs `name` and `tQ1` through `tQ5` in order, with `∅` for blank answers. Older saves can still show past NPC interviews. The existing regex rules render the supplied data. They cannot verify roles or check for spoilers.
+
+### 09 · Spielstart · First Turn Init
+
+[Spielstart und spätere Begegnungen](KONZEPT.md#spielstart-und-spätere-begegnungen) · [Starting play and meeting new characters](CONCEPT.md#starting-play-and-meeting-new-characters)
+
+| Prompt | Deutsch | English |
+|---|---|---|
+| 59, 60, 61 | 59 prüft den Spielstand und ruft 09 einmal beim ersten PLAY eines neuen Spiels vor 60 auf. Der bisherige Aufruf in 61 entfällt. OOC pausiert. Bei verlorenem Spielstand greift die Wiederherstellung. | 59 checks for a save and calls 09 once before 60 on the first PLAY of a new game. The former call in 61 is gone. OOC pauses play. Missing state in an established game triggers recovery. |
+| 07, 09, 11 | Startbesetzung und spätere Zugänge nutzen dieselben Regeln für Identität, Farben, Emotionen und Beziehungen. Karten und Lore können eine Vorgeschichte vorgeben. Namensvorschläge gelten nur für neu erfundene Namen. | Initial cast and later arrivals share identity, color, emotion and relationship rules. Cards and lore can establish history. Naming suggestions apply only when inventing names. |
+| 24, 27, 45 | Einheitliche Schreibweise `TFDY` wie in 26. Räumliche Schritte bei unbekanntem Ort zurückstellen. 45 verwendet `state:offscreen_agendas`. Räume erst beim Betreten von `loc_load` nach `loc_rend` übernehmen. | Use `TFDY` as in 26. Defer spatial steps for unknown locations. 45 uses `state:offscreen_agendas`. Promote a room from `loc_load` to `loc_rend` only on entry. |
+
+**Offen.** Die Startwerte in 28, die Atlas-Umschaltung und ein Spieltest mit größeren Figurenlisten folgen separat. Die statische Prüfung kontrolliert die Reihenfolge der Anweisungen. Ob ein Modell ihnen folgt, muss der Spieltest zeigen.
+
+**Pending.** Initial values in 28, the Atlas switch and a larger cast playtest remain separate tasks. Static checks verify instruction order. Playtests must verify model behavior.
 
 ## Lokale Prüfung · Local check
 

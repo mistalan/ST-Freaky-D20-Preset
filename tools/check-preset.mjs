@@ -14,6 +14,8 @@ const themeGuideId = '01a138a1-2123-7003-b96d-6930f2335bfe';
 const npcTrackingId = '01a1d1f7-6958-7000-b6d4-d0233d13999e';
 const rigidRulesId = '01a138a1-2123-7006-97e9-8310313533d3';
 const povId = '01a138a1-2123-7007-aed2-eb6e8a323711';
+const firstTurnId = '01a138a1-2123-7005-83bc-9db829137f4a';
+const npcCreationId = '01a138a1-2123-7009-8881-1a7b970515d1';
 const fidelityId = '01a1af3c-9889-7000-8f72-455dee49753e';
 const backgroundId = 'ee6dc341-3af8-4ccc-a4bc-986894df5581';
 const bootId = '01a138a1-2123-7035-bc48-3003c00f10c4';
@@ -150,7 +152,20 @@ const rules = active.get(rigidRulesId).content;
 assert.match(rules, /^<sys>\s*<request>[\s\S]*OOC alone → PAUSE[\s\S]*\{\{getvar::sfwImages\}\}[\s\S]*GenerateImage[\s\S]*<\/request>/,
     'Missing early OOC or image handling');
 assert.match(active.get(bootId)?.content ?? '', /<request> FIRST[\s\S]*<page:boot>[\s\S]*ct=1/);
+// An opening NPC needs an agenda and relationship before mechanics can use either.
 assert.equal(enabledText.match(/➤ <fn:first_turn_init>/g)?.length, 1, 'Expected one first-turn dispatch');
+const boot = active.get(bootId).content;
+assert.match(boot, /GAMESTATE:[\s\S]*First PLAY.*no prior state.*➤ <fn:first_turn_init>[\s\S]*⇥ <page:mechanics>/,
+    'Initialize only a new game after checking for a save and before mechanics');
+assert.match(boot, /On later turns.*<npc_creation>/, 'Missing individual initialization for later arrivals');
+const opening = active.get(firstTurnId)?.content ?? '';
+assert.match(opening, /<fn:first_turn_init>[\s\S]*key NPCs[\s\S]*<npc_creation>[\s\S]*➤ <fn:atlas>[\s\S]*<\/fn:first_turn_init>/);
+assert.doesNotMatch(opening, /per named NPC|render \(not load\) the stairs/i);
+const createNPC = active.get(npcCreationId)?.content ?? '';
+for (const tag of ['tfdy', 'fontColor', 'matrix', 'dam']) {
+    assert(createNPC.includes('<' + tag + '>'), 'Missing NPC setup field: ' + tag);
+}
+assert.doesNotMatch(enabledText, /\bTDFY\b|<state:offscreen>/, 'Stale emotion or offscreen field name');
 assert.doesNotMatch(enabledText, /show your work|reasoning: bullets only|step-by-step pipeline execution/i);
 assert(!enabledText.includes('fn:german_prose'), 'Obsolete German-only language check');
 assert.equal(enabledText.match(/^<fn:language_prose>$/gm)?.length, 1, 'Expected one language check');
