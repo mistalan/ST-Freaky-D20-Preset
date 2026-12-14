@@ -21,6 +21,7 @@ const dndId = '01a138a1-2123-7026-a69a-aa140b961fdd';
 const mechanicsId = '01a138a1-2123-7036-b552-8bf36d3eb226';
 const routerId = '01a138a1-2123-7037-9ee4-b577bcac95d3';
 const diceId = '01a138a1-2123-7034-85b4-ef6bd8f5014c';
+const pacingId = '01a1bd0f-d6af-7000-b1b2-73bc78f9e34d';
 const languageId = '35be7b21-558e-4e46-9406-01a5c1be3bb4';
 const languageSelector = '{{getvar::sfwVoice_{{getvar::sfwLanguage}}}}';
 const statesId = '01a138a1-2123-7027-a6e6-2b54afa6bcb4';
@@ -225,10 +226,27 @@ assert.match(active.get(routerId).content, /➤ <fn:pluginFlagChk>[\s\S]*➤ <fn
 assert.equal(enabledText.split(d20).length - 1, (active.has(dndId) ? 5 : 0) + (active.has(worldSimId) ? 2 : 0),
     'Unexpected number of pre-rolled dice');
 
-// The optional tracking prompt is off by default. Check its wiring even when skipped.
-assert(prompts.has(npcTrackingId), 'Missing NPC tracking prompt');
 const template = active.get(statesId)?.content;
 assert(template, 'Missing active Internal States template');
+// The system instruction and the saved pace have distinct tags. Only the latter reaches the HUD.
+const pacing = active.get(pacingId);
+assert(pacing?.role === 'system' && pacing.injection_position === 1 && pacing.injection_depth === 0,
+    'Scene Pacing must be active at depth zero');
+assert.match(pacing.content, /^<scene_pacing>\n[\s\S]+<\/scene_pacing>$/);
+assert.equal(enabledText.match(/^<scene_pacing>$/gm)?.length, 1, 'Expected one pacing policy');
+assert.equal(enabledText.split('</scene_pacing>').length - 1, 1, 'Duplicate pacing policy');
+assert.match(active.get(bootId).content, /<scene_pacing>[\s\S]*⇥ <page:mechanics>/);
+assert(!prompts.has('157af29f-a896-46b7-93b0-9bc4452d8580'), 'Retired Slow Pacing override');
+assert.doesNotMatch(enabledText, /<anti_resolution>|end mid-tension|filler (?:is default|first)|never repeat timestamp|default 5[–-]7 minutes|at least 100 turns|200\+ ticks|never start and resolve scenes/i,
+    'A legacy pacing constraint is still active');
+const paceValues = ['SLOW', 'FLOW', 'PUSH'];
+for (const value of paceValues) assert(pacing.content.includes(value), 'Missing pace: ' + value);
+assert.equal(enabledText.split('<pacing>').length - 1, 1, 'Reserve <pacing> for the state field');
+const worldTemplate = template.match(/<state:world>[\s\S]*?<\/state:world>/)?.[0];
+assert(worldTemplate?.includes('<pacing>[' + paceValues.join('|') + ']</pacing>'), 'Missing saved pace');
+
+// The optional tracking prompt is off by default. Check its wiring even when skipped.
+assert(prompts.has(npcTrackingId), 'Missing NPC tracking prompt');
 const tracking = withoutComments(prompts.get(npcTrackingId).content);
 for (const [slot, section, arrow] of [['dualPairTracking', 'pair', '↔'], ['dualDamTracking', 'dam', '→']]) {
     const setter = '{{setvar::' + slot + '::';
@@ -255,6 +273,17 @@ for (const rule of scripts.values()) {
     } catch (error) {
         throw new Error('Invalid regex in ' + rule.scriptName, { cause: error });
     }
+}
+// Render the actual world template with sample values. Catch field order or capture-group drift.
+const worldTab = scripts.get('e57bc0cf-5d6a-5fd3-85b7-8f02a0c6632f');
+assert(worldTab?.markdownOnly && !worldTab.disabled && worldTab.placement.includes(2), 'Missing world tab');
+for (const pace of paceValues) {
+    const values = { ct: '7', time: '10:15 AM', date: 'April 14, 2027', pacing: pace };
+    const input = worldTemplate.replace(/<(\w+)>\[[^\n]*?\]<\/\1>/g,
+        (_, tag) => '<' + tag + '>' + (values[tag] ?? 'sample') + '</' + tag + '>');
+    const panel = input.replace(patterns.get(worldTab.id), worldTab.replaceString);
+    assert(panel.includes('data-pace="' + pace + '"') && panel.includes(values.date) && panel.includes('CT 7'),
+        'World tab failed to render date, turn or pace: ' + pace);
 }
 // Both the loading indicator and the completed panel must use the same global keys.
 const world = '<internal_states><state:world><ct>1</ct><loc>Hall</loc><time>12:00</time><weather>Rain</weather></state:world>';

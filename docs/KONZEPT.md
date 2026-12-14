@@ -58,7 +58,7 @@ Wir streichen die amerikanische Lesbarkeitsstufe und die feste Dialogquote. Dial
 | 3 | 300–400 Wörter |
 | Ab 4 | 500–600 Wörter |
 
-Die Länge ist einstellbar. Zeitkopf, Grafik, Vent und Zustandsdaten zählen separat. Eine vollständige kurze Antwort oder eine fällige Spielerentscheidung hat Vorrang vor dem Wortziel.
+Die Längenprofile sind geplant. Die Standardwerte dienen bereits als Richtwerte. Zeitkopf, Grafik, Vent und Zustandsdaten zählen separat. Eine vollständige kurze Antwort oder eine fällige Spielerentscheidung hat Vorrang vor dem Wortziel.
 
 ## Beziehungen
 
@@ -85,11 +85,24 @@ Platonische Freundschaft ist ein eigenständiges, dauerhaftes Ergebnis. Nähe w�
 - **Laufende Szenen** schützen wir vor beliebigen Unterbrechungen. Bereits etablierte Vorgänge laufen plausibel weiter. Ein schon ausgewertetes Ereignis wird nur einmal verbucht.
 - **Action & Danger** ersetzt Combat und unterstützt unter anderem Rettung, Verfolgung, Flucht und Umweltgefahren. D&D greift bei ungewissem Ausgang mit bedeutsamen Folgen. Eine natürliche 1 ist ein kritischer Fehlschlag, eine natürliche 20 ein kritischer Erfolg.
 - **Würfelsystem** bleibt vorerst im Preset. SillyTavern erzeugt mit `{{roll::1d20}}` einen Wurf für den Spieler, vier für NPCs und zwei für den World Sim. Die [Würfelaufrufe](PROMPTS.md#würfel-und-aufrufe--dice-and-dispatch) weisen jeder Figur einen festen Wurf zu. Nur tatsächlich nötige Proben werden ausgewertet. Für ein Ereignis gibt es höchstens eine Probe.
-- **Tempo** gilt modellübergreifend. Freundschaft, Handlung und unmittelbare Gefahr dürfen verschieden schnell voranschreiten. Ruhige Phasen haben Platz, erzwungenes Füllmaterial und feste Mindestlaufzeiten entfallen.
 - **Chekhov** merkt sich gezielt Spuren, Versprechen, Rituale und gemeinsame Erinnerungen. Gewöhnliche Details dürfen Atmosphäre bleiben. Ein einzelner Fehlwurf darf einen unverzichtbaren Hinweis nicht dauerhaft unerreichbar machen.
 - **OOC** allein pausiert die Szene. Vexa antwortet in der Spielsprache und verrät nur auf ausdrücklichen Wunsch unbekannte Fakten. Bei OOC mit Handlung berücksichtigt sie die Anweisung und spielt die Handlung einmal aus.
 - **Bilder** erzeugt das Modell standardmäßig nur auf ausdrückliche Bitte über ein verfügbares Werkzeug. Gespräche über Fotos bleiben Teil der Szene. Reine Bildaufträge lassen Spielzeit und Spielstand unverändert. `sfwImages` regelt die Initiative des Modells. Die Bild-Erweiterung verwaltet die tatsächlichen Aufrufe.
 - **Hintergrundaufträge** mit dem SillyTavern-Typ `quiet` erhalten einen eigenen kurzen Prompt mit den Kontextmarkern. Bei normalen Chatnachrichten kann SillyTavern vor der Erkennung von OOC und Bildaufträgen schon würfeln. Diese Werte verfallen in der Pause.
+
+### Erzähltempo
+
+[Scene Pacing](PROMPTS.md#074--scene-pacing) gilt für alle Modelle. Ein ausdrücklicher Spielerwunsch geht vor. Sonst orientiert sich Vexa daran, welche Momente der Spieler ausspielt, was er zusammenfasst und was gerade geschieht. Ein knappes „Bleib bitte“ kann eine lange Szene eröffnen. Die bloße Ankündigung eines Termins lässt die Zeit noch nicht vergehen.
+
+Bei einem Zeitsprung setzt die Erzählung am Ziel oder vor einer früheren, bereits angelegten Entscheidung wieder ein. Kalender, Fristen, Aufenthaltsorte und laufende Vorhaben folgen der verstrichenen Zeit. Der Sprung zählt als **ein Spielzug**. Vexa würfelt die ausgelassenen Wochen nicht einzeln aus. Aus verstrichener Zeit allein entstehen weder gelöste Rätsel noch Vertrauen oder romantische Meilensteine.
+
+| Spielprobe | Erwartung |
+|---|---|
+| „Das DNA-Ergebnis kommt in drei Monaten. Ich setze mich zu Pixel.“ | Die Szene bleibt bei den beiden. |
+| „Ich warte, bis der Brief mit dem Ergebnis kommt.“ | Liegt nichts Entscheidendes dazwischen, folgt der Eingang des ungeöffneten Briefs. Vom 14. Januar bis zum 14. April vergehen drei Monate. Aus Zug 6 wird Zug 7. |
+| „Sobald der Brief da ist, lese ich ihn.“ | Der Inhalt wird zugänglich. Alex entscheidet, wie er darauf reagiert und wem er davon erzählt. |
+| Vor der Zustellung läuft eine bekannte Frist ab, die Alex noch nutzen kann. | Vor der Entscheidung wieder einsetzen. Eine bereits getroffene Wahl gilt weiter. |
+| Ein kurzer Flirt, danach drei Monate Funkstille | Die Zeit allein macht aus einer Begegnung keine Beziehung. Eine bestehende Partnerschaft bleibt Teil der Vorgeschichte. |
 
 ## Episoden
 

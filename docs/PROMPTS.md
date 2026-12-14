@@ -4,7 +4,7 @@
 
 ## Deutsch
 
-**Entwicklungsstand · kein fertiges SFW-Release.** Vexas Persona, die Sprachwahl und die Regeln für OOC und Bildwünsche sind eingebaut. Spieltests, die Überarbeitung von Aether und Kampf, die Übersetzung fester Anzeigen und die Episodenmechanik stehen noch aus.
+**Entwicklungsstand · kein fertiges SFW-Release.** Vexas Persona, die Sprachwahl, das Erzähltempo und die Regeln für OOC und Bildwünsche sind eingebaut. Spieltests, die Überarbeitung von Aether und Kampf, die Übersetzung fester Anzeigen und die Episodenmechanik stehen noch aus.
 
 Ryahs vollständiges SillyTavern-Preset liefert die allgemeinen Einstellungen, acht dynamische Marker und 143 eingebettete Regex-Regeln. Der Prompt-Manager-Export `Vexa-v1.1-Deutsch-Abenteuer-Fix.json` liefert die Prompttexte und die Reihenfolge. Die zwölf deaktivierten Platzhalter `Bereinigt 01` bis `12` entfallen in Definitionen und Reihenfolge. Die 60 übrigen Definitionen stimmten vor der ersten Überarbeitung nach ID mit dem früheren Abenteuer-Export überein. Bei `Combat` haben wir zusätzlich das Feld `enabled` an den ausgeschalteten Eintrag der Reihenfolge angeglichen. 20 setzt jetzt auch den optionalen Aufruf für 61. Die Szenenregeln in 20 bleiben deaktiviert.
 
@@ -12,7 +12,7 @@ Die Tabelle zeigt die aktuelle Reihenfolge im globalen Profil `100001`. Maßgebl
 
 ## English
 
-**Work in progress · pending SFW review.** The preset includes Vexa’s persona, a choice of English or German and rules for OOC and image requests. Playtests, Aether and combat revisions, fixed interface labels and episode mechanics remain on the roadmap.
+**Work in progress · pending SFW review.** The preset includes Vexa’s persona, a choice of English or German, adaptive pacing and rules for OOC and image requests. Playtests, Aether and combat revisions, fixed interface labels and episode mechanics remain on the roadmap.
 
 Ryah’s full SillyTavern preset supplies the general settings, eight dynamic markers and 143 embedded regex rules. The adventure fix supplies the prompts and their order. After removing the twelve disabled placeholders from both lists, the 60 remaining definitions initially matched the earlier adventure export by ID. The `Combat` definition now mirrors the disabled toggle in the prompt order. 20 now also supplies the optional call for 61. Its scene rules remain disabled.
 
@@ -62,7 +62,7 @@ In **⚙️ User Settings**, edit the last value on each macro line. SillyTavern
 | 11 | HQ NPC Creation | System | On | Text | `01a138a1-2123-7009-8881-1a7b970515d1` |
 | 12 | ━Prose | Divider | On | Same | `01a138a1-2123-700a-8dbb-e2fcaeeccea3` |
 | 13 | Language & Voice | System | On | New | `35be7b21-558e-4e46-9406-01a5c1be3bb4` |
-| 14 | Anti-Parrot/Anti-Echo | System | On | Same | `01a138a1-2123-7012-a45d-d28c3494158d` |
+| 14 | Anti-Parrot/Anti-Echo | System | On | Text | `01a138a1-2123-7012-a45d-d28c3494158d` |
 | 15 | Prose Rules | System | On | Text | `01a138a1-2123-700b-81bd-b46eb93c9de7` |
 | 16 | NPC Voice | System | On | Text | `01a138a1-2123-700c-b881-867ce28c14a2` |
 | 17 | Prose Lint Functions | System | On | Text | `01a1b855-924b-7000-9dd8-86ea3e1b3d5f` |
@@ -80,7 +80,7 @@ In **⚙️ User Settings**, edit the last value on each macro line. SillyTavern
 | 29 | Aether Dam | System | On | Same | `01a138a1-2123-701a-82d3-523337b378a9` |
 | 30 | ━Extras/Enhancements | Divider | On | Same | `01a138a1-2123-701b-879a-21d76fa27a8e` |
 | 31 | GFX Engine | System | On | Text | `01a138a1-2123-701c-a799-50e7c3147ecb` |
-| 32 | Scene Expression | System | On | Same | `01a1af5f-4c01-7000-b078-087fa4799a47` |
+| 32 | Scene Expression | System | On | Text | `01a1af5f-4c01-7000-b078-087fa4799a47` |
 | 33 | Readable Props | System | On | Same | `01a1af5f-b110-7000-80dd-1c5f8b5a6a50` |
 | 34 | Lore Definitions | System | On | Same | `01a1af60-23f6-7000-af97-5278d408a56d` |
 | 35 | ╒══ PICK ONE ══╕ | Divider | On | Same | `01a1d1cc-cd34-7000-82e4-1453342063dd` |
@@ -88,8 +88,8 @@ In **⚙️ User Settings**, edit the last value on each macro line. SillyTavern
 | 37 | Colored Dialogue (LEGACY - No Regex Required) | System | Off | Same | `01a138a1-2123-7010-95c1-e9efa5822d89` |
 | 38 | ╘══════════════╛ | Divider | On | Same | `01a1d1cc-eb77-7000-9c1e-0f03c2b9da3a` |
 | 39 | ━Internal States | Divider | On | Same | `01a138a1-2123-7022-9a7a-2cd9f6facf3c` |
-| 40 | ARC Engine | System | On | Same | `01a138a1-2123-7023-8eb7-70c880cfd0b6` |
-| 41 | Chekhov's Gun | System | On | Same | `01a138a1-2123-7024-84c7-55bb7197f477` |
+| 40 | ARC Engine | System | On | Text | `01a138a1-2123-7023-8eb7-70c880cfd0b6` |
+| 41 | Chekhov's Gun | System | On | Text | `01a138a1-2123-7024-84c7-55bb7197f477` |
 | 42 | 📒 GM's Notebook | System | On | Text | `01a138a1-2123-7025-aeb0-a4532689891c` |
 | 43 | 🌍 Atlas | System | On | Text | `01a1432f-0c7e-7000-a1a6-cf93f9b34dd8` |
 | 44 | D&D Sim | System | On | Text | `01a138a1-2123-7026-a69a-aa140b961fdd` |
@@ -114,11 +114,10 @@ In **⚙️ User Settings**, edit the last value on each macro line. SillyTavern
 | 63 | Antithesis - Pages | User | On | Text | `01a138a1-2123-7039-8742-d0e6af5aef71` |
 | 64 | Antithesis - Tail/Output | User | On | Text | `01a138a1-2123-703a-a835-3fbb29fd60db` |
 | 65 | ╘═════════════════╛ | Divider | On | Same | `01a1d1d3-3243-7000-8de9-71f5f21db305` |
-| 66 | Slow Pacing | System | Off | New | `157af29f-a896-46b7-93b0-9bc4452d8580` |
-| 67 | Gemini Pacing Nerf | System | On | Text | `01a1bd0f-d6af-7000-b1b2-73bc78f9e34d` |
-| 68 | 🎭 Card Fidelity 🃏 | System | On | Text | `01a1af3c-9889-7000-8f72-455dee49753e` |
-| 69 | Dice Rolls | User | On | Text | `01a138a1-2123-7034-85b4-ef6bd8f5014c` |
-| 70 | Background Task | System | On | New | `ee6dc341-3af8-4ccc-a4bc-986894df5581` |
+| 66 | Scene Pacing | System | On | Text | `01a1bd0f-d6af-7000-b1b2-73bc78f9e34d` |
+| 67 | 🎭 Card Fidelity 🃏 | System | On | Text | `01a1af3c-9889-7000-8f72-455dee49753e` |
+| 68 | Dice Rolls | User | On | Text | `01a138a1-2123-7034-85b4-ef6bd8f5014c` |
+| 69 | Background Task | System | On | New | `ee6dc341-3af8-4ccc-a4bc-986894df5581` |
 
 ## Erste Prüfrunde · First review
 
@@ -190,9 +189,9 @@ Disabling 05 removes both extra instructions. NPCs can still interact and the mo
 
 **Images.** `sfwImages` controls model initiative. `off` tells the model to skip image tool calls. `requested` requires an explicit request. `suggest` allows rare Vent suggestions followed by consent. `auto` also permits occasional autonomous calls that may incur charges. Availability and billing depend on the extension and provider. Direct image commands remain independent.
 
-**Aufruftypen.** Bei `quiet` bleiben im Preset die acht Kontextmarker und 70 übrig. Das gilt auch für andere Hintergrundaufträge. Erweiterungen können eigene Inhalte hinzufügen. Bei `normal`, `continue`, `impersonate`, `swipe` und `regenerate` entfällt 70. Bei normalem OOC können die Spielmakros schon gelaufen sein. Die Würfe verfallen.
+**Aufruftypen.** Bei `quiet` bleiben im Preset die acht Kontextmarker und 69 übrig. Das gilt auch für andere Hintergrundaufträge. Erweiterungen können eigene Inhalte hinzufügen. Bei `normal`, `continue`, `impersonate`, `swipe` und `regenerate` entfällt 69. Bei normalem OOC können die Spielmakros schon gelaufen sein. Die Würfe verfallen.
 
-**Generation types.** For `quiet`, the preset keeps the eight context markers and 70. This includes other background tasks. Extensions can add their own content. The preset omits 70 for `normal`, `continue`, `impersonate`, `swipe` and `regenerate`. Ordinary OOC input may already have run the game macros. Those rolls are discarded.
+**Generation types.** For `quiet`, the preset keeps the eight context markers and 69. This includes other background tasks. Extensions can add their own content. The preset omits 69 for `normal`, `continue`, `impersonate`, `swipe` and `regenerate`. Ordinary OOC input may already have run the game macros. Those rolls are discarded.
 
 **Wiedereinstieg.** Die beiden neuen Regex-Regeln `SFW · Resume after one pause` zusammen und in Reihenfolge aktiviert lassen. In Tiefe 3–4 prüfen sie die letzte KI-Antwort über `{{lastCharMessage}}` und entfernen die temporäre Kopie im selben Durchlauf. Endet die Antwort mit einem Zustandsblock, entfällt der ältere Stand. So bleibt nach einer OOC-Frage samt Antwort der letzte Spielstand verfügbar. Die beiden bisherigen Filter greifen ab Tiefe 5. Der gespeicherte Chat bleibt unverändert.
 
@@ -204,9 +203,9 @@ Disabling 05 removes both extra instructions. NPCs can still interact and the mo
 
 ### Würfel und Aufrufe · Dice and dispatch
 
-**Deutsch.** 03 setzt alle Aufrufe und Würfel zurück. 23 und 44 liefern die aktiven Funktionen und Werte. 60 ruft die D&D-Proben über `userDiceCall` und `npcDiceCall` auf, danach folgt der World Sim über `worldSimCall`. 69 bündelt die aktuellen Würfe in `<diceRolls>`. Jede Figur behält ihren Platz, auch wenn frühere Figuren aussetzen. Pro Ereignis gilt höchstens eine Probe. Bei Überredung mit begründetem Verdacht prüft nur der NPC. Die Szene zeigt die Folgen. Der Vent verrät keine Zahlen oder Urteile.
+**Deutsch.** 03 setzt alle Aufrufe und Würfel zurück. 23 und 44 liefern die aktiven Funktionen und Werte. 60 ruft die D&D-Proben über `userDiceCall` und `npcDiceCall` auf, danach folgt der World Sim über `worldSimCall`. 68 bündelt die aktuellen Würfe in `<diceRolls>`. Jede Figur behält ihren Platz, auch wenn frühere Figuren aussetzen. Pro Ereignis gilt höchstens eine Probe. Bei Überredung mit begründetem Verdacht prüft nur der NPC. Die Szene zeigt die Folgen. Der Vent verrät keine Zahlen oder Urteile.
 
-**English.** 03 resets calls and rolls. 23 and 44 supply active functions and values. 60 dispatches D&D checks through `userDiceCall` and `npcDiceCall`, then calls World Sim through `worldSimCall`. 69 collects the current rolls in `<diceRolls>`. Each character keeps their slot even if an earlier character skips a check. Resolve each event at most once. Only the NPC checks persuasion when there are grounds for suspicion. The scene shows consequences. The Vent keeps scores and verdicts private.
+**English.** 03 resets calls and rolls. 23 and 44 supply active functions and values. 60 dispatches D&D checks through `userDiceCall` and `npcDiceCall`, then calls World Sim through `worldSimCall`. 68 collects the current rolls in `<diceRolls>`. Each character keeps their slot even if an earlier character skips a check. Resolve each event at most once. Only the NPC checks persuasion when there are grounds for suspicion. The scene shows consequences. The Vent keeps scores and verdicts private.
 
 | Test | Erwartung | Expected |
 |---|---|---|
@@ -220,12 +219,30 @@ Disabling 05 removes both extra instructions. NPCs can still interact and the mo
 
 **Limits.** SillyTavern supplies the rolls. The model applies the rules. Missing values cannot be invented or borrowed from another slot. When reviewing rumors, decide when `gossip_cycle` should run. 23 explicitly excludes it during event generation. The [diagnostic display](CONCEPT.md#processing-and-diagnostics) is planned.
 
+### 07.4 · Scene Pacing
+
+**Deutsch.** 07 legt in `<story_scope>` das SFW-Abenteuer für Erwachsene fest. Die Regeln zum Erzähltempo stehen für alle Modelle in **66 · Scene Pacing** (`<scene_pacing>`). Der frühere Prompt 67 „Gemini Pacing Nerf“ behält seine ID und seine Position auf Tiefe 0. Der deaktivierte Zusatz „Slow Pacing“ aus der Abenteuerfassung entfällt. Deshalb rücken die bisherigen Positionen 67–70 um eine Stelle vor. Die gespeicherten IDs der übrigen Prompts bleiben erhalten.
+
+**English.** 07 defines the scope of adult SFW adventure in `<story_scope>`. **66 · Scene Pacing** (`<scene_pacing>`) holds the pacing rules for all models. Former prompt 67 “Gemini Pacing Nerf” keeps its ID and depth 0 placement. Removing the adventure preset’s disabled “Slow Pacing” moves the old positions 67–70 up by one. All remaining prompt IDs are unchanged.
+
+| Prompts | Aufgabe | Responsibility |
+|---|---|---|
+| 59, 66 | Beim Spiel vor der Mechanik das Tempo aus dem aktuellen Beitrag und der Situation ableiten. OOC allein bleibt eine Pause. | Use the current input and situation to set the pace before mechanics. OOC alone still pauses play. |
+| 14–19, 32, 62–64 | Wortziele sind Richtwerte. Keine Mindestdauer, feste Dialogquote oder Pflicht zum Cliffhanger. Die Optionen für `sfwLength` folgen später. | Word targets are flexible. No minimum duration, fixed dialogue ratio or compulsory cliffhanger. Wiring for `sfwLength` comes later. |
+| 22–24, 45 | Kalender, Orte und laufende Vorhaben am Ziel abgleichen. Nur ausgespielte Wege brauchen einzelne Bewegungsschritte. | Reconcile the calendar, locations and ongoing plans at the destination. Only travel played in detail requires individual movement steps. |
+| 28, 67 | Beziehungen und Charakterentwicklung brauchen Belege. Ein Datumswechsel ersetzt diese nicht. | Relationships and character growth require evidence. A date change alone supplies none. |
+| 40, 41, 60 | Voraussetzungen und echte Fristen bleiben gültig. Fällige Termine sind unabhängig vom nächsten Chekhov-Hinweis. | Preserve prerequisites and real deadlines. Scheduled events are independent of the next Chekhov clue. |
+
+**Anzeige.** In 45 bleibt `<pacing>` das Feld nach `<audio>` in `<state:world>`. Die bestehende Anzeige liest `SLOW`, `FLOW` oder `PUSH`. Der Wert beschreibt die aktuelle Antwort und wird im nächsten Zug neu bestimmt. [Spielproben zum Erzähltempo](KONZEPT.md#erzähltempo)
+
+**Display.** In 45, `<pacing>` still follows `<audio>` in `<state:world>`. The existing display reads `SLOW`, `FLOW` or `PUSH`. The value describes the current reply and is reassessed on the next turn. [Pacing playtests](CONCEPT.md#narrative-pacing)
+
 ## Lokale Prüfung · Local check
 
 ```sh
 node tools/check-preset.mjs
 ```
 
-Der [Prüfer](../tools/check-preset.mjs) kontrolliert IDs, Reihenfolge, Schalter, Marker, Werte und Geltungsbereich der zehn Einstellungen, Aufruftypen, direkte Variablenzugriffe, Würfelplätze und Funktionsaufrufe, Sprachprofile, den Aufruf von `language_prose`, bekannte Verbindungsfelder und Regex-Syntax. An künstlichen Nachrichten prüft er die globalen Makros in Ladeanzeige und Panel, die Vent-Bereinigung und die Auswahl des Spielstands nach einer Pause. Makroauswertung, Import, Darstellung im Browser und Modellverhalten erfordern eigene Tests.
+Der [Prüfer](../tools/check-preset.mjs) kontrolliert IDs, Reihenfolge, Schalter, Marker, Werte und Geltungsbereich der zehn Einstellungen, Aufruftypen, direkte Variablenzugriffe, Würfelplätze und Funktionsaufrufe, Sprachprofile, den Aufruf von `language_prose`, bekannte Verbindungsfelder und Regex-Syntax. Er prüft den zentralen Aufruf von Scene Pacing und den Ausschluss alter Temporegeln. An künstlichen Nachrichten prüft er die Tempoanzeige, die globalen Makros in Ladeanzeige und Panel, die Vent-Bereinigung und die Auswahl des Spielstands nach einer Pause. Makroauswertung, Import, Darstellung im Browser und Modellverhalten erfordern eigene Tests.
 
-The [check](../tools/check-preset.mjs) verifies IDs, ordering, toggles, markers, values and scopes of all ten settings, generation triggers, literal variable reads, dice slots and dispatch, language profiles, the `language_prose` call, known connection fields and regex syntax. Synthetic messages test the global macro references in the loading indicator and panel, Vent cleanup and state selection after a pause. Macro evaluation, import, browser rendering and model behavior require separate tests.
+The [check](../tools/check-preset.mjs) verifies IDs, ordering, toggles, markers, values and scopes of all ten settings, generation triggers, literal variable reads, dice slots and dispatch, language profiles, the `language_prose` call, known connection fields and regex syntax. It also checks the Scene Pacing call and rejects legacy pacing rules. Synthetic messages test the pace display and the global macro references in the loading indicator and panel, Vent cleanup and state selection after a pause. Macro evaluation, import, browser rendering and model behavior require separate tests.

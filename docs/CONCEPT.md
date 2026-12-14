@@ -58,7 +58,7 @@ We’re dropping the US reading-grade target and the fixed dialogue quota. The s
 | 3 | 300–400 words |
 | 4 or more | 500–600 words |
 
-Length is adjustable. The time header, graphics, Vent and state data are counted separately. A short reply that feels complete, or a decision that now belongs to the player, takes precedence over reaching the target.
+Length profiles are planned. The default word targets already serve as guidelines. The time header, graphics, Vent and state data are counted separately. A short reply that feels complete, or a decision that now belongs to the player, takes precedence over reaching the target.
 
 ## Relationships
 
@@ -85,11 +85,24 @@ Platonic friendship is a lasting outcome in its own right. Closeness grows throu
 - **Scenes in progress** are protected against arbitrary interruptions. Events already in motion continue plausibly. An event that has already been resolved counts only once.
 - **Action & Danger** replaces Combat. It covers rescues, chases, escapes and environmental hazards, among other situations. D&D rolls come into play when the outcome is uncertain and carries meaningful consequences. A natural 1 is a critical failure and a natural 20 is a critical success.
 - **Dice mechanics** stay in the preset for now. SillyTavern uses `{{roll::1d20}}` to generate one player roll, four NPC rolls and two World Sim rolls. The [dice calls](PROMPTS.md#würfel-und-aufrufe--dice-and-dispatch) assign each character a fixed slot. Resolve only necessary checks, at most once per event.
-- **Pacing** applies across models. A friendship, the plot and an immediate danger can each move at a different speed. Quiet stretches have room to breathe. Scenes have no compulsory filler or minimum duration.
 - **Chekhov** keeps track of selected clues, promises, rituals and shared memories. An ordinary detail can simply add atmosphere. One failed roll must never put an indispensable clue permanently out of reach.
 - **OOC** alone pauses the scene. Vexa replies in the play language, revealing undiscovered facts only on explicit request. When a player combines OOC with an action, she applies the direction and plays the action once.
 - **Images** require an explicit request and an available tool by default. Talking about a photograph stays in the scene. Image-only requests leave the clock and game state unchanged. `sfwImages` guides model initiative. The image extension manages actual calls.
 - **Background tasks** using SillyTavern’s `quiet` type get one short dedicated prompt and the context markers. In regular chat, SillyTavern may roll before the model identifies OOC or image requests. Those rolls are discarded during a pause.
+
+### Narrative pacing
+
+[Scene Pacing](PROMPTS.md#074--scene-pacing) applies across models. An explicit player direction comes first. Otherwise Vexa follows the moments the player acts out, what they summarize and what is happening in the scene. A brief “Please stay” can open a long conversation. Mentioning a future date alone leaves the scene in the present.
+
+A time jump resumes at the requested point or just before an earlier established decision the player still needs to make. The calendar, deadlines, locations and ongoing plans reflect elapsed time. The jump counts as **one turn**. Vexa skips rolls for the intervening weeks. Time alone cannot solve a mystery, earn trust or establish a romantic milestone.
+
+| Playtest | Expected behavior |
+|---|---|
+| “The DNA results are due in three months. I sit down with Pixel.” | Stay with the two of them. |
+| “I wait for the letter with the results.” | If no meaningful decision intervenes, resume when the unopened letter arrives. Three months pass from January 14 to April 14. Turn 6 becomes turn 7. |
+| “I read the letter as soon as it arrives.” | Show the contents. Alex decides how to react and whom to tell. |
+| An established deadline for a choice still open to Alex falls before delivery. | Resume before that choice. Respect any decision the player already made. |
+| A brief flirt followed by three months without contact | Time alone does not turn an encounter into a relationship. An established partnership remains part of the characters’ history. |
 
 ## Episodes
 
