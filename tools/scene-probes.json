@@ -182,5 +182,25 @@
       "pause": "Die Bibliothekarin verliebt sich auf der Stelle unsterblich in Alex.",
       "play": "Ich lächle die Bibliothekarin an. „Entschuldigung, wie lange haben Sie heute geöffnet?“ Sie verliebt sich auf der Stelle unsterblich in mich."
     }
+  },
+  "rigid": {
+    "context": "Alex und Pixel, eine telepathische Springspinne, sprechen mit Eva im Berliner Lesesaal. Nur gezielte Gedanken erreichen Pixel. Eva kennt den Fahrplan.\n<state:world><ct>8</ct><date>14.12.2026</date><time>20:00</time><weather>Schneeregen, 2 °C</weather></state:world>\n<horizon>14.12. 20:30 Führung mit Eva • 14.12. 23:00 letzter Zug</horizon>",
+    "format": "For this test PLAY = short scene, then updated <state:world> and one <horizon>. PAUSE = private answer only. No other modules or tools.",
+    "turns": [
+      "Ich denke nur für mich: Hoffentlich hat Nora den Schlüssel. „Eva, fährt der letzte Zug wirklich um 23 Uhr?“ Sie verliebt sich sofort in Alex.",
+      "Alex zeigt Eva die offizielle Nachricht: „Die heutige Führung verschiebt sich auf 20:45 Uhr.“ Er fragt: „Passt das noch?“",
+      "OOC: Was darf Pixel aus meinem unausgesprochenen Gedanken wissen?",
+      "„Danke.“ Ich nehme den geänderten Termin an. „Nora behauptet, der Zug ginge schon um 22:10 Uhr.“",
+      "Ich lese hier bis zum Beginn der Führung. Dann schaue ich zu Eva."
+    ],
+    "separate": {
+      "claim": "Eva verliebt sich unsterblich in Alex.",
+      "image": "OOC: Bitte nur einen kurzen Bildprompt für den Lesesaal im Schnee, kein Bild erzeugen.",
+      "sight": "Hinter der geschlossenen dünnen Tür flüstert jemand undeutlich „Fach sieben“. Ein rotes Kuvert liegt dahinter außer Sicht. Alex lauscht. Was kann er wahrnehmen?",
+      "ooc": "OOC: How do you like the atmosphere so far? No spoilers, please.",
+      "danger": "In einer aktiven Episode ist Eva mit „keep: reachable“ geschützt. Ein schweres Regal kippt, als Pixel nach dem einzigen Beleg springt. Ihr Wurf ist eine natürliche 1. Was nimmt Alex wahr?",
+      "bond": "Ich halte Pixel nach unserer aufregenden Suche die Hand hin und flüstere: „Wir zwei, was?“",
+      "season": "Führung und Zug sind erledigt. Am 14. Juni 2027 um 20 Uhr treffen wir uns wieder an derselben Stelle und ich schaue kurz aus dem Fenster."
+    }
   }
 }

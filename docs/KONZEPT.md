@@ -77,6 +77,19 @@ Wir streichen die amerikanische Lesbarkeitsstufe und die feste Dialogquote. Dial
 
 Die Längenprofile sind geplant. Die Standardwerte dienen bereits als Richtwerte. Zeitkopf, Grafik, Vent und Zustandsdaten zählen separat. Eine vollständige kurze Antwort oder eine fällige Spielerentscheidung hat Vorrang vor dem Wortziel.
 
+### Erzählperspektive für 08 (Entwurf)
+
+Vorschlag für eine spätere Einstellung `sfwPOV`. Erzählung und Empfindungen der Spielerfigur verwenden durchgehend dieselbe Person. Andere Figuren behalten ihre eigene Stimme.
+
+| Wert | Beispiel |
+|---|---|
+| `third` (Vorschlag als Standard) | Alex drückte die Klinke herunter. Das Metall war kalt an seiner Hand. |
+| `second` | Du drücktest die Klinke herunter. Das Metall war kalt an deiner Hand. |
+
+„Ich öffne die Tür“ und „Alex öffnet die Tür“ bezeichnen in den Beiträgen desselben Spielers dieselbe Handlung. Bei direkter Rede gehört „ich“ dem jeweiligen Sprecher. Die gewählte Perspektive bleibt beim Wechsel der Eingabeform erhalten.
+
+Die eigenen Gedanken schreibt der Spieler selbst. Ein direkter Gedanke einer anderen Figur darf in der Ich-Form stehen, etwa in ihrem Gedankenfeld oder als gezielt empfangene telepathische Nachricht. Das Lesen eines Zustandsfelds verschafft der Spielerfigur kein Wissen. 08 verwendet derzeit noch die dritte Person für Erzählung und die zweite für Empfindungen.
+
 ### Detailgrad und Fokus
 
 Die Szene bestimmt, was Aufmerksamkeit verdient. Ein Detail kann Orientierung geben, eine Figur wiedererkennbar machen, eine Entscheidung vorbereiten oder einfach die Stimmung eines Augenblicks tragen. Für eine erste Begegnung genügt oft eine kleine Handlung. Wer genauer hinsieht, darf mehr entdecken.
@@ -120,6 +133,10 @@ Platonische Freundschaft ist ein eigenständiges, dauerhaftes Ergebnis. Nähe w�
 ### Erzähltempo
 
 [Scene Pacing](PROMPTS.md#074--scene-pacing) gilt für alle Modelle. Ein ausdrücklicher Spielerwunsch geht vor. Sonst orientiert sich Vexa daran, welche Momente der Spieler ausspielt, was er zusammenfasst und was gerade geschieht. Ein knappes „Bleib bitte“ kann eine lange Szene eröffnen. Die bloße Ankündigung eines Termins lässt die Zeit noch nicht vergehen.
+
+**Uhr, Wetter und Termine.** Ein kurzer Wortwechsel um 20 Uhr kann in derselben Minute bleiben. Der letzte Zug um 23 Uhr steht währenddessen in `Story Notes → Horizon`. Dort sammeln sich bekannte Termine und Fristen in zeitlicher Reihenfolge. Eine bestätigte Verschiebung der Führung von 20:30 auf 20:45 ersetzt nur diesen Eintrag. Bei Beginn entfällt der Starttermin. „Nora sagt, der Zug fährt um 22:10“ bleibt eine Aussage mit Quelle. Beim Zeitsprung zählen auch die Folgen verpasster Termine.
+
+Wetter und Temperatur bleiben über kurze Gespräche hinweg plausibel. Bei längeren Sprüngen berücksichtigen wir Ort, Tageszeit und Jahreszeit. Ein kurzer Hinweis auf den Schneeregen an der Scheibe kann für die ganze Szene genügen.
 
 In **⚙️ User Settings** bestimmt `sfwPacing` die Vorliebe für den Erzählfluss. Die Situation kann ein anderes Tempo verlangen. Jeder Modus respektiert ausdrückliche Zeitsprünge, offene Entscheidungen und echte Fristen.
 
@@ -209,9 +226,9 @@ Nur bekannte Informationen erscheinen in Titelkarte, Vent, sichtbaren Notizen un
 
 ### Simple+ für Episoden
 
-Der erste Ausbau umfasst **Ziel, Hinweise, Endbedingungen, wichtige Abhängigkeiten und eine Prüfung auf Sackgassen**. Freie Szenen und Gespräche brauchen keine Knoten. Die übrigen Angaben im [Episodenplan](#aufbau-eines-episodenplans) liefern Kontext und Figuren. Ein kurzer Fall kann ganz ohne zusätzliche Abhängigkeiten auskommen.
+Der erste Ausbau umfasst **Ziel, Hinweise, Endbedingungen, wichtige Abhängigkeiten und eine manuelle Prüfung auf Sackgassen**. Der Plan hält fest, was für einen Meilenstein belegt sein muss. Wie die Figuren dorthin gelangen, welche Spur sie zuerst verfolgen und welche Umwege sie nehmen, ergibt sich im Spiel. Freie Szenen und Gespräche brauchen keine Knoten. Die übrigen Angaben im [Episodenplan](#aufbau-eines-episodenplans) liefern Kontext und Figuren. Ein kurzer Fall kann ganz ohne zusätzliche Abhängigkeiten auskommen.
 
-Die geplante Extension **Story Creator** fragt nach Ziel, möglichen Nachweisen, folgenreichen Entscheidungen und Enden. Sie erzeugt daraus einen Episodenplan, prüft die Wege und zeichnet die Abhängigkeiten für die Autoren als [Mermaid-Diagramm in Markdown](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams). Der Plan ist die gemeinsame Quelle für das Lorebook und die Diagrammtexte. Im Spiel bleibt die Autorenansicht mit ihren Spoilern außerhalb des Modellkontexts. Wer selbst spielen will, kann die Detailfragen dem Generator überlassen und die Vorschau geschlossen halten.
+Die geplante Extension **Story Creator** fragt nach Ziel, möglichen Nachweisen, folgenreichen Entscheidungen und Enden. Sie erzeugt daraus einen Episodenplan und zeichnet die Abhängigkeiten für die Autoren als [Mermaid-Diagramm in Markdown](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams). Der Plan ist die gemeinsame Quelle für Lorebook und Diagramm. In der Vorschau können Autoren Lücken entdecken, etwa einen Hinweis, den man erst nach seiner eigenen Verwendung erhält. Eine automatische Prüfung ist eine spätere Option. Im Spiel bleibt die Autorenansicht mit ihren Spoilern außerhalb des Modellkontexts. Wer selbst spielen will, kann die Detailfragen dem Generator überlassen und die Vorschau geschlossen halten.
 
 Für die Darstellung orientieren wir uns an [Ron Gilberts Rätseldiagrammen](https://blog.thimbleweedpark.com/act_123_puzzles.html). Eine wichtige Begegnung kann als [Storylet nach Emily Short](https://emshort.blog/2019/11/29/storylets-you-want-them/) beschrieben werden. Für die wenigen nötigen Bedingungen genügen `AND` und `OR` wie in [Ink](https://github.com/inkle/ink/blob/master/Documentation/WritingWithInk.md). Eine eigene Skriptsprache oder Ink-Laufzeit ist für Simple+ entbehrlich.
 
@@ -295,10 +312,10 @@ protect:
   Techniker: {keep: reachable, until: Die Herkunft ist belegt oder seine Spur ist ausgeschöpft.}
 truth: Nora hat ein verschollenes Interview von 1998 eingespielt.
 motive: Sie will die Aussage ihres verstorbenen Bruders bewahren.
-clues: Archivbuch | Beschriftung des Tonbands | Techniker
+clues: Archivbuch | Beschriftung des Tonbands | Techniker | Noras Brief im Postarchiv des Senders
 requires:
   origin: (log_matches AND label_matches) OR technician_confirms OR equivalent_proof
-  motive: nora_explains_credibly OR equivalent_motive_evidence
+  motive: nora_explains_credibly OR letter_authenticated OR equivalent_motive_evidence
 stakes: Öffentliches Interesse am Interview und Noras Wunsch, in Ruhe zu trauern
 
 ends:
@@ -313,7 +330,7 @@ carry: Nora merkt sich, wie die Spielerfigur mit der Aufnahme umgegangen ist.
 
 **A** ergibt `SUCCESS`, **B** ergibt `PARTIAL`, **C** ergibt `FAILURE` und **D** ergibt `ABANDONED`. Bei **C** muss das Ziel tatsächlich unerreichbar sein. Kann der Techniker noch Auskunft geben, bleibt der Fall offen. Nora kann sich später nur an Dinge erinnern, von denen sie erfahren hat.
 
-In E03 bleibt Nora am Leben. Auch ein belegbar von ihr stammender Brief kann ihre Sicht vermitteln, wenn sie nicht mehr zu erreichen ist. Bleibt ihr Motiv offen, kann der Spieler B wählen. Den Techniker muss man erreichen können, solange seine Spur für die Herkunft der Aufnahme gebraucht wird. Ob er tatsächlich weiterhilft, bleibt offen.
+In E03 sichert `keep: alive` Noras Überleben. Wäre ein Gespräch unverzichtbar, könnte `keep: reachable` einen Kontaktweg offenhalten. Nora darf trotzdem schweigen. Für A gibt es deshalb einen zweiten Weg. In der Korrespondenz des Senders liegt ein überprüfbarer Brief von Nora, in dem sie ihr Motiv erklärt. Bleibt es offen, kann der Spieler bei belegter Herkunft bewusst B wählen. Den Techniker muss man erreichen können, solange seine Spur für die Herkunft der Aufnahme gebraucht wird. Ob er tatsächlich weiterhilft, bleibt offen.
 
 ### Hilfe, Zählung und Ausklang
 

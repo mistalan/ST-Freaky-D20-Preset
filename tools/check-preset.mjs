@@ -332,6 +332,21 @@ for (const rule of scripts.values()) {
         throw new Error('Invalid regex in ' + rule.scriptName, { cause: error });
     }
 }
+// A rescheduled event and an unrelated deadline share the single Horizon capture.
+assert.equal(enabledText.match(/^<continuity>$/gm)?.length, 1, 'Expected one continuity policy');
+assert.match(rules, /<continuity>[\s\S]*?<scene_pacing>[\s\S]*?state:story_notes\.horizon[\s\S]*?<\/continuity>/);
+assert.match(active.get(bootId).content, /state:story_notes\.horizon[\s\S]*?<continuity>/);
+const notes = template.match(/<state:story_notes>[\s\S]*?<\/state:story_notes>/)?.[0];
+assert.equal(notes?.match(/<horizon>/g)?.length, 1, 'Expected one Horizon field in Story Notes');
+const notesTab = scripts.get('f5018497-cec3-5616-9822-e0fa7abf344e');
+assert(notesTab?.markdownOnly && !notesTab.disabled && notesTab.placement.includes(2), 'Missing Story Notes display');
+for (const pending of ['14.12. 20:45 Führung mit Eva • 14.12. 23:00 letzter Zug', '14.12. 23:00 letzter Zug', '∅']) {
+    const input = notes.replace(/<horizon>\[[^\n]*?\]<\/horizon>/, '<horizon>' + pending + '</horizon>');
+    const panel = input.replace(patterns.get(notesTab.id), notesTab.replaceString);
+    assert(panel.includes('>Horizon</span><span class="s-v">' + pending + '</span>'),
+        'Story Notes lost, split or misplaced pending dates: ' + pending);
+}
+
 // Render the actual world template with sample values. Catch field order or capture-group drift.
 const worldTab = scripts.get('e57bc0cf-5d6a-5fd3-85b7-8f02a0c6632f');
 assert(worldTab?.markdownOnly && !worldTab.disabled && worldTab.placement.includes(2), 'Missing world tab');

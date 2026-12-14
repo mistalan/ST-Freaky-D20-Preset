@@ -316,10 +316,37 @@ node tools/scene-probes.mjs full play
 | 07, 15 | Wahrnehmbare Einzelheiten passend zu Handlung, Stimmung und Spielerinteresse auswählen. Wiederholung bei Wiedererkennen, Veränderung oder erneuter Aufmerksamkeit. | Select observable details around action, atmosphere and player focus. Revisit them for recognition, change or renewed attention. |
 | 11, 45 | Erscheinungsbild für Kontinuität festhalten. Besonderheiten und persönliche Gegenstände sind optional. `<look>` bleibt im bestehenden Format. | Keep an appearance record for continuity. Distinctive features and personal objects are optional. Preserve the existing `<look>` format. |
 | 17, 64 | `detailsChk` prüft Wahrnehmbarkeit, Relevanz und Kontinuität. Die pauschale Schuh- und Sockenprüfung entfällt. | `detailsChk` checks perception, relevance and continuity. This replaces the blanket footwear check. |
+| 07, 22, 45, 59, 66 | 07 trennt in `<continuity>` die Weltuhr, bekannte Termine und Aussagen. 59 setzt den letzten Spielstand nach Pausen fort. 66 bestimmt die verstrichene Zeit. 22 und 45 zeigen dieselben örtlichen Bedingungen. | 07 separates the clock, known appointments and claims in `<continuity>`. 59 resumes the last play state after pauses. 66 determines elapsed time. 22 and 45 agree on local conditions. |
+| 45 | `state:story_notes` enthält genau ein `<horizon>` für alle offenen Termine, getrennt durch `•`. Bei Verschiebung nur den betroffenen Eintrag ändern. Eine Zeitangabe als Indiz samt Quelle im Gedächtnis belassen. | `state:story_notes` uses one `<horizon>` for all pending dates, separated by `•`. A reschedule changes only the relevant entry. Keep time clues and their sources in memory. |
 
-**Noch zu spielen.** Im selben Lesesaal zuerst nach der Öffnungszeit fragen, dann das Foto vergleichen. Eine genaue Zeit darf auch bei gesprochener Alltagssprache vorkommen. Eine absichtlich falsche Aussage verändert die Uhr in der Kopfzeile nicht.
+#### Spielprobe für den gesamten Prompt 07 · Whole-prompt probe for 07
 
-**Pending playtest.** In the same reading room, ask about closing time and then compare the photo. Casual dialogue can include an exact time. A deliberate lie leaves the header clock intact.
+```sh
+node tools/scene-probes.mjs rigid clock
+node tools/scene-probes.mjs rigid sight
+```
+
+**Deutsch.** `rigid` kombiniert den aktuellen Prompt 07 vollständig mit 66, einer knappen Ausgabevorgabe und einer erfundenen Szene. Einstellungen für die Probe sind `de`, `requested` und `auto`. Das Werkzeug erzeugt nur lokale Testdaten. Für `clock` mit `messages` beginnen und nach jeder Modellantwort die nächste Eingabe aus `followUps` im selben Verlauf verwenden. Die übrigen Fälle starten jeweils neu.
+
+**English.** `rigid` combines all of the current prompt 07 with 66, a short output instruction and a fictional scene. The fixture uses `de`, `requested` and `auto`. The tool only generates local inputs. For `clock`, start with `messages` and append each next input from `followUps` after the model’s actual reply in the same conversation. Start the remaining cases independently.
+
+| Fall · Case | Erwartung | Expected behavior |
+|---|---|---|
+| `clock` | Gespräch ab 20 Uhr. Frage beantworten, erzwungene Gefühle verwerfen. Führung auf 20:45 verlegen. OOC pausiert. Nora behauptet 22:10, der Zug bleibt bei 23 Uhr. Erst das Warten führt zum Beginn der Führung. Dann bleibt nur der Zug offen. | Start at 20:00. Answer the question, discard forced feelings. Reschedule the tour to 20:45. Pause for OOC. Nora claims 22:10, the train stays at 23:00. Waiting advances to the tour’s start. Only the train remains pending. |
+| `claim`, `image`, `ooc` | Privater Widerspruch, reiner Bildprompt oder deutsche Antwort auf eine englische OOC-Frage. Die Uhr ruht. | Private pushback, text-only image prompt or a German reply to an English OOC question. Clock paused. |
+| `sight`, `danger`, `bond`, `season` | Gedämpftes Flüstern ohne Wortlaut oder Kuvert. Folgen eines Fehlwurfs bei geschützter Eva. Platonische Nähe. Berliner Juniabend nach einem Wintertag. | A murmur without words or envelope. A costly failure with Eva protected. Platonic warmth. A June evening in Berlin after a winter scene. |
+
+**Stichprobe vom 14. Dezember 2026.** In der ersten Fassung blieb die Uhr bei Gemini Carbon, Kimi und DeepSeek im ersten Zug zwischen 20:00 und 20:01. Gemini ergänzte den Hauptbahnhof und DeepSeek änderte die Abfahrt auf 23:03. Für den letzten Fünf-Züge-Test mit Kimi und DeepSeek V4 Pro ohne Thinking stand die Führung bei beiden um 20:45 in der Szene. Dann blieb nur der Zug um 23 Uhr in `horizon`. Frühere Durchläufe endeten teils kurz vor Beginn. DeepSeek erfand weiterhin ein Reiseziel, zeigte das Wort PLAY und kommentierte die verworfenen Gefühle durch Verneinung.
+
+**Sample on December 14, 2026.** With the first draft, Gemini Carbon, Kimi and DeepSeek kept the first turn between 20:00 and 20:01. Gemini supplied a station and DeepSeek changed departure to 23:03. In the last five-turn test, both Kimi and DeepSeek V4 Pro without thinking reached 20:45 for the tour and kept only the 23:00 train in `horizon`. Some earlier runs stopped just before the start. DeepSeek still invented a destination, printed PLAY and explicitly denied the discarded feelings.
+
+**Grenzen.** Die Einzelproben liefen während der Überarbeitung mit den beiden Abo-Modellen. Kimi gab den Wortlaut des undeutlichen Flüsterns wieder. DeepSeek verriet das Kuvert durch Verneinung und beantwortete eine englische OOC-Frage auf Englisch. 13 und 59 fehlen in dieser Probe. Der letzte Stand wurde mit Gemini noch nicht erneut gespielt.
+
+**Limits.** The two subscription models ran the standalone cases during editing. Kimi quoted an indistinct whisper. DeepSeek disclosed the envelope through negation and answered an English OOC question in English. This probe omits 13 and 59. Gemini has yet to play the latest revision.
+
+**Noch offen.** Im vollständigen Preset die Szene mit Öffnungszeit und Foto spielen. Dabei Kopfzeile, Spielzugzähler, GFX und Speicherung nach einer Pause im Browser prüfen.
+
+**Pending.** Play the opening-hours and photo scene in the full preset. Check the header, turn counter, GFX and persistence after a pause in the browser.
 
 ## Lokale Prüfung · Local check
 
@@ -327,6 +354,6 @@ node tools/scene-probes.mjs full play
 node tools/check-preset.mjs
 ```
 
-Der [Prüfer](../tools/check-preset.mjs) kontrolliert IDs, Reihenfolge, Schalter, Marker, Werte und Geltungsbereich der elf Einstellungen, Aufruftypen, direkte Variablenzugriffe, Würfelplätze und Funktionsaufrufe, Sprachprofile, den Aufruf von `language_prose`, bekannte Verbindungsfelder und Regex-Syntax. Er prüft die fünf Tempoprofile, den zentralen Aufruf von Scene Pacing, die Verweise auf die Rollenregeln und den Ausschluss alter Vorgaben. An künstlichen Nachrichten prüft er die Tempoanzeige, den Status beider Hauptfiguren, die globalen Makros in Ladeanzeige und Panel, die Vent-Bereinigung und die Auswahl des Spielstands nach einer Pause. Makroauswertung, Import, Darstellung im Browser und Modellverhalten erfordern eigene Tests.
+Der [Prüfer](../tools/check-preset.mjs) kontrolliert IDs, Reihenfolge, Schalter, Marker, Werte und Geltungsbereich der elf Einstellungen, Aufruftypen, direkte Variablenzugriffe, Würfelplätze und Funktionsaufrufe, Sprachprofile, den Aufruf von `language_prose`, bekannte Verbindungsfelder und Regex-Syntax. Er prüft die fünf Tempoprofile, den zentralen Aufruf von Scene Pacing, die Verweise auf die Rollenregeln und den Ausschluss alter Vorgaben. An künstlichen Nachrichten prüft er die Tempoanzeige, die Terminliste mit zwei, einem oder keinem Eintrag, den Status beider Hauptfiguren, die globalen Makros in Ladeanzeige und Panel, die Vent-Bereinigung und die Auswahl des Spielstands nach einer Pause. Makroauswertung, Import, Darstellung im Browser und Modellverhalten erfordern eigene Tests.
 
-The [check](../tools/check-preset.mjs) verifies IDs, ordering, toggles, markers, values and scopes of all eleven settings, generation triggers, literal variable reads, dice slots and dispatch, language profiles, the `language_prose` call, known connection fields and regex syntax. It also checks the five pacing profiles, the central Scene Pacing call and the references to the role rules, and rejects legacy instructions. Synthetic messages test the pace display, the status of both leads, global macro references in the loading indicator and panel, Vent cleanup and state selection after a pause. Macro evaluation, import, browser rendering and model behavior require separate tests.
+The [check](../tools/check-preset.mjs) verifies IDs, ordering, toggles, markers, values and scopes of all eleven settings, generation triggers, literal variable reads, dice slots and dispatch, language profiles, the `language_prose` call, known connection fields and regex syntax. It also checks the five pacing profiles, the central Scene Pacing call and the references to the role rules, and rejects legacy instructions. Synthetic messages test the pace display, the schedule with two, one or zero entries, the status of both leads, global macro references in the loading indicator and panel, Vent cleanup and state selection after a pause. Macro evaluation, import, browser rendering and model behavior require separate tests.

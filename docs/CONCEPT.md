@@ -77,6 +77,19 @@ We’re dropping the US reading-grade target and the fixed dialogue quota. The s
 
 Length profiles are planned. The default word targets already serve as guidelines. The time header, graphics, Vent and state data are counted separately. A short reply that feels complete, or a decision that now belongs to the player, takes precedence over reaching the target.
 
+### Point of view for 08 (draft)
+
+Proposed setting for a later step, `sfwPOV`. Narration and physical sensations use the same grammatical person for the player character throughout. Other characters keep their own voices.
+
+| Value | Example |
+|---|---|
+| `third` (proposed default) | Alex pressed the handle down. The metal felt cold against his palm. |
+| `second` | You pressed the handle down. The metal felt cold against your palm. |
+
+“I open the door” and “Alex opens the door” describe the same action when written by Alex’s player. In direct speech, “I” belongs to the speaker. Switching input styles leaves the chosen narrative voice intact.
+
+Players write their own thoughts. Another character’s direct thoughts may use first person in their thoughts panel or in a telepathic message addressed to the player character. Reading a state panel gives the player character no new knowledge. Prompt 08 currently uses third person for narration and second person for sensations.
+
 ### Detail and focus
 
 The scene determines what deserves attention. A detail can orient the player, make someone recognizable, inform a choice or simply convey the mood. A small action often suffices for a first impression. Looking closer can reveal more.
@@ -120,6 +133,10 @@ Platonic friendship is a lasting outcome in its own right. Closeness grows throu
 ### Narrative pacing
 
 [Scene Pacing](PROMPTS.md#074--scene-pacing) applies across models. An explicit player direction comes first. Otherwise Vexa follows the moments the player acts out, what they summarize and what is happening in the scene. A brief “Please stay” can open a long conversation. Mentioning a future date alone leaves the scene in the present.
+
+**Time, weather and commitments.** A brief exchange at 20:00 can fit in the same minute. Meanwhile the last train at 23:00 stays in `Story Notes → Horizon`. This field holds known appointments and deadlines in chronological order. A confirmed change to the tour from 20:30 to 20:45 replaces just that entry. Clear the start time when the tour begins. “Nora says the train leaves at 22:10” remains a claim attributed to her. A time jump accounts for the consequences of missed appointments.
+
+Weather and temperature stay consistent over short exchanges. Longer jumps account for location, time of day and local season. A glimpse of sleet against the window may be enough for the entire scene.
 
 In **⚙️ User Settings**, `sfwPacing` sets a preference. The situation can call for a different pace. All modes respect explicit time jumps, open choices and real deadlines.
 
@@ -209,9 +226,9 @@ Only information the player has learned belongs in the title card, Vent, visible
 
 ### Simple+ for episodes
 
-The first version covers **the goal, clues, endings, essential dependencies and a check for dead ends**. Free scenes and conversations need no nodes. The remaining fields in the [episode plan](#anatomy-of-an-episode-plan) provide setting and character context. A short case may need no extra dependencies.
+The first version covers **the goal, clues, endings, essential dependencies and a manual check for dead ends**. The plan records what has to be established for each milestone. How the characters get there, which lead they follow first and what detours they take emerge through play. Free scenes and conversations need no nodes. The remaining fields in the [episode plan](#anatomy-of-an-episode-plan) provide setting and character context. A short case may need no extra dependencies.
 
-The planned **Story Creator** extension asks about the goal, possible evidence, consequential choices and endings. It builds an episode plan, checks the paths and draws the dependencies as a [Mermaid diagram in Markdown](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams). Both the lorebook and the diagram derive from the same plan. The author preview and its spoilers stay out of the model context during play. Players preparing a surprise for themselves can let the generator fill in the details and keep the preview closed.
+The planned **Story Creator** extension asks about the goal, possible evidence, consequential choices and endings. It builds an episode plan and draws the dependencies as a [Mermaid diagram in Markdown](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams). Both the lorebook and the diagram derive from the same plan. Authors can use the preview to spot gaps such as a clue that only becomes available after it has already been used. Automated checks remain a future option. The author preview and its spoilers stay out of the model context during play. Players preparing a surprise for themselves can let the generator fill in the details and keep the preview closed.
 
 The diagram draws on [Ron Gilbert’s puzzle dependency charts](https://blog.thimbleweedpark.com/act_123_puzzles.html). A key encounter can use [Emily Short’s storylet structure](https://emshort.blog/2019/11/29/storylets-you-want-them/). For the few conditions we need, `AND` and `OR` as used in [Ink](https://github.com/inkle/ink/blob/master/Documentation/WritingWithInk.md) suffice. Simple+ needs no custom scripting language or Ink runtime.
 
@@ -295,10 +312,10 @@ protect:
   technician: {keep: reachable, until: The origin is proven or this lead is exhausted.}
 truth: Nora played a lost interview from 1998.
 motive: She wants to preserve her late brother’s testimony.
-clues: archive log | tape label | technician
+clues: archive log | tape label | technician | Nora’s letter in the station’s correspondence
 requires:
   origin: (log_matches AND label_matches) OR technician_confirms OR equivalent_proof
-  motive: nora_explains_credibly OR equivalent_motive_evidence
+  motive: nora_explains_credibly OR letter_authenticated OR equivalent_motive_evidence
 stakes: Public interest in the interview and Nora’s wish to grieve in private
 
 ends:
@@ -313,7 +330,7 @@ carry: Nora remembers how the player character handled the recording.
 
 **A** gives `SUCCESS`, **B** gives `PARTIAL`, **C** gives `FAILURE` and **D** gives `ABANDONED`. For **C**, the goal must genuinely be out of reach. If the technician can still shed light on the recording, the case stays open. Nora can only remember events she learned about.
 
-In E03 Nora stays alive. An authenticated letter from her can still tell her side if she becomes unreachable. If her motive remains open, the player can choose B. The technician must remain reachable while that lead matters to tracing the recording. Whether the technician helps is an open question.
+In E03, `keep: alive` ensures Nora survives. If a conversation were essential, `keep: reachable` could keep a line of contact open. Nora may still choose silence. Players can also reach A by finding and authenticating a letter in the station’s correspondence in which Nora explains her motive. With the origin proven and the motive still open, the player can choose B. The technician must remain reachable while that lead matters to tracing the recording. Whether the technician helps is an open question.
 
 ### Hints, turn counts and aftermath
 

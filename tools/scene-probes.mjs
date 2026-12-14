@@ -6,6 +6,35 @@ import { fileURLToPath } from 'node:url';
 
 const cases = JSON.parse(readFileSync(new URL('./scene-probes.json', import.meta.url), 'utf8'));
 const [suite, variant] = process.argv.slice(2);
+// Exercise current Rigid Rules and Scene Pacing together. Expand only the synthetic
+// Alex/Pixel fixture with de, requested and auto. Fail on any new macro.
+if (suite === 'rigid') {
+    const { context, format, turns, separate } = cases.rigid;
+    assert(variant === 'clock' || Object.hasOwn(separate, variant),
+        'Usage: node tools/scene-probes.mjs rigid clock|' + Object.keys(separate).join('|'));
+    const preset = JSON.parse(readFileSync(new URL('../presets/Vexa-SFW-Dev.json', import.meta.url), 'utf8'));
+    function activeText(id) {
+        const prompt = preset.prompts.find(p => p.identifier === id);
+        assert(prompt?.enabled && preset.prompt_order[0].order.some(p => p.identifier === id && p.enabled),
+            'Missing active probe prompt: ' + id);
+        return prompt.content;
+    }
+    const rules = activeText('01a138a1-2123-7006-97e9-8310313533d3')
+        .replaceAll('{{user}}', 'Alex').replaceAll('{{group}}', 'Pixel')
+        .replaceAll('{{getvar::sfwLanguage}}', 'de').replaceAll('{{getvar::sfwImages}}', 'requested');
+    const source = activeText('01a1bd0f-d6af-7000-b1b2-73bc78f9e34d');
+    const auto = source.match(/\{\{setvar::sfwPace_auto::([^{}]+)\}\}/)?.[1];
+    const pacing = source.match(/<scene_pacing>[\s\S]*<\/scene_pacing>/)?.[0];
+    assert(auto && pacing, 'Missing auto pacing profile or body');
+    const pace = pacing.replace('{{getvar::sfwPace_{{getvar::sfwPacing}}}}', auto);
+    const system = [rules, pace, format, context].join('\n\n');
+    assert(!system.includes('{{'), 'Unexpanded probe macro');
+    const [input, ...followUps] = variant === 'clock' ? turns : [separate[variant]];
+    const messages = [{ role: 'system', content: system }, { role: 'user', content: input }];
+    console.log(JSON.stringify({ messages, followUps }, null, 2));
+    process.exit(0);
+}
+
 if (suite === 'full') {
     const { inputs, ...scene } = cases.full;
     assert(Object.hasOwn(inputs, variant), 'Usage: node tools/scene-probes.mjs full pause|play');
