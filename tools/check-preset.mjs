@@ -211,6 +211,22 @@ assert.match(active.get(fidelityId)?.content ?? '', /PRIORITY:.*<POV>[\s\S]*THOU
 assert.doesNotMatch(enabledText, /Sensation: 2nd person|No dream narration|Always include on-screen NPCs in this list|one thought\/dialogue|::sfw(?:POV|Tense)\b/i,
     'Legacy POV or mandatory NPC thought instruction');
 
+// An opening cue can be playable without granting the player control over the outcome.
+assert.match(rules, /<request>[\s\S]*?scene setup[^\n]*→ PLAY[\s\S]*?<\/request>/);
+assert.match(rules, /<player_agency>\n[\s\S]*low-stakes details[\s\S]*consequential decisions[\s\S]*<\/player_agency>/);
+assert.match(rules, /OOC request for a VIP lorebook note[^\n]*disclosed facts[^\n]*locked facts/);
+assert.match(boot, /STATE_CHECK:.*VIP promotion.*<npc_creation>/);
+assert.match(createNPC, /Supporting NPCs need no lorebook entry/);
+assert.match(createNPC, /Only VIPs get one small, lasting personal secret unrelated to the plot/);
+assert.match(createNPC, /Background people[\s\S]*Supporting NPC:[\s\S]*VIP:[\s\S]*Card co-lead:/);
+assert.match(createNPC, /PROMOTION:.*same record/);
+assert.match(enabledText, /<agency>\n[\s\S]*neutral or friendly[\s\S]*GROWTH:.*across episodes[\s\S]*<\/agency>/);
+assert.match(enabledText, /<npc_voice>\n[\s\S]*?BASELINE: follow <agency>[\s\S]*?<\/npc_voice>/,
+    'Legacy forced demeanor or missing agency reference in NPC Voice');
+assert.match(enabledText, /<fn:character_fidelity>[\s\S]*?<npc_creation>[\s\S]*?<\/fn:character_fidelity>/);
+assert.doesNotMatch(enabledText, /ban compliance|ban checking on user|closeness DEEPENS flaws|BASELINE: cold, guarded|5-7 facets|rotate from last 3 turns|hobbies ×3|charactonym|one pet phrase|avoid when inventing names:/i,
+    'Legacy forced demeanor, fixed-depth profile or name restrictions');
+
 // Separate the continuity portrait from details selected for the scene.
 assert.equal(enabledText.match(/^<detail>$/gm)?.length, 1, 'Expected one detail policy');
 assert.match(rules, /<detail>[\s\S]*?<perception>[\s\S]*?<\/detail>/);
@@ -426,14 +442,25 @@ assert(sampleInv?.replace(patterns.get(inventory.id), inventory.replaceString).i
 const entity = scripts.get('6bef7e0b-0618-572b-aeea-4bb988a6daae');
 assert(entity?.markdownOnly && !entity.disabled && entity.placement.includes(2), 'Missing entity display');
 const look = '∅ | dark | brown | ∅ | cardigan | ∅ | ∅';
-const portrait = template.match(/<ent_col>\s*<name>[\s\S]*?<\/ent_col>/)?.[0]
-    ?.replace(/<(name|fontColor|look|voice|persona|private)>\[[^\n]*?\]<\/\1>/g, (_, tag) => {
-        const sample = { name: 'Eva', fontColor: 'jade #33AA88', look };
-        return '<' + tag + '>' + (sample[tag] ?? '∅') + '</' + tag + '>';
-    });
-const profile = portrait?.replace(patterns.get(entity.id), entity.replaceString);
-assert(profile?.includes('entity-profile') && profile.includes('<dd>' + look + '</dd>'),
-    'Optional appearance details did not render in the entity profile');
+const portrait = template.match(/<ent_col>\s*<name>[\s\S]*?<\/ent_col>/)?.[0];
+assert(portrait?.includes('VIP |') && portrait.includes('VIP only:'), 'Missing VIP marker or secret policy');
+function renderProfile(persona, secret) {
+    const sample = { name: 'Mark', fontColor: 'jade #009E73', look, persona, private: secret };
+    const input = portrait.replace(/<(name|fontColor|look|voice|persona|private)>\[[^\n]*?\]<\/\1>/g,
+        (_, tag) => '<' + tag + '>' + (sample[tag] ?? '∅') + '</' + tag + '>');
+    return input.replace(patterns.get(entity.id), entity.replaceString);
+}
+const supporting = renderProfile('driver | helpful', '∅');
+const promoted = renderProfile('VIP | driver | taps the machine twice', 'collects obsolete tickets');
+for (const profile of [supporting, promoted]) {
+    assert(profile.includes('entity-profile') && profile.includes('<dd>' + look + '</dd>'),
+        'Optional appearance details did not render in the entity profile');
+    assert(profile.includes('>Mark</span>') && profile.includes('data-identity-color="#009E73"'),
+        'VIP status must preserve name and color');
+}
+assert(supporting.includes('<p>∅</p>') && !supporting.includes('VIP |'), 'Minor role needs no secret');
+assert(promoted.includes('VIP | driver | taps the machine twice') && promoted.includes('<p>collects obsolete tickets</p>'),
+    'VIP habit or private detail lost');
 // Both the loading indicator and the completed panel must use the same global keys.
 const world = '<internal_states><state:world><ct>1</ct><loc>Hall</loc><time>12:00</time><weather>Rain</weather></state:world>';
 for (const [id, input] of [

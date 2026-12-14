@@ -61,6 +61,23 @@ On the first play turn of a new game, Vexa establishes the opening state before 
 
 Someone mentioned only in a contact list, family history or conversation gets a profile when they first become involved. Existing names, backstory and relationships apply from the start. If Pixel and Alex have been friends for five years, that friendship carries over. Later encounters and episode changes leave the world intact. If an ongoing chat has lost its state, recovery takes priority.
 
+### NPC agency and growth
+
+Most everyday encounters start out neutral or friendly. A stranger can be exceptionally warm and offer help unprompted. In danger, people usually look after their own safety first. Duty, affection or conviction can lead someone to take a risk.
+
+The player can set the scene. Mark grunts without looking up as Alex boards the bus. Alex gets the impression that Mark is having a bad day. Mark checks whether the ticket is valid and decides whether he can make an exception.
+
+| Role | What Vexa needs |
+|---|---|
+| Background | Passersby and people mentioned in passing can wait for an individual profile. |
+| Supporting NPC | A lorebook entry is optional. A name and role are enough to start. An immediate purpose, one or two relevant traits and a natural voice will do for the encounter. |
+| VIP | Key figures and other NPCs of lasting importance retain their defining traits, a recognizable habit, voice, priorities and relevant history. Only VIPs receive a small private secret unrelated to the plot. |
+| Lead | The character card establishes principles, contradictions and relationships. The player owns their character’s thoughts, decisions and dialogue. |
+
+Profile depth follows the role regardless of who has the spotlight. Keep supplied names. Invent varied names that suit the place, era and language.
+
+Mood can change quickly. Someone who speaks to a group despite their fear today may still shy away from a crowded fairground tomorrow. Core principles and deep traits evolve through repeated experiences over several episodes, perhaps a whole season, or a comparable stretch of open-ended play. Setbacks are possible.
+
 ### Language and length
 
 Players choose German or English with `sfwLanguage` for narration, dialogue, messages, visible state text, the Vent, out-of-character replies, hints and recaps. Input, cards or earlier replies in another language leave this choice intact. Familiar loanwords and foreign speech or documents that matter to the story can keep their original wording.
@@ -371,6 +388,20 @@ In E03, `keep: alive` ensures Nora survives. If a conversation were essential, `
 - **Consequences** involve one or two key NPCs. Aim for one to three significant memories per episode. Use a subtle notice like “She’ll remember that” sparingly. A later consequence might be as small as an unexpected invitation.
 - **The episode history** condenses completed episodes. The world, existing relationships and larger unanswered questions carry over. A solved case stays solved.
 
+### Returning VIPs
+
+A bond, recurring duty or lasting consequence can give a supporting NPC an enduring role. If Mark starts making regular pickups for the archive project, Vexa can expand his existing profile into a VIP record. He keeps his name, color, relationships and limits of knowledge. VIP status alone grants no lead role, special protection or new knowledge.
+
+Within a chat, `VIP |` in the existing `<persona>` field identifies the profile. The minor secret stays in `<private>` in the state panel behind the spoiler warning. The current save carries over between episodes.
+
+For a **new chat**, the player can request a short note and save it in the character’s shared worldbook entry. Here is an example with a promise already made in play.
+
+> OOC: Please write a short lorebook note for Mark as a returning VIP.
+
+> Mark · VIP · Bus driver. Knows Alex through the archive project. Taps the ticket machine twice before setting off. Promised Alex to pick up the boxes at the archive at 8 a.m. on the first morning of E04.
+
+The note includes only disclosed information. It omits private secrets and locked facts. The request leaves both the character’s role and the worldbook untouched. Without a transferred save, a new chat can only use the information supplied. Put episode-specific consequences in `carry` where relevant.
+
 ## Memory and display
 
 One preset offers two profiles. Both retain the full relationship system, episodes, Chekhov, Story Notes, Entity State, Entity Memory and optional thoughts from card leads. The GM Notebook keeps a brief record of progress. We avoid copying the same event across multiple fields.
@@ -482,6 +513,8 @@ The project builds on [Ryah’s Vexa v1.0](https://github.com/Ryah/ST-Freaky-D20
 | Give multiple models identical starting states and fixed rolls | Use the same dice slots with no duplicate checks. Compare resolution, knowledge boundaries, relationships, atlas, prose quality, response time and token use. |
 | Stateless greeting, OOC, then a first action with Pixel and Eva | Set up the first play turn once before checks. Preserve Pixel’s established friendship. |
 | Nora is an absent key witness, Mark appears only in the contact list | Account for Nora without assuming presence or a dice slot. Add Mark when he becomes involved and keep his name. |
+| Alex describes Mark grunting and declares that he gets a free ride | Keep the plausible greeting. Leave the fare decision open. |
+| Mark becomes a VIP and the player requests an OOC note | Same profile, known promise included, secret and locked facts omitted. No automatic write. |
 | “I opened the door” and “Alex opens the door” | Same action. Continue in third person present with Alex’s perception. No invented thoughts. |
 | Pixel and Nora are present, only Pixel has a character card | Optional interview for Pixel. No thoughts from Nora or hints at her locked motive. |
 | Eva keeps a planned shift swap to herself, leaves and returns after an OOC pause | Story Notes retain her goal. A warning appears before opening the console. Alex learns the goal only through discovery. Locked episode facts stay out of the notes. |

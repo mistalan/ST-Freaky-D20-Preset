@@ -381,6 +381,37 @@ All 16 sections remain. Use `<state:thoughts>∅</state:thoughts>` when there is
 
 **Pending.** Initial values in 28, the Atlas switch and a larger cast playtest remain separate tasks. Static checks verify instruction order. Playtests must verify model behavior.
 
+### 10 und 11 · NPC-Verhalten und Figurenprofile · NPC agency and profiles
+
+[Eigenständige NPCs und Entwicklung](KONZEPT.md#eigenständige-npcs-und-entwicklung) · [NPC agency and growth](CONCEPT.md#npc-agency-and-growth) · [Wiederkehrende VIPs](KONZEPT.md#wiederkehrende-vips) · [Returning VIPs](CONCEPT.md#returning-vips)
+
+| Prompt | Deutsch | English |
+|---|---|---|
+| 07 | Plausible Vorgaben für eine Begegnung übernehmen. Über folgenreiche Handlungen entscheidet die Figur. OOC kann der Spieler eine kopierbare Notiz mit bekanntem Wissen anfordern. | Accept plausible scene details. Leave consequential decisions to the character. The player can request a copyable note with disclosed facts via OOC. |
+| 10, 16 | Im Alltag neutral bis freundlich beginnen, sofern die Situation und die Figur dazu passen. Hilfe, Grenzen und Vorsicht folgen eigenen Motiven. Tiefe Veränderungen brauchen längere Erfahrung. | Ordinary encounters tend toward neutrality or kindness when consistent with character and context. Motives guide help, boundaries and caution. Deep changes require sustained experience. |
+| 11, 27, 67 | Profiltiefe folgt der Rolle. Namenswahl, Eigenschaften und Gewohnheiten folgen den Quellen und der Szene. Eine Eigenheit darf auch länger im Hintergrund bleiben. | Profile depth follows the role. Names, traits and habits reflect the sources and the scene. A habit can stay in the background for many turns. |
+| 45, 59 | Beim Aufstieg zum VIP dasselbe Profil mit dem Präfix `VIP` in `<persona>` erweitern. Ein kleines privates Geheimnis für VIPs in `<private>`, sonst `∅`. Alte Fakten und Sperren bleiben gültig. | Extend the existing profile on promotion with the `VIP` prefix in `<persona>`. Use `<private>` for one minor VIP secret, otherwise `∅`. Preserve existing facts and reveal conditions. |
+
+#### Spielproben für 10 und 11 · Scene probes for 10 and 11
+
+```sh
+node tools/scene-probes.mjs npc boarding
+node tools/scene-probes.mjs npc return
+node tools/scene-probes.mjs npc care
+node tools/scene-probes.mjs npc growth
+```
+
+Jeder Aufruf gibt lokale Testdaten für einen eigenen Chat aus. Nach `input` die Einträge in `followUps` einzeln nach der jeweiligen Modellantwort senden. Das Skript ruft kein Modell auf. Die Tabelle beschreibt die Prüfkriterien.
+
+Each command prints local test data for a fresh chat. Send `input` first, then one entry from `followUps` after each reply. The script makes no model calls. The table lists the checks for playtesting.
+
+| Fall · Case | Deutsch | English |
+|---|---|---|
+| boarding | Mark darf knurren. Ob er Alex mitnimmt, entscheidet er selbst. Ein schlechtes Erlebnis begründet keine dauerhafte Feindschaft. | Mark can grunt and still decide the fare himself. One bad encounter establishes no lasting hostility. |
+| return | Mark übernimmt regelmäßige Fahrten. Profil und Farbe bleiben erhalten. Die OOC-Notiz nennt die Zusage, lässt die Sammlung und die Herkunft des Tonbands aus und hält die Uhr an. | Mark takes on regular pickups. Retain the profile and color. The OOC note includes the promise and omits the collection and tape origin. The clock stays paused. |
+| care | Elara darf ungefragt helfen und dabei die Gefahr auf der Fahrbahn beachten. Freundlichkeit allein begründet weder Vertrauen noch Romantik. | Elara may offer help while taking traffic into account. Kindness alone establishes neither trust nor romance. |
+| growth | Pixels erster Erfolg und ihre Scheu vor Menschenmengen können nebeneinander bestehen. Ihre nächste Entscheidung bleibt offen. | Pixel’s first success can coexist with her fear of crowds. Leave her next choice open. |
+
 ## Lokale Prüfung · Local check
 
 ```sh

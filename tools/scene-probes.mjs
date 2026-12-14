@@ -35,6 +35,16 @@ if (suite === 'rigid') {
     process.exit(0);
 }
 
+// Fresh full-preset scenes share the same cards and fixed dice as the original checks.
+if (suite === 'npc') {
+    assert(Object.hasOwn(cases.npc, variant),
+        'Usage: node tools/scene-probes.mjs npc ' + Object.keys(cases.npc).join('|'));
+    const { persona, character, personality, dice } = cases.full;
+    const { scenario, greeting, turns: [input, ...followUps] } = cases.npc[variant];
+    console.log(JSON.stringify({ persona, character, personality, scenario, greeting, dice, input, followUps }, null, 2));
+    process.exit(0);
+}
+
 if (suite === 'full') {
     const { inputs, ...scene } = cases.full;
     assert(Object.hasOwn(inputs, variant), 'Usage: node tools/scene-probes.mjs full pause|play');

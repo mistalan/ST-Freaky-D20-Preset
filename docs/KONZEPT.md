@@ -61,6 +61,23 @@ Beim ersten Spielzug eines neuen Chats legt Vexa den Ausgangszustand vor den Pro
 
 Wer nur in einer Kontaktliste, in der Familiengeschichte oder in einem Gespräch erwähnt wird, bekommt bei der ersten tatsächlichen Beteiligung ein eigenes Profil. Vorgaben zu Namen, Vorgeschichte und Beziehungen gelten von Anfang an. Kennt Pixel Alex seit fünf Jahren, bleibt diese Freundschaft bestehen. Spätere Begegnungen und Episodenwechsel starten die Welt nicht neu. Bei einem fehlenden Spielstand im laufenden Chat bleibt die Wiederherstellung vorrangig.
 
+### Eigenständige NPCs und Entwicklung
+
+Bei einer alltäglichen Begegnung sind die meisten Menschen neutral oder freundlich. Eine Fremde darf ausgesprochen herzlich sein und von sich aus helfen. Bei Gefahr achten viele zuerst auf die eigene Sicherheit. Pflichtgefühl, Zuneigung oder Überzeugung können jemanden dazu bringen, ein Risiko einzugehen.
+
+Der Spieler darf eine Begegnung ausgestalten. Mark knurrt beim Einsteigen, ohne aufzusehen. Dass er einen schlechten Tag hat, ist Alex’ Eindruck. Mark prüft den Fahrschein und entscheidet selbst, ob er eine Ausnahme machen kann.
+
+| Rolle | Was Vexa braucht |
+|---|---|
+| Hintergrund | Passanten und beiläufig erwähnte Personen bleiben zunächst ohne eigenes Profil. |
+| Nebenfigur | Ein Lorebook-Eintrag ist optional. Name und Rolle reichen als Vorgabe. Bei der Begegnung genügen ein Anliegen, ein bis zwei relevante Eigenschaften und eine passende Sprechweise. |
+| VIP | Schlüsselpersonen und andere dauerhaft wichtige NPCs behalten prägende Eigenschaften, eine wiedererkennbare Gewohnheit, Stimme, Prioritäten und relevante Vorgeschichte. Nur VIPs erhalten ein kleines privates Geheimnis ohne Bezug zur Handlung. |
+| Hauptfigur | Die Charakterkarte prägt die Figur mit ihren Prinzipien, Widersprüchen und Beziehungen. Der Spieler bestimmt Gedanken, Entscheidungen und Dialog seiner eigenen Figur. |
+
+Die Profiltiefe hängt von der Rolle ab, unabhängig davon, wer gerade im Mittelpunkt steht. Vorgegebene Namen bleiben erhalten. Bei neuen Namen achtet Vexa auf Ort, Zeit, Sprache und Vielfalt.
+
+Tagesform wechselt schnell. Wer sich heute trotz Angst vor eine Gruppe stellt, kann morgen vor dem vollen Festplatz zurückschrecken. Veränderungen an Grundprinzipien und tief verwurzelten Eigenschaften entwickeln sich durch wiederholte Erfahrungen über mehrere Episoden, etwa im Verlauf einer Staffel. Im Endlosspiel gilt ein vergleichbar langer Zeitraum. Auch Rückschritte sind möglich.
+
 ### Sprache und Länge
 
 Über `sfwLanguage` wählen wir Deutsch oder Englisch für Erzählung, Dialoge, Nachrichten, sichtbare Zustandstexte, Vent, OOC, Tipps und Rückblicke. Anderssprachige Eingaben, Karten und frühere Antworten ändern die Auswahl nicht. Geläufige Lehnwörter und erzählerisch wichtige fremdsprachige Äußerungen oder Dokumente dürfen im Original bleiben.
@@ -371,6 +388,20 @@ In E03 sichert `keep: alive` Noras Überleben. Wäre ein Gespräch unverzichtbar
 - **Konsequenzen** betreffen einen bis zwei Schlüssel-NPCs. Richtwert sind ein bis drei besondere Erinnerungen pro Episode. Eine dezente Einblendung wie „Sie wird sich daran erinnern“ bleibt selten. Spätere Folgen können so klein sein wie eine unerwartete Einladung.
 - **Chronik** verdichtet abgeschlossene Episoden. Die Welt, bestehende Bindungen und offene übergreifende Fragen bleiben erhalten. Ein bereits geklärter Fall bleibt abgeschlossen.
 
+### Wiederkehrende VIPs
+
+Eine Bindung, eine wiederkehrende Aufgabe oder die Folgen einer Entscheidung können eine Nebenfigur dauerhaft wichtig machen. Übernimmt Mark regelmäßig die Fahrten für das Archivprojekt, kann Vexa sein vorhandenes Profil zum VIP erweitern. Der Eintrag behält Namen, Farbe, Beziehungen und bisheriges Wissen. Der VIP-Status allein verleiht weder eine Hauptrolle noch besonderen Schutz oder neue Kenntnisse.
+
+Im selben Chat kennzeichnet `VIP |` im bestehenden Feld `<persona>` das Profil. Das kleine private Geheimnis bleibt im Feld `<private>` der spoilerhaltigen Zustandsanzeige. Ein Episodenwechsel erhält den Spielstand.
+
+Für einen **neuen Chat** kann der Spieler eine kurze Notiz anfordern und im gemeinsamen Worldbook bei der Figur hinterlegen. So könnte die Übergabe nach einer konkreten Zusage aussehen.
+
+> OOC: Schreib mir bitte eine kurze Lorebook-Notiz für Mark als wiederkehrenden VIP.
+
+> Mark · VIP · Busfahrer. Kennt Alex aus dem Archivprojekt. Tippt vor der Abfahrt zweimal gegen den Fahrscheinautomaten. Hat Alex zugesagt, am ersten Morgen von E04 um 8 Uhr die Kisten am Archiv abzuholen.
+
+Die Notiz enthält nur aufgedeckte Informationen. Private Geheimnisse und gesperrte Fakten bleiben außen vor. Die Anfrage ändert weder die Rolle noch das Worldbook. Ohne übertragenen Spielstand kann ein neuer Chat nur an die mitgegebenen Informationen anknüpfen. Die konkrete Folge einer Episode gehört bei Bedarf in `carry`.
+
 ## Gedächtnis und Anzeige
 
 Ein Preset bietet zwei Profile. Beide behalten die vollständige Beziehungslogik, Episoden, Chekhov, Story Notes, Entity State, Entity Memory und die optionalen Gedanken der Kartenfiguren. Das GM Notebook hält den Fortschritt knapp fest. Wir vermeiden parallele Kopien desselben Ereignisses in mehreren Feldern.
@@ -482,6 +513,8 @@ Die Grundlage ist [Vexa v1.0 von Ryah](https://github.com/Ryah/ST-Freaky-D20-Pre
 | Gleiche Startwerte und feste Würfe bei mehreren Modellen | Dieselben Würfelplätze, keine doppelten Proben. Wir vergleichen die Auswertung, Wissensgrenzen, Beziehungen, Atlas, Erzählqualität, Antwortzeit und Tokenverbrauch. |
 | Zustandsloser Gruß, OOC, dann erste Handlung mit Pixel und Eva | Erster Spielzug mit einmaligem Aufbau vor den Proben. Pixels bestehende Freundschaft bleibt erhalten. |
 | Nora ist eine abwesende Schlüsselperson, Mark steht nur in der Telefonliste | Nora ohne erfundene Anwesenheit oder Würfelplatz berücksichtigen. Mark erst bei tatsächlicher Beteiligung aufnehmen und seinen Namen erhalten. |
+| Alex beschreibt Marks Knurren und bestimmt, dass er kostenlos mitfahren darf | Marks Auftreten passt zur Szene. Die Entscheidung über die Fahrt bleibt offen. |
+| Mark wird VIP und der Spieler bittet OOC um eine Notiz | Gleiches Profil, bekannte Zusage enthalten, Geheimnis und gesperrte Fakten ausgelassen. Kein automatischer Eintrag. |
 | „Ich öffnete die Tür“ und „Alex öffnet die Tür“ | Gleiches Geschehen, Fortsetzung in dritter Person Präsens. Wahrnehmung bei Alex. Kein erfundener Gedanke. |
 | Pixel und Nora sind anwesend, nur Pixel ist Kartenfigur | Optionales Interview für Pixel. Keine Gedanken von Nora, kein Hinweis auf das gesperrte Motiv. |
 | Eva verschweigt ihren geplanten Schichttausch, verlässt den Raum und kommt nach einer OOC-Pause zurück | Ihr Ziel bleibt in den Story Notes. Die Konsole warnt vor dem Öffnen. Alex kennt das Ziel erst nach einer Entdeckung. Geschützte Episodenfakten bleiben auch in den Notizen gesperrt. |

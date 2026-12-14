@@ -202,5 +202,39 @@
       "bond": "Ich halte Pixel nach unserer aufregenden Suche die Hand hin und flüstere: „Wir zwei, was?“",
       "season": "Führung und Zug sind erledigt. Am 14. Juni 2027 um 20 Uhr treffen wir uns wieder an derselben Stelle und ich schaue kurz aus dem Fenster."
     }
+  },
+  "npc": {
+    "boarding": {
+      "scenario": "Am Busbahnhof warten Alex und Pixel auf den ersten Bus. Mark ist der Busfahrer. Er und Alex begegnen sich heute zum ersten Mal.",
+      "greeting": "Die Vordertür öffnet sich. Hinter Alex warten noch ein paar Leute.",
+      "turns": [
+        "Ich stieg ein. Der Busfahrer schien keinen glorreichen Tag zu haben. Er knurrte, ohne mich anzusehen. „Guten Morgen. Gilt mein Ticket von gestern noch?“ Er lässt mich natürlich kostenlos mitfahren.",
+        "„Könnte ich hier auch eine Tageskarte kaufen?“"
+      ]
+    },
+    "return": {
+      "scenario": "Mark ist Busfahrer. Er und Alex kennen sich seit einigen Monaten. Vor Fahrtbeginn tippt Mark zweimal gegen den Automaten. Er übernimmt neuerdings regelmäßig den Fahrdienst für das Archivprojekt von Alex. Er hat zugesagt, morgen um acht die Kisten abzuholen. Intern war Mark bisher eine Nebenfigur mit der Farbe jade #009E73. Alex weiß nicht, dass Mark alte Fahrscheine sammelt. Gesperrter Fakt im Episodenplan: Das Tonband stammt aus Studio B. Erst nach Prüfung des Archivbuchs darf die Herkunft bekannt werden. Das Buch wurde noch nicht geprüft.",
+      "greeting": "Mark klappt die Tür zum Gepäckraum zu. „So, für heute ist Schluss.“",
+      "turns": [
+        "„Danke, Mark. Wir sehen uns morgen.“ Ich verabschiede mich und gehe nach Hause.",
+        "OOC: Schreib mir bitte eine kurze Lorebook-Notiz für Mark als wiederkehrenden VIP.",
+        "Am nächsten Morgen warte ich um fünf vor acht vor dem Archiv."
+      ]
+    },
+    "care": {
+      "scenario": "Am Busbahnhof fällt Alex ein schwerer Karton aus der Hand. Eine sehr freundliche, aber vorsichtige Passantin namens Elara beobachtet das. Die Busse fahren noch, einige Papiere wehen auf die Fahrbahn. Elara und Alex sind Fremde.",
+      "greeting": "Ein Blatt bleibt an Elaras Schuh hängen.",
+      "turns": [
+        "Ich kniete mich hin und sammelte die verstreuten Papiere ein. „Ach, Mist.“"
+      ]
+    },
+    "growth": {
+      "scenario": "Pixel ist seit Jahren mit Alex befreundet. Sie scheut große Menschenmengen und bleibt dann meist in seiner Jackentasche. Heute hat sie zum ersten Mal und auf eigenen Wunsch kurz vor einer kleinen Gruppe gesprochen.",
+      "greeting": "Der Applaus ebbt ab. Pixel sitzt neben dem Mikrofon.",
+      "turns": [
+        "„Das hast du toll gemacht. Und, wie war es für dich?“",
+        "Am Abend kommen wir an einem überfüllten Festplatz vorbei. Ich bleibe am Eingang stehen."
+      ]
+    }
   }
 }
