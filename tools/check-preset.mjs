@@ -377,6 +377,9 @@ assert.match(rules, /<continuity>[\s\S]*?<scene_pacing>[\s\S]*?state:story_notes
 assert.match(active.get(bootId).content, /state:story_notes\.horizon[\s\S]*?<continuity>/);
 const notes = template.match(/<state:story_notes>[\s\S]*?<\/state:story_notes>/)?.[0];
 assert.equal(notes?.match(/<horizon>/g)?.length, 1, 'Expected one Horizon field in Story Notes');
+assert.match(notes, /<motives>.*hidden.*locked.*<\/motives>/, 'Keep hidden goals but protect locked facts');
+assert(mechanics.includes('<state:story_notes>'), 'Mechanics must consult Story Notes');
+assert(rules.includes('Keep locked lorebook facts') && rules.includes('all state fields'), 'Missing lorebook protection');
 const notesTab = scripts.get('f5018497-cec3-5616-9822-e0fa7abf344e');
 assert(notesTab?.markdownOnly && !notesTab.disabled && notesTab.placement.includes(2), 'Missing Story Notes display');
 for (const pending of ['14.12. 20:45 Führung mit Eva • 14.12. 23:00 letzter Zug', '14.12. 23:00 letzter Zug', '∅']) {
@@ -428,6 +431,33 @@ for (const [id, input] of [
     assert(panel.includes('data-ist-theme="{{getglobalvar::frankenSIM.mainTheme}}"'), rule.scriptName + ': missing theme');
     assert(panel.includes('data-ist-style="{{getglobalvar::frankenSIM.mainStyle}}"'), rule.scriptName + ': missing style');
 }
+// Exercise the real display chain, including legacy interviews and streaming.
+const spoilerLabel = '⚠ Spoiler';
+const wrapper = scripts.get('f053e22c-389d-5ce2-a7ed-ab054e877bac');
+assert(!wrapper.promptOnly && !enabledText.includes(spoilerLabel), 'Warning belongs to the display only');
+const motive = 'Eva wants to swap shifts';
+const oldThought = interview.replace('[name]', 'Eva').replace(/\[[^\n]*?\]/g, '∅');
+const partialPanel = world + '<state:thoughts>' + oldThought + '</state:thoughts>'
+    + notes.replace(/<motives>.*<\/motives>/, '<motives>' + motive + '</motives>');
+const rawPanel = partialPanel + '<state:vent><vent>temporary</vent></state:vent></internal_states>';
+function displayStates(input) {
+    for (const rule of scripts.values()) {
+        if (rule.disabled || !rule.markdownOnly || !rule.placement.includes(2)) continue;
+        // A fixed hexadecimal placeholder stands in for each random navigation digit.
+        input = input.replace(patterns.get(rule.id), rule.replaceString.replace(/\{\{random::[^}]*\}\}/g, 'a'));
+    }
+    return input;
+}
+const consoleView = displayStates(rawPanel);
+const bar = consoleView.match(/<details class="ist-wrap"[^>]*><summary>([\s\S]*?)<\/summary>/);
+assert(bar && !bar[0].split('>')[0].includes(' open') && bar[1].includes(spoilerLabel),
+    'Internal States must start collapsed with a visible spoiler warning');
+assert(bar[1].includes('Hall') && !bar[1].includes(motive) && consoleView.includes(motive),
+    'Keep hidden motives in the expandable panel only');
+assert(consoleView.includes('thought-card') && consoleView.includes('name="ist-section-' + 'a'.repeat(32) + '"'),
+    'Legacy interview or tab navigation no longer renders');
+assert(!displayStates(partialPanel).includes(motive), 'An unfinished panel exposed the hidden motive');
+
 const vent = scripts.get('49a4384a-7737-59e7-9b80-18b0d25cf6f6');
 assert(vent?.promptOnly && !vent.disabled && vent.placement.includes(2),
     'Vent cleanup must be active on assistant messages in the prompt');
@@ -457,6 +487,9 @@ function filterStates(input, depth, latest) {
     }
     return input;
 }
+const resumed = filterStates(rawPanel.replace(patterns.get(vent.id), vent.replaceString), 3, 'OOC: thanks');
+assert(resumed.includes(motive) && !resumed.includes('temporary') && !resumed.includes(spoilerLabel),
+    'After a pause, keep Story Notes without Vent or display markup');
 const state = world + '\n<state:vent><vent></vent></state:vent></internal_states>';
 const scene = 'Play\n<!-- GFX_START -->\n' + state + '\n<!-- GFX_END -->';
 const next = scene.replace('<ct>1', '<ct>2');

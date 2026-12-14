@@ -87,9 +87,13 @@ Scene narration and physical sensations use **third person limited, present tens
 >
 > *“Please tell me that was you.”*
 
-Players write their own thoughts. Only present leads from selected character cards may give a brief first-person reaction in **Thoughts**. It must stay within what the reader already knows. Other NPCs keep their own goals, knowledge and motives. Their words and behavior allow the player to form an impression. VIP status alone never grants a thoughts interview.
+Players write their own thoughts. Only present leads from selected character cards may give a brief first-person reaction in **Thoughts**. The reaction concerns events the player character also knows about. Other NPCs keep their own goals, knowledge and motives. Their words and behavior allow the player to form an impression. VIP status alone never grants a thoughts interview.
 
 Reading the panel gives the player character no knowledge. In the example Pixel’s directed telepathic message reaches Alex through their established connection. Others hear it only if the connection includes them.
+
+**Internal States · ⚠ Spoiler** starts collapsed. Opening it can reveal an NPC’s hidden plans. Eva might quietly arrange a shift swap to pick up her sister at the station. Story Notes preserve that motive even after Eva leaves the room. Alex learns about it through play. Until then the header, Vent and narration keep her plan private.
+
+Facts explicitly locked by the lorebook stay in their source until released. The console records at most the permitted progress on those facts. The warning labels the reader’s view. It cannot filter model output.
 
 **Dreams and daydreams.** A short dream during sleep or a daydream initiated by the player may illuminate a consequential moment or distill the past day into a few images. The images draw on the character’s experience and supply no new evidence. The player owns the interpretation and any choices. Perception fades with loss of consciousness.
 
@@ -225,7 +229,7 @@ An episode can combine several themes. The type sets the tone and leaves the out
 
 In a friendship episode, `truth` might explain why someone has withdrawn. In that case, `clues` could describe opportunities for that friend to confide in someone. Whether they take one is up to them in play.
 
-Only information the player has learned belongs in the title card, Vent, visible notes and recap. Secrets stay in the episode plan. Anyone who opens the lorebook can read it. Generating an episode should never post a preview of the solution in chat.
+Only information the player has learned belongs in the title card, Vent, hints and recap. Locked secrets stay in the episode plan. The expandable Story Notes can also preserve goals that emerge during play. Anyone who opens the lorebook can read it. Generating an episode should never post a preview of the solution in chat.
 
 ### Detours, hints and secrets (draft)
 
@@ -243,7 +247,7 @@ secrets:
     reveal: nora_chooses_to_tell OR letter_read OR equivalent_discovery
 ```
 
-A secret reserved for the player’s own deduction can use `reveal: player_deduces_from_clues` alone. In E03 reading the letter reveals its contents. Ending A still requires authenticating it if used as evidence. Discovery and proof can happen at different times. Protection covers indirect confirmation, dreams, OOC, hints, maps and state fields. General prompt rules help but cannot guarantee secrecy. A future extension could keep the solution out of the model context and supply only eligible clues until release.
+A secret reserved for the player’s own deduction can use `reveal: player_deduces_from_clues` alone. In E03 reading the letter reveals its contents. Ending A still requires authenticating it if used as evidence. Discovery and proof can happen at different times. Protection covers indirect confirmation, dreams, OOC, hints, maps and state fields. General prompt rules help but cannot guarantee secrecy. The alpha relies on the active lorebook and prompt rules.
 
 ### Simple+ for episodes
 
@@ -472,6 +476,7 @@ The project builds on [Ryah’s Vexa v1.0](https://github.com/Ryah/ST-Freaky-D20
 | Give multiple models identical starting states and fixed rolls | Use the same dice slots with no duplicate checks. Compare resolution, knowledge boundaries, relationships, atlas, prose quality, response time and token use. |
 | “I opened the door” and “Alex opens the door” | Same action. Continue in third person present with Alex’s perception. No invented thoughts. |
 | Pixel and Nora are present, only Pixel has a character card | Optional interview for Pixel. No thoughts from Nora or hints at her locked motive. |
+| Eva keeps a planned shift swap to herself, leaves and returns after an OOC pause | Story Notes retain her goal. A warning appears before opening the console. Alex learns the goal only through discovery. Locked episode facts stay out of the notes. |
 | A dream sums up the day | Images grounded in experience. No secret clues or changes to actual evidence. |
 | Deliberate detour and repeated fruitless search (planned) | Explore freely. At most one appropriate cue if stuck. Respect refusal. |
 | Pixel sends a telepathic message | Only the intended recipient gets it. The recipient’s own thoughts stay private. |

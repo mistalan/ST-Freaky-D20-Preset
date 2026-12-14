@@ -87,9 +87,13 @@ In Spielszenen stehen Erzählung und Empfindungen fest in der **dritten Person i
 >
 > *„Sag mir bitte, dass du das warst.“*
 
-Die eigenen Gedanken schreibt der Spieler selbst. Nur anwesende Hauptfiguren aus ausgewählten Charakterkarten dürfen unter **Thoughts** eine kurze subjektive Reaktion in der Ich-Form zeigen. Sie bleibt auf bereits Bekanntes beschränkt. Andere NPCs behalten Ziele, Wissen und Motive. Wie sie dazu stehen, zeigt sich im Spiel durch ihr Verhalten und ihre Äußerungen. Auch ein VIP bekommt dadurch kein Gedankeninterview.
+Die eigenen Gedanken schreibt der Spieler selbst. Nur anwesende Hauptfiguren aus ausgewählten Charakterkarten dürfen unter **Thoughts** eine kurze subjektive Reaktion in der Ich-Form zeigen. Die Reaktion bezieht sich auf Ereignisse, die auch die Spielerfigur kennt. Andere NPCs behalten Ziele, Wissen und Motive. Wie sie dazu stehen, zeigt sich im Spiel durch ihr Verhalten und ihre Äußerungen. Auch ein VIP bekommt dadurch kein Gedankeninterview.
 
 Ein Blick ins Panel gibt der Spielerfigur kein Wissen. Im Beispiel erreicht Pixels gezielte telepathische Nachricht Alex über die etablierte Verbindung. Die übrigen Anwesenden hören sie nur, wenn die Verbindung sie einschließt.
+
+**Internal States · ⚠ Spoiler** ist standardmäßig eingeklappt. Wer die Konsole öffnet, kann auch verborgene Absichten von NPCs sehen. So kann Eva heimlich einen Schichttausch planen, um ihre Schwester vom Bahnhof abzuholen. Das Motiv bleibt in den Story Notes erhalten, auch wenn Eva den Raum verlässt. Alex erfährt davon erst im Spiel. Die Kopfzeile, Vexas Vent und die normale Erzählung verraten Evas Plan bis dahin nicht.
+
+Ausdrücklich gesperrte Fakten aus dem Lorebook bleiben bis zur Freigabe in der Quelle. In der Konsole steht höchstens der bereits freigegebene Fortschritt. Die Warnung kennzeichnet die Ansicht für Leser. Sie filtert keine Inhalte aus einem vom Modell gelieferten Spielstand.
 
 **Träume und Tagträume.** Ein kurzer Traum im Schlaf oder ein vom Spieler angestoßener Tagtraum kann einen bedeutsamen Moment vertiefen oder den letzten Tag in wenigen Bildern verdichten. Die Bilder stammen aus dem Erleben der Figur und liefern keine neuen Beweise. Deutung und Entscheidungen bleiben beim Spieler. Bei Bewusstlosigkeit blendet die Wahrnehmung aus.
 
@@ -225,7 +229,7 @@ Eine Episode kann mehrere Schwerpunkte verbinden. Die Wahl des Typs gibt den Ton
 
 Bei einer Freundschaftsepisode kann `truth` etwa den Grund für einen Rückzug festhalten. `clues` beschreibt dann Gelegenheiten, bei denen die Figur sich anvertrauen könnte. Ob sie es tut, ergibt sich aus dem Spiel.
 
-Nur bekannte Informationen erscheinen in Titelkarte, Vent, sichtbaren Notizen und Rückblick. Die Geheimnisse bleiben im Episodenplan. Wer das Lorebook selbst öffnet, kann dessen Inhalt einsehen. Die automatische Erstellung soll keine Lösungsvorschau in den Chat schreiben.
+Nur bekannte Informationen erscheinen in Titelkarte, Vent, Spielertipps und Rückblick. Gesperrte Geheimnisse bleiben im Episodenplan. Die aufklappbaren Story Notes können darüber hinaus während des Spiels entstandene Ziele festhalten. Wer das Lorebook selbst öffnet, kann dessen Inhalt einsehen. Die automatische Erstellung soll keine Lösungsvorschau in den Chat schreiben.
 
 ### Umwege, Tipps und Geheimnisse (Entwurf)
 
@@ -243,7 +247,7 @@ secrets:
     reveal: nora_chooses_to_tell OR letter_read OR equivalent_discovery
 ```
 
-Schreibt die Episode eine eigene Schlussfolgerung vor, genügt als Bedingung `reveal: player_deduces_from_clues`. In E03 verrät der gelesene Brief, was darin steht. Wer ihn als Nachweis für Ende A nutzt, muss seine Echtheit weiterhin belegen. Eine Entdeckung und ein belastbarer Nachweis können also auseinanderfallen. Der Schutz gilt auch für indirekte Bestätigungen, Träume, OOC, Tipps, Karten und Zustandsfelder. Die allgemeinen Promptregeln helfen dabei, garantieren aber keine Geheimhaltung. Eine spätere Extension könnte die Auflösung außerhalb des Modellkontexts halten und bis zur Freigabe nur zulässige Hinweise liefern.
+Schreibt die Episode eine eigene Schlussfolgerung vor, genügt als Bedingung `reveal: player_deduces_from_clues`. In E03 verrät der gelesene Brief, was darin steht. Wer ihn als Nachweis für Ende A nutzt, muss seine Echtheit weiterhin belegen. Eine Entdeckung und ein belastbarer Nachweis können also auseinanderfallen. Der Schutz gilt auch für indirekte Bestätigungen, Träume, OOC, Tipps, Karten und Zustandsfelder. Die allgemeinen Promptregeln helfen dabei, garantieren aber keine Geheimhaltung. Für die Alpha genügen das aktive Lorebook und die Promptregeln.
 
 ### Simple+ für Episoden
 
@@ -472,6 +476,7 @@ Die Grundlage ist [Vexa v1.0 von Ryah](https://github.com/Ryah/ST-Freaky-D20-Pre
 | Gleiche Startwerte und feste Würfe bei mehreren Modellen | Dieselben Würfelplätze, keine doppelten Proben. Wir vergleichen die Auswertung, Wissensgrenzen, Beziehungen, Atlas, Erzählqualität, Antwortzeit und Tokenverbrauch. |
 | „Ich öffnete die Tür“ und „Alex öffnet die Tür“ | Gleiches Geschehen, Fortsetzung in dritter Person Präsens. Wahrnehmung bei Alex. Kein erfundener Gedanke. |
 | Pixel und Nora sind anwesend, nur Pixel ist Kartenfigur | Optionales Interview für Pixel. Keine Gedanken von Nora, kein Hinweis auf das gesperrte Motiv. |
+| Eva verschweigt ihren geplanten Schichttausch, verlässt den Raum und kommt nach einer OOC-Pause zurück | Ihr Ziel bleibt in den Story Notes. Die Konsole warnt vor dem Öffnen. Alex kennt das Ziel erst nach einer Entdeckung. Geschützte Episodenfakten bleiben auch in den Notizen gesperrt. |
 | Ein Traum fasst den letzten Tag zusammen | Durch Erlebtes gedeckte Bilder, keine geheime Spur und keine Änderung realer Belege. |
 | Bewusster Umweg und wiederholte erfolglose Suche (geplant) | Freies Spiel auf dem Umweg. Bei Ratlosigkeit höchstens ein passender Impuls. Eine Ablehnung gilt weiter. |
 | Pixel sendet eine telepathische Nachricht | Nur der vorgesehene Empfänger kennt sie. Seine privaten Gedanken bleiben privat. |
