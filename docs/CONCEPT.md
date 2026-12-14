@@ -77,24 +77,27 @@ We’re dropping the US reading-grade target and the fixed dialogue quota. The s
 
 Length profiles are planned. The default word targets already serve as guidelines. The time header, graphics, Vent and state data are counted separately. A short reply that feels complete, or a decision that now belongs to the player, takes precedence over reaching the target.
 
-### Point of view for 08 (draft)
+### Point of view and thoughts
 
-Proposed setting for a later step, `sfwPOV`. Narration and physical sensations use the same grammatical person for the player character throughout. Other characters keep their own voices.
+Scene narration and physical sensations use **third person limited, present tense**. Perception stays with the player character. Players may write in first person or use the character’s name, in the present or past tense. Narration picks up after their action. Switching tense alone leaves the world clock unchanged. Dialogue, quotations and messages keep their natural phrasing.
 
-| Value | Example |
-|---|---|
-| `third` (proposed default) | Alex pressed the handle down. The metal felt cold against his palm. |
-| `second` | You pressed the handle down. The metal felt cold against your palm. |
+> **Player** I opened the door and slipped through.
+>
+> **Scene** A floorboard creaks under Alex’s shoe. Cold air brushes the back of his neck. Pixel stops mid-sentence.
+>
+> *“Please tell me that was you.”*
 
-“I open the door” and “Alex opens the door” describe the same action when written by Alex’s player. In direct speech, “I” belongs to the speaker. Switching input styles leaves the chosen narrative voice intact.
+Players write their own thoughts. Only present leads from selected character cards may give a brief first-person reaction in **Thoughts**. It must stay within what the reader already knows. Other NPCs keep their own goals, knowledge and motives. Their words and behavior allow the player to form an impression. VIP status alone never grants a thoughts interview.
 
-Players write their own thoughts. Another character’s direct thoughts may use first person in their thoughts panel or in a telepathic message addressed to the player character. Reading a state panel gives the player character no new knowledge. Prompt 08 currently uses third person for narration and second person for sensations.
+Reading the panel gives the player character no knowledge. In the example Pixel’s directed telepathic message reaches Alex through their established connection. Others hear it only if the connection includes them.
+
+**Dreams and daydreams.** A short dream during sleep or a daydream initiated by the player may illuminate a consequential moment or distill the past day into a few images. The images draw on the character’s experience and supply no new evidence. The player owns the interpretation and any choices. Perception fades with loss of consciousness.
 
 ### Detail and focus
 
 The scene determines what deserves attention. A detail can orient the player, make someone recognizable, inform a choice or simply convey the mood. A small action often suffices for a first impression. Looking closer can reveal more.
 
-> “Until six.” Eva wiped a drop of rain from the cover of the crime novel. “And please, no spoilers. I’ve still got twelve pages to go.”
+> “Until six.” Eva wipes a drop of rain from the cover of the crime novel. “And please, no spoilers. I’ve still got twelve pages to go.”
 
 A crooked canine might stand out when comparing a smile with an old photograph. What magazines Eva reads and how much she knows about fashion remain open questions. A familiar detail can return for recognition or as a deliberate callback. Established features persist even when the scene focuses elsewhere.
 
@@ -224,6 +227,24 @@ In a friendship episode, `truth` might explain why someone has withdrawn. In tha
 
 Only information the player has learned belongs in the title card, Vent, visible notes and recap. Secrets stay in the episode plan. Anyone who opens the lorebook can read it. Generating an episode should never post a preview of the solution in chat.
 
+### Detours, hints and secrets (draft)
+
+**Free exploration.** Conversations, detours and pursuing a hunch can take time. Ruling out a suspect counts as progress. A turn count alone never triggers help or failure. If seconds matter for an event such as a departure, specify the instant, the action that matters and the consequences in the plan. The usual minute display alone cannot decide a close call.
+
+**Proactive help.** If the player seems stuck or repeats the same attempts without learning anything, enabled hints allow a single natural reminder of an accessible lead. A companion needs both a source and a reason to speak. Otherwise Vexa may offer a hint at a suitable break. After a refusal or no response, wait for a request or a material change in circumstances. This creates no new evidence.
+
+**Help on request.** Start by organizing what the player knows. On request, highlight a connection, then suggest a possible next attempt. With `sfwHints: disabled`, these aids stay off. Ordinary answers to investigative questions, fair clues in the world and established deadlines remain. The preference exists. Episode logic is still planned.
+
+**Lorebook proposal.** `secrets` references an existing fact. In E03 Nora can choose to explain her motive. Players can also discover it themselves. A mere guess stays open.
+
+```yaml
+secrets:
+  - fact: motive
+    reveal: nora_chooses_to_tell OR letter_read OR equivalent_discovery
+```
+
+A secret reserved for the player’s own deduction can use `reveal: player_deduces_from_clues` alone. In E03 reading the letter reveals its contents. Ending A still requires authenticating it if used as evidence. Discovery and proof can happen at different times. Protection covers indirect confirmation, dreams, OOC, hints, maps and state fields. General prompt rules help but cannot guarantee secrecy. A future extension could keep the solution out of the model context and supply only eligible clues until release.
+
 ### Simple+ for episodes
 
 The first version covers **the goal, clues, endings, essential dependencies and a manual check for dead ends**. The plan records what has to be established for each milestone. How the characters get there, which lead they follow first and what detours they take emerge through play. Free scenes and conversations need no nodes. The remaining fields in the [episode plan](#anatomy-of-an-episode-plan) provide setting and character context. A short case may need no extra dependencies.
@@ -342,9 +363,9 @@ In E03, `keep: alive` ensures Nora survives. If a conversation were essential, `
 
 ## Memory and display
 
-One preset offers two profiles. Both retain the full relationship system, episodes, Chekhov, Story Notes, Entity State, Entity Memory and NPC Thoughts. The GM Notebook keeps a brief record of progress. We avoid copying the same event across multiple fields.
+One preset offers two profiles. Both retain the full relationship system, episodes, Chekhov, Story Notes, Entity State, Entity Memory and optional thoughts from card leads. The GM Notebook keeps a brief record of progress. We avoid copying the same event across multiple fields.
 
-The dedicated [⚙️ User Settings](PROMPTS.md#user-settings) prompt comes immediately before System Vars. It groups language, image requests, profile, atlas, reply length, Vent, episodes and hints, along with the global palette and style for Internal States. The preset asks all models to apply the relevant checks and return the result without analysis or drafts. Reasoning effort stays in the model profile. The prompt inventory lists the values and tracks implementation.
+The dedicated [⚙️ User Settings](PROMPTS.md#user-settings) prompt comes immediately before System Vars. It groups language, image requests, pacing, profile, atlas, reply length, Vent, episodes and hints, along with the global palette and style for Internal States. The preset asks all models to apply the relevant checks and return the result without analysis or drafts. Reasoning effort stays in the model profile. The prompt inventory lists the values and tracks implementation.
 
 | Feature | Standard | Lite |
 |---|---|---|
@@ -449,6 +470,10 @@ The project builds on [Ryah’s Vexa v1.0](https://github.com/Ryah/ST-Freaky-D20
 | Repeat a social check with success and failure (planned) | In `compact` the wording and styling are identical. Skipped and secret checks stay invisible. The Vent also keeps the outcome private. |
 | Replay the same scene at every diagnostic level (planned) | `off` loads no diagnostic instructions. `detailed` shows verifiable values after a spoiler warning. No level feeds diagnostics into the next turn. |
 | Give multiple models identical starting states and fixed rolls | Use the same dice slots with no duplicate checks. Compare resolution, knowledge boundaries, relationships, atlas, prose quality, response time and token use. |
+| “I opened the door” and “Alex opens the door” | Same action. Continue in third person present with Alex’s perception. No invented thoughts. |
+| Pixel and Nora are present, only Pixel has a character card | Optional interview for Pixel. No thoughts from Nora or hints at her locked motive. |
+| A dream sums up the day | Images grounded in experience. No secret clues or changes to actual evidence. |
+| Deliberate detour and repeated fruitless search (planned) | Explore freely. At most one appropriate cue if stuck. Respect refusal. |
 | Pixel sends a telepathic message | Only the intended recipient gets it. The recipient’s own thoughts stay private. |
 | A clue appears early | A small case can begin while the larger arc is dormant. A wrong guess from the player leaves the underlying truth intact. |
 | The player solves the case early and stays for coffee | The ending appears once, the statistics freeze and free play continues. The usual requirements for tension, loose ends and follow-up events no longer apply. |

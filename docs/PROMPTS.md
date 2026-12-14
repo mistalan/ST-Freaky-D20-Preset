@@ -57,7 +57,7 @@ In **⚙️ User Settings**, edit the last value on each macro line. SillyTavern
 | 05 | NPC↔NPC Tracking Toggle | System | Off | Text | `01a1d1f7-6958-7000-b6d4-d0233d13999e` |
 | 06 | ━System | Divider | On | Same | `01a138a1-2123-7004-a512-aec4ab4b2913` |
 | 07 | Rigid Rules | System | On | Text | `01a138a1-2123-7006-97e9-8310313533d3` |
-| 08 | POV | System | On | Same | `01a138a1-2123-7007-aed2-eb6e8a323711` |
+| 08 | POV | System | On | Text | `01a138a1-2123-7007-aed2-eb6e8a323711` |
 | 09 | First Turn Init | System | On | Same | `01a138a1-2123-7005-83bc-9db829137f4a` |
 | 10 | Realistic Bold NPCs | System | On | Text | `01a138a1-2123-7008-acc7-e4e5b2a59b02` |
 | 11 | HQ NPC Creation | System | On | Text | `01a138a1-2123-7009-8881-1a7b970515d1` |
@@ -348,12 +348,27 @@ node tools/scene-probes.mjs rigid sight
 
 **Pending.** Play the opening-hours and photo scene in the full preset. Check the header, turn counter, GFX and persistence after a pause in the browser.
 
+### 08 · Erzählperspektive und Gedanken · Point of view and thoughts
+
+[Deutsches Konzept](KONZEPT.md#erzählperspektive-und-gedanken) · [English concept](CONCEPT.md#point-of-view-and-thoughts)
+
+| Prompt | Deutsch | English |
+|---|---|---|
+| 08 | Spielszenen und Empfindungen in der dritten Person Präsens. Erlebtes darf als kurzer, bedeutsamer Traum oder Tagesrückblick erscheinen. Tagträume gehen vom Spieler aus. | Third person limited, present tense for scenes and sensations. A short dream may revisit a consequential moment or the past day. The player initiates daydreams. |
+| 15, 17, 67 | Prosa, Sprachprüfung und Kartentreue beachten 08 auch bei anders geschriebenen Beispielen. Dialoge behalten ihre Stimme. | Prose, language checks and card fidelity defer to 08 even when examples use a different style. Dialogue keeps the speaker’s own voice. |
+| 07, 45 | Geschützte Lorebook-Fakten bis zur Freigabe in der Quelle belassen. Nur sichere Fortschritte und bekannte Motive anzeigen. Das vorgeschlagene Episodenfeld `secrets` und die aktive Tippfunktion sind noch Entwürfe. | Keep locked lorebook facts in the source until release. Display only safe progress and known motives. The proposed episode field `secrets` and proactive hints are still drafts. |
+| 45 | `state:thoughts` pro Zug neu bilden. Nur anwesende Hauptfiguren aus ausgewählten Karten sind zugelassen. Gedanken der Spielerfigur bleiben beim Spieler. Keine Monologe in Offscreen-Agenden. | Rebuild `state:thoughts` each turn. Only present leads from selected cards qualify. The player writes their own thoughts. Off-screen agendas omit monologues. |
+
+**Anzeige.** Die 16 Abschnitte bleiben erhalten. Ohne passendes Interview genügt `<state:thoughts>∅</state:thoughts>`. Jede gezeigte Figur braucht `name` und `tQ1` bis `tQ5` in Reihenfolge, leere Antworten als `∅`. Alte Spielstände können noch frühere NPC-Interviews zeigen. Die vorhandenen Regex-Regeln rendern die mitgelieferten Daten. Sie können weder Rollen noch Spoiler prüfen.
+
+**Display.** All 16 sections remain. Use `<state:thoughts>∅</state:thoughts>` when there is no suitable interview. Each included character needs `name` and `tQ1` through `tQ5` in order, with `∅` for blank answers. Older saves can still show past NPC interviews. The existing regex rules render the supplied data. They cannot verify roles or check for spoilers.
+
 ## Lokale Prüfung · Local check
 
 ```sh
 node tools/check-preset.mjs
 ```
 
-Der [Prüfer](../tools/check-preset.mjs) kontrolliert IDs, Reihenfolge, Schalter, Marker, Werte und Geltungsbereich der elf Einstellungen, Aufruftypen, direkte Variablenzugriffe, Würfelplätze und Funktionsaufrufe, Sprachprofile, den Aufruf von `language_prose`, bekannte Verbindungsfelder und Regex-Syntax. Er prüft die fünf Tempoprofile, den zentralen Aufruf von Scene Pacing, die Verweise auf die Rollenregeln und den Ausschluss alter Vorgaben. An künstlichen Nachrichten prüft er die Tempoanzeige, die Terminliste mit zwei, einem oder keinem Eintrag, den Status beider Hauptfiguren, die globalen Makros in Ladeanzeige und Panel, die Vent-Bereinigung und die Auswahl des Spielstands nach einer Pause. Makroauswertung, Import, Darstellung im Browser und Modellverhalten erfordern eigene Tests.
+Der [Prüfer](../tools/check-preset.mjs) kontrolliert IDs, Reihenfolge, Schalter, Marker, Werte und Geltungsbereich der elf Einstellungen, Aufruftypen, direkte Variablenzugriffe, Würfelplätze und Funktionsaufrufe, Sprachprofile, den Aufruf von `language_prose`, bekannte Verbindungsfelder und Regex-Syntax. Er prüft die fünf Tempoprofile, den zentralen Aufruf von Scene Pacing, die Verweise auf die Rollenregeln und den Ausschluss alter Vorgaben. An künstlichen Nachrichten prüft er die Tempoanzeige, die Terminliste und den Gedankenbereich mit je null bis zwei Einträgen, den Status beider Hauptfiguren, die globalen Makros in Ladeanzeige und Panel, die Vent-Bereinigung und die Auswahl des Spielstands nach einer Pause. Makroauswertung, Import, Darstellung im Browser und Modellverhalten erfordern eigene Tests.
 
-The [check](../tools/check-preset.mjs) verifies IDs, ordering, toggles, markers, values and scopes of all eleven settings, generation triggers, literal variable reads, dice slots and dispatch, language profiles, the `language_prose` call, known connection fields and regex syntax. It also checks the five pacing profiles, the central Scene Pacing call and the references to the role rules, and rejects legacy instructions. Synthetic messages test the pace display, the schedule with two, one or zero entries, the status of both leads, global macro references in the loading indicator and panel, Vent cleanup and state selection after a pause. Macro evaluation, import, browser rendering and model behavior require separate tests.
+The [check](../tools/check-preset.mjs) verifies IDs, ordering, toggles, markers, values and scopes of all eleven settings, generation triggers, literal variable reads, dice slots and dispatch, language profiles, the `language_prose` call, known connection fields and regex syntax. It also checks the five pacing profiles, the central Scene Pacing call and the references to the role rules, and rejects legacy instructions. Synthetic messages test the pace display, the schedule and Thoughts panel with zero to two entries each, the status of both leads, global macro references in the loading indicator and panel, Vent cleanup and state selection after a pause. Macro evaluation, import, browser rendering and model behavior require separate tests.

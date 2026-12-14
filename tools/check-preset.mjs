@@ -13,6 +13,8 @@ const systemVarsId = '01a138a1-2123-7002-9d45-11da92d981d2';
 const themeGuideId = '01a138a1-2123-7003-b96d-6930f2335bfe';
 const npcTrackingId = '01a1d1f7-6958-7000-b6d4-d0233d13999e';
 const rigidRulesId = '01a138a1-2123-7006-97e9-8310313533d3';
+const povId = '01a138a1-2123-7007-aed2-eb6e8a323711';
+const fidelityId = '01a1af3c-9889-7000-8f72-455dee49753e';
 const backgroundId = 'ee6dc341-3af8-4ccc-a4bc-986894df5581';
 const bootId = '01a138a1-2123-7035-bc48-3003c00f10c4';
 const combatId = '01a138a1-2123-700f-8ce4-757c0a001c8f';
@@ -185,6 +187,15 @@ assert.doesNotMatch(enabledText, /smell identifies nothing|sound stops at walls|
 assert.doesNotMatch(enabledText, /deception (?:is )?default|default to (?:lie|lying)|honesty earned/i,
     'Obsolete default-to-lie instruction');
 
+// Narration stays fixed across input styles, card examples and language profiles.
+const pov = active.get(povId)?.content ?? '';
+assert.match(pov, /<POV>[\s\S]*third person limited, present tense[\s\S]*physical sensations[\s\S]*<\/POV>/);
+assert.match(pov, /<player_role>[\s\S]*state:thoughts/);
+assert.match(pov, /dream during sleep[\s\S]*daydream[\s\S]*<scene_pacing>/);
+assert.match(active.get(fidelityId)?.content ?? '', /PRIORITY:.*<POV>[\s\S]*THOUGHT:.*<POV>/);
+assert.doesNotMatch(enabledText, /Sensation: 2nd person|No dream narration|Always include on-screen NPCs in this list|one thought\/dialogue|::sfw(?:POV|Tense)\b/i,
+    'Legacy POV or mandatory NPC thought instruction');
+
 // Separate the continuity portrait from details selected for the scene.
 assert.equal(enabledText.match(/^<detail>$/gm)?.length, 1, 'Expected one detail policy');
 assert.match(rules, /<detail>[\s\S]*?<perception>[\s\S]*?<\/detail>/);
@@ -332,6 +343,34 @@ for (const rule of scripts.values()) {
         throw new Error('Invalid regex in ' + rule.scriptName, { cause: error });
     }
 }
+// Render the real Thoughts template with zero, one and two card leads. A missing
+// answer tag can merge adjacent records even if the regex still compiles.
+const thoughtTab = scripts.get('fdc7337e-8332-51ed-8445-b4cdc8fab4f5');
+const thoughtCard = scripts.get('61f61935-e8c9-5533-a34d-7a0db3205415');
+for (const rule of [thoughtTab, thoughtCard]) {
+    assert(rule?.markdownOnly && !rule.disabled && rule.placement.includes(2), 'Missing Thoughts display');
+}
+const thoughts = template.match(/<state:thoughts>([\s\S]*?)<\/state:thoughts>/)?.[1];
+assert(thoughts?.includes('<POV>') && thoughts.includes('card co-leads only'), 'Missing thought eligibility rule');
+const interview = thoughts.match(/<ent_think>[\s\S]*?<\/ent_think>/)?.[0];
+assert(interview, 'Missing card interview template');
+for (const names of [[], ['Pixel'], ['Pixel', 'Sam']]) {
+    const entries = names.map(name => interview.replace('[name]', name)
+        .replace(/<tQ([1-5])>\[[^\n]*?\]<\/tQ\1>/g,
+            (_, i) => '<tQ' + i + '>' + (i === '3' ? '∅' : name + i) + '</tQ' + i + '>'));
+    let panel = '<state:thoughts>' + (entries.join('\n') || '∅') + '</state:thoughts>';
+    for (const rule of [thoughtTab, thoughtCard]) panel = panel.replace(patterns.get(rule.id), rule.replaceString);
+    assert(panel.includes('data-p="thoughts"') && !panel.includes('<ent_think>'), 'Unrendered thoughts panel');
+    if (!names.length) assert(panel.includes('>∅</div>'), 'Empty Thoughts panel lost');
+    const cards = panel.match(/<article\b[\s\S]*?<\/article>/g) ?? [];
+    assert.equal(cards.length, names.length, 'Lost or merged card interviews');
+    names.forEach((name, i) => {
+        assert(cards[i].includes('>' + name + '</span>'), 'Thought assigned to the wrong lead');
+        const answers = [...cards[i].matchAll(/class="thought-v">([^<]*)<\/span>/g)].map(m => m[1]);
+        assert.deepEqual(answers, [name + '1', name + '2', '∅', name + '4', name + '5']);
+    });
+}
+
 // A rescheduled event and an unrelated deadline share the single Horizon capture.
 assert.equal(enabledText.match(/^<continuity>$/gm)?.length, 1, 'Expected one continuity policy');
 assert.match(rules, /<continuity>[\s\S]*?<scene_pacing>[\s\S]*?state:story_notes\.horizon[\s\S]*?<\/continuity>/);

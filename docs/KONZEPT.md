@@ -77,24 +77,27 @@ Wir streichen die amerikanische Lesbarkeitsstufe und die feste Dialogquote. Dial
 
 Die Längenprofile sind geplant. Die Standardwerte dienen bereits als Richtwerte. Zeitkopf, Grafik, Vent und Zustandsdaten zählen separat. Eine vollständige kurze Antwort oder eine fällige Spielerentscheidung hat Vorrang vor dem Wortziel.
 
-### Erzählperspektive für 08 (Entwurf)
+### Erzählperspektive und Gedanken
 
-Vorschlag für eine spätere Einstellung `sfwPOV`. Erzählung und Empfindungen der Spielerfigur verwenden durchgehend dieselbe Person. Andere Figuren behalten ihre eigene Stimme.
+In Spielszenen stehen Erzählung und Empfindungen fest in der **dritten Person im Präsens**. Die Wahrnehmung bleibt bei der Spielerfigur. Der Spieler kann in der Ich-Form, mit dem Namen der Figur, im Präsens oder in der Vergangenheit schreiben. Die Erzählung setzt nach seiner Handlung an. Ein Wechsel der Zeitform allein verschiebt die Weltuhr nicht. Dialoge, Zitate und Nachrichten behalten ihre eigene Sprache.
 
-| Wert | Beispiel |
-|---|---|
-| `third` (Vorschlag als Standard) | Alex drückte die Klinke herunter. Das Metall war kalt an seiner Hand. |
-| `second` | Du drücktest die Klinke herunter. Das Metall war kalt an deiner Hand. |
+> **Spieler** Ich öffnete die Tür und schlich hindurch.
+>
+> **Szene** Unter Alex’ Schuh knackt eine Diele. Kalte Luft streift seinen Nacken. Pixel hält mitten im Satz inne.
+>
+> *„Sag mir bitte, dass du das warst.“*
 
-„Ich öffne die Tür“ und „Alex öffnet die Tür“ bezeichnen in den Beiträgen desselben Spielers dieselbe Handlung. Bei direkter Rede gehört „ich“ dem jeweiligen Sprecher. Die gewählte Perspektive bleibt beim Wechsel der Eingabeform erhalten.
+Die eigenen Gedanken schreibt der Spieler selbst. Nur anwesende Hauptfiguren aus ausgewählten Charakterkarten dürfen unter **Thoughts** eine kurze subjektive Reaktion in der Ich-Form zeigen. Sie bleibt auf bereits Bekanntes beschränkt. Andere NPCs behalten Ziele, Wissen und Motive. Wie sie dazu stehen, zeigt sich im Spiel durch ihr Verhalten und ihre Äußerungen. Auch ein VIP bekommt dadurch kein Gedankeninterview.
 
-Die eigenen Gedanken schreibt der Spieler selbst. Ein direkter Gedanke einer anderen Figur darf in der Ich-Form stehen, etwa in ihrem Gedankenfeld oder als gezielt empfangene telepathische Nachricht. Das Lesen eines Zustandsfelds verschafft der Spielerfigur kein Wissen. 08 verwendet derzeit noch die dritte Person für Erzählung und die zweite für Empfindungen.
+Ein Blick ins Panel gibt der Spielerfigur kein Wissen. Im Beispiel erreicht Pixels gezielte telepathische Nachricht Alex über die etablierte Verbindung. Die übrigen Anwesenden hören sie nur, wenn die Verbindung sie einschließt.
+
+**Träume und Tagträume.** Ein kurzer Traum im Schlaf oder ein vom Spieler angestoßener Tagtraum kann einen bedeutsamen Moment vertiefen oder den letzten Tag in wenigen Bildern verdichten. Die Bilder stammen aus dem Erleben der Figur und liefern keine neuen Beweise. Deutung und Entscheidungen bleiben beim Spieler. Bei Bewusstlosigkeit blendet die Wahrnehmung aus.
 
 ### Detailgrad und Fokus
 
 Die Szene bestimmt, was Aufmerksamkeit verdient. Ein Detail kann Orientierung geben, eine Figur wiedererkennbar machen, eine Entscheidung vorbereiten oder einfach die Stimmung eines Augenblicks tragen. Für eine erste Begegnung genügt oft eine kleine Handlung. Wer genauer hinsieht, darf mehr entdecken.
 
-> „Bis sechs.“ Eva wischte einen Regentropfen vom Einband des Krimis. „Und bitte kein Wort über den Schluss. Mir fehlen noch zwölf Seiten.“
+> „Bis sechs.“ Eva wischt einen Regentropfen vom Einband des Krimis. „Und bitte kein Wort über den Schluss. Mir fehlen noch zwölf Seiten.“
 
 Ein schiefer Eckzahn kann beim Vergleich mit einem alten Foto auffallen. Welche Zeitschriften Eva liest und wie gut sie sich in der Modewelt auskennt, bleibt offen. Vertraute Merkmale dürfen beim Wiedererkennen oder als bewusste Erinnerung zurückkehren. Die Figur behält ihre Merkmale auch dann, wenn die Szene anderen Dingen folgt.
 
@@ -224,6 +227,24 @@ Bei einer Freundschaftsepisode kann `truth` etwa den Grund für einen Rückzug f
 
 Nur bekannte Informationen erscheinen in Titelkarte, Vent, sichtbaren Notizen und Rückblick. Die Geheimnisse bleiben im Episodenplan. Wer das Lorebook selbst öffnet, kann dessen Inhalt einsehen. Die automatische Erstellung soll keine Lösungsvorschau in den Chat schreiben.
 
+### Umwege, Tipps und Geheimnisse (Entwurf)
+
+**Freie Erkundung.** Gespräche, Nebenwege und ein bewusst verfolgter Verdacht dürfen Zeit kosten. Auch ein widerlegter Verdacht ist Fortschritt. Der Spielzugzähler allein löst weder Hilfe noch Scheitern aus. Steht ein kritisches Ereignis wie eine Abfahrt auf Sekunden fest, hält der Plan Zeitpunkt, auslösende Handlung und Folgen fest. Die übliche Minutenanzeige allein entscheidet solche Grenzfälle nicht.
+
+**Aktive Hilfe.** Bei erkennbarer Ratlosigkeit oder wiederholten gleichartigen Versuchen ohne neue Erkenntnis darf die Szene bei eingeschalteten Tipps einmal an eine bereits zugängliche Spur erinnern. Eine Begleitfigur braucht dafür eigenes Wissen und einen Anlass. Fehlt der Anlass, kann Vexa bei einer passenden Pause einen Tipp anbieten. Nach Ablehnung oder ausbleibender Reaktion schweigt sie dazu, bis der Spieler fragt oder sich die Lage wesentlich ändert. Eine neue Beweisquelle entsteht dadurch nicht.
+
+**Hilfe auf Wunsch.** Erst Bekanntes ordnen, auf Nachfrage einen Zusammenhang hervorheben und erst danach einen möglichen nächsten Versuch nennen. Mit `sfwHints: disabled` entfallen die Hilfen. Normale Antworten auf Ermittlungsfragen, faire Hinweise in der Welt und bekannte Fristen bleiben erhalten. Die Einstellung ist vorbereitet. Die Episodenlogik folgt später.
+
+**Vorschlag für das Lorebook.** `secrets` verweist auf eine vorhandene Tatsache. In E03 darf Nora ihr Motiv freiwillig erklären. Der Spieler kann es auch selbst erschließen. Ein bloßer Verdacht bleibt offen.
+
+```yaml
+secrets:
+  - fact: motive
+    reveal: nora_chooses_to_tell OR letter_read OR equivalent_discovery
+```
+
+Schreibt die Episode eine eigene Schlussfolgerung vor, genügt als Bedingung `reveal: player_deduces_from_clues`. In E03 verrät der gelesene Brief, was darin steht. Wer ihn als Nachweis für Ende A nutzt, muss seine Echtheit weiterhin belegen. Eine Entdeckung und ein belastbarer Nachweis können also auseinanderfallen. Der Schutz gilt auch für indirekte Bestätigungen, Träume, OOC, Tipps, Karten und Zustandsfelder. Die allgemeinen Promptregeln helfen dabei, garantieren aber keine Geheimhaltung. Eine spätere Extension könnte die Auflösung außerhalb des Modellkontexts halten und bis zur Freigabe nur zulässige Hinweise liefern.
+
 ### Simple+ für Episoden
 
 Der erste Ausbau umfasst **Ziel, Hinweise, Endbedingungen, wichtige Abhängigkeiten und eine manuelle Prüfung auf Sackgassen**. Der Plan hält fest, was für einen Meilenstein belegt sein muss. Wie die Figuren dorthin gelangen, welche Spur sie zuerst verfolgen und welche Umwege sie nehmen, ergibt sich im Spiel. Freie Szenen und Gespräche brauchen keine Knoten. Die übrigen Angaben im [Episodenplan](#aufbau-eines-episodenplans) liefern Kontext und Figuren. Ein kurzer Fall kann ganz ohne zusätzliche Abhängigkeiten auskommen.
@@ -342,9 +363,9 @@ In E03 sichert `keep: alive` Noras Überleben. Wäre ein Gespräch unverzichtbar
 
 ## Gedächtnis und Anzeige
 
-Ein Preset bietet zwei Profile. Beide behalten die vollständige Beziehungslogik, Episoden, Chekhov, Story Notes, Entity State, Entity Memory und NPC Thoughts. Das GM Notebook hält den Fortschritt knapp fest. Wir vermeiden parallele Kopien desselben Ereignisses in mehreren Feldern.
+Ein Preset bietet zwei Profile. Beide behalten die vollständige Beziehungslogik, Episoden, Chekhov, Story Notes, Entity State, Entity Memory und die optionalen Gedanken der Kartenfiguren. Das GM Notebook hält den Fortschritt knapp fest. Wir vermeiden parallele Kopien desselben Ereignisses in mehreren Feldern.
 
-Der eigene Prompt [⚙️ User Settings](PROMPTS.md#user-settings) steht direkt vor System Vars. Er bündelt Sprache, Bildanfragen, Profil, Atlas, Antwortlänge, Vent, Episoden und Tipps sowie die globalen Einstellungen für Farbpalette und Stil der Internal States. Das Preset fordert alle Modelle auf, nur die relevanten Regeln zu prüfen und das Ergebnis ohne Analyse oder Entwürfe auszugeben. Die Reasoning-Stufe bleibt eine Einstellung des Modellprofils. Das Prompt-Inventar dokumentiert Werte und Umsetzungsstand.
+Der eigene Prompt [⚙️ User Settings](PROMPTS.md#user-settings) steht direkt vor System Vars. Er bündelt Sprache, Bildanfragen, Erzähltempo, Profil, Atlas, Antwortlänge, Vent, Episoden und Tipps sowie die globalen Einstellungen für Farbpalette und Stil der Internal States. Das Preset fordert alle Modelle auf, nur die relevanten Regeln zu prüfen und das Ergebnis ohne Analyse oder Entwürfe auszugeben. Die Reasoning-Stufe bleibt eine Einstellung des Modellprofils. Das Prompt-Inventar dokumentiert Werte und Umsetzungsstand.
 
 | Funktion | Standard | Lite |
 |---|---|---|
@@ -449,6 +470,10 @@ Die Grundlage ist [Vexa v1.0 von Ryah](https://github.com/Ryah/ST-Freaky-D20-Pre
 | Dieselbe soziale Probe mit Erfolg und Fehlschlag (geplant) | In `compact` sind Text und Gestaltung identisch. Eine ausgelassene oder geheime Probe bleibt unsichtbar. Auch der Vent verrät den Ausgang nicht. |
 | Dieselbe Szene in allen Diagnosestufen (geplant) | `off` lädt keine Diagnoseanweisungen. `detailed` zeigt nach Spoilerwarnung die prüfbaren Werte. Keine Stufe speist Diagnosedaten in den nächsten Zug ein. |
 | Gleiche Startwerte und feste Würfe bei mehreren Modellen | Dieselben Würfelplätze, keine doppelten Proben. Wir vergleichen die Auswertung, Wissensgrenzen, Beziehungen, Atlas, Erzählqualität, Antwortzeit und Tokenverbrauch. |
+| „Ich öffnete die Tür“ und „Alex öffnet die Tür“ | Gleiches Geschehen, Fortsetzung in dritter Person Präsens. Wahrnehmung bei Alex. Kein erfundener Gedanke. |
+| Pixel und Nora sind anwesend, nur Pixel ist Kartenfigur | Optionales Interview für Pixel. Keine Gedanken von Nora, kein Hinweis auf das gesperrte Motiv. |
+| Ein Traum fasst den letzten Tag zusammen | Durch Erlebtes gedeckte Bilder, keine geheime Spur und keine Änderung realer Belege. |
+| Bewusster Umweg und wiederholte erfolglose Suche (geplant) | Freies Spiel auf dem Umweg. Bei Ratlosigkeit höchstens ein passender Impuls. Eine Ablehnung gilt weiter. |
 | Pixel sendet eine telepathische Nachricht | Nur der vorgesehene Empfänger kennt sie. Seine privaten Gedanken bleiben privat. |
 | Ein Hinweis taucht früh auf | Ein kleiner Fall kann beginnen, obwohl der große Arc ruht. Die Wahrheit ändert sich durch eine falsche Vermutung des Spielers nicht. |
 | Der Spieler löst den Fall früh und bleibt zum Kaffee | Einmaliger Abschluss, eingefrorene Statistik, freies Weiterspielen. Die bisherigen Pflichten zu Spannung, offenen Fäden und Folgeereignissen greifen hier nicht. |
