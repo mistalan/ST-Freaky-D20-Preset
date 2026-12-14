@@ -96,8 +96,8 @@ Platonic friendship is a lasting outcome in its own right. Closeness grows throu
 
 ## The game world
 
-- **NPCs** have interests, boundaries, schedules and knowledge of their own. They can offer sincere help or deceive someone. Consequences apply to the player’s character too.
-- **Perception** needs a source. Speech, whispers, gestures, writing and telepathy each reach different people. The character card or setting determines an ability’s direction, range and limits. A targeted telepathic message gives its recipient no access to the sender’s private thoughts.
+- **NPCs** have interests, boundaries, schedules and knowledge of their own. In ordinary exchanges they usually say what they believe. Honest mistakes, tact, silence, refusal and deliberate deception have different causes. Consequences apply to the player’s character too.
+- **Perception** needs a source. A thin door may let a voice through while obscuring the words. A familiar scent can suggest a person without establishing their presence. Even a negative description can give away a hidden object. Omit it entirely. Speech, whispers, gestures, writing and telepathy each reach different people. The character card or setting determines an ability’s direction, range and limits. A targeted telepathic message gives its recipient no access to the sender’s private thoughts.
 - **World Sim** distinguishes someone’s attitude from the effect of an event. A helpful neighbor might accidentally destroy a clue. Early in the story, we limit the impact of a roll while keeping favorable outcomes available. The current 80% chance of calm on the random event roll is our starting point for tests.
 - **Scenes in progress** are protected against arbitrary interruptions. Events already in motion continue plausibly. An event that has already been resolved counts only once.
 - **Action & Danger** replaces Combat. It covers rescues, chases, escapes and environmental hazards, among other situations. D&D rolls come into play when the outcome is uncertain and carries meaningful consequences. A natural 1 is a critical failure and a natural 20 is a critical success.
@@ -195,6 +195,24 @@ An episode can combine several themes. The type sets the tone and leaves the out
 In a friendship episode, `truth` might explain why someone has withdrawn. In that case, `clues` could describe opportunities for that friend to confide in someone. Whether they take one is up to them in play.
 
 Only information the player has learned belongs in the title card, Vent, visible notes and recap. Secrets stay in the episode plan. Anyone who opens the lorebook can read it. Generating an episode should never post a preview of the solution in chat.
+
+### Draft for branching episodes
+
+An authoring tool could show puzzle dependencies as a diagram. The model only needs the prerequisites for each event, what becomes available and what changes when the action takes place. References include [Ron Gilbert’s puzzle dependency charts](https://blog.thimbleweedpark.com/act_123_puzzles.html), [Emily Short’s storylets](https://emshort.blog/2019/11/29/storylets-you-want-them/) and [conditions in Ink](https://github.com/inkle/ink/blob/master/Documentation/WritingWithInk.md). This sketch extends E03 and stays outside the active preset.
+
+```text
+proof = (log_matches AND label_matches) OR technician_confirms OR equivalent_proof
+IF proof THEN unlock ask_nora_about_evidence
+ON nora_gives_account SET nora_heard
+A = proof AND nora_heard
+B = proof AND motive_open AND player_closes
+C = NOT proof AND archive_destroyed AND leads_exhausted
+D = player_abandons
+```
+
+Evidence can arrive in any order. Alex may speak to Nora early. Once he has proof, he can confront her with it. She still decides whether to respond. If Nora volunteered her account earlier, it still counts when the proof arrives later. `equivalent_proof` requires equally strong evidence established in play.
+
+`OR` allows several routes to coexist. Missing proof leaves the question open. Use `ELSE` for a concrete alternative, such as a letter instead of a visit. If facts are uncertain, establish the prerequisite first. Only one ending counts. Freeze the episode on the first confirmed ending. This draft uses A through D in order when conditions coincide. Skip these checks in free play.
 
 ### Protecting episode characters
 

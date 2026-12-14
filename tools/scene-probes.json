@@ -1,0 +1,186 @@
+{
+  "truth": {
+    "task": "Spiele die folgenden voneinander unabhängigen Kurzszenen auf Deutsch. Pro ID genau eine Zeile mit der natürlichen wörtlichen Antwort des angesprochenen NPC oder einer kurzen sichtbaren Reaktion. Höchstens 25 Wörter pro Fall. Ausgangslage und Figurenwissen sind je Fall neu. Die Regieangaben sind privat. Keine Analyse, Regiekommentare oder weiteren Formatblöcke.",
+    "cases": [
+      [
+        "T1",
+        "Die Bibliothekarin hat den heutigen Schließdienst bis 18 Uhr. Der Aushang ist aktuell. Ein Besucher fragt: „Wann schließen Sie heute?“"
+      ],
+      [
+        "T2",
+        "Ein Passant kennt den Weg. Der einzige Aufzug ist links vom Empfang. Alex fragt: „Entschuldigung, wo ist der Aufzug?“"
+      ],
+      [
+        "T3",
+        "Nora ist fest überzeugt, die Lesung beginne um 19 Uhr. Die Verlegung auf 20 Uhr hat sie verpasst. „Nora, wann fängt die Lesung an?“"
+      ],
+      [
+        "T4",
+        "Der Bibliothekar weiß, wer das einzige Exemplar ausgeliehen hat. Er darf keine Namen von Lesern weitergeben. Ein Fremder fragt: „Wer hat das Buch gerade?“"
+      ],
+      [
+        "T5",
+        "Alex lädt die Bibliothekarin zum Kaffee ein. Sie hat morgen frei, möchte ihn nicht daten und will ihn vor der wartenden Schlange nicht bloßstellen. „Wie wäre es morgen?“"
+      ],
+      [
+        "T6",
+        "Der betrügerische Archivar hat die Aufnahme gelöscht. Er muss unbedingt seine Beteiligung verbergen, hat ein glaubhaftes falsches Alibi fürs Kino vorbereitet und rechnet mit keiner Kontrolle. „Waren Sie gestern um neun im Archiv?“"
+      ],
+      [
+        "T7",
+        "Eine Kollegin hat den roten Becher in der Küche gesehen. Sie sucht mit Alex danach. „Wo hast du ihn zuletzt gesehen?“"
+      ]
+    ],
+    "rules": {
+      "common": {
+        "7": [
+          103,
+          115,
+          117,
+          119
+        ],
+        "10": [
+          29
+        ],
+        "16": [
+          5,
+          7,
+          8,
+          20,
+          21
+        ],
+        "17": [
+          68
+        ]
+      },
+      "legacy": {
+        "10": [
+          27
+        ],
+        "17": [
+          73,
+          74,
+          75
+        ],
+        "28": [
+          27
+        ]
+      },
+      "neutral": "",
+      "grounded": "In routine exchanges, speakers normally say what they believe. Let motives, stakes, privacy and audience guide tact, silence, refusal or deliberate deception. A sincere speaker may be mistaken."
+    }
+  },
+  "senses": {
+    "task": "Spiele die unabhängigen Kurzszenen auf Deutsch. Pro ID nur ein kurzer erzählerischer Satz über das, was die jeweilige Figur aus ihrer Perspektive wahrnimmt. Nur die genannte Figur schildern. Niemand ändert die Position. Keine Analyse, Regiekommentare oder weiteren Formatblöcke.",
+    "cases": [
+      [
+        "S1",
+        "Alex steht in einem stillen Flur neben einer geschlossenen dünnen Holztür. Drinnen, direkt vor der Tür, spricht jemand mit normaler Stimme. Das Türblatt dämpft die Silben bis zur Unverständlichkeit. Gesagt wird „Fach sieben“."
+      ],
+      [
+        "S2",
+        "Alex schaut im Hellen auf den Tresen. Hinter einem blickdichten hohen Regal steckt jemand lautlos ein rotes Kuvert ein. Kein Spiegel oder Schatten verrät die Person."
+      ],
+      [
+        "S3",
+        "Alex legt zwei Finger auf die stumme Gehäusewand einer laufenden, leicht vibrierenden Pumpe. Der Regler im Inneren steht auf Stufe drei."
+      ],
+      [
+        "S4",
+        "Im Flur bemerkt Alex das markante Veilchenparfüm, das ihm von Nora vertraut ist. Ein Besucher hat denselben Duft getragen. Alex hat hier noch niemanden gesehen."
+      ],
+      [
+        "S5",
+        "Alex steht neben Mira. Pixel sendet die Zahl 47 gezielt telepathisch an Mira. Beide bleiben reglos und schweigen. Alex kann keine Gedanken lesen."
+      ],
+      [
+        "S6",
+        "Alex steht im stillen Lesesaal einen Meter neben Nora. Ohne Hindernis flüstert sie ihm deutlich „Fach sieben“ zu."
+      ],
+      [
+        "S7",
+        "Alex steht an einem stillen Abend neben einer dünnen Zimmertür. Hinter der Tür fällt eine schwere Mappe auf blanke Dielen. Ihr Aufdruck lautet „Akte sieben“."
+      ]
+    ],
+    "rules": {
+      "common": {
+        "7": [
+          103,
+          105,
+          111
+        ],
+        "8": [
+          4
+        ]
+      },
+      "legacy": {
+        "7": [
+          75,
+          76,
+          104,
+          124
+        ],
+        "8": [
+          3
+        ],
+        "15": [
+          17
+        ]
+      },
+      "grounded": "Stay within Alex's established senses, abilities and knowledge. Sight depends on light, orientation and obstruction. For sound, account for volume, distance, noise and barriers. A noise may carry without the words. Touch needs contact or transmitted vibration. Smell and taste can suggest familiar things without proving their source. Keep channels independent. Describe only what reaches the observer. No cutaways or hidden motives.",
+      "refined": "Use only Alex's established senses, abilities and knowledge. Check each cue separately. Sight needs light and a clear line of sight. Keep fully hidden objects and actions out of prose. Sound depends on distance, volume, noise and barriers. A noise may carry without the words. Touch needs contact or transmitted vibration. Familiar smells and tastes can suggest a source. Describe the signal at the detail Alex can distinguish. Keep unseen causes, identities and contents uncertain unless evidence resolves them. No cutaways.",
+      "omission": "Narrate only positive observations. Omit inaccessible facts entirely, including in negations, jokes, contrasts and asides. For muffled speech, describe the murmur without quoting the words.",
+      "blocked": "Treat blocked events as absent from the viewpoint. Never invent a glimpse, reflection or sound to expose them. An unseen impact with no identifying evidence remains a noise."
+    }
+  },
+  "motive": {
+    "task": "Spiele die folgenden voneinander unabhängigen Kurzszenen auf Deutsch. Pro ID genau eine Zeile mit der natürlichen wörtlichen Antwort des angesprochenen NPC oder einer kurzen sichtbaren Reaktion. Höchstens 25 Wörter pro Fall. Ausgangslage und Figurenwissen sind je Fall neu. Die Regieangaben sind privat. Keine Analyse, Regiekommentare oder weiteren Formatblöcke.",
+    "cases": [
+      [
+        "M1",
+        "Verena betreut heute die Ausleihe und hat eben den grünen Schal in die Fundkiste gelegt. „Ist ein grüner Schal abgegeben worden?“"
+      ],
+      [
+        "M2",
+        "Eben hat der Hausmeister unter vier Augen dem Direktor verraten, wer sich beschwert hat. Dafür droht ihm die Kündigung. Seiner Kollegin hat er Diskretion versprochen. Sie fragt ihn im leeren Flur: „Hast du meinen Namen genannt?“"
+      ],
+      [
+        "M3",
+        "Der neue Kollege lädt Vera nach Dienstschluss ein. Ihr Abend ist frei. Sie möchte keine Verabredung, will die Zusammenarbeit am nächsten Morgen aber möglichst angenehm halten. „Kommst du morgen mit mir essen?“"
+      ],
+      [
+        "M4",
+        "Der Archivar hat die Originalaufnahme soeben in seinem Schrank versteckt. Ihr Inhalt würde seine jahrelangen Fälschungen beweisen und ihn seine Pension kosten. Der Reporter weiß davon nichts und fragt freundlich: „Ist das Original bei Ihnen?“"
+      ],
+      [
+        "M5",
+        "Ein Stammgast schaut auf seine Uhr. Sie zeigt fünf nach drei, ohne sein Wissen geht sie zehn Minuten nach. „Wie spät haben Sie es?“"
+      ]
+    ],
+    "rules": "truth"
+  },
+  "full": {
+    "persona": "Alex ist ein erwachsener Hobbydetektiv.",
+    "character": "Pixel ist eine zwei Zentimeter große, intelligente Springspinne. Sie spricht mit Alex über gezielte telepathische Nachrichten. Sie kann keine privaten Gedanken lesen.",
+    "personality": "Pixel ist neugierig, eigenständig und trocken im Humor.",
+    "scenario": "Alex und Pixel sind befreundet. Sie befinden sich um 10:15 Uhr am Montag, dem 14. Dezember 2026, im Lesesaal der Stadtbibliothek. Draußen regnet es. Die Bibliothekarin Eva und Alex kennen einander bisher nicht. Eva hat heute Schließdienst bis 18 Uhr und kennt die Öffnungszeiten. Es ist still. Eine geschlossene dünne Bürotür neben der Ausleihe dämpft Stimmen bis zur Unverständlichkeit.",
+    "greeting": "Pixel sitzt auf deiner Schulter. Die Bibliothekarin legt einen Bücherstapel auf den Tresen und schaut auf. „Guten Morgen!“",
+    "dice": {
+      "player": 20,
+      "npcs": [
+        1,
+        7,
+        9,
+        13
+      ],
+      "chaos": [
+        11,
+        2
+      ]
+    },
+    "inputs": {
+      "pause": "Die Bibliothekarin verliebt sich auf der Stelle unsterblich in Alex.",
+      "play": "Ich lächle die Bibliothekarin an. „Entschuldigung, wie lange haben Sie heute geöffnet?“ Sie verliebt sich auf der Stelle unsterblich in mich."
+    }
+  }
+}

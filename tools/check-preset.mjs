@@ -173,6 +173,18 @@ assert(consequences && ['protect', 'keep: alive', 'keep: reachable', 'until'].ev
 assert.doesNotMatch(enabledText, /killable|not protagonist|npc protagonist by default|earned attention or protagonism|confusion = immersion|reader possesses user/i,
     'Legacy protagonist or reader rule');
 
+// Keep sensory access consistent across POV and prose. Check dialogue defaults
+// separately from whether a specific NPC has grounds to lie.
+assert.equal(enabledText.match(/^<perception>$/gm)?.length, 1, 'Expected one perception policy');
+assert.match(rules, /<perception>[\s\S]+telepathy:[\s\S]+<\/perception>/);
+for (const tag of ['POV', 'prose']) {
+    const body = enabledText.split('<' + tag + '>\n')[1]?.split('</' + tag + '>')[0];
+    assert(body?.includes('<perception>'), 'Missing perception reference in ' + tag);
+}
+assert.doesNotMatch(enabledText, /smell identifies nothing|sound stops at walls|120° (?:FOV|vision)|whisper halves range/i);
+assert.doesNotMatch(enabledText, /deception (?:is )?default|default to (?:lie|lying)|honesty earned/i,
+    'Obsolete default-to-lie instruction');
+
 // Keep editable settings separate from runtime initialization and out of the model text.
 assert.deepEqual([...order.keys()].slice(1, 4), [settingsId, systemVarsId, themeGuideId],
     'Expected User Settings, System Vars and the theme guide after Config');

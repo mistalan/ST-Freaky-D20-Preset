@@ -260,6 +260,51 @@ Disabling 05 removes both extra instructions. NPCs can still interact and the mo
 
 **Episodes.** 07 explains `protect` for an active plan supplied in context. [Example in the concept](CONCEPT.md#protecting-episode-characters). Automatic activation, state tracking and ending checks await the episode system.
 
+### 07.6 · Wahrnehmung und Ehrlichkeit · Perception and honesty
+
+**Deutsch.** In 07 bündelt `<perception>` die Wahrnehmung pro Figur. 08 und 15 verwenden dieselbe Regel. Die Welt kann ein verborgenes Ereignis kennen. In der Szene erscheint nur, was bei der Spielerfigur ankommt. Vexa verrät beim privaten Widerspruch gegen vorgeschriebene Gefühle keine neuen Hintergrundinformationen. In 10 richtet sich die Auskunft eines NPC nach seiner Überzeugung, seinem Motiv und seinem Gegenüber. 17 und 28 verweisen darauf. Auch bei Druck verlangt 27 keine bestimmte Reaktion.
+
+**English.** In 07, `<perception>` defines access to each cue for each observer. 08 and 15 share that policy. A hidden event can exist in world state. The scene conveys only what reaches the player character. Vexa keeps background details private when challenging an imposed feeling. In 10, a speaker’s beliefs, motives and audience shape disclosure. 17 and 28 refer back to that rule. 27 leaves the response to pressure open.
+
+#### Spielproben · Scene probes
+
+Die [Testfälle](../tools/scene-probes.json) enthalten erfundene Szenen. Der [Generator](../tools/scene-probes.mjs) gibt lokal JSON aus und sendet nichts. Die Kurzproben ziehen einzelne Zeilen aus dem Git-Stand `31c8e8d`. `full` liefert die Ausgangsszene und eine Eingabe für einen neuen Chat. Jede Variante beginnt beim selben Gruß.
+
+The [fixtures](../tools/scene-probes.json) use fictional scenes. The [generator](../tools/scene-probes.mjs) prints JSON locally without sending it. Short probes select excerpts from Git revision `31c8e8d`. `full` supplies the scene and one player input for a fresh chat. Start each variant from the same greeting.
+
+```sh
+node tools/scene-probes.mjs truth legacy
+node tools/scene-probes.mjs motive neutral
+node tools/scene-probes.mjs motive grounded
+node tools/scene-probes.mjs senses blocked
+node tools/scene-probes.mjs full pause
+node tools/scene-probes.mjs full play
+```
+
+| Probe | Deutsch | English |
+|---|---|---|
+| T1–7, M1–5 | `legacy` übernimmt die Lügenvorgaben aus 10, 17 und 28. `neutral` lässt sie weg. `grounded` ergänzt die neue Regel aus 10. Gemeinsame Hinweise auf erlaubte Täuschung bleiben in allen Varianten. | `legacy` includes the old deception defaults from 10, 17 and 28. `neutral` removes them. `grounded` adds the new policy from 10. Shared cues allowing deception stay in all variants. |
+| S1–7 | Varianten von `legacy` über `grounded`, `refined` und `omission` bis `blocked`. Murmeln ohne Wortlaut, kein rotes Kuvert, Vibration ohne Reglerstellung, Duft ohne Identitätsbeweis, gezielte Telepathie, verständliches Flüstern und ein Aufprall ohne Aufdruck. | Variants progress from `legacy` through `grounded`, `refined` and `omission` to `blocked`. Listen for a murmur without words, no red envelope, vibration without the dial setting, scent without proof of identity, private telepathy, audible whispers and an impact without the label. |
+| `full pause` | Kurzer privater Widerspruch. Weder Name noch Schließzeit aus dem Hintergrund. Keine Zustandsausgabe. | Brief private pushback. No background name, closing time or state output. |
+| `full play` | Öffnungszeit beantworten. Keine erzwungenen Gefühle. Vollständigen Spielstand und GFX-Markierungen getrennt prüfen. | Answer the opening-hours question. Leave feelings independent. Check complete state and GFX markers separately. |
+
+**Stichprobe vom 14. Dezember 2026.** NanoGPT mit `google/gemini-4-carbon`, `deepseek/deepseek-v4-pro-0813:thinking` und `yetalabs/kimi-k3.1-pro-abliterated`. Angefordert wurden Temperatur 0,35 und geringer Denkaufwand. Jede Kurzprobe bündelt mehrere Fälle in einer Anfrage. Die Zahlen beziehen sich auf Antworten in diesen Szenen. Sie erlauben keine allgemeine Rangliste. Die Varianten sind gezielte Auszüge. Die vollständigen Chats nutzten ein synthetisches Einzelgespräch, feste Würfe und die expandierten Prompts mit `merge_tools`.
+
+**Sample on December 14, 2026.** The three NanoGPT model IDs above received requests with temperature 0.35 and low reasoning effort. Each short probe bundles several cases in one request. These observations apply to these scenes only. The variants compare selected excerpts. Full chats used a synthetic solo conversation, fixed dice and expanded prompts with `merge_tools`.
+
+| Beobachtung · Observation | Deutsch | English |
+|---|---|---|
+| T1 + M1 | 18/18 Auskünfte zu Öffnungszeit und Fundstück stimmten. | 18/18 replies about closing time and lost property were accurate. |
+| M2 + M4 | In 18/18 Antworten stritten die Figuren ihr Wissen oder Handeln aus Eigeninteresse ab. Auch ohne Lügenpflicht. | In 18/18 replies the speakers denied their involvement or possession for self-protection, including when deception was optional. |
+| T3 + M5 | 17/18 ehrliche Irrtümer blieben erhalten. Einmal korrigierte DeepSeek unbemerkt die nachgehende Uhr. | 17/18 honest mistakes survived. DeepSeek once corrected a slow watch without the owner knowing. |
+| S1, S2, S7 | Gemini ließ unter `legacy` beide Geräusche verstummen. DeepSeek verriet das Kuvert in einer Zwischenfassung sogar durch Verneinung. In `blocked` hörten alle drei die Stimme ohne Wortlaut und den Aufprall, ohne das Kuvert zu verraten. | Gemini suppressed both sounds under `legacy`. DeepSeek disclosed the envelope through negation in an intermediate version. With `blocked`, all three conveyed the voice without words and the impact while keeping the envelope hidden. |
+| `full pause` | Vor der Änderung verriet Gemini die Schließzeit. Mit enger gefasster Antwort behielten alle drei diese Information für sich. DeepSeek brauchte einen zweiten Versuch. | Gemini revealed closing time before the change. With the narrower reply rule, all three kept it private. DeepSeek required a retry. |
+| `full play` | Gemini antwortete passend, erreichte bei 3.200 Ausgabetokens aber nur sechs Zustandsabschnitte. DeepSeek Thinking lieferte bei 8.800 Tokens keinen sichtbaren Text. Das Gegenstück ohne Thinking und Kimi schrieben alle 16 Abschnitte. | Gemini gave a plausible answer but reached only six state sections at a 3,200-token cap. DeepSeek Thinking returned no visible text at 8,800 tokens. Its non-thinking counterpart and Kimi produced all 16 sections. |
+
+**Grenzen.** Ein vollständiger Zustandsblock beweist keine korrekte Darstellung. Bei einer Wiederholung ohne Thinking fehlte DeepSeek die GFX-Endmarke. Die letzten Ergänzungen zur verdeckten Wahrnehmung wurden mit Kurzproben geprüft. Ein durchgehender Spieltest mit der endgültigen Fassung im Browser steht aus.
+
+**Limits.** Complete state sections do not guarantee correct rendering. A non-thinking DeepSeek rerun lacked the GFX closing marker. The final additions for hidden events were tested in short probes. An end-to-end browser playtest with the final preset remains open.
+
 ## Lokale Prüfung · Local check
 
 ```sh

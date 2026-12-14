@@ -96,8 +96,8 @@ Platonische Freundschaft ist ein eigenständiges, dauerhaftes Ergebnis. Nähe w�
 
 ## Spielwelt
 
-- **NPCs** haben eigene Interessen, Grenzen, Tagesabläufe und Wissensstände. Ehrliche Hilfe ist ebenso möglich wie Täuschung. Folgen gelten auch für die Spielerfigur.
-- **Wahrnehmung** braucht eine Quelle. Gesprochenes, Flüstern, Gesten, Schrift und Telepathie haben unterschiedliche Empfänger. Charakterkarte oder Welt bestimmen Richtung, Reichweite und Grenzen einer Fähigkeit. Eine gezielte telepathische Botschaft gibt keinen Zugriff auf private Gedanken.
+- **NPCs** haben eigene Interessen, Grenzen, Tagesabläufe und Wissensstände. Bei alltäglichen Fragen sagen sie in der Regel, was sie für wahr halten. Ein ehrlicher Irrtum, Takt, Schweigen, eine Absage und bewusste Täuschung haben unterschiedliche Gründe. Folgen gelten auch für die Spielerfigur.
+- **Wahrnehmung** braucht eine Quelle. Eine dünne Tür kann die Stimme durchlassen und die Worte verschlucken. Ein vertrauter Duft erinnert an eine Person. Ihre Anwesenheit bleibt ungewiss. Verdeckte Objekte bleiben auch in verneinten Sätzen unerwähnt. Gesprochenes, Flüstern, Gesten, Schrift und Telepathie haben unterschiedliche Empfänger. Charakterkarte oder Welt bestimmen Richtung, Reichweite und Grenzen einer Fähigkeit. Eine gezielte telepathische Botschaft gibt keinen Zugriff auf private Gedanken.
 - **World Sim** trennt die Haltung einer Person von der Wirkung eines Ereignisses. Ein hilfsbereiter Nachbar kann versehentlich eine Spur beseitigen. Im Einstieg begrenzen wir die Tragweite eines Wurfs und erhalten günstige Ergebnisse. Die bisherigen 80 Prozent Ruhe beim Zufallsimpuls sind der Ausgangspunkt für Tests.
 - **Laufende Szenen** schützen wir vor beliebigen Unterbrechungen. Bereits etablierte Vorgänge laufen plausibel weiter. Ein schon ausgewertetes Ereignis wird nur einmal verbucht.
 - **Action & Danger** ersetzt Combat und unterstützt unter anderem Rettung, Verfolgung, Flucht und Umweltgefahren. D&D greift bei ungewissem Ausgang mit bedeutsamen Folgen. Eine natürliche 1 ist ein kritischer Fehlschlag, eine natürliche 20 ein kritischer Erfolg.
@@ -195,6 +195,24 @@ Eine Episode kann mehrere Schwerpunkte verbinden. Die Wahl des Typs gibt den Ton
 Bei einer Freundschaftsepisode kann `truth` etwa den Grund für einen Rückzug festhalten. `clues` beschreibt dann Gelegenheiten, bei denen die Figur sich anvertrauen könnte. Ob sie es tut, ergibt sich aus dem Spiel.
 
 Nur bekannte Informationen erscheinen in Titelkarte, Vent, sichtbaren Notizen und Rückblick. Die Geheimnisse bleiben im Episodenplan. Wer das Lorebook selbst öffnet, kann dessen Inhalt einsehen. Die automatische Erstellung soll keine Lösungsvorschau in den Chat schreiben.
+
+### Entwurf für verzweigte Episoden
+
+Im Autorentool könnte ein Diagramm die Abhängigkeiten der Rätsel zeigen. Für das Modell reichen pro Ereignis die Voraussetzungen, die freigeschaltete Möglichkeit und die Folgen einer tatsächlich gespielten Handlung. Vorbilder sind [Ron Gilberts Rätseldiagramme](https://blog.thimbleweedpark.com/act_123_puzzles.html), [Emily Shorts Storylets](https://emshort.blog/2019/11/29/storylets-you-want-them/) und [Bedingungen in Ink](https://github.com/inkle/ink/blob/master/Documentation/WritingWithInk.md). Diese Skizze ergänzt E03 und bleibt außerhalb des laufenden Presets.
+
+```text
+proof = (log_matches AND label_matches) OR technician_confirms OR equivalent_proof
+IF proof THEN unlock ask_nora_about_evidence
+ON nora_gives_account SET nora_heard
+A = proof AND nora_heard
+B = proof AND motive_open AND player_closes
+C = NOT proof AND archive_destroyed AND leads_exhausted
+D = player_abandons
+```
+
+Die Beweisführung darf in beliebiger Reihenfolge gelingen. Alex kann Nora auch vorher ansprechen. Erst mit dem Beleg kann er sie mit diesem Beweis konfrontieren. Ob sie antwortet, bleibt offen. Hat Nora bereits aus eigenem Antrieb berichtet, zählt das auch dann, wenn der Beweis später folgt. `equivalent_proof` erfordert einen im Spiel belegten gleichwertigen Nachweis.
+
+`OR` lässt mehrere Wege zugleich zu. Ein fehlender Beweis lässt die Frage offen. `ELSE` eignet sich für eine konkrete Alternative, etwa einen Brief statt eines Besuchs. Bei unklarem Sachstand erst die Voraussetzung klären. Nur ein Abschluss gilt. Der erste bestätigte Abschluss friert die Episode ein. Im Entwurf gelten A bis D in dieser Reihenfolge bei gleichzeitigen Treffern. Im freien Spiel entfällt die Prüfung.
 
 ### Schutz für Episodenfiguren
 
