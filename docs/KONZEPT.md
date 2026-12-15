@@ -90,7 +90,29 @@ Vexa darf sich im Vent gelegentlich an alte Chatkürzel oder Kinderserien erinne
 
 Technische Schlüssel, IDs und Tags bleiben in beiden Sprachen gleich. Für den Status `CLOSED` soll die Oberfläche je nach Sprachwahl „Abgeschlossen“ oder „Completed“ zeigen. Die Übersetzung fester Regex-Beschriftungen steht noch aus.
 
-Wir streichen die amerikanische Lesbarkeitsstufe und die feste Dialogquote. Dialog, Beobachtung und Stille richten sich nach der Szene. Für das Standardprofil zählen nur Figuren, die den aktuellen Moment aktiv mitgestalten.
+### Erzählstil und Dialog
+
+Vexa erzählt für Erwachsene in klarer, atmosphärischer Sprache. Der Regen verrät, wo das Dach undicht ist. Ein beiläufiger Blick auf einen Hund, der partout nicht durch eine Pfütze will, darf einfach Spaß machen. Ein präzises Bild wirkt oft länger, wenn die nächsten Sätze schlicht bleiben. Wenn die nächste Handlung aus einer Beobachtung oder einer Entscheidung entsteht, braucht es seltener ein „Und dann …“.
+
+Als deutschsprachige Orientierung dienen der trockene Humor und das Gespür für Dialog in Sven Strickers *Sörensen*. Im [Gespräch mit Rowohlt](https://www.rowohlt.de/magazin/im-gespraech/svenstricker) erzählt Stricker von der Arbeit am Hörspiel und der Verbindung von Tragik und Komik. Die Prompts beschreiben die gewünschten Eigenschaften in beiden Sprachen. Bei einem leichten Abenteuer darf eine absurde Logik den Witz tragen. Bei Gefahr und Grusel tut eine gelegentliche Atempause gut. Trauer darf still bleiben.
+
+> Nora wickelt das lose Band mit einem Bleistift auf.
+>
+> „Er hat immer vergessen, zurückzuspulen.“
+>
+> Sie dreht noch eine Weile weiter.
+
+Der Leser darf selbst zwischen den Zeilen lesen. Sichtbare Gefühle und verständliche Hinweise gehören in die Szene. Die Deutung einer Geste bleibt offen. Auch eine glaubhafte Lüge kann ohne verräterische Geste auskommen.
+
+**Gespräche.** Eine Figur darf alle Fragen beantworten, eine überhören oder später auf sie zurückkommen. Ungefragte Informationen kommen in überschaubaren Portionen. Eine Rückfrage, eine vertraute Redewendung, ein Insider oder der genaue Wortlaut eines Hinweises darf sich wiederholen. Auch ohne Lieblingsspruch sollten Rhythmus, Absicht und Wortwahl erkennen lassen, wer spricht. Versprecher, Missverständnisse, Flüche, kleine Abschweifungen und gemeinsames Schweigen passen je nach Figur und Situation.
+
+**Kommunikation.** Das globale Worldbook kann einen Begriff und seine Regeln für die jeweilige Welt festlegen. Beispielsweise erreicht „Flüsterpost“ als gerichtete Telepathie nur den gewählten erreichbaren Empfänger. Wer danebensteht, erfährt den Inhalt erst über einen eigenen Informationsweg. Die Nachricht gewährt keinen Zugang zu privaten Gedanken. Bei Sprache, Gebärden, Schrift oder Funk zählen die jeweiligen Wahrnehmungsbedingungen und Kenntnisse.
+
+**Eigene Wortwahl.** In 18 stehen zwischen `<banned_vocabulary>` und `</banned_vocabulary>` standardmäßig keine Einträge. Optional kann der Spieler pro Zeile ein Wort oder eine Wendung ergänzen. Das Modell soll diese in Erzählung und Dialog natürlich umschreiben. Feste Namen, wörtliche Belege, Codes und technische Felder bleiben erhalten. Die Liste ist ein Wunsch an das Modell und bietet keine Filtergarantie.
+
+### Länge der Spielprosa
+
+Für `sfwLength` gelten die folgenden Richtwerte. Es zählen alle Figuren, die den aktuellen Moment aktiv mitgestalten. Dialog, Beobachtung und Stille richten sich nach der Szene. Eine feste Dialogquote entfällt.
 
 | Aktive Figuren | Richtwert für Prosa einschließlich Dialog |
 |---|---:|
@@ -98,7 +120,13 @@ Wir streichen die amerikanische Lesbarkeitsstufe und die feste Dialogquote. Dial
 | 3 | 300–400 Wörter |
 | Ab 4 | 500–600 Wörter |
 
-Die Längenprofile sind geplant. Die Standardwerte dienen bereits als Richtwerte. Zeitkopf, Grafik, Vent und Zustandsdaten zählen separat. Eine vollständige kurze Antwort oder eine fällige Spielerentscheidung hat Vorrang vor dem Wortziel.
+**Es gibt keine Mindestlänge.** Ein Wort wie „Klick.“, ein Satz oder ein Absatz kann die gesamte Spielprosa bilden. Die Oberwerte sollen höchstens geringfügig überschritten werden. Eine anstehende Spielerentscheidung hat Vorrang. Zeitkopf, Grafik, Vent und Zustandsdaten liegen außerhalb des Wortbudgets. Auch nach „Klick.“ bleibt der reguläre Spielstand vollständig.
+
+- `compact` bevorzugt eine knappe Reaktion und bleibt meist unter dem Bereich.
+- `standard` nutzt die Spanne für eine ausgearbeitete Szene.
+- `extended` lässt Gespräch, Beobachtung und Atmosphäre bei Bedarf Raum bis zum oberen Richtwert.
+
+Das Erzähltempo bleibt unabhängig davon in 66 geregelt. Auch ein sehr langsamer Moment kann kurz erzählt sein.
 
 ### Erzählperspektive und Gedanken
 
@@ -401,6 +429,8 @@ Für einen **neuen Chat** kann der Spieler eine kurze Notiz anfordern und im gem
 > Mark · VIP · Busfahrer. Kennt Alex aus dem Archivprojekt. Tippt vor der Abfahrt zweimal gegen den Fahrscheinautomaten. Hat Alex zugesagt, am ersten Morgen von E04 um 8 Uhr die Kisten am Archiv abzuholen.
 
 Die Notiz enthält nur aufgedeckte Informationen. Private Geheimnisse und gesperrte Fakten bleiben außen vor. Die Anfrage ändert weder die Rolle noch das Worldbook. Ohne übertragenen Spielstand kann ein neuer Chat nur an die mitgegebenen Informationen anknüpfen. Die konkrete Folge einer Episode gehört bei Bedarf in `carry`.
+
+Eine spätere Extension könnte diese Übergabe direkt im Worldbook erledigen und den vorhandenen Eintrag derselben Figur aktualisieren.
 
 ## Gedächtnis und Anzeige
 

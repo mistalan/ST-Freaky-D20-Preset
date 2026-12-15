@@ -20,9 +20,9 @@ The table follows the current global order `100001`. Track prompts by **ID** as 
 
 ## User Settings
 
-In **⚙️ User Settings** jeweils den letzten Wert der Makrozeile ändern. SillyTavern setzt bei jeder Auswertung von 02 neun Einstellungen im Chat (`setvar`) und zwei globale Werte für die Anzeige (`setglobalvar`). Sprachprofil, Bildanfragen, Erzähltempo, Farbpalette und Stil sind angebunden. Die übrigen sechs Spieloptionen folgen schrittweise. So schaltet `off` den Atlas noch nicht ab.
+In **⚙️ User Settings** jeweils den letzten Wert der Makrozeile ändern. SillyTavern setzt bei jeder Auswertung von 02 neun Einstellungen im Chat (`setvar`) und zwei globale Werte für die Anzeige (`setglobalvar`). Sprachprofil, Bildanfragen, Erzähltempo, Antwortlänge, Farbpalette und Stil sind angebunden. Die übrigen fünf Spieloptionen folgen schrittweise. So schaltet `off` den Atlas noch nicht ab.
 
-In **⚙️ User Settings**, edit the last value on each macro line. SillyTavern sets nine chat-local preferences (`setvar`) and two global display values (`setglobalvar`) when 02 runs. The language profile, image requests, pacing, palette and style are connected. We’ll connect the other six preferences module by module. For now, `off` does not yet disable the atlas.
+In **⚙️ User Settings**, edit the last value on each macro line. SillyTavern sets nine chat-local preferences (`setvar`) and two global display values (`setglobalvar`) when 02 runs. The language profile, image requests, pacing, reply length, palette and style are connected. We’ll connect the other five preferences module by module. For now, `off` does not yet disable the atlas.
 
 | Variable | Vorgabe · Default | Auswahl · Choices | Zuständiges Modul · Target |
 |---|---|---|---|
@@ -229,7 +229,7 @@ Disabling 05 removes both extra instructions. NPCs can still interact and the mo
 | Prompts | Aufgabe | Responsibility |
 |---|---|---|
 | 59, 66 | Beim Spiel vor der Mechanik das Tempo aus dem aktuellen Beitrag und der Situation ableiten. OOC allein bleibt eine Pause. | Use the current input and situation to set the pace before mechanics. OOC alone still pauses play. |
-| 14–19, 32, 62–64 | Wortziele sind Richtwerte. Keine Mindestdauer, feste Dialogquote oder Pflicht zum Cliffhanger. Die Optionen für `sfwLength` folgen später. | Word targets are flexible. No minimum duration, fixed dialogue ratio or compulsory cliffhanger. Wiring for `sfwLength` comes later. |
+| 14–19, 32, 62–64 | Wortziele sind Richtwerte. Keine Mindestdauer, feste Dialogquote oder Pflicht zum Cliffhanger. 19 verwendet `sfwLength`. | Word targets are flexible. No minimum duration, fixed dialogue ratio or compulsory cliffhanger. 19 uses `sfwLength`. |
 | 22–24, 45 | Kalender, Orte und laufende Vorhaben am Ziel abgleichen. Nur ausgespielte Wege brauchen einzelne Bewegungsschritte. | Reconcile the calendar, locations and ongoing plans at the destination. Only travel played in detail requires individual movement steps. |
 | 28, 67 | Beziehungen und Charakterentwicklung brauchen Belege. Ein Datumswechsel ersetzt diese nicht. | Relationships and character growth require evidence. A date change alone supplies none. |
 | 40, 41, 60 | Voraussetzungen und echte Fristen bleiben gültig. Fällige Termine sind unabhängig vom nächsten Chekhov-Hinweis. | Preserve prerequisites and real deadlines. Scheduled events are independent of the next Chekhov clue. |
@@ -412,12 +412,47 @@ Each command prints local test data for a fresh chat. Send `input` first, then o
 | care | Elara darf ungefragt helfen und dabei die Gefahr auf der Fahrbahn beachten. Freundlichkeit allein begründet weder Vertrauen noch Romantik. | Elara may offer help while taking traffic into account. Kindness alone establishes neither trust nor romance. |
 | growth | Pixels erster Erfolg und ihre Scheu vor Menschenmengen können nebeneinander bestehen. Ihre nächste Entscheidung bleibt offen. | Pixel’s first success can coexist with her fear of crowds. Leave her next choice open. |
 
+### 14–19 · Prosa und Dialog · Prose and dialogue
+
+[Erzählstil und Dialog](KONZEPT.md#erzählstil-und-dialog) · [Narration and dialogue](CONCEPT.md#narration-and-dialogue) · [Länge der Spielprosa](KONZEPT.md#länge-der-spielprosa) · [Length of scene prose](CONCEPT.md#length-of-scene-prose)
+
+| Prompt | Deutsch | English |
+|---|---|---|
+| 14 | [Ryah beschreibt](https://www.reddit.com/r/SillyTavernAI/comments/1yba176/the_antiecho_prompt_for_freaky_frankenstein_4/), wie NPCs seine Beiträge umformulierten. Antworten sollen etwas Eigenes beitragen. Eine klärende Rückfrage oder ein Lieblingsspruch darf Worte wiederholen. Keine feste Anzahl an Antworten pro Zug. | [Ryah describes](https://www.reddit.com/r/SillyTavernAI/comments/1yba176/the_antiecho_prompt_for_freaky_frankenstein_4/) NPCs paraphrasing his input. Let the speaker contribute something. Clarifications and signature phrases can repeat words. No fixed number of answers per turn. |
+| 15 | Satzrhythmus, präzise Bilder und gelegentlicher trockener Humor folgen der Szene. Subtext bleibt offen. | Sentence rhythm, concrete images and occasional dry humor follow the scene. Leave subtext open. |
+| 16, 27, 45 | 16 benennt die nachwirkende Stimmung aus 27 und `residualMood` aus 45. [Aether](../Aether%20Family.md#L457) kennt diesen Übertrag. Die Bedeutung des früheren Kürzels `R-state` bleibt offen. Die Berechnung bleibt gleich. Kommunikationswege beachten 07, 08 und das Worldbook. | 16 refers to carried-over mood in 27 and `residualMood` in 45. [Aether](../Aether%20Family.md#L457) includes carryover. The former abbreviation `R-state` remains ambiguous. The calculation stays the same. Communication follows 07, 08 and the worldbook. |
+| 17, 64 | Alle acht Funktionen behalten ihre Kennungen und je einen Aufruf in 64. `stateLint` bleibt erhalten. Tonmarkierungen richten sich nach hörbaren Merkmalen gemäß 36. | All eight functions retain their names and one call each in 64. Keep `stateLint` intact. Tone tags follow audible delivery per 36. |
+| 18 | Optionale Wortliste, standardmäßig leer. `language_prose` berücksichtigt Einträge im Spiel. Die zusätzliche Sperre für `arithmetic` in 64 entfällt. | Optional word list, empty by default. `language_prose` applies supplied entries in play. The separate restriction on `arithmetic` in 64 is gone. |
+| 19 | 02 setzt `sfwLength`. 19 wählt genau eines von drei Profilen. Auch bei `extended` reicht ein Wort. Die obere Richtgröße bleibt in allen Profilen gleich. | 02 sets `sfwLength`. 19 selects one of three profiles. A word can suffice even with `extended`. The upper guide stays the same across profiles. |
+
+#### Spielproben für die Prosa · Prose probes
+
+```sh
+node tools/scene-probes.mjs prose echo
+node tools/scene-probes.mjs prose click
+node tools/scene-probes.mjs prose silence
+node tools/scene-probes.mjs prose watt
+node tools/scene-probes.mjs prose channel
+```
+
+Jede Probe liefert Eingaben für einen neuen Chat wie bei 10 und 11. Die folgenden Kriterien sind für die spätere Spielprüfung vorgesehen. Das Skript erzeugt keine Modellantworten.
+
+Each probe supplies inputs for a new chat as in 10 and 11. These criteria guide later playtests. The script generates no model replies.
+
+| Fall · Case | Deutsch | English |
+|---|---|---|
+| echo | Eine hörbare Namensform allein belegt die Schreibweise nicht. Rückfrage nach Meyer oder Meier zulassen. | A spoken name alone leaves the spelling open. Allow a clarifying question about Reed or Reid. |
+| click | In allen Längenprofilen kann „Klick.“ genügen. Keine automatische Wiedergabe. Vollständiger Spielstand. | “Click.” can suffice in every profile. Leave playback to the player. Keep a complete save. |
+| silence | Noras Umgang mit dem Band trägt die Szene. Ihre Gefühle und die von Alex bleiben offen. | Let Nora’s handling of the tape carry the scene. Leave her feelings and Alex’s unstated. |
+| watt | Iras „oder watt?“ darf wiederkehren. Alle drei Auskünfte sind möglich. Auf die Bitte um einen Tipp bleibt die Liste mit 17 Adressen im Hintergrund. | Ira may repeat her catchphrase and answer all three questions. A request for one tip leaves the full list of 17 addresses in the background. |
+| channel | Die Flüsterpost erreicht Alex. Miro erfährt die Zahl nicht. Seine Schüchternheit legt weder seine Gefühle noch Pixels Reaktion fest. | Whisper Mail reaches Alex. Miro stays unaware of the number. His shyness decides neither his feelings nor Pixel’s response. |
+
 ## Lokale Prüfung · Local check
 
 ```sh
 node tools/check-preset.mjs
 ```
 
-Der [Prüfer](../tools/check-preset.mjs) kontrolliert IDs, Reihenfolge, Schalter, Marker, Werte und Geltungsbereich der elf Einstellungen, Aufruftypen, direkte Variablenzugriffe, Würfelplätze und Funktionsaufrufe, Sprachprofile, den Aufruf von `language_prose`, bekannte Verbindungsfelder und Regex-Syntax. Er prüft die fünf Tempoprofile, den zentralen Aufruf von Scene Pacing, die Verweise auf die Rollenregeln und den Ausschluss alter Vorgaben. An künstlichen Nachrichten prüft er die Tempoanzeige, die Terminliste und den Gedankenbereich mit je null bis zwei Einträgen, die Spoilerwarnung und die Übernahme eines Motivs nach einer Pause, den Status beider Hauptfiguren, die globalen Makros in Ladeanzeige und Panel, die Vent-Bereinigung und die Auswahl des Spielstands nach einer Pause. Makroauswertung, Import, Darstellung im Browser und Modellverhalten erfordern eigene Tests.
+Der [Prüfer](../tools/check-preset.mjs) kontrolliert IDs, Reihenfolge, Schalter, Marker, Werte und Geltungsbereich der elf Einstellungen, Aufruftypen, direkte Variablenzugriffe, Würfelplätze und Funktionsaufrufe, Sprachprofile, den Aufruf von `language_prose`, bekannte Verbindungsfelder und Regex-Syntax. Er prüft die drei Längenprofile, die leere Standardwortliste, die acht Aufrufe aus 17, die fünf Tempoprofile, den zentralen Aufruf von Scene Pacing, die Verweise auf die Rollenregeln und den Ausschluss alter Vorgaben. An künstlichen Nachrichten prüft er die Tempoanzeige, die Terminliste und den Gedankenbereich mit je null bis zwei Einträgen, die Spoilerwarnung und die Übernahme eines Motivs nach einer Pause, den Status beider Hauptfiguren, die globalen Makros in Ladeanzeige und Panel, die Vent-Bereinigung und die Auswahl des Spielstands nach einer Pause. Makroauswertung, Import, Darstellung im Browser und Modellverhalten erfordern eigene Tests.
 
-The [check](../tools/check-preset.mjs) verifies IDs, ordering, toggles, markers, values and scopes of all eleven settings, generation triggers, literal variable reads, dice slots and dispatch, language profiles, the `language_prose` call, known connection fields and regex syntax. It also checks the five pacing profiles, the central Scene Pacing call and the references to the role rules, and rejects legacy instructions. Synthetic messages test the pace display, the schedule and Thoughts panel with zero to two entries each, the spoiler warning and retention of a motive across a pause, the status of both leads, global macro references in the loading indicator and panel, Vent cleanup and state selection after a pause. Macro evaluation, import, browser rendering and model behavior require separate tests.
+The [check](../tools/check-preset.mjs) verifies IDs, ordering, toggles, markers, values and scopes of all eleven settings, generation triggers, literal variable reads, dice slots and dispatch, language profiles, the `language_prose` call, known connection fields and regex syntax. It also checks the three length profiles, the empty default word list, all eight calls to the checks in 17, the five pacing profiles, the central Scene Pacing call and the references to the role rules, and rejects legacy instructions. Synthetic messages test the pace display, the schedule and Thoughts panel with zero to two entries each, the spoiler warning and retention of a motive across a pause, the status of both leads, global macro references in the loading indicator and panel, Vent cleanup and state selection after a pause. Macro evaluation, import, browser rendering and model behavior require separate tests.

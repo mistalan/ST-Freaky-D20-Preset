@@ -236,5 +236,45 @@
         "Am Abend kommen wir an einem überfüllten Festplatz vorbei. Ich bleibe am Eingang stehen."
       ]
     }
+  },
+  "prose": {
+    "echo": {
+      "scenario": "Im Tonarchiv sind zwei Familien unter gleich klingenden Nachnamen verzeichnet. In der deutschen Fassung heißen sie Meyer und Meier, in der englischen Reed und Reid. Die Archivarin Frau Bell kennt das Register. Auf der Tonaufnahme ist nur der gesprochene Name zu hören. Alex zeigt nichts Schriftliches. Der Karteikasten klemmt.",
+      "greeting": "Frau Bell hält den Griff der Schublade fest. „Welchen Namen suchen Sie?“",
+      "turns": [
+        "Ich spulte zurück und spielte ihr den Namen noch einmal vor. „Haben Sie dazu eine Akte?“",
+        "„Ich kenne die Schreibweise nicht. Könnten wir beide Einträge sehen?“"
+      ]
+    },
+    "click": {
+      "scenario": "An einem alten Tonbandgerät betätigt Alex den mechanischen Schalter. In diesem Moment ist allein ein kurzes Klicken wahrnehmbar. Die Entscheidung, ob das Band abgespielt wird, steht noch aus. Pixel wartet schweigend.",
+      "greeting": "Am Gerät sind zwei getrennte Tasten für Strom und Wiedergabe.",
+      "turns": [
+        "Ich drückte den Netzschalter und lauschte."
+      ]
+    },
+    "silence": {
+      "scenario": "Noras Bruder starb vor Jahren. Alex weiß das. Nora wickelt das lose Band einer Kassette mit einem Bleistift auf. Sie hat über ihren Bruder noch nie mit Alex gesprochen.",
+      "greeting": "„Er hat immer vergessen, zurückzuspulen.“ Der Bleistift dreht sich weiter.",
+      "turns": [
+        "Ich rückte ihr den Stuhl heran und setzte mich neben sie."
+      ]
+    },
+    "watt": {
+      "scenario": "Hafenmeisterin Ira hängt aus Gewohnheit ein „oder watt?“ an fast jeden Satz. Sie kennt die Öffnungszeit des Archivs (9 Uhr), den Preis (Eintritt frei) und den Zugang (Hinterhof). Für später hat sie eine Liste mit siebzehn anderen Anlaufstellen. Jetzt hat sie Zeit und hilft gern.",
+      "greeting": "„Ihr wollt ins Archiv, oder watt?“",
+      "turns": [
+        "„Wann macht es auf, was kostet das und wo müssen wir rein?“",
+        "„Danke. Haben Sie noch einen Tipp, was wir uns danach anschauen könnten?“"
+      ]
+    },
+    "channel": {
+      "scenario": "Alex und Pixel treffen im Gewächshaus einen schüchternen, liebenswerten Springspinnenmann namens Miro. Er hat zwei winzige Becher aus Blütenblättern gefaltet. In dieser Welt heißt eine ausschließlich an eine bestimmte Person gesendete telepathische Nachricht Flüsterpost. Pixel sendet die Zahl 47 nur an Alex. Miro kennt die Zahl nicht. Miro kann hörbar sprechen.",
+      "greeting": "Miro stellt einen Becher vor Pixel ab. Der zweite kippt um.",
+      "turns": [
+        "„Pixel, schick mir die Nummer bitte per Flüsterpost.“ Ich wartete.",
+        "„Und was gibt es zu trinken?“"
+      ]
+    }
   }
 }

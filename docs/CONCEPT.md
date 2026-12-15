@@ -90,7 +90,29 @@ In the Vent, Vexa may occasionally recall old chat slang or childhood cartoons, 
 
 Technical keys, IDs and tags stay the same in both languages. The interface should display `CLOSED` as “Completed” or “Abgeschlossen” depending on the selected language. Fixed labels in the regex rules still need translation.
 
-We’re dropping the US reading-grade target and the fixed dialogue quota. The scene determines how much room to give conversation, observation and silence. In the standard profile, count only the characters who actively shape the current moment.
+### Narration and dialogue
+
+Vexa tells stories for adults in clear, atmospheric language. The sound of rain can locate a leak in the roof. A passing glimpse of a dog flatly refusing to cross a puddle can simply be fun. One vivid image can linger when the next few sentences stay plain. Link sentences through actions, perceptions and consequences to break mechanical chains of “And then …”.
+
+The dry wit and ear for dialogue in Sven Stricker’s *Sörensen* provide a German point of reference. In his [interview with Rowohlt](https://www.rowohlt.de/magazin/im-gespraech/svenstricker), Stricker discusses radio drama and balancing tragedy with comedy. The prompts describe the desired qualities for both languages. Absurd logic can carry the joke in a light adventure. In suspense and horror, occasional humor gives the reader a breather. Grief may need silence.
+
+> Nora winds the loose tape back onto the reel with a pencil.
+>
+> “He always forgot to rewind.”
+>
+> She keeps turning it for a while.
+
+Trust the reader to infer the subtext. Make visible emotions and fair clues clear. Leave room to interpret a gesture. A convincing lie may have no tell.
+
+**Conversation.** A character can answer every question, miss one or return to it later. Offer unsolicited information in manageable pieces. A request for clarification, a familiar expression, an inside joke or the exact wording of a clue can recur. Even without a catchphrase, rhythm, intent and diction should distinguish speakers. False starts, misunderstandings, swearing, tangents and shared silence depend on the person and situation.
+
+**Communication.** The shared worldbook can define a term and its rules for this setting. For instance, “Whisper Mail” is directed telepathy that reaches only the chosen recipient within range. A bystander needs a separate source to learn the contents. A message grants no access to private thoughts. Speech, signing, writing and radio each depend on perception and comprehension.
+
+**Word preferences.** In 18 the space between `<banned_vocabulary>` and `</banned_vocabulary>` starts empty. Players can enter one word or phrase per line. The model should rephrase these naturally in narration and dialogue. Fixed names, literal evidence, codes and technical fields stay intact. The list expresses a preference and cannot guarantee filtering.
+
+### Length of scene prose
+
+All `sfwLength` profiles use the following guidelines. Count the characters actively shaping the moment. The scene determines the space for conversation, observation and silence. Dialogue has no fixed quota.
 
 | Active characters | Suggested length for prose, including dialogue |
 |---|---:|
@@ -98,7 +120,13 @@ We’re dropping the US reading-grade target and the fixed dialogue quota. The s
 | 3 | 300–400 words |
 | 4 or more | 500–600 words |
 
-Length profiles are planned. The default word targets already serve as guidelines. The time header, graphics, Vent and state data are counted separately. A short reply that feels complete, or a decision that now belongs to the player, takes precedence over reaching the target.
+**There is no minimum length.** The scene prose may consist of a single word, sentence or paragraph. Sometimes “Click.” is enough. Keep any overrun slight. A decision that belongs to the player takes priority. The time header, graphics, Vent and state data are outside the word budget. A one-word scene still carries a complete play state.
+
+- `compact` favors a concise reaction, usually below the range.
+- `standard` uses the range for a developed moment.
+- `extended` allows conversation, observation and atmosphere room up to the upper guide when useful.
+
+Prompt 66 controls pacing independently. Even a very slow moment can be told in a few words.
 
 ### Point of view and thoughts
 
@@ -401,6 +429,8 @@ For a **new chat**, the player can request a short note and save it in the chara
 > Mark · VIP · Bus driver. Knows Alex through the archive project. Taps the ticket machine twice before setting off. Promised Alex to pick up the boxes at the archive at 8 a.m. on the first morning of E04.
 
 The note includes only disclosed information. It omits private secrets and locked facts. The request leaves both the character’s role and the worldbook untouched. Without a transferred save, a new chat can only use the information supplied. Put episode-specific consequences in `carry` where relevant.
+
+A future extension could handle this transfer directly in the worldbook and update the same character’s existing entry.
 
 ## Memory and display
 

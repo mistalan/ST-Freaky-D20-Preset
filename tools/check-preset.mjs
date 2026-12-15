@@ -26,6 +26,10 @@ const mechanicsId = '01a138a1-2123-7036-b552-8bf36d3eb226';
 const routerId = '01a138a1-2123-7037-9ee4-b577bcac95d3';
 const diceId = '01a138a1-2123-7034-85b4-ef6bd8f5014c';
 const pacingId = '01a1bd0f-d6af-7000-b1b2-73bc78f9e34d';
+const vocabId = '01a138a1-2123-700d-a73a-6c980c196cfc';
+const lengthId = '01a138a1-2123-700e-8fbb-227d2868d8ff';
+const lintId = '01a1b855-924b-7000-9dd8-86ea3e1b3d5f';
+const tailId = '01a138a1-2123-703a-a835-3fbb29fd60db';
 const languageId = '35be7b21-558e-4e46-9406-01a5c1be3bb4';
 const paceOptions = ['auto', 'extra_slow', 'slow', 'flow', 'push'];
 const statesId = '01a138a1-2123-7027-a6e6-2b54afa6bcb4';
@@ -103,6 +107,10 @@ const paces = readProfiles(pacingId, 'sfwPacing', 'sfwPace_', 'scene_pacing',
     /\{\{setvar::sfwPace_([a-z_]+)::([^{}]+)\}\}\{\{trim\}\}/g);
 assert.deepEqual(new Set(paces.keys()), new Set(paceOptions), 'Missing or unexpected pacing preference');
 assert.equal(new Set(paces.values()).size, paceOptions.length, 'Duplicate pacing directions');
+const lengths = readProfiles(lengthId, 'sfwLength', 'sfwWords_', 'format',
+    /\{\{setvar::sfwWords_([a-z]+)::([^{}]+)\}\}\{\{trim\}\}/g);
+assert.deepEqual(new Set(lengths.keys()), new Set(chatChoices.get('sfwLength')), 'Unexpected reply length choices');
+assert.equal(new Set(lengths.values()).size, lengths.size, 'Duplicate length directions');
 const settingNames = new Set([...chatChoices.keys(), ...globalChoices.keys()]);
 
 const variables = new Set();
@@ -168,9 +176,6 @@ for (const tag of ['tfdy', 'fontColor', 'matrix', 'dam']) {
 assert.doesNotMatch(enabledText, /\bTDFY\b|<state:offscreen>/, 'Stale emotion or offscreen field name');
 assert.doesNotMatch(enabledText, /show your work|reasoning: bullets only|step-by-step pipeline execution/i);
 assert(!enabledText.includes('fn:german_prose'), 'Obsolete German-only language check');
-assert.equal(enabledText.match(/^<fn:language_prose>$/gm)?.length, 1, 'Expected one language check');
-assert.equal(enabledText.match(/^<\/fn:language_prose>$/gm)?.length, 1, 'Unclosed language check');
-assert.equal(enabledText.match(/➤ <fn:language_prose>/g)?.length, 1, 'Missing or repeated language check call');
 
 // Check the role contract and its call sites. In-story behavior needs playtests.
 assert.match(rules, /<player_role>[\s\S]*\{\{user\}\}[\s\S]*\{\{group\}\}[\s\S]*<\/player_role>/);
@@ -275,6 +280,37 @@ for (const [, name] of executable.matchAll(/➤\s*(?:\w+:\s*)?<fn:([\w-]+)\b/g))
 for (const [, name] of executable.matchAll(/\{\{setvar::([^:}]+)::\s*➤\s*<fn:/g)) {
     assert(executable.includes('{{getvar::' + name + '}}'), 'Unused function slot: ' + name);
 }
+
+// Check the editable vocabulary separately so custom words never count as style rules.
+const vocab = withoutComments(prompts.get(vocabId)?.content ?? '').trim();
+const list = /^<banned_vocabulary>\s*([^<>]*)<\/banned_vocabulary>$/.exec(vocab);
+assert(list, 'Expected editable word list');
+if (!process.argv[2]) assert.equal(list[1].trim(), '', 'The distributed word list should start empty');
+const lint = active.get(lintId)?.content ?? '';
+const tail = active.get(tailId)?.content ?? '';
+assert.match(lint, /<fn:language_prose>[\s\S]*?<banned_vocabulary>[\s\S]*?empty or absent list[\s\S]*?<\/fn:language_prose>/);
+assert.doesNotMatch(tail, /arithmetic|banned_vocabulary|use liberally/i, 'Keep word choices and tone rules in their modules');
+assert.match(tail, /<page:output>[\s\S]*<format>[\s\S]*<internal_states>[\s\S]*<\/page:output>/);
+for (const name of ['violation_loop', 'language_prose', 'timeline_lint', 'structure_lint',
+    'tone_lint', 'detailsChk', 'stateLint', 'slopBiasKill']) {
+    for (const tag of ['<fn:' + name + '>', '</fn:' + name + '>']) {
+        assert(lint.split('\n').includes(tag) && executable.split('\n').filter(line => line === tag).length === 1,
+            'Missing or duplicate prose check tag: ' + tag);
+    }
+    const call = '➤ <fn:' + name + '>';
+    assert(tail.includes(call) && executable.split(call).length === 2, 'Expected one tail call: ' + name);
+}
+const outputLength = active.get(lengthId)?.content ?? '';
+assert.match(outputLength, /<format>\n[\s\S]*1–2 → 200–300 \| 3 → 300–400 \| 4\+ → 500–600[\s\S]*No minimum[\s\S]*single word[\s\S]*<scene_pacing>/);
+for (const [id, prompt] of active) {
+    if (id === vocabId) continue;
+    if (id !== lengthId) assert.doesNotMatch(prompt.content, /::sfwWords_|getvar::sfwLength\b/,
+        'Keep length selection in Output Length: ' + prompt.name);
+    assert.doesNotMatch(withoutComments(prompt.content),
+        /9th-grade|Dudebro|R-state\b|hard profanity is the default|For female voices|one or two key elements only|react naturally to 1-2 points|no opening echo|terms banned:/i,
+        'Legacy prose or voice constraint in ' + prompt.name);
+}
+assert.match(executable, /<npc_voice>\n[\s\S]*?<autonomy>[\s\S]*?residualMood[\s\S]*?CHANNEL:.*<perception>[\s\S]*?<\/npc_voice>/);
 
 // The model sees expanded call sites, not the setvar definitions. Check both ends,
 // including the empty defaults used after switching a module off in the same chat.
