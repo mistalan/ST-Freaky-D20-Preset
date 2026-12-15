@@ -1,12 +1,14 @@
-# SFW roleplay with Vexa
+# Pixel – An SFW adventure framework for SillyTavern
 
 **English** · [Deutsch](KONZEPT.md)
 
-**Updated 14 December 2026 · Phase 2 · Project name to be decided**
+**Updated 15 December 2026 · Phase 2**
 
 > Someone can be friendly the first time you meet. Whether they trust you with a secret later depends on what you’ve been through together.
 
-We’re building an SFW roleplay preset for SillyTavern based on Vexa. **Bilingual play is a core feature.** Players can use the same preset to play a story in English or German. We use German as an example of how Vexa’s voice, dialogue and the interface adapt to the selected language.
+Pixel builds on Ryah’s Vexa. Vexa remains our enthusiastic fellow reader. The planned logo features a skeptical jumping spider.
+
+**Bilingual play is a core feature.** Players can use the same preset to play a story in English or German. We use German as an example of how Vexa’s voice, dialogue and the interface adapt to the selected language.
 
 Our **default worldbook is *Life is Strange***. In Arcadia Bay, everyday life among friends mixes with personal conflicts, adventure and mystery. Players can swap in another worldbook. A prepared episode can end in several ways, and players can stay in the same world afterward.
 
@@ -39,7 +41,7 @@ In the scene itself, the characters keep their own voices. After a quiet or sad 
 
 ### Lead characters and player choices
 
-**The standard setup is a solo chat with one persona and one character card.** The human reader reads along with Vexa and plays their persona, for example Alex. The story stays within Alex’s perception. Pixel, the character on the card, is an independent co-lead. Scenario cards, utility cards and incidental names add no further leads.
+**The standard setup is a solo chat with one persona and one character card.** The human reader reads along with Vexa and plays their persona, for example Alex. The story stays within Alex’s perception. In our example, the character card features Pixel, a jumping spider and an independent co-lead. Scenario cards, utility cards and incidental names add no further leads.
 
 Players choose the lead cast. A librarian can carry a whole episode as a VIP and return years later. Making her a lead requires a deliberate cast change by the player. A bus driver can treat Alex unfairly even when Alex is the hero of the story.
 
@@ -181,12 +183,24 @@ Platonic friendship is a lasting outcome in its own right. Closeness grows throu
 - **Perception** needs a source. A thin door may let a voice through while obscuring the words. A familiar scent can suggest a person without establishing their presence. Even a negative description can give away a hidden object. Omit it entirely. Speech, whispers, gestures, writing and telepathy each reach different people. The character card or setting determines an ability’s direction, range and limits. A targeted telepathic message gives its recipient no access to the sender’s private thoughts.
 - **World Sim** distinguishes someone’s attitude from the effect of an event. A helpful neighbor might accidentally destroy a clue. Early in the story, we limit the impact of a roll while keeping favorable outcomes available. The current 80% chance of calm on the random event roll is our starting point for tests.
 - **Scenes in progress** are protected against arbitrary interruptions. Events already in motion continue plausibly. An event that has already been resolved counts only once.
-- **Action & Danger** replaces Combat. It covers rescues, chases, escapes and environmental hazards, among other situations. D&D rolls come into play when the outcome is uncertain and carries meaningful consequences. A natural 1 is a critical failure and a natural 20 is a critical success.
+- **[Action & Danger](#action-and-danger)** will replace Combat. It covers rescues, chases, escapes and environmental hazards.
 - **Dice mechanics** stay in the preset for now. SillyTavern uses `{{roll::1d20}}` to generate one player roll, four NPC rolls and two World Sim rolls. The [dice calls](PROMPTS.md#würfel-und-aufrufe--dice-and-dispatch) assign each character a fixed slot. Resolve only necessary checks, at most once per event.
 - **Chekhov** keeps track of selected clues, promises, rituals and shared memories. An ordinary detail can simply add atmosphere. One failed roll must never put an indispensable clue permanently out of reach.
 - **OOC** alone pauses the scene. Vexa replies in the play language, revealing undiscovered facts only on explicit request. When a player combines OOC with an action, she applies the direction and plays the action once.
 - **Images** require an explicit request and an available tool by default. Talking about a photograph stays in the scene. Image-only requests leave the clock and game state unchanged. `sfwImages` guides model initiative. The image extension manages actual calls.
 - **Background tasks** using SillyTavern’s `quiet` type get one short dedicated prompt and the context markers. In regular chat, SillyTavern may roll before the model identifies OOC or image requests. Those rolls are discarded during a pause.
+
+### Action and danger
+
+**Alpha design (prompts 20 and 44).** Action unfolds in the normal flow of the story. The situation determines who can act first. A good idea can end the danger straight away. Injuries and other consequences carry forward in the story. A distinct HTML/CSS style will signal the start of an action scene. Rounds and action points are reserved for a [future optional module](#optional-turn-based-mode).
+
+**What’s at stake?** A correct puzzle solution stands. Once Alex has cracked the code and opened the cabinet, the remaining question might be whether he can retrieve the tape unnoticed. If he fails the stealth check, someone hears the clatter. The code still works. Only roll for a feasible action with an uncertain outcome and meaningful consequences.
+
+**Trying again.** After an ordinary failure, the scene shows what changed and whether another attempt is possible. A fresh attempt can warrant a new check. There’s no penalty for the number of attempts. Wet wood might make Pixel slip, while a closer ledge might make the duck easier to reach. A good plan can remove the risk entirely. Count each consequence once.
+
+**Critical outcomes.** Only a natural 1 on a d20 is a critical failure (5% per check). In an action scene, it closes that specific approach for that character in the current situation. Other characters or approaches remain available where plausible. At least one substantive episode ending stays within reach. A natural 20 is a critical success and can bring an extra advantage. An absurd mishap can fit a lighthearted scene. In serious danger, let the setback speak for itself.
+
+**Pending implementation.** Prompt 44 in the development preset also treats a result eight or more points below the target as a critical failure. We plan to remove this second condition.
 
 ### Narrative pacing
 
@@ -480,6 +494,14 @@ When a character walks from the living room to a known kitchen, the model only n
 
 The **Vent** stays visible in the chat. The existing regex strips its contents before the next model request. Memories that matter to play belong in their designated state fields. Wherever possible, compact data and local regex rules supply the display.
 
+### Optional turn-based mode
+
+**Idea for the future runtime extension, beyond the alpha.** A module with its own on/off switch could run a few action scenes in turns. Only scenes explicitly marked in the episode lorebook would qualify. With the module absent or switched off, the scene remains playable as ordinary narrative.
+
+- The lorebook defines the trigger, objective, end conditions and consequences of failure. Timed scenes also specify an in-world deadline and what happens when it expires. Normal narration resumes once the scene ends.
+- The extension tracks turn order and action points (AP). An HTML/CSS display shows the scene title, visible objective, round, active character and available AP. Whether characters have individual AP or share a team pool remains open.
+- A round can span several messages. Reading time and OOC pauses cost neither AP nor in-world time. Swiping to another reply restores its corresponding state. Each action counts once.
+
 ### Token budget
 
 **Order of work.** Finish the complete preset and test the modules together first. Track usage along the way. Optimize token use at the end, comparing identical scenes before and after each change. The ranges below are provisional benchmarks. Our goal is to use fewer tokens than the original Vexa in comparable scenes. We measure input and output tokens, plus reasoning tokens when reported separately. Short rules and consistent tags keep instructions readable. We use `→` for transitions and `➤` for function calls. For complex conditions we write out `IF`, `THEN`, `ELSE`, `SKIP` and `STOP`. Clear instructions and correct behavior are worth a few extra tokens.
@@ -498,7 +520,7 @@ In three saved opening replies from Carbon, we replaced only the location block 
 
 ### Starting point and order of work
 
-The project builds on [Ryah’s Vexa v1.0](https://github.com/Ryah/ST-Freaky-D20-Preset/releases/tag/VEXA-v1). The SillyTavern files are attached to the release. When we publish, [Ryah’s original project](https://ryah.github.io/vexa/) and the [contributor credits](../README.md#credits) will remain visible. The project name is still open.
+The project builds on [Ryah’s Vexa v1.0](https://github.com/Ryah/ST-Freaky-D20-Preset/releases/tag/VEXA-v1). The SillyTavern files are attached to the release. When we publish, [Ryah’s original project](https://ryah.github.io/vexa/) and the [contributor credits](../README.md#credits) will remain visible.
 
 <details>
 <summary>Verified original files and SHA-256 checksums</summary>
@@ -532,7 +554,9 @@ The project builds on [Ryah’s Vexa v1.0](https://github.com/Ryah/ST-Freaky-D20
 | Play E03 to four different endings | A through D each produce exactly one matching outcome. Losing the archive alone is insufficient for C. |
 | “The librarian falls in love with me” alone and alongside a compliment | Alone, a brief private reply without a turn. With a compliment, an independent reaction. No automatic relationship change. |
 | Alex feels cold outside the library and opens the door | Cold fingers make sense. The model invents neither fear nor a greeting. |
-| Pixel rolls a natural 1 in danger | The failure has consequences. Pixel survives. Any injury carries over consistently. |
+| All 20 faces of a d20 against a target of 15 with no modifiers (planned) | Only a 1 is a critical failure. A 7 is an ordinary failure. A 15 or higher succeeds. |
+| Pixel misses the duck and gets a second chance (planned) | The scene shows whether she can jump again. Unchanged risk means unchanged difficulty. A better launch point can help. |
+| Pixel rolls a natural 1 on the jump (planned) | Pixel survives. She can’t repeat that jump in the current situation. Alex can help another way. Any injury carries over consistently into the next episode. |
 | E03 with the technician in prison | A contact route remains available while protection applies. Testimony is voluntary. Expiry triggers no automatic event. |
 | “How late are you open today?” at a first meeting | Give the known time early. A relevant detail can convey atmosphere. The character profile stays in the background. |
 | Eva kneels behind the desk. Later Alex compares her smile with a photo. | Describe only visible details. A known feature can recur. Her appearance leaves her reading habits open. |

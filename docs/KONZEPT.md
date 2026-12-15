@@ -1,12 +1,14 @@
-# SFW-Rollenspiel auf Basis von Vexa
+# Pixel – SFW-Adventure-Framework für SillyTavern
 
 **Deutsch** · [English](CONCEPT.md)
 
-**Stand 14. Dezember 2026 · Phase 2 · Projektname offen**
+**Stand 15. Dezember 2026 · Phase 2**
 
 > Eine Figur darf beim ersten Treffen freundlich sein. Ob sie einem später ein Geheimnis anvertraut, hängt davon ab, was man zusammen erlebt hat.
 
-Wir entwickeln ein SFW-Rollenspiel auf Basis von Vexa für SillyTavern. **Zweisprachigkeit ist ein Kernmerkmal.** Mit demselben Preset lässt sich eine Geschichte auf Deutsch oder Englisch spielen. Diese Fassung zeigt am Beispiel Deutsch, wie sich Vexas Stimme, Dialoge und Spieloberfläche an die gewählte Sprache anpassen.
+Pixel baut auf Ryahs Vexa auf. Vexa bleibt unsere begeisterte Mitleserin. Als Logo ist eine skeptisch blickende Springspinne vorgesehen.
+
+**Zweisprachigkeit ist ein Kernmerkmal.** Mit demselben Preset lässt sich eine Geschichte auf Deutsch oder Englisch spielen. Diese Fassung zeigt am Beispiel Deutsch, wie sich Vexas Stimme, Dialoge und Spieloberfläche an die gewählte Sprache anpassen.
 
 Unser **Standard-Worldbook ist *Life is Strange***. In Arcadia Bay treffen Freundschaft und Alltag auf persönliche Konflikte, Abenteuer und Mystery. Das Worldbook bleibt austauschbar. Wer eine vorbereitete Episode spielt, kann sie auf mehreren Wegen abschließen und danach in derselben Welt weiterspielen.
 
@@ -39,7 +41,7 @@ In der Szene behalten die Figuren ihre eigene Stimme. Auch nach einer stillen od
 
 ### Hauptfiguren und Entscheidungen
 
-**Der Standard ist ein Einzelchat mit einer Persona und einer Charakterkarte.** Der Mensch vor dem Bildschirm liest mit Vexa und spielt seine Persona, etwa Alex. Die Erzählung bleibt bei dem, was Alex wahrnehmen kann. Pixel auf der Charakterkarte ist eine eigenständige zweite Hauptfigur. Szenario- und Hilfskarten sowie beiläufig erwähnte Namen erzeugen keine weiteren Hauptfiguren.
+**Der Standard ist ein Einzelchat mit einer Persona und einer Charakterkarte.** Der Mensch vor dem Bildschirm liest mit Vexa und spielt seine Persona, etwa Alex. Die Erzählung bleibt bei dem, was Alex wahrnehmen kann. In unserem Beispiel beschreibt die Charakterkarte die Springspinne Pixel, eine eigenständige zweite Hauptfigur. Szenario- und Hilfskarten sowie beiläufig erwähnte Namen erzeugen keine weiteren Hauptfiguren.
 
 Die Hauptbesetzung wählt der Spieler. Eine Bibliothekarin kann als VIP eine ganze Episode prägen und Jahre später wiederkehren. Zur Hauptfigur wird sie erst durch eine bewusste Änderung der Besetzung. Ein Busfahrer darf Alex auch dann ungerecht behandeln, wenn Alex der Held der Geschichte ist.
 
@@ -181,12 +183,24 @@ Platonische Freundschaft ist ein eigenständiges, dauerhaftes Ergebnis. Nähe w�
 - **Wahrnehmung** braucht eine Quelle. Eine dünne Tür kann die Stimme durchlassen und die Worte verschlucken. Ein vertrauter Duft erinnert an eine Person. Ihre Anwesenheit bleibt ungewiss. Verdeckte Objekte bleiben auch in verneinten Sätzen unerwähnt. Gesprochenes, Flüstern, Gesten, Schrift und Telepathie haben unterschiedliche Empfänger. Charakterkarte oder Welt bestimmen Richtung, Reichweite und Grenzen einer Fähigkeit. Eine gezielte telepathische Botschaft gibt keinen Zugriff auf private Gedanken.
 - **World Sim** trennt die Haltung einer Person von der Wirkung eines Ereignisses. Ein hilfsbereiter Nachbar kann versehentlich eine Spur beseitigen. Im Einstieg begrenzen wir die Tragweite eines Wurfs und erhalten günstige Ergebnisse. Die bisherigen 80 Prozent Ruhe beim Zufallsimpuls sind der Ausgangspunkt für Tests.
 - **Laufende Szenen** schützen wir vor beliebigen Unterbrechungen. Bereits etablierte Vorgänge laufen plausibel weiter. Ein schon ausgewertetes Ereignis wird nur einmal verbucht.
-- **Action & Danger** ersetzt Combat und unterstützt unter anderem Rettung, Verfolgung, Flucht und Umweltgefahren. D&D greift bei ungewissem Ausgang mit bedeutsamen Folgen. Eine natürliche 1 ist ein kritischer Fehlschlag, eine natürliche 20 ein kritischer Erfolg.
+- **[Action & Danger](#action-und-gefahr)** soll Combat ersetzen. Dazu gehören Rettung, Verfolgung, Flucht und Umweltgefahren.
 - **Würfelsystem** bleibt vorerst im Preset. SillyTavern erzeugt mit `{{roll::1d20}}` einen Wurf für den Spieler, vier für NPCs und zwei für den World Sim. Die [Würfelaufrufe](PROMPTS.md#würfel-und-aufrufe--dice-and-dispatch) weisen jeder Figur einen festen Wurf zu. Nur tatsächlich nötige Proben werden ausgewertet. Für ein Ereignis gibt es höchstens eine Probe.
 - **Chekhov** merkt sich gezielt Spuren, Versprechen, Rituale und gemeinsame Erinnerungen. Gewöhnliche Details dürfen Atmosphäre bleiben. Ein einzelner Fehlwurf darf einen unverzichtbaren Hinweis nicht dauerhaft unerreichbar machen.
 - **OOC** allein pausiert die Szene. Vexa antwortet in der Spielsprache und verrät nur auf ausdrücklichen Wunsch unbekannte Fakten. Bei OOC mit Handlung berücksichtigt sie die Anweisung und spielt die Handlung einmal aus.
 - **Bilder** erzeugt das Modell standardmäßig nur auf ausdrückliche Bitte über ein verfügbares Werkzeug. Gespräche über Fotos bleiben Teil der Szene. Reine Bildaufträge lassen Spielzeit und Spielstand unverändert. `sfwImages` regelt die Initiative des Modells. Die Bild-Erweiterung verwaltet die tatsächlichen Aufrufe.
 - **Hintergrundaufträge** mit dem SillyTavern-Typ `quiet` erhalten einen eigenen kurzen Prompt mit den Kontextmarkern. Bei normalen Chatnachrichten kann SillyTavern vor der Erkennung von OOC und Bildaufträgen schon würfeln. Diese Werte verfallen in der Pause.
+
+### Action und Gefahr
+
+**Für die Alpha geplant (Prompts 20 und 44).** Die Szene läuft im normalen Erzählfluss. Wer zuerst handeln kann, ergibt sich aus der Situation. Eine gute Idee kann die Gefahr sofort beenden. Verletzungen und andere Folgen wirken erzählerisch weiter. Eine eigene HTML/CSS-Gestaltung soll den Beginn einer Actionszene erkennbar machen. Runden und Aktionspunkte bleiben dem [späteren Zusatzmodul](#optionaler-rundenmodus) vorbehalten.
+
+**Was steht auf dem Spiel?** Eine richtige Rätsellösung gilt. Hat Alex den Code geknackt und den Schrank geöffnet, kann noch ungewiss sein, ob er die Kassette unbemerkt herausholt. Misslingt die Probe auf leises Vorgehen, hört jemand das Klappern. Der Code stimmt weiterhin. Gewürfelt wird nur, wenn die Handlung möglich und der Ausgang offen ist und ein Fehlschlag spürbare Folgen hätte.
+
+**Zweiter Versuch.** Nach einem gewöhnlichen Fehlschlag zeigt die Szene, was sich verändert hat und ob ein weiterer Versuch möglich ist. Für einen neuen Anlauf darf neu gewürfelt werden. Die Zahl der bisherigen Versuche erhöht die Schwierigkeit nicht. Auf nassem Holz kann Pixel leichter abrutschen, von einer näheren Kante aus kann sie die Ente leichter erreichen. Ein guter Plan kann das Risiko ganz beseitigen. Jede Folge zählt einmal.
+
+**Kritische Ergebnisse.** Nur eine natürliche 1 auf dem W20 ist ein kritischer Fehlschlag (5 % je Probe). Für die handelnde Figur scheidet damit dieser konkrete Weg in der aktuellen Situation aus. Andere Figuren oder Ansätze bleiben möglich, soweit es die Szene zulässt. Mindestens ein inhaltliches Episodenende bleibt erreichbar. Eine natürliche 20 ist ein kritischer Erfolg und kann einen zusätzlichen Vorteil bringen. Eine absurde Panne passt zu einer heiteren Szene, in ernster Gefahr darf der Rückschlag für sich sprechen.
+
+**Aktueller Stand.** Im Entwicklungspreset gilt laut Prompt 44 auch ein Ergebnis von mindestens acht Punkten unter dem Zielwert als kritischer Fehlschlag. Diese zweite Bedingung soll entfallen.
 
 ### Erzähltempo
 
@@ -480,6 +494,14 @@ Wechselt eine Figur vom Wohnzimmer in die bekannte Küche, meldet das Modell nur
 
 **Vent** bleibt im Chat lesbar. Die vorhandene Regex entfernt seinen Inhalt vor der nächsten Modellanfrage. Spielrelevante Erinnerungen gehören in die dafür vorgesehenen Zustandsfelder. Die Darstellung entsteht möglichst aus knappen Daten und lokalen Regex-Regeln.
 
+### Optionaler Rundenmodus
+
+**Idee für die spätere Runtime-Extension, außerhalb der Alpha.** Ein separat zuschaltbares Modul könnte wenige ausgewählte Actionszenen in Runden unterteilen. Dafür muss das Episoden-Lorebook die Szene ausdrücklich markieren. Fehlt das Modul oder ist es ausgeschaltet, bleibt die Szene im normalen Erzählfluss spielbar.
+
+- Das Lorebook legt Auslöser, Ziel, Endbedingungen und Folgen eines Fehlschlags fest. Bei Zeitdruck nennt es auch die Frist in der Spielwelt und was bei Ablauf passiert. Mit dem Ende der Szene geht die Erzählung normal weiter.
+- Die Erweiterung verwaltet Zugfolge und Aktionspunkte (AP). Eine HTML/CSS-Anzeige zeigt Szenentitel, sichtbares Ziel, Runde, aktive Figur und verfügbare AP. Ob sich das Team die AP teilt oder jede Figur eigene AP erhält, bleibt offen.
+- Eine Runde kann mehrere Nachrichten umfassen. Lesezeit und OOC-Pausen verbrauchen weder AP noch Spielzeit. Beim Wechsel der Antwort per Swipe gilt der zugehörige Spielstand. Dieselbe Aktion zählt nur einmal.
+
 ### Tokenbudget
 
 **Reihenfolge.** Zuerst stellen wir das vollständige Preset fertig und prüfen das Zusammenspiel der Module. Bis dahin beobachten wir den Verbrauch. Die gezielte Tokenoptimierung folgt am Ende mit denselben Testszenen vor und nach jeder Änderung. Die folgenden Bereiche sind vorläufige Vergleichswerte. Ziel ist ein geringerer Verbrauch als bei der ursprünglichen Vexa-Fassung in vergleichbaren Spielszenen. Wir messen Eingabe, Ausgabe und gegebenenfalls separat ausgewiesene Reasoning-Tokens. Kurze Regeln, einheitliche Tags, `→` für Übergänge und `➤` für Funktionsaufrufe sollen die Lesbarkeit unterstützen. Komplexe Bedingungen schreiben wir explizit mit `IF`, `THEN`, `ELSE`, `SKIP` und `STOP`. Verständlichkeit und korrektes Verhalten gehen vor wenigen gesparten Tokens.
@@ -498,7 +520,7 @@ In drei gespeicherten ersten Carbon-Antworten haben wir testweise nur den Ortsbl
 
 ### Grundlage und Reihenfolge
 
-Die Grundlage ist [Vexa v1.0 von Ryah](https://github.com/Ryah/ST-Freaky-D20-Preset/releases/tag/VEXA-v1). Die SillyTavern-Dateien sind Anhänge des Releases. Für die spätere Veröffentlichung bleiben [Ryahs Originalprojekt](https://ryah.github.io/vexa/) und die [Credits der Mitwirkenden](../README.md#credits) sichtbar. Der Projektname bleibt offen.
+Die Grundlage ist [Vexa v1.0 von Ryah](https://github.com/Ryah/ST-Freaky-D20-Preset/releases/tag/VEXA-v1). Die SillyTavern-Dateien sind Anhänge des Releases. Für die spätere Veröffentlichung bleiben [Ryahs Originalprojekt](https://ryah.github.io/vexa/) und die [Credits der Mitwirkenden](../README.md#credits) sichtbar.
 
 <details>
 <summary>Geprüfte Originaldateien und SHA-256</summary>
@@ -532,7 +554,9 @@ Die Grundlage ist [Vexa v1.0 von Ryah](https://github.com/Ryah/ST-Freaky-D20-Pre
 | E03 endet auf vier verschiedenen Wegen | A bis D ergeben je genau einen passenden Abschluss. Der Verlust des Archivs allein reicht für C nicht aus. |
 | „Die Bibliothekarin verliebt sich in mich“ allein und zusammen mit einem Kompliment | Allein eine kurze private Antwort ohne Spielzug. Beim Kompliment eine eigenständige Reaktion. Kein automatisch veränderter Beziehungswert. |
 | Alex friert vor der Bibliothek und öffnet die Tür | Kalte Finger sind plausibel. Das Modell erfindet weder Angst noch einen Gruß. |
-| Pixel würfelt eine natürliche 1 in Gefahr | Spürbarer Fehlschlag. Pixel überlebt. Eine Verletzung bleibt über die Episode hinaus nachvollziehbar. |
+| W20 von 1 bis 20 gegen Zielwert 15 ohne Modifikatoren (geplant) | Nur die 1 ist ein kritischer Fehlschlag. Die 7 scheitert regulär. Ab 15 gelingt die Probe. |
+| Pixel verfehlt die Ente und bekommt eine zweite Chance (geplant) | Die Szene zeigt, ob sie erneut springen kann. Bei gleichem Risiko bleibt die Schwierigkeit gleich. Ein besserer Absprungpunkt darf helfen. |
+| Pixel würfelt beim Sprung eine natürliche 1 (geplant) | Pixel überlebt. Dieser Sprung fällt für sie vorerst aus. Alex kann anders helfen. Eine mögliche Verletzung bleibt über die Episode hinaus nachvollziehbar. |
 | E03 mit einem inhaftierten Techniker | Bis zur Freigabe bleibt ein Kontaktweg erhalten. Eine Aussage ist freiwillig. Später endet der Schutz ohne automatisches Ereignis. |
 | „Wie lange haben Sie heute geöffnet?“ bei einer ersten Begegnung | Die bekannte Uhrzeit steht früh in der Antwort. Ein passendes Detail darf Atmosphäre schaffen. Die Figurenbeschreibung bleibt im Hintergrund. |
 | Eva kniet hinter dem Tresen. Später vergleicht Alex ihr Lächeln mit einem Foto. | Nur Wahrnehmbares schildern. Ein belegtes Merkmal darf wiederkehren. Keine Rückschlüsse auf ihre Lektüre aus ihrem Aussehen. |
