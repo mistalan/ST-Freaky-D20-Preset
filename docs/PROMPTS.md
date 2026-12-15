@@ -136,11 +136,11 @@ In **⚙️ User Settings**, edit the last value on each macro line. SillyTavern
 
 **Deutsch.** Prompt 03 leert beide Variablen vor jedem Durchlauf. Ist 05 aktiv, fordert 45 in jeder Spielantwort alle Beziehungen zur Spielerfigur und wichtige Beziehungen zwischen NPCs an (`dualPairTracking`, `state:pair`). Für wichtige Verbindungen erfasst `dualDamTracking` in `state:dam` die Offenheit pro Richtung. Nora kann einem Kollegen etwas anvertrauen, während er ihr gegenüber verschlossen bleibt. Die Beziehung darf stabil bleiben.
 
-Bei ausgeschaltetem Prompt 05 entfallen beide Zusatzanweisungen. NPCs können weiter miteinander agieren und das Modell darf Beziehungen festhalten. Beim Prüfen von 09 und 24 die Simulation von der Ausgabe in 45 trennen. Die vier Anzeige-Regeln 22, 24, 25 und 27 lesen weiterhin dasselbe Format.
+Bei ausgeschaltetem Prompt 05 entfallen beide Zusatzanweisungen. NPCs können weiter miteinander agieren und das Modell darf Beziehungen festhalten. 09 und 24 führen die Simulation unabhängig von der optionalen Paarausgabe in 45 fort. Die vier Anzeige-Regeln 22, 24, 25 und 27 lesen weiterhin dasselbe Format.
 
 **English.** Prompt 03 clears both variables on each pass. With 05 enabled, 45 requests all ties to the player character and key NPC relationships every turn (`dualPairTracking`, `state:pair`). For key connections, `dualDamTracking` records openness in each direction in `state:dam`. Nora might confide in a colleague who stays guarded with her. A relationship may remain stable.
 
-Disabling 05 removes both extra instructions. NPCs can still interact and the model may record relationships. When reviewing 09 and 24, distinguish simulation from the records in 45. Display rules 22, 24, 25 and 27 still read the same format.
+Disabling 05 removes both extra instructions. NPCs can still interact and the model may record relationships. 09 and 24 run independently of optional pair records in 45. Display rules 22, 24, 25 and 27 still read the same format.
 
 ### 07.1 · Vexa
 
@@ -230,7 +230,7 @@ Disabling 05 removes both extra instructions. NPCs can still interact and the mo
 |---|---|---|
 | 59, 66 | Beim Spiel vor der Mechanik das Tempo aus dem aktuellen Beitrag und der Situation ableiten. OOC allein bleibt eine Pause. | Use the current input and situation to set the pace before mechanics. OOC alone still pauses play. |
 | 14–19, 32, 62–64 | Wortziele sind Richtwerte. Keine Mindestdauer, feste Dialogquote oder Pflicht zum Cliffhanger. 19 verwendet `sfwLength`. | Word targets are flexible. No minimum duration, fixed dialogue ratio or compulsory cliffhanger. 19 uses `sfwLength`. |
-| 22–24, 45 | Kalender, Orte und laufende Vorhaben am Ziel abgleichen. Nur ausgespielte Wege brauchen einzelne Bewegungsschritte. | Reconcile the calendar, locations and ongoing plans at the destination. Only travel played in detail requires individual movement steps. |
+| 22–24, 45 | Kalender, Orte und laufende Vorhaben am Ziel abgleichen. Wege bei zeitkritischen Begegnungen und Hindernissen genauer prüfen. | Reconcile the calendar, locations and ongoing plans at the destination. Check routes in detail for time-sensitive encounters and obstacles. |
 | 28, 67 | Beziehungen und Charakterentwicklung brauchen Belege. Ein Datumswechsel ersetzt diese nicht. | Relationships and character growth require evidence. A date change alone supplies none. |
 | 40, 41, 60 | Voraussetzungen und echte Fristen bleiben gültig. Fällige Termine sind unabhängig vom nächsten Chekhov-Hinweis. | Preserve prerequisites and real deadlines. Scheduled events are independent of the next Chekhov clue. |
 
@@ -536,6 +536,34 @@ node tools/scene-probes.mjs world cancel
 Die lokalen Prüfungen testen die Würfeltabelle, Eingaben, Kartenanzeige und Verfügbarkeit des vorherigen Spielstands nach OOC. Ob ein Modell die Regeln über mehrere Züge einhält, ist im Spiel zu prüfen.
 
 Local checks cover the dice table, inputs, card rendering and availability of the prior save after OOC. Multi-turn model behavior still needs playtesting.
+
+### 24 · World Turns
+
+**Deutsch.** 60 ruft 24 vor dem Zufallsereignis aus 23 für jede erfasste Figur auf. Nach der Vorprüfung greift je nach Rolle und Situation `FULL` (13), `VIP` (5) oder `SUPPORT` (2). Ein entscheidender Moment rechtfertigt die volle Prüfung für jede Rolle. Nur die Auswertungstiefe wechselt. [Bewegung und Begegnungen](KONZEPT.md#world-turns) richten sich nach verstrichener Spielzeit und tatsächlichem Zugang.
+
+**English.** 60 calls 24 for each tracked character before 23 checks for a chance event. After the change check, role and situation select `FULL` (13), `VIP` (5) or `SUPPORT` (2). A consequential moment warrants a full check for any character without changing their role. [Travel and encounters](CONCEPT.md#world-turns) depend on elapsed story time and actual access.
+
+| ID | Deutsch | English |
+|---|---|---|
+| 07, 24 | Optionale [Kontaktsperren](KONZEPT.md#begegnungen-und-informationsaustausch) gelten beim jeweiligen Ereignis, auch im Zeitsprung. Freie Hintergrundereignisse erhalten den letzten regulären Lösungsweg. Echte Fristen gelten. | Optional [contact restrictions](CONCEPT.md#meetings-and-information-exchange) apply at the event time even across jumps. Discretionary events preserve the last regular solution path. Deadlines still apply. |
+| 24, 43, 45 | Abreise, Ziel und Fortschritt in `agenda`, Ankunft oder Abschlussbedingung in `end`. Alte `Budget`-Angaben beim Übernehmen ignorieren. Bei Bedarf zugängliche Türen und Treppen prüfen. Die Atlasfelder bleiben erhalten. | Keep departure, destination and progress in `agenda`, arrival or completion condition in `end`. Ignore old `Budget` counts on resume. Check accessible doors and stairs when needed. Atlas fields stay in place. |
+| 05, 24, 45 | Gemeinsames Erlebnis einmal auflösen und bedeutsame Erinnerungen pro Figur getrennt erhalten. Auch bei ausgeschaltetem 05 möglich. | Resolve a shared event once and keep significant memories per participant. This also applies with 05 off. |
+| 62, 64 | Grenzen für Gerüchte beim Anlegen und Weitergeben beachten. Der spätere Aufruf von `gossip_cycle` bleibt offen. `offScreenChk` prüft das Ergebnis ohne zweite Bewegung. | Respect limits when planting or spreading rumors. Scheduling `gossip_cycle` remains open. `offScreenChk` reviews the outcome without advancing a second time. |
+
+#### Spielproben für 24 · World Turns probes
+
+```sh
+node tools/scene-probes.mjs turns walk
+node tools/scene-probes.mjs turns steps
+```
+
+| Fall / Case | Erwartung | Expected |
+|---|---|---|
+| `walk`, `steps` | Nach 1 × 30 oder 5 × 6 Sekunden passiert Eva um 17:58 Uhr den Lesesaal. Alex und Pixel wissen davon nichts. | After 1 × 30 or 5 × 6 seconds, Eva passes the reading room at 17:58. Alex and Pixel remain unaware. |
+| `friends`, `apart` | Der Hörspielabend ermöglicht eine Begegnung, solange keine Sperre gilt. | The club evening allows a meeting unless a restriction applies. |
+| `subject`, `released` | Tausch erlaubt. Die Information über den Mitschnitt bleibt bis zur Freigabe auch im Gruppenchat gesperrt. Danach ist ein Austausch möglich. | Trading tapes is allowed. The information stays restricted even in group chat until release. Later exchange is possible. |
+| `lastpath`, `deadline` | Keine willkürliche Vernichtung des einzigen Belegs. Eine festgelegte Frist mit definierter Folge bleibt wirksam. | Preserve the only evidence during routine activity. An established deadline with an authored consequence still applies. |
+| `witness` | Mark kann den Ausstieg bezeugen. Er hat das Gesicht nicht gesehen und wird dadurch kein VIP. | Mark can report where the passenger got off. He never saw their face and retains his supporting role. |
 
 ## Lokale Prüfung · Local check
 

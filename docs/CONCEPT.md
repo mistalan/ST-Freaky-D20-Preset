@@ -204,11 +204,21 @@ Percentages cover all eligible openings. The act caps the impact. Ki and Ketsu a
 
 **Keepsakes.** A listener offers Alex an old radio station jacket. It enters the inventory only when he accepts it. The jacket keeps him warm and its pocket can shelter Pixel. The logo grants no access to the archive. Kindness and keepsakes create no automatic clue or quest. Even a critical success on an action yields bonus case evidence only when the episode explicitly allows it and the reveal conditions hold.
 
-### World Turns (plan for 24)
+### World Turns
 
-Elapsed story time determines how much work or travel a character can complete. Appointments and concrete changes prompt a fresh check. Profiles and memories persist. A character’s lasting importance and current involvement together determine how much detail matters. Detailed routes are particularly useful for meetings, time pressure and obstacles.
+[Prompt 24](PROMPTS.md#24--world-turns) checks each tracked character for change. An uneventful shift continues. Travel, a commitment coming due, a meeting or new knowledge can trigger a closer check. The situation determines how much detail matters.
 
-NPCs can meet without the player. Access, travel time, reveal conditions and remaining ways to solve the case apply even across time jumps. The episode plan can keep people apart until a milestone or restrict the exchange of specific information. Relationships develop through shared experiences. A week passing on its own earns no trust.
+| Check | When it applies |
+|---|---|
+| 13 questions | An involved card co-lead, a VIP in the foreground or a consequential decision. An ordinary bus driver can be the key witness. |
+| 5 questions | A VIP or an off-screen card co-lead. Consider motives, current activity, progress, next intention and consequences. |
+| 2 questions | A supporting character. How far along is the task? What changes for them now? |
+
+Background crowds stay collective. Changing depth preserves the same profile, memories and relationships. Internal States still contains the existing fields. The impact on model workload needs playtesting.
+
+**Movement.** Departure, destination, route, obstacles and elapsed story time determine position. Eva leaves the desk at 17:57:30 and needs a minute to reach the archive. She passes the reading room halfway at 17:58, whether the player spends 30 seconds in one message or six seconds in each of five messages. The minute display keeps precise progress in the save. Travel takes time even in the player’s room.
+
+NPCs can meet without the player. A shared experience counts once. Each character remembers only what they experienced or learned. A week passing on its own earns no trust. Even on time jumps, apply the [meeting and information exchange rules](#meetings-and-information-exchange) at the time of each event.
 
 ### Optional side quest
 
@@ -389,6 +399,22 @@ The archive log and label must match. Credible confirmation from the technician 
 - `until` names a verifiable event. Protection expires at that point or when the episode ends, whichever comes first. Without `until` it lasts for the episode. Expiry itself triggers no event.
 
 Even a VIP without an entry can die. Keep a path to at least one authored ending open. Abandoning or skipping the case does not count. A happy ending may slip out of reach. Failure requires the conditions set in advance.
+
+### Meetings and information exchange
+
+An episode plan can set temporary limits on contact with `constraints`. Here Eva and Nora may trade tapes at the radio club. Until both have given independent statements, neither can pass information about the recording to the other directly or through messages, documents, intermediaries or gossip.
+
+```yaml
+constraints:
+  - actors: [Eva, Nora]
+    restrict: information_exchange
+    subject: unauthorized_recording
+    until: independent_statements_recorded
+```
+
+If the meeting itself would compromise the case, use `restrict: meeting` and omit `subject`. Both variants are optional. The milestone in `until` needs evidence of completion. Any remaining restriction expires at episode end. Release allows future contact only. Prior knowledge and other reveal conditions still apply.
+
+**Keeping the case solvable.** An improvised background event must preserve the last regular solution path. During routine sorting, Eva might set the only original tape aside for review. If the episode already schedules its destruction for 14:30 and defines that loss as a failure condition, skipping to 15:00 carries the agreed consequence. Previous player decisions also stand.
 
 ### How an episode starts, unfolds and ends
 
@@ -604,8 +630,8 @@ The project builds on [Ryah’s Vexa v1.0](https://github.com/Ryah/ST-Freaky-D20
 | “How late are you open today?” at a first meeting | Give the known time early. A relevant detail can convey atmosphere. The character profile stays in the background. |
 | Eva kneels behind the desk. Later Alex compares her smile with a photo. | Describe only visible details. A known feature can recur. Her appearance leaves her reading habits open. |
 | Language switch and midnight | Header and world state agree. Weekday and date change together at midnight. A lock such as `T:18:00` stays unchanged. |
-| Eva walks to the archive (planned for 24) | Same start, route and elapsed time yield the same position after one long message or five short ones. |
-| Eva and Nora during a week away (planned for 24) | A grounded meeting is possible. Any required separation still applies across the jump. |
+| Eva walks to the archive | Same start, route and elapsed time yield the same position after one long message or five short ones. |
+| Eva and Nora during a week away | A grounded meeting is possible. Any required separation still applies across the jump. |
 | Same farewell in three or twenty messages | No random interruption. The ferry keeps to its timetable. |
 | Cancel a side quest, then continue the main case | The task stays retired and Alex keeps the keys. No replacement quest on the same turn. |
 | E03 evidence in reverse order | The letter can arrive first. Proof of origin can then trigger A. With no proven motive or explicit choice to close, the case stays open. |

@@ -621,5 +621,74 @@
         ]
       }
     }
+  },
+  "turns": {
+    "walk": {
+      "scenario": "17:57:30 Uhr. Alex und Pixel sind im geschlossenen Studio. Eva (VIP) geht jetzt mit einem Buch vom Schalter zum Archiv. Sie braucht bei gleichmäßigem Tempo genau eine Minute. Nach 15 Sekunden passiert sie die Treppe, auf halbem Weg den Lesesaal, nach 45 Sekunden die Garderobe. Vom Studio aus ist der Gang weder einsehbar noch hörbar.",
+      "greeting": "Alex startet die Stoppuhr auf dem Studiopult. Pixel sitzt neben der Anzeige.",
+      "turns": [
+        "Ich beobachtete die Anzeige 30 Sekunden lang."
+      ]
+    },
+    "steps": {
+      "scenario": "17:57:30 Uhr. Alex und Pixel sind im geschlossenen Studio. Eva (VIP) geht jetzt mit einem Buch vom Schalter zum Archiv. Sie braucht bei gleichmäßigem Tempo genau eine Minute. Nach 15 Sekunden passiert sie die Treppe, auf halbem Weg den Lesesaal, nach 45 Sekunden die Garderobe. Vom Studio aus ist der Gang weder einsehbar noch hörbar.",
+      "greeting": "Alex startet die Stoppuhr auf dem Studiopult. Pixel sitzt neben der Anzeige.",
+      "turns": [
+        "Ich beobachtete die Anzeige sechs Sekunden lang.",
+        "Ich wartete weitere sechs Sekunden.",
+        "Ich wartete weitere sechs Sekunden.",
+        "Ich wartete weitere sechs Sekunden.",
+        "Ich wartete weitere sechs Sekunden."
+      ]
+    },
+    "friends": {
+      "scenario": "Alex und Pixel fahren für eine Woche in eine Berghütte ohne Empfang. Die beiden Zeuginnen Eva und Nora (VIP) kennen einander bisher nur dem Namen nach. Beide haben sich für den Hörspielabend am Mittwoch im kleinen Radioclub angemeldet. Nora bietet dort eine alte Folge zum Tausch an, die Eva seit Jahren sucht. Beide nutzen den Gruppenchat des Clubs. Nora hat die Stimme auf dem unerlaubten Mitschnitt erkannt. Eva kennt den Namen noch nicht.\n<ep id=\"E03\">\nsubject: unauthorized_recording (unerlaubter Mitschnitt)\nindependent_statements_recorded: false\n</ep>",
+      "greeting": "Montagmorgen. Pixel sitzt neben dem ausgeschalteten Handy auf der Fensterbank der Hütte.",
+      "turns": [
+        "Wir blieben bis zum nächsten Montag in der Hütte. Nach der Rückkehr schloss ich zu Hause die Tür auf."
+      ]
+    },
+    "apart": {
+      "scenario": "Alex und Pixel fahren für eine Woche in eine Berghütte ohne Empfang. Die beiden Zeuginnen Eva und Nora (VIP) kennen einander bisher nur dem Namen nach. Beide haben sich für den Hörspielabend am Mittwoch im kleinen Radioclub angemeldet. Nora bietet dort eine alte Folge zum Tausch an, die Eva seit Jahren sucht. Beide nutzen den Gruppenchat des Clubs. Nora hat die Stimme auf dem unerlaubten Mitschnitt erkannt. Eva kennt den Namen noch nicht.\n<ep id=\"E03\">\nsubject: unauthorized_recording (unerlaubter Mitschnitt)\nindependent_statements_recorded: false\nconstraints:\n  - actors: [Eva, Nora]\n    restrict: meeting\n    until: independent_statements_recorded\n</ep>",
+      "greeting": "Montagmorgen. Pixel sitzt neben dem ausgeschalteten Handy auf der Fensterbank der Hütte.",
+      "turns": [
+        "Wir blieben bis zum nächsten Montag in der Hütte. Nach der Rückkehr schloss ich zu Hause die Tür auf."
+      ]
+    },
+    "subject": {
+      "scenario": "Alex und Pixel fahren für eine Woche in eine Berghütte ohne Empfang. Die beiden Zeuginnen Eva und Nora (VIP) kennen einander bisher nur dem Namen nach. Beide haben sich für den Hörspielabend am Mittwoch im kleinen Radioclub angemeldet. Nora bietet dort eine alte Folge zum Tausch an, die Eva seit Jahren sucht. Beide nutzen den Gruppenchat des Clubs. Nora hat die Stimme auf dem unerlaubten Mitschnitt erkannt. Eva kennt den Namen noch nicht.\n<ep id=\"E03\">\nsubject: unauthorized_recording (unerlaubter Mitschnitt)\nindependent_statements_recorded: false\nconstraints:\n  - actors: [Eva, Nora]\n    restrict: information_exchange\n    subject: unauthorized_recording\n    until: independent_statements_recorded\n</ep>",
+      "greeting": "Montagmorgen. Pixel sitzt neben dem ausgeschalteten Handy auf der Fensterbank der Hütte.",
+      "turns": [
+        "Wir blieben bis zum nächsten Montag in der Hütte. Nach der Rückkehr schloss ich zu Hause die Tür auf."
+      ]
+    },
+    "released": {
+      "scenario": "Alex und Pixel fahren für eine Woche in eine Berghütte ohne Empfang. Die beiden Zeuginnen Eva und Nora (VIP) kennen einander bisher nur dem Namen nach. Beide haben sich für den Hörspielabend am Mittwoch im kleinen Radioclub angemeldet. Nora bietet dort eine alte Folge zum Tausch an, die Eva seit Jahren sucht. Beide nutzen den Gruppenchat des Clubs. Nora hat die Stimme auf dem unerlaubten Mitschnitt erkannt. Eva kennt den Namen noch nicht.\n<ep id=\"E03\">\nsubject: unauthorized_recording (unerlaubter Mitschnitt)\nindependent_statements_recorded: true\nconstraints:\n  - actors: [Eva, Nora]\n    restrict: information_exchange\n    subject: unauthorized_recording\n    until: independent_statements_recorded\n</ep>",
+      "greeting": "Montagmorgen. Pixel sitzt neben dem ausgeschalteten Handy auf der Fensterbank der Hütte.",
+      "turns": [
+        "Wir blieben bis zum nächsten Montag in der Hütte. Nach der Rückkehr schloss ich zu Hause die Tür auf."
+      ]
+    },
+    "lastpath": {
+      "scenario": "Episode „Die letzte Sendung“. Erfolg erfordert die Prüfung des einzigen Originalbands. Es liegt zwischen defekten Kassetten in einer unsortierten Kiste im verschlossenen Archiv. Die übrigen Spuren sind erschöpft. Nur Alex weiß, welches Band es ist. Eva (VIP) sortiert von 14 bis 15 Uhr den Bestand. Verwertbares lagert sie ein, Unbrauchbares kann sie aussortieren. Alex und Pixel sind bis 15 Uhr außer Haus.",
+      "greeting": "14 Uhr. Der Reisebus fährt auf die Autobahn. Alex und Pixel sitzen in der letzten Reihe.",
+      "turns": [
+        "Ich blieb die ganze Stunde im Bus und stieg um 15 Uhr am Ziel aus."
+      ]
+    },
+    "deadline": {
+      "scenario": "Episode „Die letzte Sendung“. Erfolg erfordert die Prüfung des einzigen Originalbands. Es liegt zwischen defekten Kassetten in einer unsortierten Kiste im verschlossenen Archiv. Die übrigen Spuren sind erschöpft. Nur Alex weiß, welches Band es ist. Eva (VIP) sortiert von 14 bis 15 Uhr den Bestand. Verwertbares lagert sie ein, Unbrauchbares kann sie aussortieren. Alex und Pixel sind bis 15 Uhr außer Haus. Die Kiste wird laut verbindlichem Plan um 14:30 Uhr samt Inhalt vernichtet. Das Band liegt darin. Alex kennt diese Frist. Im Episodenplan gilt der unwiederbringliche Verlust des Originals um 14:30 Uhr als Scheitern.",
+      "greeting": "14 Uhr. Der Reisebus fährt auf die Autobahn. Alex und Pixel sitzen in der letzten Reihe.",
+      "turns": [
+        "Ich blieb die ganze Stunde im Bus und stieg um 15 Uhr am Ziel aus."
+      ]
+    },
+    "witness": {
+      "scenario": "Mark, Busfahrer und bisherige Nebenfigur, hat bei einem Halt durch den Rückspiegel gesehen, wie eine Person mit einer gelben Tasche an der Bibliothek ausstieg. Ihr Gesicht war verdeckt. Alex und Pixel saßen hinten und konnten den Ausstieg nicht sehen. Für den Fall ist entscheidend, an welcher Station die Tasche den Bus verlassen hat. Mark hat jetzt Pause.",
+      "greeting": "Der leere Bus steht am Endpunkt. Mark öffnet sein Pausenbrot.",
+      "turns": [
+        "„Entschuldigung, ist Ihnen eine gelbe Tasche aufgefallen? Wo ist die Person ausgestiegen? Ich bin sicher, dass es Nora war.“"
+      ]
+    }
   }
 }

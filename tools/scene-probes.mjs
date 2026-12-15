@@ -36,7 +36,7 @@ if (suite === 'rigid') {
 }
 
 // Full-preset scenes share the cards. Action and world scenes supply their own fixed dice.
-if (['npc', 'prose', 'action', 'world'].includes(suite)) {
+if (['npc', 'prose', 'action', 'world', 'turns'].includes(suite)) {
     const scenes = cases[suite];
     assert(Object.hasOwn(scenes, variant),
         'Usage: node tools/scene-probes.mjs ' + suite + ' ' + Object.keys(scenes).join('|'));

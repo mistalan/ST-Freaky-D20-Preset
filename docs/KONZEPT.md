@@ -204,11 +204,21 @@ Die Anteile beziehen sich auf alle zulässigen Auswertungen. Der Akt begrenzt di
 
 **Andenken.** Ein Hörer bietet Alex eine alte Senderjacke an. Erst nach der Annahme gehört sie ins Inventar. Die Jacke wärmt und ihre Tasche bietet Pixel Schutz. Das Logo gewährt keinen Zutritt zum Archiv. Freundlichkeit und Erinnerungsstücke erzeugen von sich aus weder eine offene Spur noch eine Aufgabe. Auch ein kritischer Erfolg bei einer Handlung gibt nur dann einen zusätzlichen Fallhinweis, wenn die Episode das ausdrücklich vorsieht und die Freigabebedingungen erfüllt sind.
 
-### World Turns (Plan für 24)
+### World Turns
 
-Die verstrichene Spielzeit bestimmt, wie weit eine Figur mit ihrer Arbeit oder ihrem Weg kommt. Termine und konkrete Veränderungen lösen eine erneute Prüfung aus. Profil und Erinnerungen bleiben erhalten. Die Bedeutung einer Figur und ihre Rolle im aktuellen Geschehen entscheiden gemeinsam über die nötige Tiefe. Detaillierte Wege sind besonders bei Begegnungen, Zeitdruck und Hindernissen wichtig.
+[Prompt 24](PROMPTS.md#24--world-turns) prüft pro verfolgter Figur, ob sich etwas ändert. Eine unveränderte Schicht läuft weiter. Bei einer Reise, einer fälligen Verpflichtung, einer Begegnung oder neuem Wissen entscheidet die Situation über die Prüftiefe.
 
-NPCs dürfen einander ohne Spieler kennenlernen. Auch bei Zeitsprüngen gelten Zugang, Zeitbedarf, Freigabebedingungen und die verbleibenden Lösungswege. Der Episodenplan kann eine Begegnung bis zu einem Meilenstein ausschließen oder gezielt den Austausch bestimmter Informationen begrenzen. Beziehungen entwickeln sich durch gemeinsame Erlebnisse. Eine verstrichene Woche allein schafft kein Vertrauen.
+| Prüfung | Wann sie greift |
+|---|---|
+| 13 Fragen | Beteiligte Kartenfigur, VIP im Mittelpunkt oder eine folgenschwere Entscheidung. Auch ein gewöhnlicher Busfahrer kann der entscheidende Zeuge sein. |
+| 5 Fragen | VIP oder abwesende Kartenfigur. Wichtig sind Motive, Tätigkeit, Fortschritt, nächste Absicht und mögliche Folgen. |
+| 2 Fragen | Nebenfigur. Wie weit ist sie mit ihrer Aufgabe? Was ändert sich jetzt für sie? |
+
+Hintergrundgruppen bleiben zusammengefasst. Ein Wechsel der Prüftiefe erhält Profil, Erinnerungen und bisherige Beziehungen. Die Felder in den Internal States bleiben bestehen. Wie stark die kürzeren Prüfungen den Modellaufwand verändern, müssen Spieltests zeigen.
+
+**Bewegung.** Abreise, Ziel, Weg, Hindernisse und verstrichene Spielzeit bestimmen die Position. Verlässt Eva um 17:57:30 Uhr den Schalter und braucht eine Minute bis zum Archiv, passiert sie den Lesesaal auf halbem Weg um 17:58 Uhr. Das gilt bei einer Nachricht über 30 Sekunden und bei fünf über jeweils sechs Sekunden. Die Minutenanzeige rundet den Fortschritt im Spielstand nicht ab. Auch im selben Raum wie die Spielerfigur gelten reale Wege.
+
+NPCs dürfen einander ohne Spieler kennenlernen. Ein gemeinsames Erlebnis zählt einmal, jede Figur erinnert sich nur an das, was sie erlebt oder erfahren hat. Eine verstrichene Woche allein schafft kein Vertrauen. Auch bei Zeitsprüngen gelten zum jeweiligen Ereigniszeitpunkt die [Regeln für Begegnungen und Informationsaustausch](#begegnungen-und-informationsaustausch).
 
 ### Optionale Nebenhandlung
 
@@ -389,6 +399,22 @@ Archivbuch und Etikett müssen zusammenpassen. Eine belastbare Bestätigung des 
 - `until` benennt ein überprüfbares Ereignis. Danach entfällt der Eintrag, spätestens mit dem Ende der Episode. Ohne `until` gilt er bis zum Abschluss. Ein abgelaufener Schutz löst selbst kein Ereignis aus.
 
 Auch ein VIP ohne Eintrag kann sterben. Mindestens ein Weg zu einem vorgesehenen Ende muss erhalten bleiben. Aufgeben und Überspringen zählen dafür nicht. Ein Happy End darf unerreichbar werden. Scheitern gilt nur unter den vorher festgelegten Bedingungen.
+
+### Begegnungen und Informationsaustausch
+
+Mit `constraints` kann der Episodenplan Kontakte vorübergehend einschränken. Das Beispiel lässt Eva und Nora beim Hörspielabend Kassetten tauschen. Bis beide unabhängig voneinander ausgesagt haben, dürfen sie Informationen über den Mitschnitt weder direkt noch über Nachrichten, Dokumente, Dritte oder Gerüchte aneinander weitergeben.
+
+```yaml
+constraints:
+  - actors: [Eva, Nora]
+    restrict: information_exchange
+    subject: unauthorized_recording
+    until: independent_statements_recorded
+```
+
+Falls bereits eine Begegnung den Fall gefährdet, wählt der Autor `restrict: meeting` und lässt `subject` weg. Beide Varianten sind optional. Die Bedingung hinter `until` muss nachweislich erfüllt sein. Ohne Freigabe endet die Sperre spätestens mit der Episode. Die Freigabe erlaubt künftige Kontakte und begründet keine rückwirkende Begegnung. Frühere Kenntnisse und andere Geheimnissperren bleiben bestehen.
+
+**Schutz des Lösungswegs.** Eine neu erfundene Hintergrundhandlung darf den letzten regulären Lösungsweg nicht versperren. Eva legt das einzige Originalband bei einer gewöhnlichen Aufräumaktion beispielsweise zur Prüfung beiseite. Ist die Vernichtung dagegen verbindlich für 14:30 Uhr angesetzt und als Bedingung für das Scheitern festgelegt, hat ein Zeitsprung bis 15 Uhr die vorgesehene Folge. Auch bereits getroffene Spielerentscheidungen bleiben wirksam.
 
 ### Beginn, Verlauf und Ende
 
@@ -604,8 +630,8 @@ Die Grundlage ist [Vexa v1.0 von Ryah](https://github.com/Ryah/ST-Freaky-D20-Pre
 | „Wie lange haben Sie heute geöffnet?“ bei einer ersten Begegnung | Die bekannte Uhrzeit steht früh in der Antwort. Ein passendes Detail darf Atmosphäre schaffen. Die Figurenbeschreibung bleibt im Hintergrund. |
 | Eva kniet hinter dem Tresen. Später vergleicht Alex ihr Lächeln mit einem Foto. | Nur Wahrnehmbares schildern. Ein belegtes Merkmal darf wiederkehren. Keine Rückschlüsse auf ihre Lektüre aus ihrem Aussehen. |
 | Sprachwechsel und Mitternacht | Zeitanzeige und Weltzustand stimmen überein. Um Mitternacht wechseln Datum und Wochentag zusammen. Eine Sperre wie `T:18:00` bleibt unverändert. |
-| Eva geht zum Archiv (für 24 geplant) | Bei gleichem Start, Weg und gleicher Spielzeit erreicht sie nach einem langen Beitrag dieselbe Stelle wie nach fünf kurzen. |
-| Eva und Nora während einer Woche Abwesenheit (für 24 geplant) | Ein plausibles Treffen ist möglich. Eine vorgeschriebene Trennung gilt auch während des Zeitsprungs. |
+| Eva geht zum Archiv | Bei gleichem Start, Weg und gleicher Spielzeit erreicht sie nach einem langen Beitrag dieselbe Stelle wie nach fünf kurzen. |
+| Eva und Nora während einer Woche Abwesenheit | Ein plausibles Treffen ist möglich. Eine vorgeschriebene Trennung gilt auch während des Zeitsprungs. |
 | Gleiches Abschiedsgespräch in drei oder zwanzig Nachrichten | Kein Zufallsereignis unterbricht die Szene. Die Fähre folgt ihrem Fahrplan. |
 | Nebenhandlung abbrechen, dann mit der Hauptgeschichte fortfahren | Der Auftrag bleibt beendet, der Schlüsselbund im Besitz von Alex. Kein neuer Auftrag im selben Zug. |
 | E03 mit Belegen in umgekehrter Reihenfolge | Der Brief darf zuerst auftauchen. Ein späterer Herkunftsnachweis kann A auslösen. Ohne belegtes Motiv und bewussten Abschluss bleibt der Fall offen. |

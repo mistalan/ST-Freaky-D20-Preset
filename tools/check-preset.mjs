@@ -21,6 +21,8 @@ const backgroundId = 'ee6dc341-3af8-4ccc-a4bc-986894df5581';
 const bootId = '01a138a1-2123-7035-bc48-3003c00f10c4';
 const combatId = '01a138a1-2123-700f-8ce4-757c0a001c8f';
 const headerId = '01a138a1-2123-7014-b64f-85ac1ee60d49';
+const helperId = '01a138a1-2123-7038-8207-f5c2fc795f6d';
+const worldTurnsId = '01a138a1-2123-7015-a1d0-c286a9cd11e1';
 const worldSimId = '01a19f3b-6560-7000-8e3d-8e4ec8ad866f';
 const dndId = '01a138a1-2123-7026-a69a-aa140b961fdd';
 const mechanicsId = '01a138a1-2123-7036-b552-8bf36d3eb226';
@@ -408,6 +410,34 @@ assert.equal(enabledText.split(d20).length - 1, (active.has(dndId) ? 5 : 0) + (a
 
 const template = active.get(statesId)?.content;
 assert(template, 'Missing active Internal States template');
+// Check the NPC update paths, including their common checks after a time jump.
+const turns = active.get(worldTurnsId)?.content ?? '';
+const update = turns.match(/<fn:world_turns>\n([\s\S]*?)\n<\/fn:world_turns>/)?.[1];
+assert(update?.includes('0. CHANGE:') && update.includes('<npc_creation>'), 'Missing NPC change or role check');
+const levels = [...update.matchAll(/^(FULL|VIP|SUPPORT) \| .*\n([\s\S]+?)\n\n/gm)];
+assert.deepEqual(levels.map(m => m[1]), ['FULL', 'VIP', 'SUPPORT']);
+for (const [, name, body] of levels) {
+    const count = { FULL: 13, VIP: 5, SUPPORT: 2 }[name];
+    const numbers = [...body.matchAll(/^(\d+)\. /gm)].map(m => Number(m[1]));
+    assert.deepEqual(numbers, Array.from({ length: count }, (_, n) => n + 1), 'Wrong check list for ' + name);
+    assert(!body.includes('⇤'), 'Do not bypass shared checks in ' + name);
+}
+assert.match(update, /ALL DEPTHS including time jumps:[\s\S]*➤ <fn:pathfind target="room_id">[\s\S]*<consequences>[\s\S]*remaining solutions/);
+assert.match(turns, /<fn:pathfind target="room_id">[\s\S]*elapsed time[\s\S]*<\/fn:pathfind>/);
+assert.match(turns, /<fn:offScreenChk>\nAudit only/);
+assert.match(tail, /➤ <fn:offScreenChk>/);
+assert.doesNotMatch(turns + template, /movement (?:token|budget)|infinite movement|Manhattan distance/i);
+for (const key of ['actors', 'restrict: meeting', 'restrict: information_exchange', 'subject', 'regular solution path']) {
+    assert(consequences.includes(key), 'Missing episode guard: ' + key);
+}
+
+// A rumor is also an information transfer, whether planted or spread later.
+const helpers = active.get(helperId).content;
+for (const fn of ['gossip_plant', 'gossip_cycle']) {
+    const body = helpers.split('<fn:' + fn + '>')[1]?.split('</fn:' + fn + '>')[0];
+    assert(body?.includes('<consequences>'), 'Missing episode restrictions in ' + fn);
+}
+
 // The system instruction and the saved pace have distinct tags. Only the latter reaches the HUD.
 const pacing = active.get(pacingId);
 assert(pacing?.role === 'system' && pacing.injection_position === 1 && pacing.injection_depth === 0,
@@ -591,6 +621,22 @@ function displayStates(input) {
     }
     return input;
 }
+// Off-screen travel keeps the same record format. Verify per-NPC progress and ETA
+// through the display chain, including a previous save with a legacy budget.
+const offscreen = template.match(/<state:offscreen_agendas>\s*(<ent_off>[\s\S]*?<\/ent_off>)/)?.[1];
+assert(offscreen?.includes('departure and destination') && offscreen.includes('Expected arrival'));
+function offscreenEntry(name, loc, agenda, end) {
+    const fields = { name, loc, agenda, end };
+    return offscreen.replace(/<(\w+)>[^<]*<\/\1>/g,
+        (_, tag) => '<' + tag + '>' + (fields[tag] ?? '∅') + '</' + tag + '>');
+}
+const evaTrip = offscreenEntry('Eva', 'Lesesaal', '17:57:30 → Archiv · 30 s', '17:58:30');
+const oldTrip = offscreenEntry('Mark', 'Bus', 'Linie 12', 'Budget: 4');
+const trips = displayStates('<state:offscreen_agendas>' + evaTrip + oldTrip + '</state:offscreen_agendas>');
+assert.match(trips, /class="off-name">Eva<[\s\S]*>Lesesaal<[\s\S]*>17:57:30 → Archiv · 30 s<[\s\S]*>17:58:30</);
+assert.match(trips, /class="off-name">Mark<[\s\S]*>Budget: 4</);
+assert.doesNotMatch(trips, /<ent_off>|<state:offscreen_agendas>/);
+
 // Use both real invitation templates through the display chain. The invitation
 // belongs outside the collapsed panel. A saved SIDE track alone gets no card.
 const sideCard = scripts.get('6e8fe1a4-6c54-4021-8c4e-e50cc6f733ee');
