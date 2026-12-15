@@ -184,8 +184,9 @@ for (const tag of ['player_role', 'player_agency', 'consequences']) {
     assert.equal(rules.split('</' + tag + '>').length, 2, 'Expected one definition for ' + tag);
     assert(active.get(bootId).content.includes('<' + tag + '>'), 'Missing role check in boot: ' + tag);
 }
+// Both optional modules must retain these rules even while switched off.
 for (const id of [dndId, worldSimId]) {
-    const content = active.get(id)?.content;
+    const content = prompts.get(id)?.content;
     assert(content?.includes('<player_agency>') && content.includes('<consequences>'),
         'Missing agency or outcome constraints: ' + id);
 }
