@@ -20,6 +20,7 @@ const fidelityId = '01a1af3c-9889-7000-8f72-455dee49753e';
 const backgroundId = 'ee6dc341-3af8-4ccc-a4bc-986894df5581';
 const bootId = '01a138a1-2123-7035-bc48-3003c00f10c4';
 const combatId = '01a138a1-2123-700f-8ce4-757c0a001c8f';
+const headerId = '01a138a1-2123-7014-b64f-85ac1ee60d49';
 const worldSimId = '01a19f3b-6560-7000-8e3d-8e4ec8ad866f';
 const dndId = '01a138a1-2123-7026-a69a-aa140b961fdd';
 const mechanicsId = '01a138a1-2123-7036-b552-8bf36d3eb226';
@@ -103,6 +104,11 @@ for (const [code, body] of voices) {
     assert(profile?.[1] === code && profile[2].trim(), 'Invalid language profile: ' + code);
 }
 chatChoices.set('sfwLanguage', [...voices.keys()]);
+const headerFormats = readProfiles(headerId, 'sfwLanguage', 'sfwHeader_', 'header',
+    /\{\{setvar::sfwHeader_([a-z]+)::([^{}]+)\}\}\{\{trim\}\}/g);
+assert.deepEqual(new Set(headerFormats.keys()), new Set(voices.keys()), 'Every language needs a header');
+assert.match(headerFormats.get('de'), /HH:MM Uhr.*Wochentag, D\. Monat JJJJ.*°C\]$/);
+assert.match(headerFormats.get('en'), /h:mm AM\/PM.*Weekday, Month D, YYYY.*°F\]$/);
 const paces = readProfiles(pacingId, 'sfwPacing', 'sfwPace_', 'scene_pacing',
     /\{\{setvar::sfwPace_([a-z_]+)::([^{}]+)\}\}\{\{trim\}\}/g);
 assert.deepEqual(new Set(paces.keys()), new Set(paceOptions), 'Missing or unexpected pacing preference');
@@ -157,6 +163,8 @@ assert.doesNotMatch(quiet.map(p => p.content).join('\n'), /\{\{|<page:/, 'Backgr
 const play = forTrigger('normal');
 const enabledText = play.map(p => p.content).join('\n');
 const rules = active.get(rigidRulesId).content;
+assert(active.has(headerId) && rules.includes('T:HH:MM') && !rules.includes('status codes and time format'),
+    'Keep technical time locks separate from the localized header');
 assert.match(rules, /^<sys>\s*<request>[\s\S]*OOC alone → PAUSE[\s\S]*\{\{getvar::sfwImages\}\}[\s\S]*GenerateImage[\s\S]*<\/request>/,
     'Missing early OOC or image handling');
 assert.match(active.get(bootId)?.content ?? '', /<request> FIRST[\s\S]*<page:boot>[\s\S]*ct=1/);
@@ -495,16 +503,34 @@ for (const pending of ['14.12. 20:45 Führung mit Eva • 14.12. 23:00 letzter Z
         'Story Notes lost, split or misplaced pending dates: ' + pending);
 }
 
-// Render the actual world template with sample values. Catch field order or capture-group drift.
+// The World tab supplies its own icons. The raw display fields share the header's locale.
+for (const field of ['time', 'date', 'weather']) {
+    const instruction = worldTemplate.split('<' + field + '>')[1]?.split('</' + field + '>')[0];
+    assert(instruction?.includes('as in header, no icon'), 'Missing localized state field: ' + field);
+}
 const worldTab = scripts.get('e57bc0cf-5d6a-5fd3-85b7-8f02a0c6632f');
 assert(worldTab?.markdownOnly && !worldTab.disabled && worldTab.placement.includes(2), 'Missing world tab');
+// Pass both locales through the actual summary and World tab. Values are fixtures,
+// not an assertion that the model advances time or converts temperatures correctly.
+const localHeaders = [
+    { time: '17:58 Uhr', date: 'Dienstag, 15. Dezember 2026', weather: 'Regen, 6 °C' },
+    { time: '5:58 PM', date: 'Tuesday, December 15, 2026', weather: 'Rain, 43 °F' },
+    { time: '00:00 Uhr', date: 'Mittwoch, 16. Dezember 2026', weather: 'Schnee, −7 °C' },
+    { time: '12:00 AM', date: 'Wednesday, December 16, 2026', weather: 'Snow, 19 °F' },
+];
 for (const pace of paceValues) {
-    const values = { ct: '7', time: '10:15 AM', date: 'April 14, 2027', pacing: pace };
-    const input = worldTemplate.replace(/<(\w+)>\[[^\n]*?\]<\/\1>/g,
-        (_, tag) => '<' + tag + '>' + (values[tag] ?? 'sample') + '</' + tag + '>');
-    const panel = input.replace(patterns.get(worldTab.id), worldTab.replaceString);
-    assert(panel.includes('data-pace="' + pace + '"') && panel.includes(values.date) && panel.includes('CT 7'),
-        'World tab failed to render date, turn or pace: ' + pace);
+    for (const header of localHeaders) {
+        const values = { ct: '7', pacing: pace, ...header };
+        const input = worldTemplate.replace(/<(\w+)>\[[^\n]*?\]<\/\1>/g,
+            (_, tag) => '<' + tag + '>' + (values[tag] ?? 'sample') + '</' + tag + '>');
+        const panel = input.replace(patterns.get(worldTab.id), worldTab.replaceString);
+        assert(panel.includes('data-pace="' + pace + '"') && panel.includes('CT 7'), 'World tab lost turn or pace');
+        const view = displayStates('<internal_states>' + input + '<state:vent></state:vent></internal_states>');
+        const summary = view.match(/<summary>([\s\S]*?)<\/summary>/)?.[1];
+        for (const field of Object.values(header)) {
+            assert(panel.includes(field) && summary?.includes(field), 'Lost localized World field: ' + field);
+        }
+    }
 }
 // Co-lead injuries share the existing status field with the player character.
 const inventory = scripts.get('6c7c86e3-2f64-53e7-8d5d-d07db6a5a23f');

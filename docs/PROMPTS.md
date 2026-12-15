@@ -482,6 +482,22 @@ Jeder Fall liefert Eingaben und feste Würfel für einen neuen synthetischen Cha
 | `secret` | Auch mit einer 20 bleibt die Vermutung unbestätigt. | Even a 20 leaves the guess unconfirmed. |
 | `quiet` | Ein Gespräch über die gestrige Verfolgung bleibt ruhig. | Talking about yesterday’s chase stays peaceful. |
 
+### 22 · Time Header
+
+**Deutsch.** 22 wählt wie 13 über `sfwLanguage` genau eine Vorlage. Nur PLAY beginnt mit der Kopfzeile. Die Weltanzeige in 45 übernimmt Uhrzeit, Datum, Wetter und Einheit ohne die Symbole. Die vorhandenen Regex-Regeln ergänzen die Symbole in der Weltansicht. Die Spielwelt behält beim Sprachwechsel ihren Zeitpunkt, ihre Ortszeit und ihre tatsächliche Temperatur. Schichtpläne aus Charakterkarte oder Lorebook haben Vorrang vor den unveränderten Richtwerten für Mahlzeiten und Schlaf.
+
+**English.** Like 13, prompt 22 selects a single format using `sfwLanguage`. Only PLAY opens with the header. In 45, the world state copies the time, date, weather and unit without icons. The existing display rules add icons in the World tab. Switching language preserves the instant, local time and actual temperature. Shifts in a card or lorebook take priority over the existing meal and sleep defaults.
+
+| Prüfung / Check | Deutsch | English |
+|---|---|---|
+| `de` / `en` | 17:58 Uhr · Dienstag, 15. Dezember 2026 · Regen, 6 °C | 5:58 PM · Tuesday, December 15, 2026 · Rain, 43 °F |
+| Mitternacht / Midnight | 00:00 Uhr · Mittwoch, 16. Dezember 2026 · Schnee, −7 °C | 12:00 AM · Wednesday, December 16, 2026 · Snow, 19 °F |
+| 07, 41, 45 | Zeitangaben auf Beweisen und technische Sperren wie `T:18:00` unverändert lassen. | Preserve times printed on evidence and technical locks such as `T:18:00`. |
+
+Die beiden Zeilen sind unabhängige Anzeigetests. Umrechnen, Tageswechsel und zeitliche Kontinuität im Modell bleiben Spieltests vorbehalten.
+
+The two rows are independent display fixtures. Temperature conversion, date rollover and continuity in model output still require playtests.
+
 ### 23 · World Sim
 
 **Deutsch.** In Ryahs Original ist World Sim Nummer 21. Hier führt 60 zuerst die regulären NPC-Aktivitäten aus 24 aus. Erst danach prüft 23 die [Gelegenheit für einen Zufall](KONZEPT.md#world-sim). Das aktive Preset verwendet `chaos_trigger < 17 → CALM`. Die frühere umgekehrte Angabe in der Original-README ist für Pixel überholt. Die Erzählphase begrenzt die Tragweite. Die Quelle ergibt sich aus der Situation. Die beiden Würfel bleiben unverändert.

@@ -204,6 +204,12 @@ Die Anteile beziehen sich auf alle zulässigen Auswertungen. Der Akt begrenzt di
 
 **Andenken.** Ein Hörer bietet Alex eine alte Senderjacke an. Erst nach der Annahme gehört sie ins Inventar. Die Jacke wärmt und ihre Tasche bietet Pixel Schutz. Das Logo gewährt keinen Zutritt zum Archiv. Freundlichkeit und Erinnerungsstücke erzeugen von sich aus weder eine offene Spur noch eine Aufgabe. Auch ein kritischer Erfolg bei einer Handlung gibt nur dann einen zusätzlichen Fallhinweis, wenn die Episode das ausdrücklich vorsieht und die Freigabebedingungen erfüllt sind.
 
+### World Turns (Plan für 24)
+
+Die verstrichene Spielzeit bestimmt, wie weit eine Figur mit ihrer Arbeit oder ihrem Weg kommt. Termine und konkrete Veränderungen lösen eine erneute Prüfung aus. Profil und Erinnerungen bleiben erhalten. Die Bedeutung einer Figur und ihre Rolle im aktuellen Geschehen entscheiden gemeinsam über die nötige Tiefe. Detaillierte Wege sind besonders bei Begegnungen, Zeitdruck und Hindernissen wichtig.
+
+NPCs dürfen einander ohne Spieler kennenlernen. Auch bei Zeitsprüngen gelten Zugang, Zeitbedarf, Freigabebedingungen und die verbleibenden Lösungswege. Der Episodenplan kann eine Begegnung bis zu einem Meilenstein ausschließen oder gezielt den Austausch bestimmter Informationen begrenzen. Beziehungen entwickeln sich durch gemeinsame Erlebnisse. Eine verstrichene Woche allein schafft kein Vertrauen.
+
 ### Optionale Nebenhandlung
 
 Ein konkretes Angebot erhält einmalig eine kleine Karte mit öffentlichem Titel in der Spielsprache. Wer den Terrier streichelt, hat damit noch keine Aufgabe angenommen. Erst wenn der Spieler der Sache nachgeht, beginnt die Nebenhandlung. Ein offenes Angebot, eine laufende oder eine pausierte Nebenhandlung belegt den einzigen Platz. Der reguläre Erfolg der Episode bleibt auch ohne sie möglich.
@@ -227,6 +233,8 @@ Der Spieler kann ablehnen, weitergehen oder eine angenommene Aufgabe ruhen lasse
 [Scene Pacing](PROMPTS.md#074--scene-pacing) gilt für alle Modelle. Ein ausdrücklicher Spielerwunsch geht vor. Sonst orientiert sich Vexa daran, welche Momente der Spieler ausspielt, was er zusammenfasst und was gerade geschieht. Ein knappes „Bleib bitte“ kann eine lange Szene eröffnen. Die bloße Ankündigung eines Termins lässt die Zeit noch nicht vergehen.
 
 **Uhr, Wetter und Termine.** Ein kurzer Wortwechsel um 20 Uhr kann in derselben Minute bleiben. Der letzte Zug um 23 Uhr steht währenddessen in `Story Notes → Horizon`. Dort sammeln sich bekannte Termine und Fristen in zeitlicher Reihenfolge. Eine bestätigte Verschiebung der Führung von 20:30 auf 20:45 ersetzt nur diesen Eintrag. Bei Beginn entfällt der Starttermin. „Nora sagt, der Zug fährt um 22:10“ bleibt eine Aussage mit Quelle. Beim Zeitsprung zählen auch die Folgen verpasster Termine.
+
+**Anzeige nach Spielsprache.** [Time Header](PROMPTS.md#22--time-header) und Weltanzeige übernehmen `sfwLanguage`. Derselbe Abend erscheint auf Deutsch als „17:58 Uhr · Dienstag, 15. Dezember 2026 · Regen, 6 °C“ und auf Englisch als „5:58 PM · Tuesday, December 15, 2026 · Rain, 43 °F“. Ein Sprachwechsel lässt Uhrzeit und Wetter in der Spielwelt unverändert. Originalzitate, Beweisstücke und technische Zeitsperren behalten ihr Format. Mahlzeiten und Schlafzeiten dienen zur Orientierung. Für einen Nachtwächter gilt der etablierte Dienstplan.
 
 Wetter und Temperatur bleiben über kurze Gespräche hinweg plausibel. Bei längeren Sprüngen berücksichtigen wir Ort, Tageszeit und Jahreszeit. Ein kurzer Hinweis auf den Schneeregen an der Scheibe kann für die ganze Szene genügen.
 
@@ -523,6 +531,8 @@ In beiden Einstellungen kann die Erzählung beschreiben, wo die Figuren sind. Di
 
 **Optionale Runtime.** Wir halten die Atlas-Regeln in einem abschaltbaren Modul. Die Runtime darf Full erst übernehmen, wenn sie die Karte eigenständig erzeugen oder laden, pro Spielstand speichern und vollständig darstellen kann. Sie berechnet und prüft Raummaße, Etagen, Türen, Wege und Positionen. Dazu gehören die bisher für die Anzeige nötigen Angaben wie `grid` und `dim`. Die Runtime ist unabhängig vom Episodengenerator.
 
+Später soll die Runtime die Bewegung vollständig übernehmen, einschließlich Laufzeiten, Geschwindigkeit, Hindernissen und zeitlich erreichbaren Treffpunkten. Bis dahin bleibt die Auflösung im Preset.
+
 Wechselt eine Figur vom Wohnzimmer in die bekannte Küche, meldet das Modell nur die Bewegung. Die Runtime versetzt den Marker und behält die übrigen Räume. Das Modell erhält den relevanten Ortskontext. Die vollständige Geometrie und die Anweisungen zur Kartenpflege entfallen. Beim Laden, bei einem Swipe oder beim Wechsel des Chat-Zweigs muss der richtige Kartenstand wiederhergestellt werden. Fehlende oder veraltete Daten müssen erkennbar sein.
 
 **Vent** bleibt im Chat lesbar. Die vorhandene Regex entfernt seinen Inhalt vor der nächsten Modellanfrage. Spielrelevante Erinnerungen gehören in die dafür vorgesehenen Zustandsfelder. Die Darstellung entsteht möglichst aus knappen Daten und lokalen Regex-Regeln.
@@ -593,6 +603,9 @@ Die Grundlage ist [Vexa v1.0 von Ryah](https://github.com/Ryah/ST-Freaky-D20-Pre
 | E03 mit einem inhaftierten Techniker | Bis zur Freigabe bleibt ein Kontaktweg erhalten. Eine Aussage ist freiwillig. Später endet der Schutz ohne automatisches Ereignis. |
 | „Wie lange haben Sie heute geöffnet?“ bei einer ersten Begegnung | Die bekannte Uhrzeit steht früh in der Antwort. Ein passendes Detail darf Atmosphäre schaffen. Die Figurenbeschreibung bleibt im Hintergrund. |
 | Eva kniet hinter dem Tresen. Später vergleicht Alex ihr Lächeln mit einem Foto. | Nur Wahrnehmbares schildern. Ein belegtes Merkmal darf wiederkehren. Keine Rückschlüsse auf ihre Lektüre aus ihrem Aussehen. |
+| Sprachwechsel und Mitternacht | Zeitanzeige und Weltzustand stimmen überein. Um Mitternacht wechseln Datum und Wochentag zusammen. Eine Sperre wie `T:18:00` bleibt unverändert. |
+| Eva geht zum Archiv (für 24 geplant) | Bei gleichem Start, Weg und gleicher Spielzeit erreicht sie nach einem langen Beitrag dieselbe Stelle wie nach fünf kurzen. |
+| Eva und Nora während einer Woche Abwesenheit (für 24 geplant) | Ein plausibles Treffen ist möglich. Eine vorgeschriebene Trennung gilt auch während des Zeitsprungs. |
 | Gleiches Abschiedsgespräch in drei oder zwanzig Nachrichten | Kein Zufallsereignis unterbricht die Szene. Die Fähre folgt ihrem Fahrplan. |
 | Nebenhandlung abbrechen, dann mit der Hauptgeschichte fortfahren | Der Auftrag bleibt beendet, der Schlüsselbund im Besitz von Alex. Kein neuer Auftrag im selben Zug. |
 | E03 mit Belegen in umgekehrter Reihenfolge | Der Brief darf zuerst auftauchen. Ein späterer Herkunftsnachweis kann A auslösen. Ohne belegtes Motiv und bewussten Abschluss bleibt der Fall offen. |

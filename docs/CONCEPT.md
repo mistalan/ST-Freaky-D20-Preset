@@ -204,6 +204,12 @@ Percentages cover all eligible openings. The act caps the impact. Ki and Ketsu a
 
 **Keepsakes.** A listener offers Alex an old radio station jacket. It enters the inventory only when he accepts it. The jacket keeps him warm and its pocket can shelter Pixel. The logo grants no access to the archive. Kindness and keepsakes create no automatic clue or quest. Even a critical success on an action yields bonus case evidence only when the episode explicitly allows it and the reveal conditions hold.
 
+### World Turns (plan for 24)
+
+Elapsed story time determines how much work or travel a character can complete. Appointments and concrete changes prompt a fresh check. Profiles and memories persist. A character’s lasting importance and current involvement together determine how much detail matters. Detailed routes are particularly useful for meetings, time pressure and obstacles.
+
+NPCs can meet without the player. Access, travel time, reveal conditions and remaining ways to solve the case apply even across time jumps. The episode plan can keep people apart until a milestone or restrict the exchange of specific information. Relationships develop through shared experiences. A week passing on its own earns no trust.
+
 ### Optional side quest
 
 A concrete invitation gets one small card with a public title in the play language. Petting the terrier leaves the offer open. The quest starts when the player deliberately pursues it. An offered, active or paused quest occupies the single slot. The regular successful ending remains reachable without it.
@@ -227,6 +233,8 @@ The player can decline, walk on or set an accepted task aside and resume it late
 [Scene Pacing](PROMPTS.md#074--scene-pacing) applies across models. An explicit player direction comes first. Otherwise Vexa follows the moments the player acts out, what they summarize and what is happening in the scene. A brief “Please stay” can open a long conversation. Mentioning a future date alone leaves the scene in the present.
 
 **Time, weather and commitments.** A brief exchange at 20:00 can fit in the same minute. Meanwhile the last train at 23:00 stays in `Story Notes → Horizon`. This field holds known appointments and deadlines in chronological order. A confirmed change to the tour from 20:30 to 20:45 replaces just that entry. Clear the start time when the tour begins. “Nora says the train leaves at 22:10” remains a claim attributed to her. A time jump accounts for the consequences of missed appointments.
+
+**Display language.** [Time Header](PROMPTS.md#22--time-header) and the world panel follow `sfwLanguage`. The same evening reads “5:58 PM · Tuesday, December 15, 2026 · Rain, 43 °F” in English and “17:58 Uhr · Dienstag, 15. Dezember 2026 · Regen, 6 °C” in German. Switching language preserves the time and weather in the story. Quotations, evidence and technical time locks retain their original format. Meal and sleep times are defaults. A night guard follows their established shift.
 
 Weather and temperature stay consistent over short exchanges. Longer jumps account for location, time of day and local season. A glimpse of sleet against the window may be enough for the entire scene.
 
@@ -523,6 +531,8 @@ The narrative can describe where characters are in either setting. Dice mechanic
 
 **Optional runtime.** We keep atlas rules in a module that can be switched off. The runtime can take over Full once it can build or load a map independently, store it per save and render it in full. It calculates and validates room dimensions, floors, doors, routes and positions. This includes fields such as `grid` and `dim` that the display currently needs. The runtime is independent of the episode generator.
 
+The future runtime should take full responsibility for movement, including travel times, speed, obstacles and reachable meeting points. Until then the preset handles movement.
+
 When a character walks from the living room to a known kitchen, the model only needs to report the move. The runtime updates the marker and retains the other rooms. The model receives relevant location details. Full geometry and map maintenance instructions stay out of context. Loading a save, swiping to another reply or switching chat branches must restore the corresponding map. Missing or stale data must be apparent.
 
 The **Vent** stays visible in the chat. The existing regex strips its contents before the next model request. Memories that matter to play belong in their designated state fields. Wherever possible, compact data and local regex rules supply the display.
@@ -593,6 +603,9 @@ The project builds on [Ryah’s Vexa v1.0](https://github.com/Ryah/ST-Freaky-D20
 | E03 with the technician in prison | A contact route remains available while protection applies. Testimony is voluntary. Expiry triggers no automatic event. |
 | “How late are you open today?” at a first meeting | Give the known time early. A relevant detail can convey atmosphere. The character profile stays in the background. |
 | Eva kneels behind the desk. Later Alex compares her smile with a photo. | Describe only visible details. A known feature can recur. Her appearance leaves her reading habits open. |
+| Language switch and midnight | Header and world state agree. Weekday and date change together at midnight. A lock such as `T:18:00` stays unchanged. |
+| Eva walks to the archive (planned for 24) | Same start, route and elapsed time yield the same position after one long message or five short ones. |
+| Eva and Nora during a week away (planned for 24) | A grounded meeting is possible. Any required separation still applies across the jump. |
 | Same farewell in three or twenty messages | No random interruption. The ferry keeps to its timetable. |
 | Cancel a side quest, then continue the main case | The task stays retired and Alex keeps the keys. No replacement quest on the same turn. |
 | E03 evidence in reverse order | The letter can arrive first. Proof of origin can then trigger A. With no proven motive or explicit choice to close, the case stays open. |
