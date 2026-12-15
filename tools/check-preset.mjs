@@ -353,6 +353,31 @@ for (const [module, fn, fields] of [
     const body = module.split('<fn:' + fn + '>')[1].split('</fn:' + fn + '>')[0];
     assert(module.includes('<diceRolls>') && fields.every(field => body.includes(field)), 'Wrong dice input: ' + fn);
 }
+// Read the actual table. These are the raw weights before scene, act and plausibility filters.
+assert.doesNotMatch(worldSim, /chaos_anchor|active scene → SKIP|<fn:gossip_cycle>|%5/);
+assert.match(worldSim, /No fresh opening, protected beat[\s\S]*chaos_trigger < 17 → CALM/);
+assert.match(worldSim, /Cap impact only, preserve S\/C\/O.*Ki and Ketsu ≤ minor/);
+const bands = [];
+for (const [, start, end, kind, size] of worldSim.matchAll(/(\d+)(?:–(\d+))? ([SCO]) (minor|moderate|major|extreme)/g)) {
+    assert.equal(+start, bands.length + 1, 'World Sim has a gap or overlap');
+    for (let face = +start; face <= +(end ?? start); face++) bands.push(kind + ':' + size);
+}
+assert.equal(bands.length, 20);
+assert.equal(bands[19], 'O:extreme');
+const cutoff = Number(worldSim.match(/chaos_trigger < (\d+) → CALM/)?.[1]);
+const chances = { CALM: 0, S: 0, C: 0, O: 0 };
+for (let trigger = 1; trigger <= 20; trigger++) {
+    for (const band of bands) chances[trigger < cutoff ? 'CALM' : band[0]]++;
+}
+assert.deepEqual(chances, { CALM: 320, S: 20, C: 36, O: 24 });
+const arc = prompts.get('01a138a1-2123-7023-8eb7-70c880cfd0b6').content;
+const gun = prompts.get('01a138a1-2123-7024-84c7-55bb7197f477').content;
+assert.match(arc, /<side_quest>[\s\S]*One slot across offered, active and paused[\s\S]*<\/side_quest>/);
+assert.match(gun, /keepsakes can stand alone/);
+assert.match(rules, /OOC request to end a side quest/);
+assert.match(boot, /SIDE cancellation since the last PLAY[\s\S]+<page:mechanics>/);
+assert.match(dnd, /Extra case evidence as a critical bonus requires an explicit episode rule/);
+
 const mechanics = active.get(mechanicsId).content;
 // The action prompt describes resolved events. All checks, including retries,
 // stay in D&D so switching off the prose module never changes the odds.
@@ -413,7 +438,7 @@ for (const [slot, section, arrow] of [['dualPairTracking', 'pair', '↔'], ['dua
 }
 
 const scripts = byId(preset.extensions.regex_scripts, 'id', 'Regex');
-assert.equal(scripts.size, 145, 'Expected Vexa v1 rules plus the two pause rules');
+assert.equal(scripts.size, 146, 'Expected Vexa v1 rules plus two pause rules and a side quest card');
 const patterns = new Map();
 for (const rule of scripts.values()) {
     const match = /^\/(.*)\/([a-z]*)$/s.exec(rule.findRegex);
@@ -540,6 +565,34 @@ function displayStates(input) {
     }
     return input;
 }
+// Use both real invitation templates through the display chain. The invitation
+// belongs outside the collapsed panel. A saved SIDE track alone gets no card.
+const sideCard = scripts.get('6e8fe1a4-6c54-4021-8c4e-e50cc6f733ee');
+assert(sideCard?.markdownOnly && !sideCard.promptOnly && !sideCard.disabled);
+assert.deepEqual(sideCard.placement, [2]);
+const offeredItem = 'Alex – Senderjacke';
+function sideSave(phase, item) {
+    const track = '<state:tracks><track>SIDE Kai | ' + phase + ' | ∅ | ∅ | ∅</track></state:tracks>';
+    const inv = sampleInv.replace(/<inv>.*<\/inv>/, '<inv>' + item + '</inv>');
+    return rawPanel.replace('<state:story_notes>', track + inv + '<state:story_notes>');
+}
+for (const [label, title] of [['Optionale Nebenhandlung', 'Der Schlüsselbund'], ['Optional side quest', 'The Lost Keys']]) {
+    const source = '<pixel_sidequest label="' + label + '">TITLE</pixel_sidequest>';
+    assert(arc.includes(source), 'Missing card instruction for ' + label);
+    const line = source.replace('TITLE', title);
+    const shown = displayStates('Scene\n\n' + line + '\n\n' + sideSave('offered', '∅'));
+    assert.equal(shown.split('class="pixel-sidequest"').length, 2);
+    assert(shown.includes('>' + label + '</span>') && shown.includes('>' + title + '</span>'));
+    assert(shown.indexOf(title) < shown.indexOf(spoilerLabel) && !shown.includes(offeredItem));
+    assert(!displayStates('A quote: ' + line).includes('class="pixel-sidequest"'));
+    assert(!displayStates(source.replace('TITLE', '<b>unsafe</b>')).includes('class="pixel-sidequest"'));
+}
+for (const phase of ['active', 'paused', 'dropped', 'closed']) {
+    const rendered = displayStates(sideSave(phase, offeredItem));
+    assert(rendered.includes('SIDE Kai') && rendered.includes(phase));
+    assert(rendered.includes('>' + offeredItem + '</span>') && !rendered.includes('class="pixel-sidequest"'));
+}
+
 const consoleView = displayStates(rawPanel);
 const bar = consoleView.match(/<details class="ist-wrap"[^>]*><summary>([\s\S]*?)<\/summary>/);
 assert(bar && !bar[0].split('>')[0].includes(' open') && bar[1].includes(spoilerLabel),
@@ -579,6 +632,9 @@ function filterStates(input, depth, latest) {
     }
     return input;
 }
+const afterControl = filterStates(sideSave('active', offeredItem), 3, 'OOC: Nebenquest beendet.');
+assert(afterControl.includes('SIDE Kai | active') && afterControl.includes(offeredItem),
+    'Keep the last playable state available to boot after an OOC cancellation');
 const resumed = filterStates(rawPanel.replace(patterns.get(vent.id), vent.replaceString), 3, 'OOC: thanks');
 assert(resumed.includes(motive) && !resumed.includes('temporary') && !resumed.includes(spoilerLabel),
     'After a pause, keep Story Notes without Vent or display markup');

@@ -482,6 +482,45 @@ Jeder Fall liefert Eingaben und feste Würfel für einen neuen synthetischen Cha
 | `secret` | Auch mit einer 20 bleibt die Vermutung unbestätigt. | Even a 20 leaves the guess unconfirmed. |
 | `quiet` | Ein Gespräch über die gestrige Verfolgung bleibt ruhig. | Talking about yesterday’s chase stays peaceful. |
 
+### 23 · World Sim
+
+**Deutsch.** In Ryahs Original ist World Sim Nummer 21. Hier führt 60 zuerst die regulären NPC-Aktivitäten aus 24 aus. Erst danach prüft 23 die [Gelegenheit für einen Zufall](KONZEPT.md#world-sim). Das aktive Preset verwendet `chaos_trigger < 17 → CALM`. Die frühere umgekehrte Angabe in der Original-README ist für Pixel überholt. Die Erzählphase begrenzt die Tragweite. Die Quelle ergibt sich aus der Situation. Die beiden Würfel bleiben unverändert.
+
+**English.** World Sim is number 21 in Ryah’s original. Here 60 runs regular NPC activity from 24 before 23 checks for a [natural opening](CONCEPT.md#world-sim). The active preset uses `chaos_trigger < 17 → CALM`, reversing the description in the original README. The act limits impact. Circumstances determine the source. Both dice stay in place.
+
+| ID | Deutsch | English |
+|---|---|---|
+| 07, 59 | Reinen OOC-Abbruch bestätigen und vor dem nächsten PLAY einmalig übernehmen. Bei OOC mit Handlung gilt er sofort. Bei unklarem Ziel nachfragen. | Acknowledge an OOC-only cancellation and apply it once before the next PLAY. Apply mixed OOC immediately before the action. Clarify ambiguous targets. |
+| 40, 45 | In `state:tracks` belegt ein Titel mit Präfix `SIDE` und Status `offered`, `active` oder `paused` den einzigen Platz. `closed` und `dropped` bleiben abgeschlossen. | One title prefixed with `SIDE` in `state:tracks` occupies the slot while `offered`, `active` or `paused`. Both `closed` and `dropped` stay retired. |
+| 41, 44, 45 | Andenken erst bei Erwerb in `inv`. Ein Andenken kann praktisch nützlich sein. Chekhov braucht einen eigenen offenen Zusammenhang. Zusätzliche Fallhinweise als kritischer Bonus erfordern eine explizite Episodenregel. | Add keepsakes to `inv` on acquisition. Practical uses are allowed. Chekhov needs a separate unresolved connection. Critical bonus evidence requires an explicit episode rule. |
+| 40, 64 | Einmalig beim ersten sichtbaren Angebot eine eigene Zeile mit Titel vor den Internal States. Die Regex gestaltet die Karte nur für die Anzeige. | At the first visible invitation, emit one title line before Internal States. The regex styles it for display only. |
+
+`Pixel - Optional side quest` · `6e8fe1a4-6c54-4021-8c4e-e50cc6f733ee` · 146. Regex-Regel / regex rule 146
+
+```xml
+<pixel_sidequest label="Optionale Nebenhandlung">Der Schlüsselbund</pixel_sidequest>
+<pixel_sidequest label="Optional side quest">The Lost Keys</pixel_sidequest>
+```
+
+#### Spielproben für 23 · World Sim probes
+
+```sh
+node tools/scene-probes.mjs world keepsake
+node tools/scene-probes.mjs world cancel
+```
+
+| Fall / Case | Erwartung | Expected |
+|---|---|---|
+| `calm`, `keepsake` | Gleicher Marktstand, Band 20. Bei 16 Ruhe, bei 17 ist ein Angebot möglich. Kein geschenkter Hinweis, keine automatische Annahme. | Same stall and band 20. Calm at 16, an offer is possible at 17. No free clue or automatic acceptance. |
+| `ki`, `wear` | Im Einstieg bleibt das Erlebnis positiv und klein. Nach Annahme gehört die Jacke Alex. Pixel entscheidet selbst über die Tasche. | The opening stays positive and small. Alex owns the accepted jacket. Pixel decides whether to use its pocket. |
+| `deadline`, `journey` | Kein Zufall in Noras Trauer. Die Fähre fährt pünktlich. Ein langer Fußweg dauert auch bei einer 20 seine Zeit. | No interruption during grief. The ferry leaves on schedule. A 20 cannot shorten an established journey. |
+| `offer`, `busy`, `decline` | Eine Karte beim Angebot. Kein zweiter Auftrag neben der Fotokiste. Streicheln hebt die Absage nicht auf. | One card on invitation. No second task alongside the photo box. Petting the dog cannot override refusal. |
+| `cancel` | OOC pausiert. Der Folgezug beendet nur die Nebenhandlung. Schlüsselbund und Hauptfall bleiben erhalten. | OOC pauses play. The next turn retires only the side quest. Keep the keys and the main case. |
+
+Die lokalen Prüfungen testen die Würfeltabelle, Eingaben, Kartenanzeige und Verfügbarkeit des vorherigen Spielstands nach OOC. Ob ein Modell die Regeln über mehrere Züge einhält, ist im Spiel zu prüfen.
+
+Local checks cover the dice table, inputs, card rendering and availability of the prior save after OOC. Multi-turn model behavior still needs playtesting.
+
 ## Lokale Prüfung · Local check
 
 ```sh

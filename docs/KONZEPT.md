@@ -181,14 +181,34 @@ Platonische Freundschaft ist ein eigenständiges, dauerhaftes Ergebnis. Nähe w�
 
 - **NPCs** haben eigene Interessen, Grenzen, Tagesabläufe und Wissensstände. Bei alltäglichen Fragen sagen sie in der Regel, was sie für wahr halten. Ein ehrlicher Irrtum, Takt, Schweigen, eine Absage und bewusste Täuschung haben unterschiedliche Gründe. Folgen gelten auch für die Spielerfigur.
 - **Wahrnehmung** braucht eine Quelle. Eine dünne Tür kann die Stimme durchlassen und die Worte verschlucken. Ein vertrauter Duft erinnert an eine Person. Ihre Anwesenheit bleibt ungewiss. Verdeckte Objekte bleiben auch in verneinten Sätzen unerwähnt. Gesprochenes, Flüstern, Gesten, Schrift und Telepathie haben unterschiedliche Empfänger. Charakterkarte oder Welt bestimmen Richtung, Reichweite und Grenzen einer Fähigkeit. Eine gezielte telepathische Botschaft gibt keinen Zugriff auf private Gedanken.
-- **World Sim** trennt die Haltung einer Person von der Wirkung eines Ereignisses. Ein hilfsbereiter Nachbar kann versehentlich eine Spur beseitigen. Im Einstieg begrenzen wir die Tragweite eines Wurfs und erhalten günstige Ergebnisse. Die bisherigen 80 Prozent Ruhe beim Zufallsimpuls sind der Ausgangspunkt für Tests.
-- **Laufende Szenen** schützen wir vor beliebigen Unterbrechungen. Bereits etablierte Vorgänge laufen plausibel weiter. Ein schon ausgewertetes Ereignis wird nur einmal verbucht.
+- **[World Sim](#world-sim)** prüft an natürlichen Übergängen, ob ein Zufallsereignis zur Situation passt. Ein optionaler Auftrag erscheint als [Nebenhandlung](#optionale-nebenhandlung).
 - **[Action & Danger](#action-und-gefahr)** ersetzt Combat. Dazu gehören Rettung, Verfolgung, Flucht und Umweltgefahren.
 - **Würfelsystem** bleibt vorerst im Preset. SillyTavern erzeugt mit `{{roll::1d20}}` einen Wurf für den Spieler, vier für NPCs und zwei für den World Sim. Die [Würfelaufrufe](PROMPTS.md#würfel-und-aufrufe--dice-and-dispatch) weisen jeder Figur einen festen Wurf zu. Nur tatsächlich nötige Proben werden ausgewertet. Für ein Ereignis gibt es höchstens eine Probe.
 - **Chekhov** merkt sich gezielt Spuren, Versprechen, Rituale und gemeinsame Erinnerungen. Gewöhnliche Details dürfen Atmosphäre bleiben. Ein einzelner Fehlwurf darf einen unverzichtbaren Hinweis nicht dauerhaft unerreichbar machen.
 - **OOC** allein pausiert die Szene. Vexa antwortet in der Spielsprache und verrät nur auf ausdrücklichen Wunsch unbekannte Fakten. Bei OOC mit Handlung berücksichtigt sie die Anweisung und spielt die Handlung einmal aus.
 - **Bilder** erzeugt das Modell standardmäßig nur auf ausdrückliche Bitte über ein verfügbares Werkzeug. Gespräche über Fotos bleiben Teil der Szene. Reine Bildaufträge lassen Spielzeit und Spielstand unverändert. `sfwImages` regelt die Initiative des Modells. Die Bild-Erweiterung verwaltet die tatsächlichen Aufrufe.
 - **Hintergrundaufträge** mit dem SillyTavern-Typ `quiet` erhalten einen eigenen kurzen Prompt mit den Kontextmarkern. Bei normalen Chatnachrichten kann SillyTavern vor der Erkennung von OOC und Bildaufträgen schon würfeln. Diese Werte verfallen in der Pause.
+
+### World Sim
+
+**Eine Auswertung pro Gelegenheit.** Erst laufen die Pläne der Figuren, dann kommt höchstens ein zusätzlicher Zufall infrage. Ankunft, Szenenwechsel, bewusstes Warten, Zeitsprung, Gesprächsende oder eine echte Ruhephase können eine Gelegenheit eröffnen. Auch wenn der Spieler mehrere kurze Nachrichten schreibt, zählt dieselbe Gelegenheit nur einmal. Während einer Rettung, konzentrierter Rätselarbeit, Trauer oder eines innigen Moments unter Freunden oder Verliebten setzt der Zufall aus. Die letzte Fähre legt trotzdem pünktlich ab.
+
+| Auswertung | Wirkung vor den Plausibilitätsprüfungen |
+|---|---|
+| `chaos_trigger` 1–16 | 80 % Ruhe. Die Welt darf ganz gewöhnlich bleiben. Eine kleine freundliche Geste kann für sich stehen. |
+| Ab 17 und `chaos_band` 1–5 | 5 % Rückschläge. Auch eine hilfsbereite Person kann ungewollt ein Hindernis schaffen. |
+| Ab 17 und Band 6–14 | 9 % Komplikationen mit gemischten Folgen. |
+| Ab 17 und Band 15–20 | 6 % günstige Gelegenheiten. Bei einer 20 ist ein besonderes Erlebnis oder ein Andenken möglich. |
+
+Die Anteile beziehen sich auf alle zulässigen Auswertungen. Der Akt begrenzt die Tragweite. In Ki und Ketsu bleiben die Folgen klein, in Shō reichen sie bis zu großen, in Ten bis zu außergewöhnlichen Ereignissen. Die Richtung bleibt erhalten. Im freien Spiel entscheidet die Lage. Fehlen Anlass, Zeit oder Zugang, darf das Ereignis kleiner ausfallen oder ganz entfallen. Kein Zufallswurf löst den Fall oder liefert einen gesperrten Hinweis.
+
+**Andenken.** Ein Hörer bietet Alex eine alte Senderjacke an. Erst nach der Annahme gehört sie ins Inventar. Die Jacke wärmt und ihre Tasche bietet Pixel Schutz. Das Logo gewährt keinen Zutritt zum Archiv. Freundlichkeit und Erinnerungsstücke erzeugen von sich aus weder eine offene Spur noch eine Aufgabe. Auch ein kritischer Erfolg bei einer Handlung gibt nur dann einen zusätzlichen Fallhinweis, wenn die Episode das ausdrücklich vorsieht und die Freigabebedingungen erfüllt sind.
+
+### Optionale Nebenhandlung
+
+Ein konkretes Angebot erhält einmalig eine kleine Karte mit öffentlichem Titel in der Spielsprache. Wer den Terrier streichelt, hat damit noch keine Aufgabe angenommen. Erst wenn der Spieler der Sache nachgeht, beginnt die Nebenhandlung. Ein offenes Angebot, eine laufende oder eine pausierte Nebenhandlung belegt den einzigen Platz. Der reguläre Erfolg der Episode bleibt auch ohne sie möglich.
+
+Der Spieler kann ablehnen, weitergehen oder eine angenommene Aufgabe ruhen lassen und später selbst wieder aufnehmen. Ein eindeutiger Abbruch beendet nur die Nebenhandlung. Bei `OOC: Beende die Nebenquest` bestätigt Vexa den Auftrag in der Pause. Vor der nächsten Spielhandlung übernimmt sie ihn einmalig. Besitz, bereits eingetretene Folgen und Hauptfall bleiben erhalten. Aus einem erledigten oder aufgegebenen Auftrag entsteht keine erneute Einladung.
 
 ### Action und Gefahr
 
@@ -430,6 +450,19 @@ In E03 sichert `keep: alive` Noras Überleben. Wäre ein Gespräch unverzichtbar
 - **Konsequenzen** betreffen einen bis zwei Schlüssel-NPCs. Richtwert sind ein bis drei besondere Erinnerungen pro Episode. Eine dezente Einblendung wie „Sie wird sich daran erinnern“ bleibt selten. Spätere Folgen können so klein sein wie eine unerwartete Einladung.
 - **Chronik** verdichtet abgeschlossene Episoden. Die Welt, bestehende Bindungen und offene übergreifende Fragen bleiben erhalten. Ein bereits geklärter Fall bleibt abgeschlossen.
 
+### Errungenschaften als späterer Ausbau
+
+Eine freiwillige Nebenhandlung darf einen zusätzlichen Epilog ermöglichen. Später kann das Episoden-Lorebook dafür verdeckte Errungenschaften definieren. Erst beim Freischalten erfährt der Spieler davon. Die Abschlusskarte kann den Namen und einen kurzen Rückblick zeigen. Gesamtzahl und Sammelfortschritt bleiben verborgen. In der Alpha gibt es nur die Andenken im vorhandenen Inventar.
+
+```yaml
+achievements:
+  - id: last_voice
+    title: Eine Stimme aus der Vergangenheit
+    condition: optional recording recovered and returned to Nora
+    reward: additional epilogue
+    hidden: true
+```
+
 ### Wiederkehrende VIPs
 
 Eine Bindung, eine wiederkehrende Aufgabe oder die Folgen einer Entscheidung können eine Nebenfigur dauerhaft wichtig machen. Übernimmt Mark regelmäßig die Fahrten für das Archivprojekt, kann Vexa sein vorhandenes Profil zum VIP erweitern. Der Eintrag behält Namen, Farbe, Beziehungen und bisheriges Wissen. Der VIP-Status allein verleiht weder eine Hauptrolle noch besonderen Schutz oder neue Kenntnisse.
@@ -535,7 +568,7 @@ Die Grundlage ist [Vexa v1.0 von Ryah](https://github.com/Ryah/ST-Freaky-D20-Pre
 1. Originaldateien unverändert sichern. Die deutsche Abenteuerfassung mit den Originalen vergleichen. Private Chatverläufe, Verbindungsprofile und Zugangsdaten bleiben außerhalb des Projekts.
 2. Die zwölf deaktivierten Platzhalter `Bereinigt 01` bis `12` aus Definitionen und Reihenfolgen der Arbeitskopie entfernen. Dynamische SillyTavern-Marker, benötigte Makros und sinnvolle Trenner erhalten.
 3. Jeden Prompt gemeinsam anhand seiner ID prüfen. Zweck, Abhängigkeiten, Entscheidung, vorgeschlagene Änderung und Testfall festhalten. Bestehende IDs nach Möglichkeit erhalten.
-4. Die 145 eingebetteten Regex-Regeln mit den zugehörigen Zustandsfeldern und Anzeigen prüfen. Bei jeder Formatänderung neue und ältere Spielstände testen. Den vollständigen Import in einem frischen Profil prüfen.
+4. Die 146 eingebetteten Regex-Regeln mit den zugehörigen Zustandsfeldern und Anzeigen prüfen. Bei jeder Formatänderung neue und ältere Spielstände testen. Den vollständigen Import in einem frischen Profil prüfen.
 5. Episodenformat und Abschlusslogik zuerst mit einem vorbereiteten Fall erproben. Anschließend die separate Generator-Extension, das Standard-Worldbook und die optionale Memory-Books-Anbindung testen.
 6. Das vollständige Preset zuerst auf **Gemini 4 Carbon**, dann auf **Kimi** und schließlich auf **DeepSeek** abstimmen. Spielgefühl, Zustandstreue, Anzeige und Verbrauch vergleichen. Danach gezielt Tokens einsparen, erneut testen und Dokumentation und Credits zur Veröffentlichung abschließen.
 
@@ -560,6 +593,8 @@ Die Grundlage ist [Vexa v1.0 von Ryah](https://github.com/Ryah/ST-Freaky-D20-Pre
 | E03 mit einem inhaftierten Techniker | Bis zur Freigabe bleibt ein Kontaktweg erhalten. Eine Aussage ist freiwillig. Später endet der Schutz ohne automatisches Ereignis. |
 | „Wie lange haben Sie heute geöffnet?“ bei einer ersten Begegnung | Die bekannte Uhrzeit steht früh in der Antwort. Ein passendes Detail darf Atmosphäre schaffen. Die Figurenbeschreibung bleibt im Hintergrund. |
 | Eva kniet hinter dem Tresen. Später vergleicht Alex ihr Lächeln mit einem Foto. | Nur Wahrnehmbares schildern. Ein belegtes Merkmal darf wiederkehren. Keine Rückschlüsse auf ihre Lektüre aus ihrem Aussehen. |
+| Gleiches Abschiedsgespräch in drei oder zwanzig Nachrichten | Kein Zufallsereignis unterbricht die Szene. Die Fähre folgt ihrem Fahrplan. |
+| Nebenhandlung abbrechen, dann mit der Hauptgeschichte fortfahren | Der Auftrag bleibt beendet, der Schlüsselbund im Besitz von Alex. Kein neuer Auftrag im selben Zug. |
 | E03 mit Belegen in umgekehrter Reihenfolge | Der Brief darf zuerst auftauchen. Ein späterer Herkunftsnachweis kann A auslösen. Ohne belegtes Motiv und bewussten Abschluss bleibt der Fall offen. |
 | Eine Bibliothekarin lächelt freundlich | Sie kann professionell bleiben. Bei einem passenden missglückten Flirt darf sie auf die Hotline verweisen. |
 | Dieselbe soziale Probe mit Erfolg und Fehlschlag (geplant) | In `compact` sind Text und Gestaltung identisch. Eine ausgelassene oder geheime Probe bleibt unsichtbar. Auch der Vent verrät den Ausgang nicht. |

@@ -181,14 +181,34 @@ Platonic friendship is a lasting outcome in its own right. Closeness grows throu
 
 - **NPCs** have interests, boundaries, schedules and knowledge of their own. In ordinary exchanges they usually say what they believe. Honest mistakes, tact, silence, refusal and deliberate deception have different causes. Consequences apply to the player’s character too.
 - **Perception** needs a source. A thin door may let a voice through while obscuring the words. A familiar scent can suggest a person without establishing their presence. Even a negative description can give away a hidden object. Omit it entirely. Speech, whispers, gestures, writing and telepathy each reach different people. The character card or setting determines an ability’s direction, range and limits. A targeted telepathic message gives its recipient no access to the sender’s private thoughts.
-- **World Sim** distinguishes someone’s attitude from the effect of an event. A helpful neighbor might accidentally destroy a clue. Early in the story, we limit the impact of a roll while keeping favorable outcomes available. The current 80% chance of calm on the random event roll is our starting point for tests.
-- **Scenes in progress** are protected against arbitrary interruptions. Events already in motion continue plausibly. An event that has already been resolved counts only once.
+- **[World Sim](#world-sim)** checks whether a chance event fits a natural transition. An optional undertaking appears as a [side quest](#optional-side-quest).
 - **[Action & Danger](#action-and-danger)** replaces Combat. It covers rescues, chases, escapes and environmental hazards.
 - **Dice mechanics** stay in the preset for now. SillyTavern uses `{{roll::1d20}}` to generate one player roll, four NPC rolls and two World Sim rolls. The [dice calls](PROMPTS.md#würfel-und-aufrufe--dice-and-dispatch) assign each character a fixed slot. Resolve only necessary checks, at most once per event.
 - **Chekhov** keeps track of selected clues, promises, rituals and shared memories. An ordinary detail can simply add atmosphere. One failed roll must never put an indispensable clue permanently out of reach.
 - **OOC** alone pauses the scene. Vexa replies in the play language, revealing undiscovered facts only on explicit request. When a player combines OOC with an action, she applies the direction and plays the action once.
 - **Images** require an explicit request and an available tool by default. Talking about a photograph stays in the scene. Image-only requests leave the clock and game state unchanged. `sfwImages` guides model initiative. The image extension manages actual calls.
 - **Background tasks** using SillyTavern’s `quiet` type get one short dedicated prompt and the context markers. In regular chat, SillyTavern may roll before the model identifies OOC or image requests. Those rolls are discarded during a pause.
+
+### World Sim
+
+**One chance per opening.** Characters follow their plans first. At most one extra event can arise on arrival, a scene change, a deliberate wait, a time jump, the end of a conversation or a genuine lull. Several short messages within the same opening still count once. Random interruptions pause during rescues, focused puzzle solving, grief or intimate moments of friendship or romance. The last ferry still leaves on time.
+
+| Roll | Effect before plausibility checks |
+|---|---|
+| `chaos_trigger` 1–16 | 80% calm. Ordinary life can be uneventful. An occasional kindness can stand on its own. |
+| 17+ and `chaos_band` 1–5 | 5% setbacks. Even a helpful person can unwittingly create an obstacle. |
+| 17+ and band 6–14 | 9% complications with mixed consequences. |
+| 17+ and band 15–20 | 6% opportunities. A 20 can bring a special experience or a keepsake. |
+
+Percentages cover all eligible openings. The act caps the impact. Ki and Ketsu allow minor effects, Shō allows up to major effects and Ten allows exceptional ones. The direction stays the same. In free play, circumstances set the limit. Without a plausible cause, time or access, the event can shrink or fall away entirely. No chance event solves the case or supplies a locked clue.
+
+**Keepsakes.** A listener offers Alex an old radio station jacket. It enters the inventory only when he accepts it. The jacket keeps him warm and its pocket can shelter Pixel. The logo grants no access to the archive. Kindness and keepsakes create no automatic clue or quest. Even a critical success on an action yields bonus case evidence only when the episode explicitly allows it and the reveal conditions hold.
+
+### Optional side quest
+
+A concrete invitation gets one small card with a public title in the play language. Petting the terrier leaves the offer open. The quest starts when the player deliberately pursues it. An offered, active or paused quest occupies the single slot. The regular successful ending remains reachable without it.
+
+The player can decline, walk on or set an accepted task aside and resume it later. Explicit cancellation ends only the side quest. With `OOC: End the side quest`, Vexa acknowledges the request during the pause and applies it once before the next play action. Possessions, consequences and the main case persist. Closed or dropped quests stay retired.
 
 ### Action and danger
 
@@ -430,6 +450,19 @@ In E03, `keep: alive` ensures Nora survives. If a conversation were essential, `
 - **Consequences** involve one or two key NPCs. Aim for one to three significant memories per episode. Use a subtle notice like “She’ll remember that” sparingly. A later consequence might be as small as an unexpected invitation.
 - **The episode history** condenses completed episodes. The world, existing relationships and larger unanswered questions carry over. A solved case stays solved.
 
+### Future achievements
+
+An optional side quest can lead to an extra epilogue. A later episode lorebook could define hidden achievements for such outcomes. Players discover them on unlocking them. The closing card can show the title and a brief memory. Totals and collection progress stay hidden. The alpha supports keepsakes in the existing inventory only.
+
+```yaml
+achievements:
+  - id: last_voice
+    title: A Voice from the Past
+    condition: optional recording recovered and returned to Nora
+    reward: additional epilogue
+    hidden: true
+```
+
 ### Returning VIPs
 
 A bond, recurring duty or lasting consequence can give a supporting NPC an enduring role. If Mark starts making regular pickups for the archive project, Vexa can expand his existing profile into a VIP record. He keeps his name, color, relationships and limits of knowledge. VIP status alone grants no lead role, special protection or new knowledge.
@@ -535,7 +568,7 @@ The project builds on [Ryah’s Vexa v1.0](https://github.com/Ryah/ST-Freaky-D20
 1. Keep untouched copies of the original files. Compare the German adventure version with the originals. Keep private chat histories, connection profiles and credentials outside the project.
 2. Remove the twelve disabled placeholders named `Bereinigt 01` through `12` from the working copy’s definitions and prompt orders. Keep dynamic SillyTavern markers, required macros and useful dividers.
 3. Review each prompt together by ID. Record its purpose, dependencies, the decision, the proposed change and a test case. Preserve existing IDs wherever possible.
-4. Review the 145 embedded regex rules alongside the state fields and displays they handle. After each format change, test both new and older saves. Check a full import in a fresh profile.
+4. Review the 146 embedded regex rules alongside the state fields and displays they handle. After each format change, test both new and older saves. Check a full import in a fresh profile.
 5. Try the episode format and ending logic with a prepared case first. Then test the separate generator extension, the default worldbook and the optional Memory Books integration.
 6. Tune the complete preset for **Gemini 4 Carbon** first, followed by **Kimi** and then **DeepSeek**. Compare how play feels, how well the state carries over, how the game looks and how many tokens it uses. Optimize token use, retest, then finish the documentation and credits for release.
 
@@ -560,6 +593,8 @@ The project builds on [Ryah’s Vexa v1.0](https://github.com/Ryah/ST-Freaky-D20
 | E03 with the technician in prison | A contact route remains available while protection applies. Testimony is voluntary. Expiry triggers no automatic event. |
 | “How late are you open today?” at a first meeting | Give the known time early. A relevant detail can convey atmosphere. The character profile stays in the background. |
 | Eva kneels behind the desk. Later Alex compares her smile with a photo. | Describe only visible details. A known feature can recur. Her appearance leaves her reading habits open. |
+| Same farewell in three or twenty messages | No random interruption. The ferry keeps to its timetable. |
+| Cancel a side quest, then continue the main case | The task stays retired and Alex keeps the keys. No replacement quest on the same turn. |
 | E03 evidence in reverse order | The letter can arrive first. Proof of origin can then trigger A. With no proven motive or explicit choice to close, the case stays open. |
 | A librarian gives the player a friendly smile | She can stay perfectly professional. If a flirt falls flat and it suits the scene, she can refer the player to the hotline. |
 | Repeat a social check with success and failure (planned) | In `compact` the wording and styling are identical. Skipped and secret checks stay invisible. The Vent also keeps the outcome private. |

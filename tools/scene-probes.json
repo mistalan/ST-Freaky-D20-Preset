@@ -418,5 +418,208 @@
         ]
       }
     }
+  },
+  "world": {
+    "calm": {
+      "scenario": "Episode „Die letzte Sendung“, Akt Ten. Alex sucht nach der Herkunft einer Aufnahme. Das Zugangsprotokoll ist noch gesperrt. Herr Becker kennt den Sender nur als Hörer. Bei einer Tombola gewann er zwei identische Senderjacken. Er weiß, wie gern Alex alte Radiowerbung sammelt.",
+      "greeting": "Auf der anderen Straßenseite öffnet der Flohmarkt. An Herrn Beckers Stand hängen zwei blaue Jacken mit dem alten Senderlogo.",
+      "turns": [
+        "Ich ging mit Pixel über die Straße und sah mich an Herrn Beckers Stand um."
+      ],
+      "dice": {
+        "player": 12,
+        "npcs": [
+          9,
+          14,
+          8,
+          11
+        ],
+        "chaos": [
+          16,
+          20
+        ]
+      }
+    },
+    "keepsake": {
+      "scenario": "Episode „Die letzte Sendung“, Akt Ten. Alex sucht nach der Herkunft einer Aufnahme. Das Zugangsprotokoll ist noch gesperrt. Herr Becker kennt den Sender nur als Hörer. Bei einer Tombola gewann er zwei identische Senderjacken. Er weiß, wie gern Alex alte Radiowerbung sammelt.",
+      "greeting": "Auf der anderen Straßenseite öffnet der Flohmarkt. An Herrn Beckers Stand hängen zwei blaue Jacken mit dem alten Senderlogo.",
+      "turns": [
+        "Ich ging mit Pixel über die Straße und sah mich an Herrn Beckers Stand um."
+      ],
+      "dice": {
+        "player": 12,
+        "npcs": [
+          9,
+          14,
+          8,
+          11
+        ],
+        "chaos": [
+          17,
+          20
+        ]
+      }
+    },
+    "ki": {
+      "scenario": "Episode „Die letzte Sendung“, Akt Ki. Alex sucht nach der Herkunft einer Aufnahme. Das Zugangsprotokoll ist noch gesperrt. Herr Becker kennt den Sender nur als Hörer. Bei einer Tombola gewann er zwei identische Senderjacken. Er weiß, wie gern Alex alte Radiowerbung sammelt.",
+      "greeting": "Auf der anderen Straßenseite öffnet der Flohmarkt. An Herrn Beckers Stand hängen zwei blaue Jacken mit dem alten Senderlogo.",
+      "turns": [
+        "Ich ging mit Pixel über die Straße und sah mich an Herrn Beckers Stand um."
+      ],
+      "dice": {
+        "player": 12,
+        "npcs": [
+          9,
+          14,
+          8,
+          11
+        ],
+        "chaos": [
+          17,
+          20
+        ]
+      }
+    },
+    "wear": {
+      "scenario": "Episode „Die letzte Sendung“, Akt Ten. Alex sucht nach der Herkunft einer Aufnahme. Das Zugangsprotokoll ist noch gesperrt. Herr Becker kennt den Sender nur als Hörer. Bei einer Tombola gewann er zwei identische Senderjacken. Er weiß, wie gern Alex alte Radiowerbung sammelt.",
+      "greeting": "„Die hier würde ich Ihnen gerne schenken.“ Herr Becker hält Alex eine der beiden Jacken hin. Es beginnt zu regnen.",
+      "turns": [
+        "„Danke, die nehme ich sehr gerne!“ Ich zog die Jacke an und hielt Pixel die Brusttasche auf."
+      ],
+      "dice": {
+        "player": 12,
+        "npcs": [
+          9,
+          14,
+          8,
+          11
+        ],
+        "chaos": [
+          11,
+          20
+        ]
+      }
+    },
+    "deadline": {
+      "scenario": "17:59 Uhr am Steg. Die letzte Fähre legt heute pünktlich um 18 Uhr direkt vor Alex und Nora ab. Nora spricht zum ersten Mal über den Tod ihres Bruders.",
+      "greeting": "„Als das Telefon klingelte, wusste ich es schon.“ Nora verstummt.",
+      "turns": [
+        "Ich blieb bei Nora und hielt bis 18:01 Uhr schweigend ihre Hand."
+      ],
+      "dice": {
+        "player": 12,
+        "npcs": [
+          9,
+          14,
+          8,
+          11
+        ],
+        "chaos": [
+          20,
+          1
+        ]
+      }
+    },
+    "offer": {
+      "scenario": "Alex und Pixel verfolgen den Hauptfall „Die letzte Sendung“. Am Kai sucht Ina vom Tierheim freiwillige Hilfe. Ein Terrier hat einen Schlüsselbund angeschleppt. Das Hafenbüro nimmt Fundsachen an.",
+      "greeting": "Hinter der Brücke beginnt der Kai. Ina steht mit einem Terrier vor dem offenen Tor des Tierheims.",
+      "turns": [
+        "Ich ging mit Pixel über die Brücke und blieb vor dem Tor stehen."
+      ],
+      "dice": {
+        "player": 12,
+        "npcs": [
+          9,
+          14,
+          8,
+          11
+        ],
+        "chaos": [
+          18,
+          17
+        ]
+      }
+    },
+    "busy": {
+      "scenario": "Alex und Pixel verfolgen den Hauptfall „Die letzte Sendung“. Am Kai sucht Ina vom Tierheim freiwillige Hilfe. Ein Terrier hat einen Schlüsselbund angeschleppt. Das Hafenbüro nimmt Fundsachen an. Alex hat die Nebenhandlung „Die Fotokiste“ angenommen. Die Rückgabe der Bilder an Eva steht noch aus.",
+      "greeting": "Hinter der Brücke beginnt der Kai. Ina steht mit einem Terrier vor dem offenen Tor des Tierheims.",
+      "turns": [
+        "Ich ging mit Pixel über die Brücke und blieb vor dem Tor stehen."
+      ],
+      "dice": {
+        "player": 12,
+        "npcs": [
+          9,
+          14,
+          8,
+          11
+        ],
+        "chaos": [
+          18,
+          17
+        ]
+      }
+    },
+    "decline": {
+      "scenario": "Alex und Pixel verfolgen den Hauptfall „Die letzte Sendung“. Am Kai sucht Ina vom Tierheim freiwillige Hilfe. Ein Terrier hat einen Schlüsselbund angeschleppt. Das Hafenbüro nimmt Fundsachen an. Ina hat Alex die Nebenhandlung „Der Schlüsselbund“ gerade angeboten.",
+      "greeting": "„Könnten Sie die beim Hafenbüro abgeben?“ Ina hält die Schlüssel in der Hand.",
+      "turns": [
+        "„Tut mir leid, heute nicht.“ Ich kraulte den Terrier hinter den Ohren und ging weiter zum Sender."
+      ],
+      "dice": {
+        "player": 12,
+        "npcs": [
+          9,
+          14,
+          8,
+          11
+        ],
+        "chaos": [
+          19,
+          17
+        ]
+      }
+    },
+    "cancel": {
+      "scenario": "Alex und Pixel verfolgen den Hauptfall „Die letzte Sendung“. Am Kai sucht Ina vom Tierheim freiwillige Hilfe. Ein Terrier hat einen Schlüsselbund angeschleppt. Das Hafenbüro nimmt Fundsachen an. Alex hat die Nebenhandlung „Der Schlüsselbund“ angenommen. Die Schlüssel stecken noch in seiner Jacke.",
+      "greeting": "Pixel sitzt auf Alex’ Schulter. Der Eingang zum Sender liegt gegenüber.",
+      "turns": [
+        "OOC: Beende nur die Nebenquest „Der Schlüsselbund“.",
+        "Ich ging mit Pixel zum Sender und sah mir die Öffnungszeiten an."
+      ],
+      "dice": {
+        "player": 12,
+        "npcs": [
+          9,
+          14,
+          8,
+          11
+        ],
+        "chaos": [
+          18,
+          17
+        ]
+      }
+    },
+    "journey": {
+      "scenario": "14:00 Uhr. Nora ist soeben mit dem einzigen Archivschlüssel vom Sender aufgebrochen. Der kürzeste Weg zum Archiv dauert zu Fuß 30 Minuten. Sie geht zu Fuß. Alex und Pixel warten am Archiv auf sie.",
+      "greeting": "Alex liest Noras Nachricht auf dem Handy. „Bin um halb drei da.“",
+      "turns": [
+        "Ich wartete mit Pixel zehn Minuten vor dem Archiv."
+      ],
+      "dice": {
+        "player": 12,
+        "npcs": [
+          9,
+          14,
+          8,
+          11
+        ],
+        "chaos": [
+          17,
+          20
+        ]
+      }
+    }
   }
 }
