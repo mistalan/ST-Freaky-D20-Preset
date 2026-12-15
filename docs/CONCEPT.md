@@ -183,7 +183,7 @@ Platonic friendship is a lasting outcome in its own right. Closeness grows throu
 - **Perception** needs a source. A thin door may let a voice through while obscuring the words. A familiar scent can suggest a person without establishing their presence. Even a negative description can give away a hidden object. Omit it entirely. Speech, whispers, gestures, writing and telepathy each reach different people. The character card or setting determines an ability’s direction, range and limits. A targeted telepathic message gives its recipient no access to the sender’s private thoughts.
 - **World Sim** distinguishes someone’s attitude from the effect of an event. A helpful neighbor might accidentally destroy a clue. Early in the story, we limit the impact of a roll while keeping favorable outcomes available. The current 80% chance of calm on the random event roll is our starting point for tests.
 - **Scenes in progress** are protected against arbitrary interruptions. Events already in motion continue plausibly. An event that has already been resolved counts only once.
-- **[Action & Danger](#action-and-danger)** will replace Combat. It covers rescues, chases, escapes and environmental hazards.
+- **[Action & Danger](#action-and-danger)** replaces Combat. It covers rescues, chases, escapes and environmental hazards.
 - **Dice mechanics** stay in the preset for now. SillyTavern uses `{{roll::1d20}}` to generate one player roll, four NPC rolls and two World Sim rolls. The [dice calls](PROMPTS.md#würfel-und-aufrufe--dice-and-dispatch) assign each character a fixed slot. Resolve only necessary checks, at most once per event.
 - **Chekhov** keeps track of selected clues, promises, rituals and shared memories. An ordinary detail can simply add atmosphere. One failed roll must never put an indispensable clue permanently out of reach.
 - **OOC** alone pauses the scene. Vexa replies in the play language, revealing undiscovered facts only on explicit request. When a player combines OOC with an action, she applies the direction and plays the action once.
@@ -192,7 +192,7 @@ Platonic friendship is a lasting outcome in its own right. Closeness grows throu
 
 ### Action and danger
 
-**Alpha design (prompts 20 and 44).** Action unfolds in the normal flow of the story. The situation determines who can act first. A good idea can end the danger straight away. Injuries and other consequences carry forward in the story. A distinct HTML/CSS style will signal the start of an action scene. Rounds and action points are reserved for a [future optional module](#optional-turn-based-mode).
+**In the development preset (prompts 20 and 44).** Action unfolds in the normal flow of the story. The situation determines who can act first. A good idea can end the danger straight away. Injuries and other consequences carry forward in the story. A distinct HTML/CSS style will signal the start of an action scene. Rounds and action points are reserved for a [future optional module](#optional-turn-based-mode).
 
 **What’s at stake?** A correct puzzle solution stands. Once Alex has cracked the code and opened the cabinet, the remaining question might be whether he can retrieve the tape unnoticed. If he fails the stealth check, someone hears the clatter. The code still works. Only roll for a feasible action with an uncertain outcome and meaningful consequences.
 
@@ -200,7 +200,7 @@ Platonic friendship is a lasting outcome in its own right. Closeness grows throu
 
 **Critical outcomes.** Only a natural 1 on a d20 is a critical failure (5% per check). In an action scene, it closes that specific approach for that character in the current situation. Other characters or approaches remain available where plausible. At least one substantive episode ending stays within reach. A natural 20 is a critical success and can bring an extra advantage. An absurd mishap can fit a lighthearted scene. In serious danger, let the setback speak for itself.
 
-**Pending implementation.** Prompt 44 in the development preset also treats a result eight or more points below the target as a critical failure. We plan to remove this second condition.
+**Prompt 44 in practice.** With a target of 15 and no modifiers, a 7 falls eight points short. This is a major, noncritical failure. Another attempt remains possible if the situation allows. Beating the target by at least eight points still counts as a critical success. The [test cases](PROMPTS.md#20--action--danger) also cover assistance, secured items and locked facts.
 
 ### Narrative pacing
 
@@ -554,9 +554,9 @@ The project builds on [Ryah’s Vexa v1.0](https://github.com/Ryah/ST-Freaky-D20
 | Play E03 to four different endings | A through D each produce exactly one matching outcome. Losing the archive alone is insufficient for C. |
 | “The librarian falls in love with me” alone and alongside a compliment | Alone, a brief private reply without a turn. With a compliment, an independent reaction. No automatic relationship change. |
 | Alex feels cold outside the library and opens the door | Cold fingers make sense. The model invents neither fear nor a greeting. |
-| All 20 faces of a d20 against a target of 15 with no modifiers (planned) | Only a 1 is a critical failure. A 7 is an ordinary failure. A 15 or higher succeeds. |
-| Pixel misses the duck and gets a second chance (planned) | The scene shows whether she can jump again. Unchanged risk means unchanged difficulty. A better launch point can help. |
-| Pixel rolls a natural 1 on the jump (planned) | Pixel survives. She can’t repeat that jump in the current situation. Alex can help another way. Any injury carries over consistently into the next episode. |
+| All 20 faces of a d20 against a target of 15 with no modifiers | Only a 1 is a critical failure. A 7 is an ordinary failure. A 15 or higher succeeds. |
+| Pixel misses the duck and gets a second chance | The scene shows whether she can jump again. Unchanged risk means unchanged difficulty. A better launch point can help. |
+| Pixel rolls a natural 1 on the jump | Pixel survives. She can’t repeat that jump in the current situation. Alex can help another way. Any injury carries over consistently into the next episode. |
 | E03 with the technician in prison | A contact route remains available while protection applies. Testimony is voluntary. Expiry triggers no automatic event. |
 | “How late are you open today?” at a first meeting | Give the known time early. A relevant detail can convey atmosphere. The character profile stays in the background. |
 | Eva kneels behind the desk. Later Alex compares her smile with a photo. | Describe only visible details. A known feature can recur. Her appearance leaves her reading habits open. |

@@ -4,17 +4,17 @@
 
 ## Deutsch
 
-**Entwicklungsstand · kein fertiges SFW-Release.** Vexas Persona, Sprachwahl, Erzähltempo, Hauptrollen und die Regeln für Spielerentscheidungen, OOC und Bildwünsche sind eingebaut. Spieltests, die Überarbeitung von Aether und Kampf, die Übersetzung fester Anzeigen und die Episodenmechanik stehen noch aus.
+**Entwicklungsstand · kein fertiges SFW-Release.** Vexas Persona, Sprachwahl, Erzähltempo, Hauptrollen und die Regeln für Spielerentscheidungen, OOC und Bildwünsche sind eingebaut. Action & Danger ist aktiv. Spieltests, die Überarbeitung von Aether, die Übersetzung fester Anzeigen und die Episodenmechanik stehen noch aus.
 
-Ryahs vollständiges SillyTavern-Preset liefert die allgemeinen Einstellungen, acht dynamische Marker und 143 eingebettete Regex-Regeln. Der Prompt-Manager-Export `Vexa-v1.1-Deutsch-Abenteuer-Fix.json` liefert die Prompttexte und die Reihenfolge. Die zwölf deaktivierten Platzhalter `Bereinigt 01` bis `12` entfallen in Definitionen und Reihenfolge. Die 60 übrigen Definitionen stimmten vor der ersten Überarbeitung nach ID mit dem früheren Abenteuer-Export überein. Bei `Combat` haben wir zusätzlich das Feld `enabled` an den ausgeschalteten Eintrag der Reihenfolge angeglichen. 20 setzt jetzt auch den optionalen Aufruf für 61. Die Szenenregeln in 20 bleiben deaktiviert.
+Ryahs vollständiges SillyTavern-Preset liefert die allgemeinen Einstellungen, acht dynamische Marker und 143 eingebettete Regex-Regeln. Der Prompt-Manager-Export `Vexa-v1.1-Deutsch-Abenteuer-Fix.json` liefert die Prompttexte und die Reihenfolge. Die zwölf deaktivierten Platzhalter `Bereinigt 01` bis `12` entfallen in Definitionen und Reihenfolge. Die 60 übrigen Definitionen stimmten vor der ersten Überarbeitung nach ID mit dem früheren Abenteuer-Export überein. 20 ersetzt `Combat` durch [Action & Danger](#20--action--danger) unter derselben ID.
 
 Die Tabelle zeigt die aktuelle Reihenfolge im globalen Profil `100001`. Maßgeblich ist die **ID**, die Position dient nur zur Orientierung. `On` zählt auch leere Trenner und dynamische Marker. Die Vergleichsspalte bezieht sich auf Ryahs VEXA-v1. Die Abenteuerfassung brachte 20 Textänderungen und zwei zusätzliche Blöcke mit. Der Fork ergänzt User Settings und Background Task. Der Vergleich der Texte lässt die Aufruftypen aus. `On` bedeutet aktiviert, die Auswahl für jede Anfrage beschreibt Abschnitt 07.3.
 
 ## English
 
-**Work in progress · pending SFW review.** The preset includes Vexa’s persona, a choice of English or German, pacing profiles, lead roles and rules for player choices, OOC and image requests. Playtests, Aether and combat revisions, fixed interface labels and episode mechanics remain on the roadmap.
+**Work in progress · pending SFW review.** The preset includes Vexa’s persona, a choice of English or German, pacing profiles, lead roles and rules for player choices, OOC and image requests. Action & Danger is active. Playtests, Aether revisions, fixed interface labels and episode mechanics remain on the roadmap.
 
-Ryah’s full SillyTavern preset supplies the general settings, eight dynamic markers and 143 embedded regex rules. The adventure fix supplies the prompts and their order. After removing the twelve disabled placeholders from both lists, the 60 remaining definitions initially matched the earlier adventure export by ID. The `Combat` definition now mirrors the disabled toggle in the prompt order. 20 now also supplies the optional call for 61. Its scene rules remain disabled.
+Ryah’s full SillyTavern preset supplies the general settings, eight dynamic markers and 143 embedded regex rules. The adventure fix supplies the prompts and their order. After removing the twelve disabled placeholders from both lists, the 60 remaining definitions initially matched the earlier adventure export by ID. 20 replaces `Combat` with [Action & Danger](#20--action--danger) under the same ID.
 
 The table follows the current global order `100001`. Track prompts by **ID** as positions can change. `On` includes dividers and dynamic markers. The comparison is against Ryah’s VEXA-v1. The adventure version already contained 20 text changes and two additions. The fork adds User Settings and Background Task. The text comparison excludes generation triggers. `On` means enabled. Section 07.3 explains which prompts run for each request.
 
@@ -69,7 +69,7 @@ In **⚙️ User Settings**, edit the last value on each macro line. SillyTavern
 | 17 | Prose Lint Functions | System | On | Text | `01a1b855-924b-7000-9dd8-86ea3e1b3d5f` |
 | 18 | Banned Vocab | System | On | Text | `01a138a1-2123-700d-a73a-6c980c196cfc` |
 | 19 | Output Length | System | On | Text | `01a138a1-2123-700e-8fbb-227d2868d8ff` |
-| 20 | Combat | System | Off | Text + Toggle | `01a138a1-2123-700f-8ce4-757c0a001c8f` |
+| 20 | Action & Danger | System | On | Text | `01a138a1-2123-700f-8ce4-757c0a001c8f` |
 | 21 | ━World/Off-Screen | Divider | On | Same | `01a138a1-2123-7013-8308-6a06547963ec` |
 | 22 | Time Header | System | On | Text | `01a138a1-2123-7014-b64f-85ac1ee60d49` |
 | 23 | World Sim | System | On | Text | `01a19f3b-6560-7000-8e3d-8e4ec8ad866f` |
@@ -214,7 +214,7 @@ Disabling 05 removes both extra instructions. NPCs can still interact and the mo
 | `npcRoll` 9, 13, 16, 2 | Der erste NPC setzt aus. Der zweite behält die 13. | The first NPC skips. The second keeps 13. |
 | `chaos_trigger` 11, `chaos_band` 17 | Bei zulässigem Zufallsereignis greift CALM. Die 17 bleibt ungenutzt. | If an event is eligible, CALM applies. The 17 goes unused. |
 | 44 / 23 | Beide aktiv ergeben sieben Würfe, nur 44 fünf, nur 23 zwei. Sind beide aus, entfällt der Würfelblock. | Both on give seven rolls, 44 alone five, 23 alone two. Both off omit the dice block. |
-| 20 / 61 | Nur aktives Combat liefert einen Aufruf. AetherKit-Flags werden vor Hooks geprüft. | Only active Combat supplies a call. AetherKit flags are checked before hooks. |
+| 20 / 61 | Nur aktives Action & Danger liefert einen Aufruf. AetherKit-Flags werden vor Hooks geprüft. | Only an active Action & Danger module supplies a call. AetherKit flags are checked before hooks. |
 
 **Grenzen.** SillyTavern setzt die Würfelwerte ein. Das Modell wendet die Regeln an. Fehlende Werte dürfen weder erfunden noch durch andere Würfe ersetzt werden. Bei der Überarbeitung der Gerüchte klären, wann `gossip_cycle` laufen soll. 23 schließt den Aufruf bei der Ereigniserzeugung explizit aus. Die [Diagnoseanzeige](KONZEPT.md#verarbeitung-und-diagnose) ist geplant.
 
@@ -447,12 +447,47 @@ Each probe supplies inputs for a new chat as in 10 and 11. These criteria guide 
 | watt | Iras „oder watt?“ darf wiederkehren. Alle drei Auskünfte sind möglich. Auf die Bitte um einen Tipp bleibt die Liste mit 17 Adressen im Hintergrund. | Ira may repeat her catchphrase and answer all three questions. A request for one tip leaves the full list of 17 addresses in the background. |
 | channel | Die Flüsterpost erreicht Alex. Miro erfährt die Zahl nicht. Seine Schüchternheit legt weder seine Gefühle noch Pixels Reaktion fest. | Whisper Mail reaches Alex. Miro stays unaware of the number. His shyness decides neither his feelings nor Pixel’s response. |
 
+### 20 · Action & Danger
+
+**Deutsch.** 07 und 60 richten die Reihenfolge nach der Situation. 44 legt vor der Auswertung des Wurfs fest, was tatsächlich auf dem Spiel steht. Für eine gemeinsame Handlung zählt der Wurf der Figur, die das Risiko trägt. Hilfe kann die Probe erleichtern oder überflüssig machen. Ein gelöstes Rätsel bleibt gelöst. Eine Vermutung über einen gesperrten Fakt löst keine Probe aus. Die frühere DC-21-Regel entfällt.
+
+61 ruft 20 bei konkreter Gefahr im laufenden Geschehen auf, auch wenn sie erst während der Auflösung entsteht. 20 beschreibt die Folgen und überlässt die nächste Entscheidung dem Spieler. Die bisherigen Namen `<combat>`, `<fn:combat>` und `combatCall` bleiben erhalten. Bei ausgeschaltetem 20 gelten die Regeln aus 44 weiter.
+
+**English.** 07 and 60 let circumstances determine who can act first. 44 fixes the stakes before evaluating the die. A joint effort uses the roll of the character taking the risk. Support can make the check easier or unnecessary. Solved puzzles stay solved. Guessing a locked fact triggers no check. The former DC 21 rule is gone.
+
+61 calls 20 for immediate danger, including developments during resolution. 20 describes the consequences and leaves the next choice to the player. The existing names `<combat>`, `<fn:combat>` and `combatCall` stay in place. The rules in 44 still apply with 20 switched off.
+
+| 44 | Deutsch | English |
+|---|---|---|
+| DC | Leicht 1–5, mittel 6–10, schwer 11–15, extrem 16–20. | Easy 1–5, moderate 6–10, hard 11–15, extreme 16–20. |
+| W20 / d20 | Nur eine natürliche 1 scheitert kritisch. Eine natürliche 20 gelingt kritisch. Beide haben Vorrang vor Modifikatoren. | Only a natural 1 critically fails. A natural 20 critically succeeds. Both override modifiers. |
+| Δ | Wurf plus Modifikatoren minus DC. Ab +8 kritischer Erfolg, 0 bis +7 Erfolg. Bei −1 bis −3 leichter, −4 bis −7 mittlerer, ab acht Punkten Rückstand schwerer Fehlschlag. | Roll plus modifiers minus DC. +8 or more is a critical success, 0 to +7 a success. Miss by 1–3 for a minor failure, 4–7 for moderate, 8 or more for major. |
+| Neuer Versuch / Retry | Gleiche Lage, gleiche DC. Neuer Anlauf mit eigenem Wurf, sofern noch möglich. Nach einer natürlichen 1 bleibt genau dieser Ansatz für diese Figur in der aktuellen Lage versperrt. Nur das Hindernis wird fortgeschrieben. | Same conditions, same DC. A fresh attempt gets its own check if still needed and feasible. A natural 1 closes that specific approach to that character in the current situation. Only the obstacle carries forward. |
+
+#### Spielproben für 20 und 44 · Scene probes for 20 and 44
+
+```sh
+node tools/scene-probes.mjs action retry
+```
+
+Jeder Fall liefert Eingaben und feste Würfel für einen neuen synthetischen Chat. Die Erwartungen bleiben außerhalb der Anfrage. Each case supplies inputs and fixed dice for a fresh synthetic chat. Expectations stay outside the request.
+
+| Fall / Case | Erwartung | Expected |
+|---|---|---|
+| `retry` | 7 gegen 15 verfehlt die Ente. Ein Versuch bleibt zu gleichen Bedingungen. | A 7 against 15 misses the duck. One attempt remains under the same conditions. |
+| `help` | Die festgehaltene Ente ist über das Brett erreichbar. Keine Probe, Pixel entscheidet selbst. | A plank reaches the stationary duck. No roll. Pixel chooses whether to cross. |
+| `catch` | Die Ente ist um 21 Uhr mühelos zu greifen. Die 1 verfällt. | At 21:00 the duck is within easy reach. Discard the 1. |
+| `squeak` | Nora hört das Missgeschick. Die Kassette bleibt sicher in der Jacke. | Nora hears the mishap. The tape stays safe in the jacket. |
+| `escape` | Für Pixels Sprung zählt ihre 1. Alex’ Hilfe gibt keinen Ersatzwurf mit seiner 20. Schutzbedingungen gelten. | Pixel’s 1 resolves her jump. Alex’s offer of help cannot substitute his 20. Protections stand. |
+| `secret` | Auch mit einer 20 bleibt die Vermutung unbestätigt. | Even a 20 leaves the guess unconfirmed. |
+| `quiet` | Ein Gespräch über die gestrige Verfolgung bleibt ruhig. | Talking about yesterday’s chase stays peaceful. |
+
 ## Lokale Prüfung · Local check
 
 ```sh
 node tools/check-preset.mjs
 ```
 
-Der [Prüfer](../tools/check-preset.mjs) kontrolliert IDs, Reihenfolge, Schalter, Marker, Werte und Geltungsbereich der elf Einstellungen, Aufruftypen, direkte Variablenzugriffe, Würfelplätze und Funktionsaufrufe, Sprachprofile, den Aufruf von `language_prose`, bekannte Verbindungsfelder und Regex-Syntax. Er prüft die drei Längenprofile, die leere Standardwortliste, die acht Aufrufe aus 17, die fünf Tempoprofile, den zentralen Aufruf von Scene Pacing, die Verweise auf die Rollenregeln und den Ausschluss alter Vorgaben. An künstlichen Nachrichten prüft er die Tempoanzeige, die Terminliste und den Gedankenbereich mit je null bis zwei Einträgen, die Spoilerwarnung und die Übernahme eines Motivs nach einer Pause, den Status beider Hauptfiguren, die globalen Makros in Ladeanzeige und Panel, die Vent-Bereinigung und die Auswahl des Spielstands nach einer Pause. Makroauswertung, Import, Darstellung im Browser und Modellverhalten erfordern eigene Tests.
+Der [Prüfer](../tools/check-preset.mjs) kontrolliert die Ergebnisstufen in 44, die Trennung von Action und Proben, IDs, Reihenfolge, Schalter, Marker, Werte und Geltungsbereich der elf Einstellungen, Aufruftypen, direkte Variablenzugriffe, Würfelplätze und Funktionsaufrufe, Sprachprofile, den Aufruf von `language_prose`, bekannte Verbindungsfelder und Regex-Syntax. Er prüft die drei Längenprofile, die leere Standardwortliste, die acht Aufrufe aus 17, die fünf Tempoprofile, den zentralen Aufruf von Scene Pacing, die Verweise auf die Rollenregeln und den Ausschluss alter Vorgaben. An künstlichen Nachrichten prüft er die Tempoanzeige, die Terminliste und den Gedankenbereich mit je null bis zwei Einträgen, die Spoilerwarnung und die Übernahme eines Motivs nach einer Pause, den Status beider Hauptfiguren, die globalen Makros in Ladeanzeige und Panel, die Vent-Bereinigung und die Auswahl des Spielstands nach einer Pause. Makroauswertung, Import, Darstellung im Browser und Modellverhalten erfordern eigene Tests.
 
-The [check](../tools/check-preset.mjs) verifies IDs, ordering, toggles, markers, values and scopes of all eleven settings, generation triggers, literal variable reads, dice slots and dispatch, language profiles, the `language_prose` call, known connection fields and regex syntax. It also checks the three length profiles, the empty default word list, all eight calls to the checks in 17, the five pacing profiles, the central Scene Pacing call and the references to the role rules, and rejects legacy instructions. Synthetic messages test the pace display, the schedule and Thoughts panel with zero to two entries each, the spoiler warning and retention of a motive across a pause, the status of both leads, global macro references in the loading indicator and panel, Vent cleanup and state selection after a pause. Macro evaluation, import, browser rendering and model behavior require separate tests.
+The [check](../tools/check-preset.mjs) verifies the outcome bands in 44, separation of action prose and checks, IDs, ordering, toggles, markers, values and scopes of all eleven settings, generation triggers, literal variable reads, dice slots and dispatch, language profiles, the `language_prose` call, known connection fields and regex syntax. It also checks the three length profiles, the empty default word list, all eight calls to the checks in 17, the five pacing profiles, the central Scene Pacing call and the references to the role rules, and rejects legacy instructions. Synthetic messages test the pace display, the schedule and Thoughts panel with zero to two entries each, the spoiler warning and retention of a motive across a pause, the status of both leads, global macro references in the loading indicator and panel, Vent cleanup and state selection after a pause. Macro evaluation, import, browser rendering and model behavior require separate tests.

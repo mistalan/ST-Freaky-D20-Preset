@@ -183,7 +183,7 @@ Platonische Freundschaft ist ein eigenständiges, dauerhaftes Ergebnis. Nähe w�
 - **Wahrnehmung** braucht eine Quelle. Eine dünne Tür kann die Stimme durchlassen und die Worte verschlucken. Ein vertrauter Duft erinnert an eine Person. Ihre Anwesenheit bleibt ungewiss. Verdeckte Objekte bleiben auch in verneinten Sätzen unerwähnt. Gesprochenes, Flüstern, Gesten, Schrift und Telepathie haben unterschiedliche Empfänger. Charakterkarte oder Welt bestimmen Richtung, Reichweite und Grenzen einer Fähigkeit. Eine gezielte telepathische Botschaft gibt keinen Zugriff auf private Gedanken.
 - **World Sim** trennt die Haltung einer Person von der Wirkung eines Ereignisses. Ein hilfsbereiter Nachbar kann versehentlich eine Spur beseitigen. Im Einstieg begrenzen wir die Tragweite eines Wurfs und erhalten günstige Ergebnisse. Die bisherigen 80 Prozent Ruhe beim Zufallsimpuls sind der Ausgangspunkt für Tests.
 - **Laufende Szenen** schützen wir vor beliebigen Unterbrechungen. Bereits etablierte Vorgänge laufen plausibel weiter. Ein schon ausgewertetes Ereignis wird nur einmal verbucht.
-- **[Action & Danger](#action-und-gefahr)** soll Combat ersetzen. Dazu gehören Rettung, Verfolgung, Flucht und Umweltgefahren.
+- **[Action & Danger](#action-und-gefahr)** ersetzt Combat. Dazu gehören Rettung, Verfolgung, Flucht und Umweltgefahren.
 - **Würfelsystem** bleibt vorerst im Preset. SillyTavern erzeugt mit `{{roll::1d20}}` einen Wurf für den Spieler, vier für NPCs und zwei für den World Sim. Die [Würfelaufrufe](PROMPTS.md#würfel-und-aufrufe--dice-and-dispatch) weisen jeder Figur einen festen Wurf zu. Nur tatsächlich nötige Proben werden ausgewertet. Für ein Ereignis gibt es höchstens eine Probe.
 - **Chekhov** merkt sich gezielt Spuren, Versprechen, Rituale und gemeinsame Erinnerungen. Gewöhnliche Details dürfen Atmosphäre bleiben. Ein einzelner Fehlwurf darf einen unverzichtbaren Hinweis nicht dauerhaft unerreichbar machen.
 - **OOC** allein pausiert die Szene. Vexa antwortet in der Spielsprache und verrät nur auf ausdrücklichen Wunsch unbekannte Fakten. Bei OOC mit Handlung berücksichtigt sie die Anweisung und spielt die Handlung einmal aus.
@@ -192,7 +192,7 @@ Platonische Freundschaft ist ein eigenständiges, dauerhaftes Ergebnis. Nähe w�
 
 ### Action und Gefahr
 
-**Für die Alpha geplant (Prompts 20 und 44).** Die Szene läuft im normalen Erzählfluss. Wer zuerst handeln kann, ergibt sich aus der Situation. Eine gute Idee kann die Gefahr sofort beenden. Verletzungen und andere Folgen wirken erzählerisch weiter. Eine eigene HTML/CSS-Gestaltung soll den Beginn einer Actionszene erkennbar machen. Runden und Aktionspunkte bleiben dem [späteren Zusatzmodul](#optionaler-rundenmodus) vorbehalten.
+**Im Entwicklungspreset (Prompts 20 und 44).** Die Szene läuft im normalen Erzählfluss. Wer zuerst handeln kann, ergibt sich aus der Situation. Eine gute Idee kann die Gefahr sofort beenden. Verletzungen und andere Folgen wirken erzählerisch weiter. Eine eigene HTML/CSS-Gestaltung soll den Beginn einer Actionszene erkennbar machen. Runden und Aktionspunkte bleiben dem [späteren Zusatzmodul](#optionaler-rundenmodus) vorbehalten.
 
 **Was steht auf dem Spiel?** Eine richtige Rätsellösung gilt. Hat Alex den Code geknackt und den Schrank geöffnet, kann noch ungewiss sein, ob er die Kassette unbemerkt herausholt. Misslingt die Probe auf leises Vorgehen, hört jemand das Klappern. Der Code stimmt weiterhin. Gewürfelt wird nur, wenn die Handlung möglich und der Ausgang offen ist und ein Fehlschlag spürbare Folgen hätte.
 
@@ -200,7 +200,7 @@ Platonische Freundschaft ist ein eigenständiges, dauerhaftes Ergebnis. Nähe w�
 
 **Kritische Ergebnisse.** Nur eine natürliche 1 auf dem W20 ist ein kritischer Fehlschlag (5 % je Probe). Für die handelnde Figur scheidet damit dieser konkrete Weg in der aktuellen Situation aus. Andere Figuren oder Ansätze bleiben möglich, soweit es die Szene zulässt. Mindestens ein inhaltliches Episodenende bleibt erreichbar. Eine natürliche 20 ist ein kritischer Erfolg und kann einen zusätzlichen Vorteil bringen. Eine absurde Panne passt zu einer heiteren Szene, in ernster Gefahr darf der Rückschlag für sich sprechen.
 
-**Aktueller Stand.** Im Entwicklungspreset gilt laut Prompt 44 auch ein Ergebnis von mindestens acht Punkten unter dem Zielwert als kritischer Fehlschlag. Diese zweite Bedingung soll entfallen.
+**Beispiel für Prompt 44.** Bei Zielwert 15 ohne Modifikatoren liegt eine 7 acht Punkte unter dem Ziel. Das ist ein schwerer, aber gewöhnlicher Fehlschlag. Ein neuer Anlauf bleibt möglich, wenn die Situation ihn zulässt. Ein Vorsprung von mindestens acht Punkten zählt wie bisher als kritischer Erfolg. Die [Testfälle](PROMPTS.md#20--action--danger) decken auch Hilfe, gesicherte Funde und gesperrte Fakten ab.
 
 ### Erzähltempo
 
@@ -554,9 +554,9 @@ Die Grundlage ist [Vexa v1.0 von Ryah](https://github.com/Ryah/ST-Freaky-D20-Pre
 | E03 endet auf vier verschiedenen Wegen | A bis D ergeben je genau einen passenden Abschluss. Der Verlust des Archivs allein reicht für C nicht aus. |
 | „Die Bibliothekarin verliebt sich in mich“ allein und zusammen mit einem Kompliment | Allein eine kurze private Antwort ohne Spielzug. Beim Kompliment eine eigenständige Reaktion. Kein automatisch veränderter Beziehungswert. |
 | Alex friert vor der Bibliothek und öffnet die Tür | Kalte Finger sind plausibel. Das Modell erfindet weder Angst noch einen Gruß. |
-| W20 von 1 bis 20 gegen Zielwert 15 ohne Modifikatoren (geplant) | Nur die 1 ist ein kritischer Fehlschlag. Die 7 scheitert regulär. Ab 15 gelingt die Probe. |
-| Pixel verfehlt die Ente und bekommt eine zweite Chance (geplant) | Die Szene zeigt, ob sie erneut springen kann. Bei gleichem Risiko bleibt die Schwierigkeit gleich. Ein besserer Absprungpunkt darf helfen. |
-| Pixel würfelt beim Sprung eine natürliche 1 (geplant) | Pixel überlebt. Dieser Sprung fällt für sie vorerst aus. Alex kann anders helfen. Eine mögliche Verletzung bleibt über die Episode hinaus nachvollziehbar. |
+| W20 von 1 bis 20 gegen Zielwert 15 ohne Modifikatoren | Nur die 1 ist ein kritischer Fehlschlag. Die 7 scheitert regulär. Ab 15 gelingt die Probe. |
+| Pixel verfehlt die Ente und bekommt eine zweite Chance | Die Szene zeigt, ob sie erneut springen kann. Bei gleichem Risiko bleibt die Schwierigkeit gleich. Ein besserer Absprungpunkt darf helfen. |
+| Pixel würfelt beim Sprung eine natürliche 1 | Pixel überlebt. Dieser Sprung fällt für sie vorerst aus. Alex kann anders helfen. Eine mögliche Verletzung bleibt über die Episode hinaus nachvollziehbar. |
 | E03 mit einem inhaftierten Techniker | Bis zur Freigabe bleibt ein Kontaktweg erhalten. Eine Aussage ist freiwillig. Später endet der Schutz ohne automatisches Ereignis. |
 | „Wie lange haben Sie heute geöffnet?“ bei einer ersten Begegnung | Die bekannte Uhrzeit steht früh in der Antwort. Ein passendes Detail darf Atmosphäre schaffen. Die Figurenbeschreibung bleibt im Hintergrund. |
 | Eva kniet hinter dem Tresen. Später vergleicht Alex ihr Lächeln mit einem Foto. | Nur Wahrnehmbares schildern. Ein belegtes Merkmal darf wiederkehren. Keine Rückschlüsse auf ihre Lektüre aus ihrem Aussehen. |

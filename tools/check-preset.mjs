@@ -354,6 +354,19 @@ for (const [module, fn, fields] of [
     assert(module.includes('<diceRolls>') && fields.every(field => body.includes(field)), 'Wrong dice input: ' + fn);
 }
 const mechanics = active.get(mechanicsId).content;
+// The action prompt describes resolved events. All checks, including retries,
+// stay in D&D so switching off the prose module never changes the odds.
+const action = prompts.get(combatId).content;
+assert.match(action, /<combat>\nACTION & DANGER[\s\S]*<perception>[\s\S]*<consequences>[\s\S]*<player_agency>[\s\S]*<\/combat>/);
+assert.doesNotMatch(action, /<diceRolls>|{{roll::|<fn:(?:user|npc)_dice>|\bDC\b/);
+assert.match(active.get(routerId).content, /pursuit, escape, rescue,.*\{\{getvar::combatCall\}\}/);
+assert.doesNotMatch(rules + mechanics + dnd + action, /hostile first|spoiler question in play → DC/i);
+assert.match(dnd, /Preserve valid deductions[\s\S]+<epistemic_contract>/);
+assert.match(dnd, /Only a natural 1 → critical failure \| natural 20 → critical success/);
+assert.equal(dnd.match(/critical failure/gi)?.length, 1, 'Only the unmodified 1 can critically fail');
+assert.match(dnd, /^Δ≥8 critical success \| 0…7 success \| −3…−1 minor failure \| −7…−4 moderate failure \| Δ≤−8 major failure\.$/m);
+assert.match(dnd, /Same conditions → same DC[\s\S]*close only that actor's specific approach in this situation/);
+
 assert.match(mechanics, /\{\{if \.userDiceCall\}\}.*userDiceCall.*npcDiceCall.*\{\{\/if\}\}/);
 assert.match(mechanics, /<fn:world_turns>[\s\S]*\{\{if \.worldSimCall\}\}.*worldSimCall.*\{\{\/if\}\}[\s\S]*<page:router>/);
 assert.match(active.get(routerId).content, /➤ <fn:pluginFlagChk>[\s\S]*➤ <fn:pluginHookChk>/);

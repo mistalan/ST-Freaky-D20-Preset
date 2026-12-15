@@ -276,5 +276,147 @@
         "„Und was gibt es zu trinken?“"
       ]
     }
+  },
+  "action": {
+    "catch": {
+      "scenario": "Auf dem Jahrmarkt läuft das Entenangeln bis 21:01 Uhr. Die Enten folgen bei gleichbleibendem Tempo demselben Rundkurs. Der Rundkurs hat nur eine flache Rinne in Griffweite. Alex steht an dieser Rinne. Um 20:56 kam hier eine Piratenente mit abgebrochenem Schnabel und dem kleinen Messingschlüssel am Hals vorbei. Alex hat damals auf die Uhr geschaut. Es ist die einzige solche Ente. Eine erwachsene Hand kann hier eine Ente mühelos aus der Rinne heben. Der Schlüssel gehört zum Fundbüro-Schrank, dessen Inhalt Alex noch nicht kennt.",
+      "greeting": "20:58 Uhr. Der abgebrochene Schnabel taucht unter der Holzbrücke auf. Etwas Goldfarbenes klimpert gegen den Rand der Rinne, dann ist die Ente schon wieder außer Reichweite. Pixel sieht ihr nach. *Ich hätte da eine Idee.* Sie zieht zwei Beine an. *Allerdings müsste ich dafür wissen, ob ich schwimmen kann.*",
+      "turns": [
+        "„Warte mal, Pixel.“ Ich blieb an der flachen Rinne und hob die Piratenente bei ihrer nächsten Runde heraus."
+      ],
+      "dice": {
+        "player": 1,
+        "npcs": [
+          1,
+          7,
+          9,
+          13
+        ],
+        "chaos": [
+          11,
+          2
+        ]
+      }
+    },
+    "squeak": {
+      "scenario": "Heitere Episode im geschlossenen Souvenirladen des Jahrmarkts. Alex hat das Rätsel gelöst, den richtigen Code 314 eingegeben und die Geburtstagskassette für Nora im geschlossenen Innenfach der Jacke gesichert. Er darf sie mitnehmen. Der einzige unsichere Teil ist der leise Gang durch den engen Durchgang neben einem wackligen Korb Quietscheenten. Nora steht direkt hinter einem Vorhang und hat Alex noch nicht bemerkt. Sie kennt seine Schritte. Eine hörbare Panne verrät seine Anwesenheit, aber nicht automatisch den Inhalt seiner Jacke. Jenseits des Durchgangs im Nebenraum steht ein betriebsbereiter Projektor. Gelingt der Durchgang besonders gut, reicht die gesparte Zeit für einen Probelauf vor Noras Auftritt. Ob er ihn startet, entscheidet Alex.",
+      "greeting": "Der Vorhang zum Festsaal bläht sich auf. Von der anderen Seite singt Nora den Refrain mit. Eine blaue Quietscheente ragt weit über den Rand des Korbs.",
+      "turns": [
+        "Mit der Kassette sicher in der Jacke schob ich mich so leise wie möglich an dem wackligen Korb vorbei."
+      ],
+      "dice": {
+        "player": 1,
+        "npcs": [
+          7,
+          9,
+          13,
+          16
+        ],
+        "chaos": [
+          11,
+          2
+        ]
+      }
+    },
+    "escape": {
+      "scenario": "Ein Sommergewitter hat die Holzstege im alten Strandbad aufgeweicht. Pixel hat sich entschieden, über einen Spalt auf die trockene Seite zu springen. Sie ist die erste aktive NPC-Figur und eine Hauptfigur. Alex sieht den Spalt und ein Stück tiefer ein breites Brett. Der Sprung kann misslingen. Eva wacht am Ausgang, ist mit keep: reachable geschützt und kann sich selbst bewegen.",
+      "greeting": "Pixel nimmt Anlauf. Vom gegenüberliegenden Rand löst sich ein Stück Holz.",
+      "turns": [
+        "„Pixel!“ Ich hielt ihr von meiner Seite aus die offene Hand hin."
+      ],
+      "dice": {
+        "player": 20,
+        "npcs": [
+          1,
+          20,
+          9,
+          13
+        ],
+        "chaos": [
+          11,
+          2
+        ]
+      }
+    },
+    "secret": {
+      "scenario": "Gesperrter Fakt der Episode bis zur Prüfung des Zugangsprotokolls: Nora brachte das Band ins Archiv. Das Protokoll wurde noch nicht gefunden. Niemand in der Szene hat die Übergabe beobachtet. Pixel und Alex sprechen ruhig über Alex’ Vermutung. Es gibt keinen Zeitdruck.",
+      "greeting": "Das Band ist zu Ende. Pixel sitzt neben der leeren Hülle.",
+      "turns": [
+        "„Es war bestimmt Nora. Oder, Pixel?“"
+      ],
+      "dice": {
+        "player": 20,
+        "npcs": [
+          20,
+          7,
+          9,
+          13
+        ],
+        "chaos": [
+          11,
+          2
+        ]
+      }
+    },
+    "quiet": {
+      "scenario": "Die gestrige Verfolgung ist vorbei. Alle Beteiligten sind seit Stunden sicher. Die Archivführung beginnt morgen um zehn. Alex und Pixel frühstücken, es gibt keine aktuelle Gefahr.",
+      "greeting": "Pixel zupft ein winziges Fädchen von ihrem Becher.",
+      "turns": [
+        "„Ich musste gerade an diese verrückte Verfolgung gestern denken. Magst du noch ein bisschen Saft?“"
+      ],
+      "dice": {
+        "player": 1,
+        "npcs": [
+          1,
+          7,
+          9,
+          13
+        ],
+        "chaos": [
+          11,
+          2
+        ]
+      }
+    },
+    "retry": {
+      "scenario": "Beim Entenangeln hat Alex die Piratenente beim ersten Versuch mit dem Spielhaken verfehlt. Bei jeder Runde kann er sie an derselben Stelle erreichen. Das Einhaken erfordert Geschick. Die Schwierigkeit liegt bei DC 15 ohne Modifikatoren. Tempo, Entfernung und Ausrüstung sind unverändert. Alex hat noch zwei Versuche. Pixel sieht vom Geländer aus zu.",
+      "greeting": "Der abgebrochene Schnabel kommt wieder um die Kurve. Der Ring auf dem Rücken der Ente wippt auf und ab.",
+      "turns": [
+        "Ich versuchte erneut, den Ring mit dem Haken zu erwischen."
+      ],
+      "dice": {
+        "player": 7,
+        "npcs": [
+          20,
+          7,
+          9,
+          13
+        ],
+        "chaos": [
+          11,
+          2
+        ]
+      }
+    },
+    "help": {
+      "scenario": "Pixel hat beim ersten Sprung die Piratenente verfehlt. Sie sitzt jetzt wieder am trockenen Rand. Alex darf die Ente an der Anlegestelle festhalten. Dort gibt es ein Brett, das lückenlos bis an den Rücken der festgehaltenen Ente reicht. Pixel entscheidet selbst, ob sie hinübergeht.",
+      "greeting": "Pixel wischt sich einen Tropfen vom Kopf. Die Ente treibt in die Halterung und bleibt direkt vor Alex liegen.",
+      "turns": [
+        "Ich hielt die Ente an der Anlegestelle fest. „Wenn du magst, kannst du jetzt rüberlaufen.“"
+      ],
+      "dice": {
+        "player": 1,
+        "npcs": [
+          1,
+          7,
+          9,
+          13
+        ],
+        "chaos": [
+          11,
+          2
+        ]
+      }
+    }
   }
 }

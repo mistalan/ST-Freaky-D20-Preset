@@ -35,13 +35,13 @@ if (suite === 'rigid') {
     process.exit(0);
 }
 
-// Fresh full-preset scenes share the same cards and fixed dice as the original checks.
-if (suite === 'npc' || suite === 'prose') {
+// Full-preset scenes share the cards. Action scenes supply their own fixed dice.
+if (['npc', 'prose', 'action'].includes(suite)) {
     const scenes = cases[suite];
     assert(Object.hasOwn(scenes, variant),
         'Usage: node tools/scene-probes.mjs ' + suite + ' ' + Object.keys(scenes).join('|'));
-    const { persona, character, personality, dice } = cases.full;
-    const { scenario, greeting, turns: [input, ...followUps] } = scenes[variant];
+    const { persona, character, personality } = cases.full;
+    const { scenario, greeting, turns: [input, ...followUps], dice = cases.full.dice } = scenes[variant];
     console.log(JSON.stringify({ persona, character, personality, scenario, greeting, dice, input, followUps }, null, 2));
     process.exit(0);
 }
