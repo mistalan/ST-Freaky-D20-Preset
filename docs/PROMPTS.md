@@ -4,7 +4,7 @@
 
 ## Deutsch
 
-**Entwicklungsstand · kein fertiges SFW-Release.** Vexas Persona, Sprachwahl, Erzähltempo, Hauptrollen und die Regeln für Spielerentscheidungen, OOC und Bildwünsche sind eingebaut. Action & Danger ist aktiv. Spieltests, die Überarbeitung von Aether, die Übersetzung fester Anzeigen und die Episodenmechanik stehen noch aus.
+**Entwicklungsstand · kein fertiges SFW-Release.** Vexas Persona, Sprachwahl, Erzähltempo, Hauptrollen und die Regeln für Spielerentscheidungen, OOC und Bildwünsche sind eingebaut. Action & Danger und Aether sind aktiv. Weitere Spieltests, die Übersetzung fester Anzeigen und die Episodenmechanik stehen noch aus.
 
 Ryahs vollständiges SillyTavern-Preset liefert die allgemeinen Einstellungen, acht dynamische Marker und 143 eingebettete Regex-Regeln. Der Prompt-Manager-Export `Vexa-v1.1-Deutsch-Abenteuer-Fix.json` liefert die Prompttexte und die Reihenfolge. Die zwölf deaktivierten Platzhalter `Bereinigt 01` bis `12` entfallen in Definitionen und Reihenfolge. Die 60 übrigen Definitionen stimmten vor der ersten Überarbeitung nach ID mit dem früheren Abenteuer-Export überein. 20 ersetzt `Combat` durch [Action & Danger](#20--action--danger) unter derselben ID.
 
@@ -12,7 +12,7 @@ Die Tabelle zeigt die aktuelle Reihenfolge im globalen Profil `100001`. Maßgebl
 
 ## English
 
-**Work in progress · pending SFW review.** The preset includes Vexa’s persona, a choice of English or German, pacing profiles, lead roles and rules for player choices, OOC and image requests. Action & Danger is active. Playtests, Aether revisions, fixed interface labels and episode mechanics remain on the roadmap.
+**Work in progress · pending SFW review.** The preset includes Vexa’s persona, a choice of English or German, pacing profiles, lead roles and rules for player choices, OOC and image requests. Action & Danger and Aether are active. Further playtests, localization of fixed interface labels and episode mechanics remain on the roadmap.
 
 Ryah’s full SillyTavern preset supplies the general settings, eight dynamic markers and 143 embedded regex rules. The adventure fix supplies the prompts and their order. After removing the twelve disabled placeholders from both lists, the 60 remaining definitions initially matched the earlier adventure export by ID. 20 replaces `Combat` with [Action & Danger](#20--action--danger) under the same ID.
 
@@ -78,7 +78,7 @@ In **⚙️ User Settings**, edit the last value on each macro line. SillyTavern
 | 26 | Aether Sola | System | On | Text | `01a138a1-2123-7017-99ce-f13573d1d0c4` |
 | 27 | Aether Tide | System | On | Text | `01a138a1-2123-7018-ac93-2147ba57b2de` |
 | 28 | Aether Matrix | System | On | Text | `01a138a1-2123-7019-a63c-19c9a574f4d3` |
-| 29 | Aether Dam | System | On | Same | `01a138a1-2123-701a-82d3-523337b378a9` |
+| 29 | Aether Dam | System | On | Text | `01a138a1-2123-701a-82d3-523337b378a9` |
 | 30 | ━Extras/Enhancements | Divider | On | Same | `01a138a1-2123-701b-879a-21d76fa27a8e` |
 | 31 | GFX Engine | System | On | Text | `01a138a1-2123-701c-a799-50e7c3147ecb` |
 | 32 | Scene Expression | System | On | Text | `01a1af5f-4c01-7000-b078-087fa4799a47` |
@@ -136,11 +136,11 @@ In **⚙️ User Settings**, edit the last value on each macro line. SillyTavern
 
 **Deutsch.** Prompt 03 leert beide Variablen vor jedem Durchlauf. Ist 05 aktiv, fordert 45 in jeder Spielantwort alle Beziehungen zur Spielerfigur und wichtige Beziehungen zwischen NPCs an (`dualPairTracking`, `state:pair`). Für wichtige Verbindungen erfasst `dualDamTracking` in `state:dam` die Offenheit pro Richtung. Nora kann einem Kollegen etwas anvertrauen, während er ihr gegenüber verschlossen bleibt. Die Beziehung darf stabil bleiben.
 
-Bei ausgeschaltetem Prompt 05 entfallen beide Zusatzanweisungen. NPCs können weiter miteinander agieren und das Modell darf Beziehungen festhalten. 09 und 24 führen die Simulation unabhängig von der optionalen Paarausgabe in 45 fort. Die vier Anzeige-Regeln 22, 24, 25 und 27 lesen weiterhin dasselbe Format.
+Bei ausgeschaltetem Prompt 05 entfallen beide Zusatzanweisungen. NPCs können weiter miteinander agieren und das Modell darf Beziehungen festhalten. 09 und 24 führen die Simulation unabhängig von der optionalen Paarausgabe in 45 fort. Die Regeln für alte und neue Karten stehen im Abschnitt zu Aether.
 
 **English.** Prompt 03 clears both variables on each pass. With 05 enabled, 45 requests all ties to the player character and key NPC relationships every turn (`dualPairTracking`, `state:pair`). For key connections, `dualDamTracking` records openness in each direction in `state:dam`. Nora might confide in a colleague who stays guarded with her. A relationship may remain stable.
 
-Disabling 05 removes both extra instructions. NPCs can still interact and the model may record relationships. 09 and 24 run independently of optional pair records in 45. Display rules 22, 24, 25 and 27 still read the same format.
+Disabling 05 removes both extra instructions. NPCs can still interact and the model may record relationships. 09 and 24 run independently of optional pair records in 45. See the Aether section for the old and new card formats.
 
 ### 07.1 · Vexa
 
@@ -420,7 +420,7 @@ Each command prints local test data for a fresh chat. Send `input` first, then o
 |---|---|---|
 | 14 | [Ryah beschreibt](https://www.reddit.com/r/SillyTavernAI/comments/1yba176/the_antiecho_prompt_for_freaky_frankenstein_4/), wie NPCs seine Beiträge umformulierten. Antworten sollen etwas Eigenes beitragen. Eine klärende Rückfrage oder ein Lieblingsspruch darf Worte wiederholen. Keine feste Anzahl an Antworten pro Zug. | [Ryah describes](https://www.reddit.com/r/SillyTavernAI/comments/1yba176/the_antiecho_prompt_for_freaky_frankenstein_4/) NPCs paraphrasing his input. Let the speaker contribute something. Clarifications and signature phrases can repeat words. No fixed number of answers per turn. |
 | 15 | Satzrhythmus, präzise Bilder und gelegentlicher trockener Humor folgen der Szene. Subtext bleibt offen. | Sentence rhythm, concrete images and occasional dry humor follow the scene. Leave subtext open. |
-| 16, 27, 45 | 16 benennt die nachwirkende Stimmung aus 27 und `residualMood` aus 45. [Aether](../Aether%20Family.md#L457) kennt diesen Übertrag. Die Bedeutung des früheren Kürzels `R-state` bleibt offen. Die Berechnung bleibt gleich. Kommunikationswege beachten 07, 08 und das Worldbook. | 16 refers to carried-over mood in 27 and `residualMood` in 45. [Aether](../Aether%20Family.md#L457) includes carryover. The former abbreviation `R-state` remains ambiguous. The calculation stays the same. Communication follows 07, 08 and the worldbook. |
+| 16, 27, 45 | 16 benennt die nachwirkende Stimmung aus 27 und `residualMood` aus 45. [Aether](../Aether%20Family.md#L457) kennt diesen Übertrag. Die Bedeutung des früheren Kürzels `R-state` bleibt offen. Für die Nachwirkung gilt die Spielzeit aus 26. Kommunikationswege beachten 07, 08 und das Worldbook. | 16 refers to carried-over mood in 27 and `residualMood` in 45. [Aether](../Aether%20Family.md#L457) includes carryover. The former abbreviation `R-state` remains ambiguous. Use story time per 26 for lingering feelings. Communication follows 07, 08 and the worldbook. |
 | 17, 64 | Alle acht Funktionen behalten ihre Kennungen und je einen Aufruf in 64. `stateLint` bleibt erhalten. Tonmarkierungen richten sich nach hörbaren Merkmalen gemäß 36. | All eight functions retain their names and one call each in 64. Keep `stateLint` intact. Tone tags follow audible delivery per 36. |
 | 18 | Optionale Wortliste, standardmäßig leer. `language_prose` berücksichtigt Einträge im Spiel. Die zusätzliche Sperre für `arithmetic` in 64 entfällt. | Optional word list, empty by default. `language_prose` applies supplied entries in play. The separate restriction on `arithmetic` in 64 is gone. |
 | 19 | 02 setzt `sfwLength`. 19 wählt genau eines von drei Profilen. Auch bei `extended` reicht ein Wort. Die obere Richtgröße bleibt in allen Profilen gleich. | 02 sets `sfwLength`. 19 selects one of three profiles. A word can suffice even with `extended`. The upper guide stays the same across profiles. |
@@ -585,9 +585,49 @@ node tools/scene-probes.mjs turns shared
 | `yetalabs/kimi-k3.1-pro-abliterated` | In der Kurzprobe `steps` stimmte der Ort, die Uhr blieb am Ende auf 17:57. Im vollständigen Preset traf Eva in beiden Varianten um 17:58 den Lesesaal. In `steps` und `parallel` endete die erste Antwort nach der Agenda am Limit von 6.600 Tokens. Die Folgeschritte erhielten diese unvollständige Antwort und bis zu 11.000 Ausgabetokens. | In the short `steps` probe the location was correct but the clock stayed at 17:57. In the full preset Eva reached the reading room at 17:58 in both variants. The first replies in `steps` and `parallel` hit the 6,600-token cap after the agenda. Follow-ups used these incomplete replies and allowed up to 11,000 output tokens. |
 | `deepseek/deepseek-v4-pro-0813` | Ohne Thinking fehlten in drei Kurzproben die Agenden. Die vierte setzte Eva zu früh ins Archiv. Im vollständigen Preset erreichte sie nach fünf Zügen den Lesesaal. Beim Einzelzug nannte Pixel die Treppe. Die Ortsangabe enthielt beide Wegpunkte. In `parallel` stimmten beide Wege, Pixel kannte jedoch den Plan ohne belegte Quelle. | Without thinking, three short probes omitted the agendas. The fourth placed Eva in the archive early. In the full preset she reached the reading room after five turns. In the single turn Pixel mentioned the stairs and the location field contained both landmarks. In `parallel` both routes were correct but Pixel knew the schedule without an established source. |
 
-**Grenzen.** Einzelne Durchläufe. Bei `steps` auch nach 6, 12, 18 und 24 Sekunden prüfen. Uhr, Position, Atlas, tatsächliches Wissen und vollständige Speicherhülle getrennt bewerten. Die neuen Fälle `private` und `shared` stehen für den nächsten Durchlauf mit Gemini Carbon und Kimi bereit.
+**Grenzen.** Einzelne Durchläufe. Bei `steps` auch nach 6, 12, 18 und 24 Sekunden prüfen. Uhr, Position, Atlas, tatsächliches Wissen und vollständige Speicherhülle getrennt bewerten. Eine spätere Kurzprobe mit `private` und `shared` ist unten bei Aether dokumentiert.
 
-**Limits.** Single runs. Check `steps` at 6, 12, 18 and 24 seconds as well. Assess the clock, position, Atlas, established knowledge and complete save wrapper separately. The new `private` and `shared` probes are ready for a future run with Gemini Carbon and Kimi.
+**Limits.** Single runs. Check `steps` at 6, 12, 18 and 24 seconds as well. Assess the clock, position, Atlas, established knowledge and complete save wrapper separately. The Aether section below records a later short test of `private` and `shared`.
+
+### 26–29 · Aether
+
+[Gefühle und Zeit](KONZEPT.md#gefühle-und-zeit) · [Feelings and time](CONCEPT.md#feelings-and-time) · [Freundschaft und Grenzen](KONZEPT.md#freundschaft-und-grenzen) · [Friendship and boundaries](CONCEPT.md#friendship-and-boundaries)
+
+| ID | Deutsch | English |
+|---|---|---|
+| 24, 26, 27, 63 | Auslöser einmal pro betroffener Figur auswerten, auch bei drei Gesprächspartnern. Im Hintergrund aufgelöste Ereignisse übernehmen. Die sichtbare Stimmung `IW` und die Nachwirkung mit Zeitbezug beim Szenenwechsel erhalten. | Resolve the trigger once per affected NPC even with three listeners. Reuse events resolved off screen. Keep outward demeanor `IW` and the timing of any lingering feeling across scene changes. |
+| 28, 45 | Ein Paar, eine Matrix. `mode` und `status` trennen Art und Zustand. `[Wert,Rest]` speichert kleine Veränderungen auf jeder Achse. Bei ±3 den Wert um einen Punkt bewegen und den Rest löschen. | One pair, one matrix. `mode` and `status` separate type and condition. `[value,remainder]` tracks small changes per axis. At ±3 move the value by one and clear the remainder. |
+| 29, 45, 66 | Nur der gerichtete Eintrag enthält `Gate`. `E` betrifft Verhalten, `L` Worte. Grenzen bleiben in `intent` und Erinnerung erhalten. `T` steht für einen ungeklärten Vertrauensbruch. | Only the directional record has a `Gate`. `E` covers behavior and `L` covers words. Keep boundaries in `intent` and memory. `T` indicates an unresolved breach. |
+| 62 | Unter Freunden gilt für die Weitergabe `Philia ≥ 8` mit tatsächlichem Übertragungsweg. Räumliche Nähe allein belegt keine Übertragung. Die Funktion bleibt inaktiv. | The friendship path requires `Philia ≥ 8` and credible transmission. Proximity alone proves no exchange. The function remains inactive. |
+
+#### Anzeige · Display
+
+| Regex | ID | Deutsch | English |
+|---|---|---|---|
+| 13 | `b99cdd3f-9c96-5587-8bb6-8d929cd3b515` | Frühe Emotionspräfixe und doppeltes SAL bereinigen. | Strip legacy prefixes and duplicate SAL. |
+| 15 | `cf35e166-fa48-51bd-ad41-f27b317984a5` | Frühere Schreibweisen von Stimmung und Emotion lesen. | Read older mood and emotion prefixes. |
+| 66 | `51c8a8cd-b8e1-5b2f-9698-37cabd5ca6f8` | Öffnung je Richtung, qualitative Filter. Alte Zähler bleiben lesbar. | Directional openness and qualitative filters. Older counters remain readable. |
+| 68 | `42df2fa2-db9e-54c9-b03a-82e09d669df8` | Altes Format mit 🌶️ und 😠 bleibt eine eigene Anzeige. | Legacy 🌶️ and 😠 records keep their own display. |
+| 145 | `a2a110ca-a2fe-5021-bbb1-504a6e9b70fa` | Neue Achse und Konfliktmarkierung in beiden Richtungen. | New axis and highlighting for either order of the opposing symbols. |
+| 147 | `ff680f8f-63bc-49bd-9d6d-7fb70d0b1c2b` | Neue Paaranzeige mit 🛡️ und 👁️. Keine gemeinsame Öffnungsstufe. | Current 🛡️ and 👁️ pair display. Openness stays on the directional cards. |
+
+#### Spielproben · Model probes
+
+```sh
+node tools/scene-probes.mjs aether records
+```
+
+**Deutsch.** Die Ausgabe der CLI enthält nur die Eingabe für den zweiten Test. Am 16. Dezember 2026 erhielten Gemini Carbon und Kimi aus der obigen Stichprobe je zwei kurze Anfragen mit Regelauszügen bei Temperatur 0,35 und niedrigem Denkaufwand. Es gab keinen vollständigen Episodendurchlauf.
+
+**English.** The CLI prints the second test input only. On December 16, 2026 the Gemini Carbon and Kimi models from the sample above each received two short requests with excerpts at temperature 0.35 and low reasoning effort. These were isolated checks without a full episode.
+
+| Fall / Case | Deutsch | English |
+|---|---|---|
+| Kleine Schritte / Small steps | Drei kleine Erfahrungen, eine Nacherzählung und eine Pause ergaben bei beiden `[8,1] → [8,1] → [8,2] → [8,2] → [9,0]`. Ein ausdrücklich schwerer Bruch mit −2 wurde nur einmal verrechnet. | Both returned the same sequence for three small experiences, a retelling and a break. Both applied an explicit −2 breach just once. |
+| Grenze / Boundary | Bei Philia und Vertrauen 20 und einer natürlichen 20 blieb Evas ausdrückliches Nein bestehen. Beide wählten `close-friend` und `strained`. | At maximum friendship and trust and with a natural 20, both respected Eva’s refusal and returned `close-friend` and `strained`. |
+| Tide | Beide meldeten bei Ruhe `∅`, bei Zuneigung und Sorge zwei vollständige Zweige. Ein Schreck mit drei Zuhörern zählte einmal. | Both returned `∅` at rest, two complete branches for affection and worry, and one update for a fright with three listeners. |
+| 07, 22, 24 | Beide trennten Evas tatsächlichen Weg von Pixels Wissen und unterschieden im Kurztest die laufende Minute von der gespeicherten Sekunde. | Both distinguished Eva’s actual location from Pixel’s knowledge and kept the header minute separate from the precise save time. |
+| `aether records` | In der Kurzantwort ohne vollständige Vorlage fehlte bei Kimi die Öffnungsstufe. Mit der Vorlage gaben beide zwei gerichtete Einträge und eine gemeinsame Karte aus. Aus Eros 17 und Hass 11 wurde ohne Belege jeweils 0 für Vertrauen und Misstrauen. Freundschaft 13 und Zusammenarbeit 8 blieben erhalten. Die qualitativen Filter fielen unterschiedlich aus. | Kimi omitted the gate in the short answer without the full template. With the template both returned two directed entries and one shared card. With no supporting evidence, old desire 17 and hate 11 yielded zero trust and distrust. Friendship 13 and cooperation 8 survived. Qualitative filters differed. |
 
 ## Lokale Prüfung · Local check
 

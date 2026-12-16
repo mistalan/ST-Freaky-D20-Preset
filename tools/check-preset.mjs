@@ -458,6 +458,37 @@ assert.equal(enabledText.split('<pacing>').length - 1, 1, 'Reserve <pacing> for 
 const worldTemplate = template.match(/<state:world>[\s\S]*?<\/state:world>/)?.[0];
 assert(worldTemplate?.includes('<pacing>[' + paceValues.join('|') + ']</pacing>'), 'Missing saved pace');
 
+// Check the state contract and the call order on both play routes.
+const sola = active.get('01a138a1-2123-7017-99ce-f13573d1d0c4')?.content;
+const tide = active.get('01a138a1-2123-7018-ac93-2147ba57b2de')?.content;
+const matrix = active.get('01a138a1-2123-7019-a63c-19c9a574f4d3')?.content;
+const dam = active.get('01a138a1-2123-701a-82d3-523337b378a9')?.content;
+const pages = active.get('01a138a1-2123-7039-8742-d0e6af5aef71')?.content;
+assert.match(sola, /elapsed story time.*trigger.*temperament.*original anchor/);
+assert.doesNotMatch(sola + tide + matrix + dam, /3 turns|per.turn|blast radius|open never decays|MUST be ≥3/i);
+assert.match(tide, /one complete English branch/i);
+const examples = [...tide.matchAll(/\[([A-Za-z]+)→([A-Za-z]+)→([A-Za-z]+)\]/g)];
+assert.deepEqual(examples.filter(m => m[1] !== 'Primary').map(m => m[1]),
+    ['Love', 'Joy', 'Surprise', 'Anger', 'Sadness', 'Fear']);
+assert.match(tide, /no salient feeling → ∅/);
+for (const path of [update, ...['solo', 'ensemble'].map(page => pages.split('<page:' + page + '>')[1]?.split('</page:')[0])]) {
+    assert.equal(path?.split('➤ <fn:emotion>').length, 2, 'One emotion call before evaluating recipients');
+    assert.match(path, /➤ <fn:emotion>[^↺]+↺ per relevant target ➤ <fn:axes target="X">/);
+}
+assert.match(matrix, /0 unsupported.*8–11 established.*19–20 exceptional/);
+assert.match(matrix, /At \+3 or -3.*reset acc to 0/);
+assert.match(matrix, /Legacy 🌶️\/😠.*only from established history.*\[0,0\]/);
+assert.match(helpers, /Philia\(n,k\)≥8/);
+assert.doesNotMatch(helpers, /(?:Philia|Echthros)_acc/);
+assert.match(pacing.content, /platonic for life.*refuse permanently.*Repeated pressure/);
+assert.match(dam, /guarded → cautious → receptive → comfortable → open/);
+const pairSpec = template.match(/<state:pair>([\s\S]*?)<\/state:pair>/)?.[1];
+assert.match(pairSpec, /<mode>mode:\[mode\]<\/mode>\s*<status>status:\[status\]<\/status>/);
+assert.doesNotMatch(pairSpec, /<dam>|Gate:|🌶|😠/);
+assert.match(template, /<state:dam>[\s\S]*?<sluice>.*Gate:\[gate\][\s\S]*?Rel:\[h\|c\|r\|o\]<\/filters>/);
+assert.doesNotMatch(template, /\blonging\b|crack\)|strain\)|Eros|slow-burn/);
+assert.equal(template.match(/<tfdy>.*IW#/g)?.length, 2, 'On/off-screen records need the same outward demeanor');
+
 // The optional tracking prompt is off by default. Check its wiring even when skipped.
 assert(prompts.has(npcTrackingId), 'Missing NPC tracking prompt');
 const tracking = withoutComments(prompts.get(npcTrackingId).content);
@@ -476,7 +507,7 @@ for (const [slot, section, arrow] of [['dualPairTracking', 'pair', '↔'], ['dua
 }
 
 const scripts = byId(preset.extensions.regex_scripts, 'id', 'Regex');
-assert.equal(scripts.size, 146, 'Expected Vexa v1 rules plus two pause rules and a side quest card');
+assert.equal(scripts.size, 147, 'Expected Vexa v1 rules plus two pause rules, side quest and trust cards');
 const patterns = new Map();
 for (const rule of scripts.values()) {
     const match = /^\/(.*)\/([a-z]*)$/s.exec(rule.findRegex);
@@ -630,6 +661,56 @@ function displayStates(input) {
     }
     return input;
 }
+// Render a current and a legacy bond together. One pair, two independent directions.
+const trustRule = scripts.get('ff680f8f-63bc-49bd-9d6d-7fb70d0b1c2b');
+assert(trustRule?.markdownOnly && !trustRule.disabled && trustRule.placement.includes(2));
+const numbers = ['13,0', '4,0', '12,1', '6,0', '2,0', '3,0', '6,-1', '1,0', '0,0', '0,0', '0,0', '0,0'];
+const currentBond = pairSpec.match(/<pair>[\s\S]+?<\/pair>/)[0]
+    .replace('[N1]↔[N2]', 'Eva↔Nora').replace('[mode]', 'close-friend').replace('[status]', 'strained')
+    .replace(/\[v,a\]/g, () => '[' + numbers.shift() + ']').replace('[emoji-emoji|∅]', '🛡️-👁️');
+assert.equal(numbers.length, 0);
+const previousBond = currentBond.replace('Eva↔Nora', 'Jan↔Ulli').replace('close-friend', 'warm')
+    .replace('<status>status:strained</status>', '<dam>E:s L:o Gate:longing</dam>')
+    .replaceAll('🛡️', '🌶️').replaceAll('👁️', '😠');
+function openness(names, gate) {
+    return '<ent_dam><pair>' + names + '</pair><sluice>E:open L:sealed' + (gate ? ' Gate:' + gate : '')
+        + '</sluice><filters>Soc:h' + (gate ? '' : '(2)(3)') + ' Val:c Comp:r Rel:o</filters>'
+        + '<misc>clash:— | T:yes</misc><intent>intent:Kaffee trinken</intent></ent_dam>';
+}
+const directions = '<state:dam>' + openness('Eva→Nora', 'guarded') + openness('Nora→Eva', 'comfortable')
+    + openness('Jan→Ulli') + '</state:dam>';
+const bonds = '<state:pair>' + previousBond + currentBond + previousBond + '</state:pair>';
+for (const input of [bonds, bonds.replaceAll('\uFE0F', ''), bonds.replace('🛡️-👁️', '👁-🛡️')]) {
+    const rendered = displayStates(world + directions + input + '<state:vent>∅</state:vent></internal_states>');
+    const cards = type => [...rendered.matchAll(new RegExp('<article class="s-card ' + type + '-card">[\\s\\S]*?</article>', 'g'))].map(m => m[0]);
+    const [first, second, old] = cards('dam');
+    assert.match(first, />Eva→Nora<[\s\S]*>Gate:guarded</);
+    assert.match(second, />Nora→Eva<[\s\S]*>Gate:comfortable</);
+    assert(old.includes('(2)(3)') && !old.includes('Gate:'));
+    for (const card of [first, second, old]) {
+        assert(card.includes('>Breach<') && card.includes('>Compatibility<') && card.includes('Kaffee trinken'));
+        assert.deepEqual([...card.matchAll(/data-state="([^"]*)"/g)].map(m => m[1]),
+            ['open', 'sealed', '—', 'yes', 'h', 'c', 'r', 'o']);
+    }
+    const pairs = cards('bond');
+    assert.deepEqual(pairs.map(card => card.includes('Trust')), [false, true, false]);
+    assert.match(pairs[0], /Gate · longing[\s\S]*Desire <b>13/);
+    const fresh = pairs[1];
+    for (const text of ['>strained<', '>close-friend<', 'Trust <b>13', 'Distrust <b>6</b><small>acc -1', 'Friendship <b>12</b><small>acc 1']) {
+        assert(fresh.includes(text), 'Missing field in relationship card: ' + text);
+    }
+    assert.doesNotMatch(fresh, /Gate|Desire|Hate|data-channel|\$\d/);
+    const wall = fresh.match(/data-wall="([^"]+)"/)[1];
+    assert(rendered.includes('[data-axis=🛡️-👁️][data-wall*=' + wall + ']'), 'Missing conflict highlight');
+}
+const moodCard = template.match(/<ent_on>[\s\S]*?<\/ent_on>/)[0]
+    .replace(/<(\w+)>[^<]*<\/\1>/g, (_, tag) => '<' + tag + '>' + ({
+        name: 'Eva', parrott: 'ParrotEmotion:[Fear→Nervousness→Dread] | Med', tfdy: 'T2 F1 D3 Y1 | IW1', salience: 'sal:3',
+    }[tag] ?? '∅') + '</' + tag + '>');
+const onScreen = displayStates('<state:onscreen>' + moodCard + '</state:onscreen>');
+assert(onScreen.includes('IW1') && onScreen.includes('[Fear→Nervousness→Dread]') && onScreen.includes('SAL 3'));
+assert.doesNotMatch(onScreen, /ParrotEmotion:|SAL sal:/);
+
 // Off-screen travel keeps the same record format. Verify per-NPC progress and ETA
 // through the display chain, including a previous save with a legacy budget.
 const offscreen = template.match(/<state:offscreen_agendas>\s*(<ent_off>[\s\S]*?<\/ent_off>)/)?.[1];

@@ -175,7 +175,37 @@ Platonische Freundschaft ist ein eigenständiges, dauerhaftes Ergebnis. Nähe w�
 
 **Romantik ist möglich.** Höflichkeit, berufliche Hilfsbereitschaft und Neckereien sind für sich kein Flirt. Eine passende Figur kann selten von sich aus Interesse zeigen. Eine Romanze mit der Spielerfigur entwickelt sich nur bei gegenseitigem Interesse und passendem Kontext. Ein Nein gilt. Ein Würfel entscheidet allenfalls zwischen plausiblen Reaktionen. Er erzwingt keine Gefühle. Tierische Begleiter wie Pixel bleiben platonisch.
 
-**Prüfauftrag.** Startwerte, Gegenachsen, Schwellen der Gerüchtemechanik und Öffnungsstufen gemeinsam prüfen. Alte Eros-Werte dürfen beim Einlesen eines alten Spielstands kein Vertrauen erzeugen. Einen neutralen Ausgangswert oder eine aus der Spielgeschichte belegte Zuordnung testen.
+### Gefühle und Zeit
+
+**26 · Sola** führt Wärme (T), Ärger (F), Furcht (D) und Sehnsucht (Y) von 0 bis 4. Die sichtbare Stimmung (IW) ist unabhängig davon. Die Charakterkarte und das bisherige Verhalten bestimmen die persönliche Grundstimmung. Ryahs vier Temperamente sanguinisch, cholerisch, melancholisch und phlegmatisch können beim Einordnen helfen. Eine Zuordnung ist freiwillig.
+
+Wie lange ein Gefühl nachwirkt, hängt von der verstrichenen Spielzeit, seinem Auslöser, seiner Stärke und der Figur ab. Eine sichere Umgebung kann den ersten Schreck schnell verfliegen lassen. Ein bestimmtes Lied kann Wochen später wieder Trauer auslösen. Der Spielstand bewahrt den bekannten Zeitpunkt des Auslösers oder der Entwarnung. Ein Wechsel zwischen sichtbarer Szene und Hintergrund setzt ihn nicht zurück.
+
+**27 · Tide** ordnet eine aktuelle Emotion einem vollständigen dreistufigen Zweig der [Hierarchie von Shaver und Parrott, Tabelle 7](https://ink.library.smu.edu.sg/context/sis_research/article/6369/viewcontent/A_review_of_emotion_sensing__categorization_models_and_algorithms.pdf#page=20) zu. Die sechs Wurzeln heißen `Love`, `Joy`, `Surprise`, `Anger`, `Sadness` und `Fear`. Zuneigung unter Freunden kann unter `Love` fallen. Wenn kein Gefühl hervortritt oder kein Zweig passt, bleibt das Feld leer (`∅`). Bei echter Ambivalenz sind zwei vollständige Zweige möglich. Die Prosa bleibt frei.
+
+Ein Knall erschreckt Eva einmal, auch wenn sie mit drei Personen spricht. Ihre Reaktion kann durchschimmern oder sich auf ihre Geduld auswirken. Sie kann sich auch zusammenreißen. 24 und 63 übernehmen bei demselben Ereignis die bereits ausgewertete Reaktion.
+
+### Freundschaft und Grenzen
+
+**28 · Matrix** verwendet eine gemeinsame Karte pro Beziehung. `mode` beschreibt die Art, `status` den aktuellen Zustand. Eva und Nora können enge Freundinnen sein und sich gerade aus dem Weg gehen. Auf jeder der zwölf Achsen stehen Wert und Restfortschritt. Vertrauen und Misstrauen können nebeneinander bestehen.
+
+| Wert | Orientierung |
+|---|---|
+| 0 | Kein Anhaltspunkt |
+| 1–3 | Schwach, erster Eindruck |
+| 4–7 | Erkennbar |
+| 8–11 | Etabliert, Ausgangsbereich für eine vorgegebene Freundschaft ohne weitere Details |
+| 12–15 | Stark |
+| 16–18 | Tief verankert |
+| 19–20 | Außergewöhnlich |
+
+Drei kleine, eigenständige Erfahrungen derselben Richtung auf einer Achse bewegen den Wert um einen Punkt. Gegenläufige Erfahrungen verrechnen sich. Ein erneuter Bericht über denselben Gefallen und mehrere ruhige Wochen lassen den Rest stehen. Eine einschneidende Erfahrung ändert den Wert direkt um einen Punkt, in Ausnahmefällen um zwei, und setzt den Rest dieser Achse auf null. Bei 0 und 20 entfällt weiterer Fortschritt über die Grenze hinaus. Das Modell wendet diese Regel im Prompt an.
+
+**29 · Dam** speichert die Offenheit einmal je Richtung. Eva kann Nora Tee kochen und zu ihren eigenen Sorgen schweigen. Nora kann offen darüber reden und äußerlich gefasst bleiben. Ein Vertrauensbruch kann die Offenheit verringern. Die vier qualitativen Filter berücksichtigen soziale Situation, Werte, Zusammenspiel und Beziehung. Der Öffnungsgrad reicht von `guarded` über `cautious`, `receptive` und `comfortable` bis `open`. Sehnsucht bleibt bei Y. Auch bei voller Offenheit gelten Vertraulichkeit, Spoilersperren und persönliche Grenzen.
+
+**Freundschaft kann lebenslang platonisch bleiben.** Das gilt auch bei Höchstwerten und einem kritischen Erfolg. Eine dauerhafte Absage bleibt in Absicht und Erinnerung der Figur über Episoden hinweg erhalten. Wer weiter drängt, riskiert Distanz oder Vertrauensverlust. Eine Versöhnung kann die Freundschaft wiederherstellen, ohne die Grenze zu verschieben.
+
+**Ältere Spielstände.** Alte Karten bleiben mit ihrer ursprünglichen Bedeutung sichtbar. Beim Fortsetzen leitet Vexa 🛡️ Vertrauen und 👁️ Misstrauen aus der belegten Vorgeschichte ab. Fehlen Anhaltspunkte, beginnen beide bei null. Die früheren Werte für Eros und Hass werden dafür verworfen.
 
 ## Spielwelt
 
@@ -606,9 +636,9 @@ Die Grundlage ist [Vexa v1.0 von Ryah](https://github.com/Ryah/ST-Freaky-D20-Pre
 1. Originaldateien unverändert sichern. Die deutsche Abenteuerfassung mit den Originalen vergleichen. Private Chatverläufe, Verbindungsprofile und Zugangsdaten bleiben außerhalb des Projekts.
 2. Die zwölf deaktivierten Platzhalter `Bereinigt 01` bis `12` aus Definitionen und Reihenfolgen der Arbeitskopie entfernen. Dynamische SillyTavern-Marker, benötigte Makros und sinnvolle Trenner erhalten.
 3. Jeden Prompt gemeinsam anhand seiner ID prüfen. Zweck, Abhängigkeiten, Entscheidung, vorgeschlagene Änderung und Testfall festhalten. Bestehende IDs nach Möglichkeit erhalten.
-4. Die 146 eingebetteten Regex-Regeln mit den zugehörigen Zustandsfeldern und Anzeigen prüfen. Bei jeder Formatänderung neue und ältere Spielstände testen. Den vollständigen Import in einem frischen Profil prüfen.
+4. Die 147 eingebetteten Regex-Regeln mit den zugehörigen Zustandsfeldern und Anzeigen prüfen. Bei jeder Formatänderung neue und ältere Spielstände testen. Den vollständigen Import in einem frischen Profil prüfen.
 5. Episodenformat und Abschlusslogik zuerst mit einem vorbereiteten Fall erproben. Anschließend die separate Generator-Extension, das Standard-Worldbook und die optionale Memory-Books-Anbindung testen.
-6. Das vollständige Preset zuerst auf **Gemini 4 Carbon**, dann auf **Kimi** und schließlich auf **DeepSeek** abstimmen. Spielgefühl, Zustandstreue, Anzeige und Verbrauch vergleichen. Danach gezielt Tokens einsparen, erneut testen und Dokumentation und Credits zur Veröffentlichung abschließen.
+6. Das vollständige Preset zuerst auf **Gemini 4 Carbon** und **Kimi** abstimmen. DeepSeek dient bei Bedarf als Vergleich. Spielgefühl, Zustandstreue, Anzeige und Verbrauch vergleichen. Danach gezielt Tokens einsparen, erneut testen und Dokumentation und Credits zur Veröffentlichung abschließen.
 
 ### Kompatibilität mit Vexa
 

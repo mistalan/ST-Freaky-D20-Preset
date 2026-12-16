@@ -175,7 +175,37 @@ Platonic friendship is a lasting outcome in its own right. Closeness grows throu
 
 **Romance is possible.** Politeness, professional courtesy and playful teasing don’t automatically signal romantic interest. On rare occasions, a character may show interest first if that fits them. Romance involving the player’s character develops only with mutual interest and in an appropriate context. A refusal must be respected. A roll can decide between plausible reactions. It can’t make anyone feel something. Bonds with animal companions such as Pixel stay platonic.
 
-**To test.** Check starting values, opposing axes, thresholds in the rumor system and stages of openness together. Loading Eros values from an old save must never turn them directly into trust. Try a neutral starting value or a mapping grounded in events that actually happened in the game.
+### Feelings and time
+
+**26 · Sola** tracks tenderness (T), fury (F), dread (D) and yearning (Y) from 0 to 4. Outward demeanor (IW) is independent. A character’s card and established behavior determine their personal baseline. Ryah’s four temperaments, sanguine, choleric, melancholic and phlegmatic, offer optional cues. Characters can blend traits or fit none of these types.
+
+How long a feeling lingers depends on elapsed story time, its cause, its strength and the individual. A fright may pass quickly once the danger is over. A song can bring grief back weeks later. The save keeps the known time of the trigger or relief. Moving on or off screen preserves that time.
+
+**27 · Tide** uses a complete three-level branch from the [hierarchy described by Shaver and featured by Parrott, Table 7](https://ink.library.smu.edu.sg/context/sis_research/article/6369/viewcontent/A_review_of_emotion_sensing__categorization_models_and_algorithms.pdf#page=20) for a current emotion. The six roots are `Love`, `Joy`, `Surprise`, `Anger`, `Sadness` and `Fear`. Affection between friends can fall under `Love`. With no salient emotion or matching branch, the field stays empty (`∅`). Genuine ambivalence can take two complete branches. Prose remains flexible.
+
+One bang startles Eva once, even if she’s talking to three people. Her reaction can show or affect her patience. She might also manage to keep her composure. Prompts 24 and 63 reuse the same response to that event.
+
+### Friendship and boundaries
+
+**28 · Matrix** keeps one shared record per relationship. `mode` describes its type and `status` its current condition. Eva and Nora can be close friends who are avoiding each other for now. Each of the twelve axes holds a value and a remainder. Trust and distrust can coexist.
+
+| Value | Meaning |
+|---|---|
+| 0 | No evidence |
+| 1–3 | Slight, first impression |
+| 4–7 | Noticeable |
+| 8–11 | Established, the starting range for a stated friendship with no further details |
+| 12–15 | Strong |
+| 16–18 | Deeply rooted |
+| 19–20 | Exceptional |
+
+Three small, distinct experiences in the same direction move the value of an axis by one point. Opposing signals cancel. Recounting a favor or passing several quiet weeks leaves the remainder intact. A decisive experience changes the value immediately by one point, exceptionally two, and resets that axis’s remainder to zero. At 0 and 20, discard further progress beyond the bound. The model applies this rule in the prompt.
+
+**29 · Dam** stores openness once per direction. Eva can make Nora tea and keep her worries to herself. Nora may speak frankly while keeping her composure. A breach of trust can reduce openness. Four qualitative filters consider social context, values, compatibility and the relationship. Openness ranges from `guarded` through `cautious`, `receptive` and `comfortable` to `open`. Yearning stays on Y. Even full openness respects confidences, reveal locks and personal boundaries.
+
+**Friendship can stay platonic for life.** This holds even at maximum scores and on a critical success. An enduring refusal carries across episodes in the character’s intent and memory. Repeated pressure can prompt distance or loss of trust. Reconciliation may repair the friendship while the boundary stays in place.
+
+**Older saves.** Old records retain their original meaning on display. When resuming, Vexa derives 🛡️ trust and 👁️ distrust from established history. Without evidence both start at zero. The former values for desire and hate are discarded for this purpose.
 
 ## The game world
 
@@ -606,9 +636,9 @@ The project builds on [Ryah’s Vexa v1.0](https://github.com/Ryah/ST-Freaky-D20
 1. Keep untouched copies of the original files. Compare the German adventure version with the originals. Keep private chat histories, connection profiles and credentials outside the project.
 2. Remove the twelve disabled placeholders named `Bereinigt 01` through `12` from the working copy’s definitions and prompt orders. Keep dynamic SillyTavern markers, required macros and useful dividers.
 3. Review each prompt together by ID. Record its purpose, dependencies, the decision, the proposed change and a test case. Preserve existing IDs wherever possible.
-4. Review the 146 embedded regex rules alongside the state fields and displays they handle. After each format change, test both new and older saves. Check a full import in a fresh profile.
+4. Review the 147 embedded regex rules alongside the state fields and displays they handle. After each format change, test both new and older saves. Check a full import in a fresh profile.
 5. Try the episode format and ending logic with a prepared case first. Then test the separate generator extension, the default worldbook and the optional Memory Books integration.
-6. Tune the complete preset for **Gemini 4 Carbon** first, followed by **Kimi** and then **DeepSeek**. Compare how play feels, how well the state carries over, how the game looks and how many tokens it uses. Optimize token use, retest, then finish the documentation and credits for release.
+6. Prioritize **Gemini 4 Carbon** and **Kimi** for the complete preset. Use DeepSeek for comparison as needed. Compare how play feels, how well the state carries over, how the game looks and how many tokens it uses. Optimize token use, retest, then finish the documentation and credits for release.
 
 ### Compatibility with Vexa
 

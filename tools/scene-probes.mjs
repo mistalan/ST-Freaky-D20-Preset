@@ -35,6 +35,29 @@ if (suite === 'rigid') {
     process.exit(0);
 }
 
+// Isolate the relationship save contract. Use current macro-free text, with tracking on.
+if (suite === 'aether') {
+    assert.equal(variant, 'records', 'Usage: node tools/scene-probes.mjs aether records');
+    const { prompts } = JSON.parse(readFileSync(new URL('../presets/Vexa-SFW-Dev.json', import.meta.url), 'utf8'));
+    const get = id => prompts.find(p => p.identifier === id).content;
+    const template = get('01a138a1-2123-7027-a6e6-2b54afa6bcb4');
+    const slots = get('01a1d1f7-6958-7000-b6d4-d0233d13999e');
+    const format = template.slice(template.indexOf('CONTROLLED VALUES:'), template.indexOf('FINAL PLAY CHECK:'));
+    const records = template.match(/<state:dam>[\s\S]*?<\/state:pair>/)[0]
+        .replace(/\{\{getvar::(dual(?:Dam|Pair)Tracking)\}\}/g, (_, key) => {
+            const start = '{{setvar::' + key + '::';
+            return slots.split(start)[1].split('}}{{trim}}')[0].replaceAll('{{user}}', 'Alex');
+        });
+    const pacing = get('01a1bd0f-d6af-7000-b1b2-73bc78f9e34d').match(/^Pace never[\s\S]*?(?=\n\n)/m)[0];
+    const matrix = get('01a138a1-2123-7019-a63c-19c9a574f4d3');
+    const dam = get('01a138a1-2123-701a-82d3-523337b378a9');
+    const system = [matrix, dam, pacing, format, records].join('\n\n');
+    assert(!system.includes('{{') && system.includes('key NPC↔NPC') && system.includes('key NPC→Alex'));
+    const messages = [{ role: 'system', content: system }, { role: 'user', content: cases.aether.records }];
+    console.log(JSON.stringify({ messages }, null, 2));
+    process.exit(0);
+}
+
 // Full-preset scenes share the cards. Action and world scenes supply their own fixed dice.
 if (['npc', 'prose', 'action', 'world', 'turns'].includes(suite)) {
     const scenes = cases[suite];
