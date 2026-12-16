@@ -216,7 +216,9 @@ Percentages cover all eligible openings. The act caps the impact. Ki and Ketsu a
 
 Background crowds stay collective. Changing depth preserves the same profile, memories and relationships. Internal States still contains the existing fields. The impact on model workload needs playtesting.
 
-**Movement.** Departure, destination, route, obstacles and elapsed story time determine position. Eva leaves the desk at 17:57:30 and needs a minute to reach the archive. She passes the reading room halfway at 17:58, whether the player spends 30 seconds in one message or six seconds in each of five messages. The minute display keeps precise progress in the save. Travel takes time even in the player’s room.
+**Movement.** Departure, destination, route, obstacles and elapsed story time determine position. Eva leaves the desk at 17:57:30 and needs a minute to reach the archive. She passes the reading room halfway at 17:58, whether the player spends 30 seconds in one message or six seconds in each of five messages. When seconds matter, `state:world.time` preserves the precise instant. After six seconds the header shows “5:57 PM” and the save reads “5:57:36 PM”. The clock continues from that instant. Travel takes time even in the player’s room.
+
+**Routes and knowledge.** If Eva shared her schedule with Alex and Pixel, both can estimate her position. An unseen stop remains unknown. A `TOLD_BY` memory requires an established disclosure to that character. The save must never invent a past conversation to fill a gap.
 
 NPCs can meet without the player. A shared experience counts once. Each character remembers only what they experienced or learned. A week passing on its own earns no trust. Even on time jumps, apply the [meeting and information exchange rules](#meetings-and-information-exchange) at the time of each event.
 

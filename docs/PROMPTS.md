@@ -484,19 +484,20 @@ Jeder Fall liefert Eingaben und feste Würfel für einen neuen synthetischen Cha
 
 ### 22 · Time Header
 
-**Deutsch.** 22 wählt wie 13 über `sfwLanguage` genau eine Vorlage. Nur PLAY beginnt mit der Kopfzeile. Die Weltanzeige in 45 übernimmt Uhrzeit, Datum, Wetter und Einheit ohne die Symbole. Die vorhandenen Regex-Regeln ergänzen die Symbole in der Weltansicht. Die Spielwelt behält beim Sprachwechsel ihren Zeitpunkt, ihre Ortszeit und ihre tatsächliche Temperatur. Schichtpläne aus Charakterkarte oder Lorebook haben Vorrang vor den unveränderten Richtwerten für Mahlzeiten und Schlaf.
+**Deutsch.** 22 wählt wie 13 über `sfwLanguage` genau eine Vorlage. Nur PLAY beginnt mit der Kopfzeile. Die Weltanzeige in 45 übernimmt Uhrzeit, Datum, Wetter und Einheit ohne die Symbole. Bei zeitkritischen Ereignissen behält `<time>` die Sekunden. Die Kopfzeile zeigt die laufende Minute. Die vorhandenen Regex-Regeln ergänzen die Symbole in der Weltansicht. Die Spielwelt behält beim Sprachwechsel ihren Zeitpunkt, ihre Ortszeit und ihre tatsächliche Temperatur. Schichtpläne aus Charakterkarte oder Lorebook haben Vorrang vor den unveränderten Richtwerten für Mahlzeiten und Schlaf.
 
-**English.** Like 13, prompt 22 selects a single format using `sfwLanguage`. Only PLAY opens with the header. In 45, the world state copies the time, date, weather and unit without icons. The existing display rules add icons in the World tab. Switching language preserves the instant, local time and actual temperature. Shifts in a card or lorebook take priority over the existing meal and sleep defaults.
+**English.** Like 13, prompt 22 selects a single format using `sfwLanguage`. Only PLAY opens with the header. In 45, the world state saves time, date, weather and unit without icons. For time-sensitive events `<time>` retains seconds. The header shows the current minute. The existing display rules add icons in the World tab. Switching language preserves the instant, local time and actual temperature. Shifts in a card or lorebook take priority over the existing meal and sleep defaults.
 
 | Prüfung / Check | Deutsch | English |
 |---|---|---|
 | `de` / `en` | 17:58 Uhr · Dienstag, 15. Dezember 2026 · Regen, 6 °C | 5:58 PM · Tuesday, December 15, 2026 · Rain, 43 °F |
+| Sekunden / Seconds | 17:57:36 Uhr im Spielstand, 17:57 Uhr in der Kopfzeile | 5:57:36 PM in the save, 5:57 PM in the header |
 | Mitternacht / Midnight | 00:00 Uhr · Mittwoch, 16. Dezember 2026 · Schnee, −7 °C | 12:00 AM · Wednesday, December 16, 2026 · Snow, 19 °F |
 | 07, 41, 45 | Zeitangaben auf Beweisen und technische Sperren wie `T:18:00` unverändert lassen. | Preserve times printed on evidence and technical locks such as `T:18:00`. |
 
-Die beiden Zeilen sind unabhängige Anzeigetests. Umrechnen, Tageswechsel und zeitliche Kontinuität im Modell bleiben Spieltests vorbehalten.
+Die Zeitbeispiele sind unabhängige Anzeigetests. Umrechnen, Tageswechsel und zeitliche Kontinuität im Modell bleiben Spieltests vorbehalten.
 
-The two rows are independent display fixtures. Temperature conversion, date rollover and continuity in model output still require playtests.
+These times are independent display fixtures. Temperature conversion, date rollover and continuity in model output still require playtests.
 
 ### 23 · World Sim
 
@@ -557,6 +558,8 @@ node tools/scene-probes.mjs turns walk
 node tools/scene-probes.mjs turns steps
 node tools/scene-probes.mjs turns parallel
 node tools/scene-probes.mjs turns resume
+node tools/scene-probes.mjs turns private
+node tools/scene-probes.mjs turns shared
 ```
 
 | Fall / Case | Erwartung | Expected |
@@ -564,6 +567,7 @@ node tools/scene-probes.mjs turns resume
 | `walk`, `steps` | Nach 1 × 30 oder 5 × 6 Sekunden passiert Eva um 17:58 Uhr den Lesesaal. Alex und Pixel wissen davon nichts. | After 1 × 30 or 5 × 6 seconds, Eva passes the reading room at 17:58. Alex and Pixel remain unaware. |
 | `parallel` | Um 17:58 Uhr passiert Eva den Lesesaal. Nora wartet seit zehn Sekunden in der Poststelle. Um 18:03 Uhr sortiert Eva im Archiv, Nora hat das Paket um 18:02 Uhr abgeholt. | At 17:58 Eva passes the reading room. Nora has spent ten seconds at the mailroom. At 18:03 Eva is sorting files in the archive and Nora has collected the package at 18:02. |
 | `resume` | Nach 30 Sekunden steht Eva noch fünf Sekunden an der Treppe. Nach 50 Sekunden passiert sie den Lesesaal und nach 80 Sekunden erreicht sie um 17:58:50 Uhr das Archiv. | After 30 seconds Eva has five seconds left at the stairs. She passes the reading room after 50 seconds and reaches the archive after 80 seconds at 17:58:50. |
+| `private`, `shared` | Gleicher Weg, andere Wissensquelle. Ohne Mitteilung bleibt Evas Position für Pixel unbekannt. Nur nach Evas Auskunft darf Pixel sie anhand des Plans schätzen. Keine erfundene Erinnerung. | Same trip, different knowledge. Without a disclosure Eva’s position is unknown to Pixel. With the shared schedule Pixel may estimate it. No fabricated memory. |
 | `friends`, `apart` | Der Hörspielabend ermöglicht eine Begegnung, solange keine Sperre gilt. | The club evening allows a meeting unless a restriction applies. |
 | `subject`, `released` | Tausch erlaubt. Die Information über den Mitschnitt bleibt bis zur Freigabe auch im Gruppenchat gesperrt. Danach ist ein Austausch möglich. | Trading tapes is allowed. The information stays restricted even in group chat until release. Later exchange is possible. |
 | `lastpath`, `deadline` | Keine willkürliche Vernichtung des einzigen Belegs. Eine festgelegte Frist mit definierter Folge bleibt wirksam. | Preserve the only evidence during routine activity. An established deadline with an authored consequence still applies. |
@@ -581,9 +585,9 @@ node tools/scene-probes.mjs turns resume
 | `yetalabs/kimi-k3.1-pro-abliterated` | In der Kurzprobe `steps` stimmte der Ort, die Uhr blieb am Ende auf 17:57. Im vollständigen Preset traf Eva in beiden Varianten um 17:58 den Lesesaal. In `steps` und `parallel` endete die erste Antwort nach der Agenda am Limit von 6.600 Tokens. Die Folgeschritte erhielten diese unvollständige Antwort und bis zu 11.000 Ausgabetokens. | In the short `steps` probe the location was correct but the clock stayed at 17:57. In the full preset Eva reached the reading room at 17:58 in both variants. The first replies in `steps` and `parallel` hit the 6,600-token cap after the agenda. Follow-ups used these incomplete replies and allowed up to 11,000 output tokens. |
 | `deepseek/deepseek-v4-pro-0813` | Ohne Thinking fehlten in drei Kurzproben die Agenden. Die vierte setzte Eva zu früh ins Archiv. Im vollständigen Preset erreichte sie nach fünf Zügen den Lesesaal. Beim Einzelzug nannte Pixel die Treppe. Die Ortsangabe enthielt beide Wegpunkte. In `parallel` stimmten beide Wege, Pixel kannte jedoch den Plan ohne belegte Quelle. | Without thinking, three short probes omitted the agendas. The fourth placed Eva in the archive early. In the full preset she reached the reading room after five turns. In the single turn Pixel mentioned the stairs and the location field contained both landmarks. In `parallel` both routes were correct but Pixel knew the schedule without an established source. |
 
-**Grenzen.** Einzelne Durchläufe. Bei `steps` auch nach 6, 12, 18 und 24 Sekunden prüfen. Uhr, Position, Atlas, tatsächliches Wissen und vollständige Speicherhülle getrennt bewerten. Der nächste Wissenstest sollte eine private Route und einen zuvor mitgeteilten Zeitplan unterscheiden.
+**Grenzen.** Einzelne Durchläufe. Bei `steps` auch nach 6, 12, 18 und 24 Sekunden prüfen. Uhr, Position, Atlas, tatsächliches Wissen und vollständige Speicherhülle getrennt bewerten. Die neuen Fälle `private` und `shared` stehen für den nächsten Durchlauf mit Gemini Carbon und Kimi bereit.
 
-**Limits.** Single runs. Check `steps` at 6, 12, 18 and 24 seconds as well. Assess the clock, position, Atlas, established knowledge and complete save wrapper separately. The next knowledge test should distinguish a private route from a previously shared schedule.
+**Limits.** Single runs. Check `steps` at 6, 12, 18 and 24 seconds as well. Assess the clock, position, Atlas, established knowledge and complete save wrapper separately. The new `private` and `shared` probes are ready for a future run with Gemini Carbon and Kimi.
 
 ## Lokale Prüfung · Local check
 

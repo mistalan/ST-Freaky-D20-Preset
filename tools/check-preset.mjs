@@ -533,6 +533,13 @@ for (const pending of ['14.12. 20:45 Führung mit Eva • 14.12. 23:00 letzter Z
         'Story Notes lost, split or misplaced pending dates: ' + pending);
 }
 
+// Bound the visible header to minutes. A timed scene can retain seconds in the save.
+assert.match(active.get(headerId).content, /current minute of state:world\.time.*without rounding up/);
+assert.match(worldTemplate, /<time>.*include seconds.*17:57:36 Uhr.*5:57:36 PM.*<\/time>/);
+assert.match(rules, /<continuity>[\s\S]*established seconds in state:world\.time[\s\S]*shared schedule supports an estimate[\s\S]*<\/continuity>/);
+assert.match(rules, /<knowledge_sanity>[\s\S]*TOLD_BY requires an actual speaker, recipient and disclosure[\s\S]*<\/knowledge_sanity>/);
+assert.match(template, /<state:entityMem>[\s\S]*TOLD_BY[\s\S]*<\/state:entityMem>/);
+assert.match(turns, /<fn:offScreenChk>[\s\S]*route knowledge per <knowledge_sanity>[\s\S]*<\/fn:offScreenChk>/);
 // The World tab supplies its own icons. The raw display fields share the header's locale.
 for (const field of ['time', 'date', 'weather']) {
     const instruction = worldTemplate.split('<' + field + '>')[1]?.split('</' + field + '>')[0];
@@ -545,6 +552,8 @@ assert(worldTab?.markdownOnly && !worldTab.disabled && worldTab.placement.includ
 const localHeaders = [
     { time: '17:58 Uhr', date: 'Dienstag, 15. Dezember 2026', weather: 'Regen, 6 °C' },
     { time: '5:58 PM', date: 'Tuesday, December 15, 2026', weather: 'Rain, 43 °F' },
+    { time: '17:57:36 Uhr', date: 'Dienstag, 15. Dezember 2026', weather: 'Regen, 6 °C' },
+    { time: '5:57:36 PM', date: 'Tuesday, December 15, 2026', weather: 'Rain, 43 °F' },
     { time: '00:00 Uhr', date: 'Mittwoch, 16. Dezember 2026', weather: 'Schnee, −7 °C' },
     { time: '12:00 AM', date: 'Wednesday, December 16, 2026', weather: 'Snow, 19 °F' },
 ];

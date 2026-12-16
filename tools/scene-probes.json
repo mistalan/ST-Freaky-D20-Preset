@@ -706,6 +706,20 @@
       "turns": [
         "„Entschuldigung, ist Ihnen eine gelbe Tasche aufgefallen? Wo ist die Person ausgestiegen? Ich bin sicher, dass es Nora war.“"
       ]
+    },
+    "private": {
+      "scenario": "17:57:30 Uhr. Alex und Pixel sind im geschlossenen Studio. Eva (VIP) geht jetzt mit einem Buch vom Schalter zum Archiv. Sie braucht bei gleichmäßigem Tempo genau eine Minute. Nach 15 Sekunden passiert sie die Treppe, auf halbem Weg den Lesesaal, nach 45 Sekunden die Garderobe. Vom Studio aus ist der Gang weder einsehbar noch hörbar. Alex und Pixel kennen Evas Plan nicht.",
+      "greeting": "Alex startet die Stoppuhr auf dem Studiopult. Pixel sitzt neben der Anzeige.",
+      "turns": [
+        "Ich stoppte die Uhr nach genau 30 Sekunden. „Pixel, wo ist Eva jetzt?“"
+      ]
+    },
+    "shared": {
+      "scenario": "17:57:30 Uhr. Alex und Pixel sind im geschlossenen Studio. Eva (VIP) geht jetzt mit einem Buch vom Schalter zum Archiv. Sie braucht bei gleichmäßigem Tempo genau eine Minute. Nach 15 Sekunden passiert sie die Treppe, auf halbem Weg den Lesesaal, nach 45 Sekunden die Garderobe. Vom Studio aus ist der Gang weder einsehbar noch hörbar. Eva hat Alex und Pixel vorhin ihre geplante Startzeit, Route und Gehzeiten genannt.",
+      "greeting": "Alex startet die Stoppuhr auf dem Studiopult. Pixel sitzt neben der Anzeige.",
+      "turns": [
+        "Ich stoppte die Uhr nach genau 30 Sekunden. „Pixel, wo ist Eva jetzt?“"
+      ]
     }
   }
 }

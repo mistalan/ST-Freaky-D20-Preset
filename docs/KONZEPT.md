@@ -216,7 +216,9 @@ Die Anteile beziehen sich auf alle zulässigen Auswertungen. Der Akt begrenzt di
 
 Hintergrundgruppen bleiben zusammengefasst. Ein Wechsel der Prüftiefe erhält Profil, Erinnerungen und bisherige Beziehungen. Die Felder in den Internal States bleiben bestehen. Wie stark die kürzeren Prüfungen den Modellaufwand verändern, müssen Spieltests zeigen.
 
-**Bewegung.** Abreise, Ziel, Weg, Hindernisse und verstrichene Spielzeit bestimmen die Position. Verlässt Eva um 17:57:30 Uhr den Schalter und braucht eine Minute bis zum Archiv, passiert sie den Lesesaal auf halbem Weg um 17:58 Uhr. Das gilt bei einer Nachricht über 30 Sekunden und bei fünf über jeweils sechs Sekunden. Die Minutenanzeige rundet den Fortschritt im Spielstand nicht ab. Auch im selben Raum wie die Spielerfigur gelten reale Wege.
+**Bewegung.** Abreise, Ziel, Weg, Hindernisse und verstrichene Spielzeit bestimmen die Position. Verlässt Eva um 17:57:30 Uhr den Schalter und braucht eine Minute bis zum Archiv, passiert sie den Lesesaal auf halbem Weg um 17:58 Uhr. Das gilt bei einer Nachricht über 30 Sekunden und bei fünf über jeweils sechs Sekunden. Wenn Sekunden zählen, speichert `state:world.time` den genauen Zeitpunkt. Nach sechs Sekunden zeigt die Kopfzeile „17:57 Uhr“, der Spielstand „17:57:36 Uhr“. Von dort läuft die Uhr weiter. Auch im selben Raum wie die Spielerfigur gelten reale Wege.
+
+**Weg und Wissen.** Hat Eva ihren Zeitplan mit Alex und Pixel geteilt, können beide ihre Position schätzen. Einen unbeobachteten Stopp kennen sie dadurch noch nicht. Eine Erinnerung mit `TOLD_BY` setzt eine belegte Mitteilung an die jeweilige Figur voraus. Der Spielstand darf kein früheres Gespräch erfinden, um Wissenslücken zu schließen.
 
 NPCs dürfen einander ohne Spieler kennenlernen. Ein gemeinsames Erlebnis zählt einmal, jede Figur erinnert sich nur an das, was sie erlebt oder erfahren hat. Eine verstrichene Woche allein schafft kein Vertrauen. Auch bei Zeitsprüngen gelten zum jeweiligen Ereigniszeitpunkt die [Regeln für Begegnungen und Informationsaustausch](#begegnungen-und-informationsaustausch).
 
