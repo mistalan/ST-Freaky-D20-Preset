@@ -58,14 +58,14 @@ if (suite === 'aether') {
     process.exit(0);
 }
 
-// Full-preset scenes share the cards. Action and world scenes supply their own fixed dice.
-if (['npc', 'prose', 'action', 'world', 'turns', 'gfx'].includes(suite)) {
+// Full-preset scenes default to the shared cast. Individual tests can supply a different pair.
+if (['npc', 'prose', 'action', 'world', 'turns', 'gfx', 'alpha'].includes(suite)) {
     const scenes = cases[suite];
     assert(Object.hasOwn(scenes, variant),
         'Usage: node tools/scene-probes.mjs ' + suite + ' ' + Object.keys(scenes).join('|'));
-    const { persona, character, personality } = cases.full;
-    const { scenario, greeting, turns: [input, ...followUps], dice = cases.full.dice } = scenes[variant];
-    console.log(JSON.stringify({ persona, character, personality, scenario, greeting, dice, input, followUps }, null, 2));
+    const { persona, character, personality, scenario, greeting, turns: [input, ...followUps],
+        dice, actor, cardName } = { ...cases.full, ...scenes[variant] };
+    console.log(JSON.stringify({ persona, character, personality, scenario, greeting, dice, input, followUps, actor, cardName }, null, 2));
     process.exit(0);
 }
 

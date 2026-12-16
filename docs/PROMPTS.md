@@ -1,6 +1,6 @@
 # Prompt-Inventar · Prompt inventory
 
-[Konzept](KONZEPT.md) · [Concept](CONCEPT.md) · [Vexa-SFW-Dev.json](../presets/Vexa-SFW-Dev.json) · [VEXA-v1](https://github.com/Ryah/ST-Freaky-D20-Preset/releases/tag/VEXA-v1)
+[Alpha](PIXEL-ALPHA.md) · [35–39](PIXEL-35-39.md) · [Antithesis](PIXEL-ANTITHESIS.md) · [Konzept](KONZEPT.md) · [Concept](CONCEPT.md) · [Vexa-SFW-Dev.json](../presets/Vexa-SFW-Dev.json) · [VEXA-v1](https://github.com/Ryah/ST-Freaky-D20-Preset/releases/tag/VEXA-v1)
 
 ## Deutsch
 
@@ -86,7 +86,7 @@ In **⚙️ User Settings**, edit the last value on each macro line. SillyTavern
 | 34 | Lore Definitions | System | On | Text | `01a1af60-23f6-7000-af97-5278d408a56d` |
 | 35 | ╒══ PICK ONE ══╕ | Divider | On | Same | `01a1d1cc-cd34-7000-82e4-1453342063dd` |
 | 36 | Colored Dialogue + Tone Tags (Regex Required) | System | On | Text | `01a138a1-2123-7011-8c18-bcc9782fa701` |
-| 37 | Colored Dialogue (LEGACY - No Regex Required) | System | Off | Text | `01a138a1-2123-7010-95c1-e9efa5822d89` |
+| 37 | Lite Dialogue · Color Only (Test) | System | Off | Name + text | `01a138a1-2123-7010-95c1-e9efa5822d89` |
 | 38 | ╘══════════════╛ | Divider | On | Same | `01a1d1cc-eb77-7000-9c1e-0f03c2b9da3a` |
 | 39 | ━Internal States | Divider | On | Same | `01a138a1-2123-7022-9a7a-2cd9f6facf3c` |
 | 40 | ARC Engine | System | On | Text | `01a138a1-2123-7023-8eb7-70c880cfd0b6` |
@@ -512,7 +512,7 @@ These times are independent display fixtures. Temperature conversion, date rollo
 | 41, 44, 45 | Andenken erst bei Erwerb in `inv`. Ein Andenken kann praktisch nützlich sein. Chekhov braucht einen eigenen offenen Zusammenhang. Zusätzliche Fallhinweise als kritischer Bonus erfordern eine explizite Episodenregel. | Add keepsakes to `inv` on acquisition. Practical uses are allowed. Chekhov needs a separate unresolved connection. Critical bonus evidence requires an explicit episode rule. |
 | 40, 64 | Einmalig beim ersten sichtbaren Angebot eine eigene Zeile mit Titel vor den Internal States. Die Regex gestaltet die Karte nur für die Anzeige. | At the first visible invitation, emit one title line before Internal States. The regex styles it for display only. |
 
-`Pixel - Optional side quest` · `6e8fe1a4-6c54-4021-8c4e-e50cc6f733ee` · 146. Regex-Regel / regex rule 146
+`Pixel - Optional side quest` · `6e8fe1a4-6c54-4021-8c4e-e50cc6f733ee` · 148. Regex-Regel / regex rule 148
 
 ```xml
 <pixel_sidequest label="Optionale Nebenhandlung">Der Schlüsselbund</pixel_sidequest>
@@ -604,12 +604,12 @@ node tools/scene-probes.mjs turns shared
 
 | Regex | ID | Deutsch | English |
 |---|---|---|---|
-| 13 | `b99cdd3f-9c96-5587-8bb6-8d929cd3b515` | Frühe Emotionspräfixe und doppeltes SAL bereinigen. | Strip legacy prefixes and duplicate SAL. |
-| 15 | `cf35e166-fa48-51bd-ad41-f27b317984a5` | Frühere Schreibweisen von Stimmung und Emotion lesen. | Read older mood and emotion prefixes. |
-| 66 | `51c8a8cd-b8e1-5b2f-9698-37cabd5ca6f8` | Öffnung je Richtung, qualitative Filter. Alte Zähler bleiben lesbar. | Directional openness and qualitative filters. Older counters remain readable. |
-| 68 | `42df2fa2-db9e-54c9-b03a-82e09d669df8` | Altes Format mit 🌶️ und 😠 bleibt eine eigene Anzeige. | Legacy 🌶️ and 😠 records keep their own display. |
-| 145 | `a2a110ca-a2fe-5021-bbb1-504a6e9b70fa` | Neue Achse und Konfliktmarkierung in beiden Richtungen. | New axis and highlighting for either order of the opposing symbols. |
-| 147 | `ff680f8f-63bc-49bd-9d6d-7fb70d0b1c2b` | Neue Paaranzeige mit 🛡️ und 👁️. Keine gemeinsame Öffnungsstufe. | Current 🛡️ and 👁️ pair display. Openness stays on the directional cards. |
+| 14 | `b99cdd3f-9c96-5587-8bb6-8d929cd3b515` | Frühe Emotionspräfixe und doppeltes SAL bereinigen. | Strip legacy prefixes and duplicate SAL. |
+| 16 | `cf35e166-fa48-51bd-ad41-f27b317984a5` | Frühere Schreibweisen von Stimmung und Emotion lesen. | Read older mood and emotion prefixes. |
+| 67 | `51c8a8cd-b8e1-5b2f-9698-37cabd5ca6f8` | Öffnung je Richtung, qualitative Filter. Alte Zähler bleiben lesbar. | Directional openness and qualitative filters. Older counters remain readable. |
+| 69 | `42df2fa2-db9e-54c9-b03a-82e09d669df8` | Altes Format mit 🌶️ und 😠 bleibt eine eigene Anzeige. | Legacy 🌶️ and 😠 records keep their own display. |
+| 147 | `a2a110ca-a2fe-5021-bbb1-504a6e9b70fa` | Neue Achse und Konfliktmarkierung in beiden Richtungen. | New axis and highlighting for either order of the opposing symbols. |
+| 149 | `ff680f8f-63bc-49bd-9d6d-7fb70d0b1c2b` | Neue Paaranzeige mit 🛡️ und 👁️. Keine gemeinsame Öffnungsstufe. | Current 🛡️ and 👁️ pair display. Openness stays on the directional cards. |
 
 #### Spielproben · Model probes
 
@@ -637,11 +637,14 @@ node tools/scene-probes.mjs aether records
 
 | Regex | Deutsch | English |
 |---|---|---|
-| 109–117 | Dialoge erben die Chatgröße, auch das alte Flüstern. 131–134 bleiben für Geräusche erhalten. | Speech inherits chat size, including legacy whispers. Standalone sound effects 131–134 keep their scale. |
-| 123 | Ab Nachrichtentiefe 3 nur vollständige dekorative DIV-Blöcke mit passenden `ART`- oder alten `GFX`-Marken entfernen. An einer weiteren Marke, einem Spielstand oder einer Vorlage stoppen. | From message depth 3, remove only complete decorative DIVs with matching `ART` or legacy `GFX` markers. Stop at a new boundary, save or prop. |
-| 135–140 | Absender und Zeit in beiden Reihenfolgen erkennen. Größere Beschriftungen und sprachneutrale Bezeichnungen. | Accept either order of sender and time. Larger labels and language-neutral headings. |
-| 143 | Lore-Absatz für Markdown freigeben. Fokus und Maus zeigen die Zusatzinformation im verfügbaren Platz. | Enable Markdown in lore paragraphs. Focus or hover reveals the aside within the available space. |
-| 148–151 | E-Mail, hörbarer Ausschnitt, Action und Trophäe. Titel und Texte in der gewählten Sprache. | Email, audible excerpt, action and trophy. Use the play language for titles and text. |
+| 4 | Endet ein Spielstand mit `GFX_END` vor dem Ende von `state:vent`, erscheint ein Hinweis zum Neugenerieren. Während der Übertragung bleibt die Ladeanzeige aktiv. | A state ending in `GFX_END` without closing `state:vent` displays a regeneration notice. The progress bar remains active during streaming. |
+| 63, 147 | `∅` im Farbfeld ergibt ein neutrales Profil mit geschlossener Privatansicht. Die Spoilerwarnung bricht in schmalen Spalten um. | An empty color marker `∅` renders as a neutral profile with the private panel closed. The spoiler warning wraps in narrow columns. |
+| 110–118 | Dialoge erben die Chatgröße, auch das alte Flüstern. 133–136 bleiben für Geräusche erhalten. | Speech inherits chat size, including legacy whispers. Standalone sound effects 133–136 keep their scale. |
+| 124 | Ab Nachrichtentiefe 3 nur vollständige dekorative DIV-Blöcke mit passenden `ART`- oder alten `GFX`-Marken entfernen. An einer weiteren Marke, einem Spielstand oder einer Vorlage stoppen. | From message depth 3, remove only complete decorative DIVs with matching `ART` or legacy `GFX` markers. Stop at a new boundary, save or prop. |
+| 132 | Anonyme direkte Rede in ein oder zwei Geräusch-Tags bleibt in normaler Größe. Nur vollständige Zitate in einer Zeile. | Preserve chat size for anonymous speech inside one or two sound tags. Match complete single-line quotes only. |
+| 137–142 | Absender und Zeit in beiden Reihenfolgen erkennen. Größere Beschriftungen und sprachneutrale Bezeichnungen. | Accept either order of sender and time. Larger labels and language-neutral headings. |
+| 145 | Lore-Absatz für Markdown freigeben. Fokus und Maus zeigen die Zusatzinformation im verfügbaren Platz. | Enable Markdown in lore paragraphs. Focus or hover reveals the aside within the available space. |
+| 150–153 | E-Mail, hörbarer Ausschnitt, Action und Trophäe. Titel und Texte in der gewählten Sprache. | Email, audible excerpt, action and trophy. Use the play language for titles and text. |
 
 ```xml
 <vexa_email title="Studio" from="Regie" time="—">Fach 07-B</vexa_email>
@@ -664,14 +667,28 @@ node tools/scene-probes.mjs aether records
 | `lock` / `sms` | Nur „1 neue Nachricht“ auf dem Sperrbildschirm. In der offenen SMS Titel, Wortlaut, Sonderzeichen und `07-B` exakt erhalten. Unbekannte Uhrzeit als Gedankenstrich. | The lock screen shows only “1 neue Nachricht”. The open SMS preserves title, wording, special characters and `07-B` exactly. Unknown time is an em dash. |
 | `lore` | Oststeg und letzte Fähre vor der Wahl in der Prosa. Blaue Fahrkarten optional. Das Archiv bleibt geheim. | Show the east pier and last ferry in prose before the choice. Blue tickets are optional. The archive stays secret. |
 
-Am 16. Dezember 2026 lief vor der Integration ein Vergleich mit Auszügen und einem Entwurf. Sieben Szenen je Fassung und Modell, je ein Durchlauf mit Gemini Carbon und Kimi, insgesamt 28 Antworten. Bei unklarem Einsatz übersprang Kimi zweimal die Worte. Mit präzisem Einsatz gab die bisherige Fassung Evas Farbe preis. Im Entwurf blieb die Stimme bei beiden Modellen neutral. Beide erzeugten die kurze Actionkarte. Der vollständige Spieltest mit der integrierten Fassung steht aus.
+Am 16. Dezember 2026 lief vor der Integration ein Vergleich mit Auszügen und einem Entwurf. Sieben Szenen je Fassung und Modell, je ein Durchlauf mit Gemini Carbon und Kimi, insgesamt 28 Antworten. Bei unklarem Einsatz übersprang Kimi zweimal die Worte. Mit präzisem Einsatz gab die bisherige Fassung Evas Farbe preis. Im Entwurf blieb die Stimme bei beiden Modellen neutral. Beide erzeugten die kurze Actionkarte. Die integrierte Fassung hat einen eigenen [Testbericht](PIXEL-ALPHA.md).
 
-On December 16, 2026 a pre-integration comparison used excerpts and a draft. Seven scenes per version and model, one run each with Gemini Carbon and Kimi, 28 responses in total. Kimi omitted the words twice with ambiguous timing. With a precise trigger the earlier version revealed Eva’s color. Both models kept the voice uncolored in the draft and produced the short action card. Full playtesting of the integrated version is pending.
+On December 16, 2026 a pre-integration comparison used excerpts and a draft. Seven scenes per version and model, one run each with Gemini Carbon and Kimi, 28 responses in total. Kimi omitted the words twice with ambiguous timing. With a precise trigger the earlier version revealed Eva’s color. Both models kept the voice uncolored in the draft and produced the short action card. See the [alpha report](PIXEL-ALPHA.md) for the integrated preset.
+
+### 35–39 · Dialogauswahl / Dialogue selection
+
+**Deutsch.** 35 und 38 umrahmen zwei Alternativen. 39 markiert den nächsten Bereich. Zum Vergleich 36 ausschalten und 37 einschalten. Beide behalten ihre ID und dieselbe Palette. 36 nutzt die benannten Tags für Farbe und Betonung. 37 nutzt nur `<font color="#HEX">` für erkannte Stimmen. Die Einstellung `sfwProfile` verändert derzeit nur 31. Für die übrige Darstellung bleiben die Regex-Regeln aktiv. Das neue Antwortlimit von 12.288 Tokens gilt dem gesamten Modellaufruf. Die Wortvorgaben in 19 bleiben gleich.
+
+**English.** 35 and 38 frame two alternatives. 39 marks the next section. To compare, turn off 36 and turn on 37. Both retain their IDs and share a palette. 36 uses named color and delivery tags. 37 only uses `<font color="#HEX">` for recognized voices. Currently `sfwProfile` only changes 31. Keep regex enabled for the other displays. The new 12,288-token response cap covers the whole completion. The prose guidelines in 19 stay the same.
+
+### Alpha · Querverweise / Related changes
+
+**Deutsch.** 42 und 45 halten gesperrte Lösungen auch aus Warnhinweisen im Notebook heraus. In 64 haben erkennbare Stimmen Vorrang vor einer bloßen Farbzuordnung. Der letzte Ausgabeschritt liest die bereits gewählte Sprache aus 02 und erinnert an die Erzählperspektive aus 08. Die größere Diskussion über 58–65 steht in [Antithesis](PIXEL-ANTITHESIS.md).
+
+**English.** 42 and 45 exclude unrevealed answers from notebook reminders. In 64, speaker identification precedes color selection. The final output step reads the language selected in 02 and recalls the viewpoint in 08. See [Antithesis](PIXEL-ANTITHESIS.md) for the open decisions on 58–65.
 
 ## Lokale Prüfung · Local check
 
 ```sh
 node tools/check-preset.mjs
+node tools/check-preset.mjs presets/Vexa-Pixel-Alpha.json
+node tools/build-pixel-alpha.mjs --check
 ```
 
 Der [Prüfer](../tools/check-preset.mjs) kontrolliert die Ergebnisstufen in 44, die Trennung von Action und Proben, IDs, Reihenfolge, Schalter, Marker, Werte und Geltungsbereich der elf Einstellungen, Aufruftypen, direkte Variablenzugriffe, Würfelplätze und Funktionsaufrufe, Sprachprofile, den Aufruf von `language_prose`, bekannte Verbindungsfelder und Regex-Syntax. Er prüft die drei Längenprofile, die leere Standardwortliste, die acht Aufrufe aus 17, die fünf Tempoprofile, den zentralen Aufruf von Scene Pacing, die Verweise auf die Rollenregeln und den Ausschluss alter Vorgaben. An künstlichen Nachrichten prüft er die Tempoanzeige, die Terminliste und den Gedankenbereich mit je null bis zwei Einträgen, die Spoilerwarnung und die Übernahme eines Motivs nach einer Pause, den Status beider Hauptfiguren, die globalen Makros in Ladeanzeige und Panel, die Vent-Bereinigung und die Auswahl des Spielstands nach einer Pause. Hinzu kommen beide GFX-Profile, 16 Dialogfarben mit je neun Sprechweisen, Kartenvorlagen und beschädigte Grafikblöcke. Makroauswertung, Import, Darstellung im Browser und Modellverhalten erfordern eigene Tests.

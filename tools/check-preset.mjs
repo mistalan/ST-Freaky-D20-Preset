@@ -73,6 +73,8 @@ for (const key of Object.keys(preset)) {
 }
 assert.deepEqual(preset.prompt_order.map(group => group.character_id), [100001],
     'Expected the global SillyTavern prompt order');
+assert.equal(preset.openai_max_tokens, 12288, 'Check the response cap for profile compatibility');
+assert(preset.openai_max_context > preset.openai_max_tokens);
 const prompts = byId(preset.prompts, 'identifier', 'Prompt');
 const order = byId(preset.prompt_order[0].order, 'identifier', 'Order');
 assert.equal(order.size, prompts.size, 'Definitions and order differ in size');
@@ -306,6 +308,8 @@ assert(list, 'Expected editable word list');
 if (!process.argv[2]) assert.equal(list[1].trim(), '', 'The distributed word list should start empty');
 const lint = active.get(lintId)?.content ?? '';
 const tail = active.get(tailId)?.content ?? '';
+assert.match(tail, /<page:output>\s+PLAY only\. Output language: \{\{getvar::sfwLanguage\}\} per <language_priority>[\s\S]*third person, present tense per <POV>/,
+    'Restate selected language and viewpoint at the point of output');
 assert.match(lint, /<fn:language_prose>[\s\S]*?<banned_vocabulary>[\s\S]*?empty or absent list[\s\S]*?<\/fn:language_prose>/);
 assert.doesNotMatch(tail, /arithmetic|banned_vocabulary|use liberally/i, 'Keep word choices and tone rules in their modules');
 assert.match(tail, /<page:output>[\s\S]*<format>[\s\S]*<internal_states>[\s\S]*<\/page:output>/);
@@ -417,6 +421,15 @@ assert.equal(enabledText.split(d20).length - 1, (active.has(dndId) ? 5 : 0) + (a
 
 const template = active.get(statesId)?.content;
 assert(template, 'Missing active Internal States template');
+const notebookRule = active.get('01a138a1-2123-7025-aeb0-a4532689891c')?.content;
+assert(notebookRule, 'Missing active GM Notebook');
+assert.match(notebookRule, /supplied spoiler-free reference or omit the reminder/);
+assert.match(template, /<state:notebook>[\s\S]*Omit locked facts even in reminders[\s\S]*<\/state:notebook>/);
+const stateNames = [...template.matchAll(/^<state:([A-Za-z_]+)>$/gm)].map(m => m[1]);
+assert.equal(stateNames.length, 16);
+assert.equal(new Set(stateNames).size, stateNames.length);
+assert.deepEqual([...template.matchAll(/^<\/state:([A-Za-z_]+)>$/gm)].map(m => m[1]), stateNames);
+assert(template.includes('FINAL PLAY CHECK: ' + stateNames.length + ' sections'));
 // Check the NPC update paths, including their common checks after a time jump.
 const turns = active.get(worldTurnsId)?.content ?? '';
 const update = turns.match(/<fn:world_turns>\n([\s\S]*?)\n<\/fn:world_turns>/)?.[1];
@@ -514,7 +527,7 @@ for (const [slot, section, arrow] of [['dualPairTracking', 'pair', '↔'], ['dua
 }
 
 const scripts = byId(preset.extensions.regex_scripts, 'id', 'Regex');
-assert.equal(scripts.size, 151, 'Expected the original rules plus pause handling, side quest, trust, email, audio, action and trophy');
+assert.equal(scripts.size, 153, 'Expected all embedded regex rules, including the incomplete state warning');
 const patterns = new Map();
 for (const rule of scripts.values()) {
     const match = /^\/(.*)\/([a-z]*)$/s.exec(rule.findRegex);
@@ -622,12 +635,17 @@ assert(entity?.markdownOnly && !entity.disabled && entity.placement.includes(2),
 const look = '∅ | dark | brown | ∅ | cardigan | ∅ | ∅';
 const portrait = template.match(/<ent_col>\s*<name>[\s\S]*?<\/ent_col>/)?.[0];
 assert(portrait?.includes('VIP |') && portrait.includes('VIP only:'), 'Missing VIP marker or secret policy');
-function renderProfile(persona, secret) {
-    const sample = { name: 'Mark', fontColor: 'jade #009E73', look, persona, private: secret };
+function renderProfile(persona, secret, fontColor = 'jade #009E73') {
+    const sample = { name: 'Mark', fontColor, look, persona, private: secret };
     const input = portrait.replace(/<(name|fontColor|look|voice|persona|private)>\[[^\n]*?\]<\/\1>/g,
         (_, tag) => '<' + tag + '>' + (sample[tag] ?? '∅') + '</' + tag + '>');
     return input.replace(patterns.get(entity.id), entity.replaceString);
 }
+const uncolored = renderProfile('quiet observer', 'knows the back way', '∅');
+assert(uncolored.includes('data-identity-color="∅"') && !uncolored.includes('<ent_col>'));
+assert.match(uncolored, /<details class="entity-private"><summary>[^<]+<\/summary><p>knows the back way<\/p><\/details>/);
+assert(!renderProfile('observer', '∅', 'invalid" data-test="x').includes('entity-profile'),
+    'Profile color values must remain allowlisted');
 const supporting = renderProfile('driver | helpful', '∅');
 const promoted = renderProfile('VIP | driver | taps the machine twice', 'collects obsolete tickets');
 for (const profile of [supporting, promoted]) {
@@ -653,6 +671,10 @@ for (const [id, input] of [
 }
 // Exercise the real display chain, including legacy interviews and streaming.
 const spoilerLabel = '⚠ Spoiler';
+const panelStyles = scripts.get('a2a110ca-a2fe-5021-bbb1-504a6e9b70fa').replaceString;
+assert(panelStyles.includes('.entity-profile[data-identity-color="∅"]{--identity-palette:var(--ist-muted)}'));
+assert.match(panelStyles, /@container ist \(width<=440px\)\{[^@]*\.ist-summary-title\{white-space:normal;overflow-wrap:anywhere;/,
+    'The spoiler label must remain readable in narrow message columns');
 const wrapper = scripts.get('f053e22c-389d-5ce2-a7ed-ab054e877bac');
 assert(!wrapper.promptOnly && !enabledText.includes(spoilerLabel), 'Warning belongs to the display only');
 const motive = 'Eva wants to swap shifts';
@@ -762,6 +784,28 @@ for (const phase of ['active', 'paused', 'dropped', 'closed']) {
     assert(rendered.includes('>' + offeredItem + '</span>') && !rendered.includes('class="pixel-sidequest"'));
 }
 
+// An explicit end marker without the final state section is a failed response.
+// Never expose or invent its missing fields, and keep genuine streaming intact.
+const failedState = scripts.get('77e6b492-a672-4efb-910b-15db31990966');
+assert(failedState?.markdownOnly && !failedState.promptOnly && !failedState.disabled);
+assert.deepEqual(failedState.placement, [2]);
+const warning = 'pixel-save-warning';
+const partialMessage = 'Visible scene.\n\n<!-- GFX_START -->\n' + partialPanel + '\n<state:entityMem>';
+const openMessage = displayStates(partialMessage);
+assert(openMessage.includes('INTERNAL STATES — LOADING') && !openMessage.includes(warning));
+for (const suffix of ['\n<!-- GFX_END -->', '</internal_states>\r\n<!--GFX_END-->\n']) {
+    const ended = displayStates(partialMessage + suffix);
+    assert(ended.startsWith('Visible scene.') && ended.includes(warning));
+    assert(!ended.includes(motive) && !ended.includes('LOADING') && !ended.includes('<state:'));
+    assert(ended.includes('Spielstand unvollständig') && ended.includes('Regenerate this reply'));
+}
+const goodMessage = '<!-- GFX_START -->' + rawPanel + '<!-- GFX_END -->';
+assert(!displayStates(goodMessage).includes(warning));
+for (const input of [partialMessage, goodMessage, partialMessage + '\n<!-- GFX_END -->\nMore prose.',
+    partialMessage + goodMessage, partialMessage + '<!-- ART_START -->abc<!-- GFX_END -->',
+    '<!-- GFX_START --><div>Prop</div><!-- GFX_END -->']) {
+    assert.equal(input.replace(patterns.get(failedState.id), 'unexpected'), input);
+}
 const consoleView = displayStates(rawPanel);
 const bar = consoleView.match(/<details class="ist-wrap"[^>]*><summary>([\s\S]*?)<\/summary>/);
 assert(bar && !bar[0].split('>')[0].includes(' open') && bar[1].includes(spoilerLabel),
@@ -838,6 +882,29 @@ for (const [, hex, tag] of palette) {
 assert.match(displayStates('<whisper>„Still.“</whisper>'), /font-size:inherit/);
 assert.match(displayStates('<heavy>KLANG</heavy>'), /font-size:1\.12em/);
 assert.equal(displayStates('„Bleib da.“'), '„Bleib da.“');
+// An unidentified voice can arrive wrapped in sound tags despite the prompt.
+// Strip only complete quoted spans, retaining the scale of genuine sound effects.
+const plainQuotes = scripts.get('3510b942-66b2-42f3-9166-84e60e742d84');
+assert(plainQuotes?.markdownOnly && !plainQuotes.promptOnly && !plainQuotes.disabled);
+for (const quote of ['„Bleib da.“', '»Bleib da!«', '"Stay here."', '“Stay here.”', '« Reste ici. »']) {
+    for (const effect of ['heavy', 'stretch', 'echo', 'fracture']) {
+        assert.equal(displayStates('<' + effect + '>' + quote + '</' + effect + '>'), quote);
+        assert.equal(displayStates('<stretch><' + effect + '>' + quote + '</' + effect + '></stretch>'), quote);
+    }
+}
+assert.match(displayStates('„Bleib da.“ <echo>da …</echo>'), /^„Bleib da.“ <span[^>]*>da …<\/span>$/);
+const liteId = '01a138a1-2123-7010-95c1-e9efa5822d89';
+const lite = prompts.get(liteId);
+assert(!order.get(liteId).enabled && !lite.enabled && lite.name.includes('Lite Dialogue'));
+assert.match(lite.content, /<font color="#8FA8FF">"Speech\."<\/font>/);
+assert.match(lite.content, /Until a voice is identifiable[\s\S]+Resume that color on recognition/);
+assert.match(lite.content, /<fontColor>[\s\S]+palette word and #HEX/);
+assert.deepEqual([...lite.content.matchAll(/(#[A-F0-9]{6}) ([a-z]+)(?=\s*\||\s*$)/gm)].map(m => m[0]),
+    palette.map(m => m[0]), 'Lite and standard must share the same color mapping');
+assert(!dialogue.includes('pallette') && !lite.content.includes('pallette'));
+assert.match(active.get(tailId).content, /Apply <colors> only to recognized audible speech/);
+assert(!active.get('01a1af5f-4c01-7000-b078-087fa4799a47').content.includes('<periwinkle:'),
+    'Keep dialogue suffix examples in the standard color prompt');
 assert.match(dialogue, /Until a voice is identifiable[\s\S]+Resume that color on recognition/);
 assert.match(voices.get('de'), /Nominativ.*Genitiv.*Dativ.*Akkusativ.*Für wen\?/);
 

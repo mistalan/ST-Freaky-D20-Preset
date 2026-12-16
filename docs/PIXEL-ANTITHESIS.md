@@ -1,0 +1,174 @@
+# Pixel · Antithesis von 58 bis 65
+
+[Alpha und Kurztest](PIXEL-ALPHA.md) · [35–39](PIXEL-35-39.md) · [Alle Prompt-IDs](PROMPTS.md) · [English](#english)
+
+**Mein Vorschlag** ist, Ryahs Seitenfolge in der Alpha zu behalten. Für unser erstes Gespräch würde ich nur drei Dinge entscheiden. Wann beginnt ein Ortswechsel? Welche Information darf bei einer Figur ankommen? Und welche von Vexas Notizen darf den nächsten Zug beeinflussen?
+
+**Leseschlüssel.** „Heute“ beschreibt das ausgelieferte Preset. „Vorschlag“ ist Gesprächsstoff. Der Vergleich bezieht sich auf Ryahs vollständige lokale VEXA-v1.0-Datei und die [Pixel-Alpha](../presets/Vexa-Pixel-Alpha.json), jeweils nach Prompt-ID. Die Überschriften 57 und 65 grenzen den Bereich ein. Die nächste eigenständige Regel ist 66.
+
+## Die Route in einer Szene
+
+Alex wartet im geschlossenen Studio 30 Sekunden. Im Gang geht Eva Richtung Archiv. Pixel wird gefragt, wo Eva ist.
+
+- **Welt** – Um 17:58:00 Uhr ist Eva auf Höhe des Lesesaals. Dieser Stand gehört zur Welt, auch wenn sie niemand sieht.
+- **Wissen** – Hat Eva den Zeitplan erzählt, kann Pixel eine Position schätzen. Hat sie den Plan für sich behalten, braucht Pixel eine andere Quelle.
+- **Ausgabe** – Beide Fassungen dürfen denselben Spielstand über Evas Position haben. Die Antwort muss sich unterscheiden. Ein vorgesetztes „vielleicht“ schafft noch keine Quelle.
+
+Hier ist die Übersicht für Autoren. Die Verweise im Prompt geben dem Modell eine Reihenfolge vor. Geprüft wurden die eingespeisten Anweisungen und beobachtbaren Ergebnisse. Ein lückenloser interner Ablauf lässt sich daraus nicht ablesen.
+
+```mermaid
+flowchart TD
+    G{"Aufruftyp"} -->|quiet| Q["69 · Hintergrundauftrag"]
+    G -->|Chat| R{"07 · Anfrage"}
+    R -->|Pause| P["Kurz antworten · Zeit steht"]
+    R -->|Bild| T["Werkzeug prüfen · höchstens einmal"]
+    T -->|Ergebnis| R
+    R -->|Spiel| B["59 · Stand und Korrekturen"]
+    B --> M["60 · offene Hinweise, Proben, Weltzeit"]
+    M --> D{"61 · Gefahr, Ankunft, Hooks"}
+    D -.-> H["62 · Hilfen bei Bedarf"]
+    D -->|0 oder 1 im Fokus| S["63 · Solo"]
+    D -->|ab 2 im Fokus| E["63 · Ensemble"]
+    S --> F["64 · Schlussprüfung und Ausgabe"]
+    E --> F
+    F --> O["22 · Kopfzeile, Szene, 45 · Spielstand"]
+```
+
+Der Pfeil vom Werkzeug führt zur Klassifikation des noch offenen Teils. Ein vorliegendes Ergebnis beendet den Werkzeugschritt. Die normalen Wege sind eingezeichnet. Eine aktive Erweiterung könnte in 62 eine andere konfigurierte Seite ansteuern. Im Test waren diese Plätze leer.
+
+## Was SillyTavern tatsächlich schickt
+
+In der ersten Studioszene standen ohne Nachbearbeitung 42 Nachrichten im lokalen Testprotokoll. Mit **Semi-strict (mit Tools)** blieben vier Nachrichten übrig. Beim nächsten Zug änderte sich die Zahl durch den Verlauf. Diese Beobachtung gilt für die getestete Custom-Verbindung und diesen Aufbau.
+
+| Im Preset | In der ersten Anfrage |
+|---|---|
+| 07, 08, 09, 13, 16, 17, 19, 20, 22–34, Karten und weitere Regeln | Systemkontext. Die ausgewählten Sprach- und Grafikprofile sind bereits aufgelöst. |
+| 45, Tiefe 2 | Zustandsvorlage als User-Nachricht vor der Begrüßung |
+| 40, Tiefe 1 | Arc vor Alex’ aktuellem Beitrag |
+| 59–64 und 68, Tiefe 0 | Ein gemeinsamer User-Block nach Alex’ Beitrag |
+| 66 und 67, Tiefe 0 | Abschließender Systemblock für Tempo und Kartentreue |
+| Mit Semi-strict | System, Zustandsvorlage, Begrüßung, dann ein User-Block aus Arc, Spielereingabe, Route, Würfeln, Tempo und Kartentreue |
+
+**Warum das für OOC zählt.** Eine normale OOC-Frage nimmt die Route und Würfel mit in die Anfrage. Regel 07 soll deren Anwendung verhindern. Die Kosten des Einlesens bleiben. Bei `quiet` greift die Vorauswahl in SillyTavern. Im Probelauf mit Kimi waren das 511 Eingabetokens, bei der reinen OOC-Zeitfrage in derselben Umgebung 23.405. Die beiden Aufträge erfüllen unterschiedliche Aufgaben. Ein pauschaler Wechsel zu `quiet` würde Vexas Stimme und den verfügbaren Kontext verändern.
+
+## 57, 58 und 65 · Beschriftung
+
+**Heute.** 57 und 65 haben leeren Inhalt. 58 heißt noch „ALL OF THIS IS COT“. Ryahs Fassung enthielt eine ausführliche Erläuterung seiner Methode. Pixel enthält hier nur einen SillyTavern-Kommentar mit `trim`. Der Kommentar tauchte in der erzeugten Anfrage nicht auf. 59–64 enthalten die eigentlichen Anweisungen.
+
+**Vorschlag.** Die IDs und Trenner behalten. Die Anzeige könnte „Antithesis · Play Route“ heißen. Das passt auch zu Modellen, die kein Denkprotokoll liefern. Unsere spätere Diagnose soll nur prüfbare Ergebnisse zeigen. Im Kompaktmodus genügt der Hinweis, dass eine Probe stattfand.
+
+## 59 · Boot
+
+**Heute.** Der Einstieg prüft den Auftrag, übernimmt Sprache, Spielerrechte und den letzten vollständigen Stand, berücksichtigt Korrekturen und streicht ausdrücklich abgesagte Nebenhandlungen vor neuen Angeboten. Die Eröffnung nutzt 09 genau einmal. Spätere Figuren kommen einzeln über 11 hinzu. Bestehende Handlungsbögen werden hier geprüft, neu erstellte in 40. Vexas Vorfreude beeinflusst keine Ereignisse.
+
+**Befund.** `message_trigger` und `message_target` stehen in 59. Im übrigen Alpha-Text fand sich kein ausdrücklicher Abruf dieser Namen. Der Gefahrentest in 61 richtet sich bereits nach der Situation. `entry_beat` verbindet einen Ortswechsel mit mindestens zwei benannten NPCs.
+
+**Vorschlag.** Wir können Empfänger und Zugang bei 16 und 24 belassen. Alte Anschlussstellen erst nach dem Abgleich mit den Erweiterungen streichen. Beim Einstieg ist die Trennung von „erster Zug“ und „Stand fehlt“ wichtiger. Nach einer reinen OOC-Antwort blieb der Spielstand erhalten. Nach zwei solchen Antworten entfernte die Filterkette ihn aus der nächsten Anfrage. Kimi setzte den Zähler aus dem Verlauf plausibel fort. Das belegt keine vollständige Wiederherstellung.
+
+**Frage.** Genügt für die Alpha die bekannte Grenze von einer reinen Pause mit transparentem Hinweis bei fehlendem Stand? Oder soll ein ausdrücklich fehlender Spielstand das Spiel auch dann unterbrechen, wenn die Szene aus dem Verlauf plausibel wirkt? Meine Empfehlung ist die Rückfrage bei nicht rekonstruierbaren Folgen. Mehrere ältere Vollstände auf Verdacht mitzuschicken wäre teuer.
+
+## 60 · Mechanics
+
+**Heute.** Notebook und Story Notes, anwendbare Hinweise, Arc, Tracks, der letzte `heckle`, zulässige Proben, reguläre NPC-Aktivität und schließlich die optionale World Sim. Ryahs ursprüngliche Chekhov-Abfrage prüfte jeden dritten Zug. Pixel fragt nach einem passenden offenen Hinweis. Ein freundliches Geschenk darf einfach ein Geschenk bleiben. Weder der dritte Zug noch ein Souvenir allein begründen einen Treffer.
+
+**Stolperstelle.** 60 ruft 24 in einer Schleife für verfolgte Figuren auf. 24 beschreibt seinerseits die Bearbeitung pro Figur und verlangt einmaligen Zeitfortschritt. Bei drei Personen darf aus einem gemeinsamen Ereignis kein dreifacher Impuls werden. Ebenso dürfen ein früher Wurf und ein später erkannter Handlungsbedarf denselben Versuch nur einmal auflösen.
+
+**Vorschlag für eine kleine Präzisierung.** 60 ruft die Welt einmal für das verstrichene Zeitintervall auf. 24 wählt die nötige Tiefe pro Figur. 23 prüft danach höchstens eine passende Gelegenheit. Fristen gelten auch bei ruhiger World Sim. Bei der Fähre durfte die Trauerszene ruhig bleiben, während das Schiff pünktlich ablegte.
+
+**Was beim Schlüsselbund passiert ist.** Kimi bot einmal die optionale Nebenhandlung an. Alex brach sie per OOC ab. Nach dem nächsten Spielzug stand der Eintrag korrekt auf `dropped`. Der Hauptfall trug weiter den Titel „Die letzte Sendung“, enthielt im Zielfeld aber ebenfalls den Schlüsselbund. In einer zweiten Eröffnung mit dem konkreten Hauptziel „Tonaufnahme anhand der Bandnummer zuordnen“ blieben beide Ziele getrennt. Das spricht dafür, im Lorebook neben dem Titel die offene Hauptfrage zu benennen und bei 40 nach einem Abbruch das Zielfeld erneut zu prüfen. Der zweite Versuch prüfte nur die Eröffnung.
+
+**Frage.** Soll `heckle` als konkreter, überprüfbarer Hinweis an den nächsten Zug bleiben? Beispiel „Die Nachtwache endet um sechs. Wurde sie abgelöst?“ Ein Termin selbst gehört weiterhin in `horizon`. Mein Favorit ist ein optionaler Hinweis mit `∅` ohne Anlass. `GremlinNote` in 45 prüfen wir dabei mit. Sie hat aktuell keinen eigenen namentlichen Aufruf.
+
+## 61 · Router
+
+**Heute.** Konkrete Gefahr kann 20 einschalten. Ein Bericht über eine frühere Verfolgung genügt dafür nicht. 61 entscheidet unabhängig davon über einen Eintritt, prüft die Erweiterungen aus 62 und wählt genau eine Seite in 63. Der alte zweite Initialisierungsweg entfällt.
+
+**Stolperstelle.** Ein einzelner Nachtwächter oder ein leerer Raum löst den Aufruf von `scene_entry` über 59 und 61 heute nicht aus. 43 fordert das aktive Stockwerk und den richtigen Raum trotzdem. In der Archivprobe hat Kimi den Wechsel trotz dieses Umwegs sauber verbucht. Die ID `archiv`, die Geometrie und die Gebäudekennung blieben gleich. Aus `loc_load` wurde nach dem tatsächlichen Eintritt `loc_rend`. Das ist ein guter Grund, die Änderung erst gemeinsam zu besprechen.
+
+**Mein Vorschlag für die Diskussion** trennt drei Anlässe.
+
+```text
+Real room or floor change → update active location once.
+People present → show only perceptible activity or stillness.
+Independent goals intersect → allow interaction.
+```
+
+**Frage.** Wollen wir die technische Ankunft von der sozialen Szene lösen? Ich würde den Atlas bei einem wirklichen Wechsel aktualisieren. Blättern auf der Karte, ein Blick durch eine Tür und das bloße Erwähnen eines Ortes zählen weiterhin nicht.
+
+## 62 · Helper Functions
+
+Hier lohnt sich der Blick auf die Verbindungen. Eine vorhandene Definition beweist noch keinen regulären Aufruf.
+
+| Hilfe | Wo sie heute gebraucht wird | Einschätzung |
+|---|---|---|
+| `pluginFlagChk`, `pluginHookChk` | 03 setzt fünf Flag- und fünf Hook-Plätze. 61 prüft zuerst die Flags und danach passende Hooks. | Für die Kompatibilität stehen lassen. Die getestete Alpha funktioniert ohne AetherKit. Über die Kompatibilität mit fremden Hooks sagt der Test nichts aus. |
+| `scene_entry` | 59 → 61 → 62 → bei Bedarf Atlas aus 43 | Die Karte braucht jeden wirklichen Eintritt. Das soziale Gebot, alle bereits mitten in einer Tätigkeit oder Unterhaltung zu zeigen, ist zu streng. Ein wartender oder schlafender Mensch ist plausibel. |
+| `anchors`, `sycophancycheck` | 64 | Behalten. Anknüpfen, angemessenen Widerspruch zulassen und auch überzeugende Gründe für Zustimmung respektieren. |
+| `gossip_plant` | 23 bei geeignetem Anlass | Nur tatsächliche Zeugen können etwas mitnehmen. Keine Weitergabe im selben Zufallsereignis. |
+| `gossip_cycle` | Im Kern existiert die Definition. Es fehlt ein eigener Aufruf auf der aktiven Route. | Ein benannter Aufruf fehlt auch im geprüften Original. Beim späteren Aktivieren hätten Altern, Verteilung, feste Schwellen, Konfrontation und Chekhov spürbare Folgen. Über Nacht blieb das unverändert. |
+
+**Was aus dem SDK wirklich ankommt.** Das [AetherKit-SDK](../AetherKit-SDK.md#part-4--plugin-variables-and-syntax-reference) beschreibt Kurzformen für Flags, Hooks, Arc, Tracks, Zustand und weitere Würfel. In der isolierten Kartenprobe erreichte `[[flag1: coast_clear]]` die Anfrage als wörtlicher Kartentext. In 62 blieben Flag- und Hook-Felder leer. Auch die Probe mit direkten Variablen in der Kartenbeschreibung füllte die beiden Felder in diesem Aufbau nicht. Ein Kontrolllauf ohne Eintrag blieb leer. 03 setzt außerdem `pluginArcSpec`, `pluginTracksSpec`, `pluginStateTemplate` und fünf `pluginDice`-Plätze zurück. Der Alpha-Kern liest sie für diese Ausgaben derzeit nicht aus. Das [ursprüngliche README](../README.md) nennt zusätzlich `message_react`. In der verglichenen Originaldatei und in Pixel fehlt die zugehörige Funktion.
+
+Die Prüfung betrifft die eingebaute Regex-Ausstattung und den getesteten Kartenweg. Eine zusätzliche Erweiterung oder ein eigener Konverter kann sich anders verhalten. **Vorschlag für 62** – Die Plätze reserviert lassen, die Kompatibilität als ungeprüft kennzeichnen und erst ein minimales Beispiel aus Ryahs aktueller Version erfolgreich durchlaufen lassen. Keine fremden Hooks in der Alpha aktivieren, nur weil ein Name im SDK steht.
+
+**Frage.** Genügen für die Alpha konkrete Weitergaben über 24 und belegte Erinnerungen in 45? Ich würde damit anfangen. Erzählt etwa ein Busfahrer Eva, was er gesehen hat, kennt sie danach seinen Bericht. Im Spielstand ist festgehalten, wer wem was erzählt hat. Dass beide am selben Ort waren, reicht dafür allein nicht. Einen eigenständigen Gerüchtezyklus würde ich erst mit einem eigenen Testfall aktivieren.
+
+## 63 · Solo und Ensemble
+
+**Heute.** 61 zählt anwesende NPCs im Fokus. Das ist eine andere Zählung als die Anzahl der aktiv Beteiligten für die Textlänge in 19. Die Soloseite deckt auch null ab. Eine direkt angesprochene Nebenfigur darf antworten. In einer Ensemble-Szene dürfen Figuren auch aufeinander reagieren.
+
+Beide Seiten teilen fünf Aufgaben. Wissen belegen, die emotionale Reaktion pro neuem Ereignis einmal aus 27 übernehmen, Charaktertreue prüfen, pro relevantem Gegenüber die Achsen aus 28 anwenden und die Figur selbst entscheiden lassen. 24 kann eine Reaktion bereits aufgelöst haben. 29 und 45 behalten getrennte Grenzen beider Richtungen.
+
+**Vorschlag.** Getrennte Seiten für die Alpha behalten. Zwei nahezu identische Abschnitte kosten Tokens. Ein neuer gemeinsamer Verweis wäre eine zusätzliche indirekte Anweisung. Nach dem vollständigen Preset können wir bei gleichen Szenen vergleichen. Wichtiger ist bisher der Nachweis, dass eine gemeinsame Erfahrung einmal verbucht wird und ein uninformierter NPC nichts daraus erfährt.
+
+**Frage.** Sollen wir den Wechsel ins Ensemble nach aktiver Beteiligung statt allein nach der Zahl anwesender Fokusfiguren auslösen? Mein Favorit ist zunächst die bestehende Auswahl. Erst ein wiederholtes Problem mit stummen Mitfahrern, Zeugen oder einer angesprochenen Nebenfigur würde die Änderung rechtfertigen.
+
+## 64 · Tail, Aux und Output
+
+**Heute.** Die ersten elf Verweise verteilen sich auf acht Prüfungen aus 17, zwei aus 62 und eine aus 24. Anschließend folgen Sichtbarkeit, Tempo, Karte, Stimme, Folgen und Gesprächsende. Die kurze Hilfsseite räumt noch offene Widersprüche aus. Die Ausgabeseite greift nur bei PLAY. Sie führt über 22, 15, 16 und 19 zur Szene und zu genau einem vollständigen Spielstand aus 45. Eine neue sichtbare Nebenhandlung bekommt einmalig die in 40 definierte Karte. Das dort definierte Ausgabetag heißt `pixel_sidequest`.
+
+**Geändert für diese Alpha.** Der letzte Ausgabeschritt wiederholt die gewählte Sprache und die dritte Person im Präsens. Kimi hatte bei deutscher Ausgangslage trotz englischem Profil deutsche Prosa geschrieben und beim Entenangeln Alex’ Ich-Form übernommen. Die Gegenproben mit dem kurzen Hinweis trafen die gewünschte Form. Punkt 15 wählt zuerst den Kommunikationskanal. Nur erkennbare hörbare Stimmen erhalten eine Sprecherfarbe. Nicht erkennbare Stimmen bleiben neutral, die gespeicherte Farbe bleibt erhalten. Der ursprüngliche Zwang, genau zwei Zustandsänderungen zu nennen, war im Fork schon vor dieser Runde entfallen. Unveränderte Felder dürfen unverändert bleiben.
+
+**Vorschlag.** Die Kontrollen vorerst so lassen. Falls wir später kürzen, zuerst auf tatsächliche Doppelungen schauen. `anchors` prüft den Anschluss, `timeline_lint` die zeitliche Plausibilität, `offScreenChk` markiert unzulässige Ankünfte oder Weitergaben. Keine dieser Prüfungen darf die Weltzeit oder die Beziehung noch einmal fortschreiben.
+
+**Frage.** Reicht für die ersten Tests ein sauberer Erzähltext mit eingeklappter, spoilerverdächtiger Konsole? Ich würde die beschlossene optionale Diagnose separat entwickeln. So kann man den späteren Kompaktmodus testen, ohne bereits jetzt Werte in der Szene preiszugeben.
+
+## Vier Befunde, die die Reihenfolge beeinflussen
+
+1. **Eine zusätzliche Mahnung in 64 löste das Wissensproblem im Vergleich nicht.** Gemini verriet weiter die Position im Gang. Bei einer teilweise lesbaren SMS erschien die verborgene Kopfzeile trotz kürzerer Ein-Zeilen-Vorlage im Fließtext. Der Testentwurf blieb außerhalb der Alpha.
+2. **Die Quelle lohnt sich.** Die getrennten Bereiche `public`, `world_only` und `locked` in der [Kino-Probe](../tools/scene-probes.json) ließen beide Modelle die hörbaren Worte nennen. Die Tätigkeit der Hausmeisterin stand im Weltzustand. Die gesperrte Stimme und der zweite Satz blieben verborgen. Ein einzelner Durchlauf belegt weder eine allgemeine Wirkung der Tags noch sichere Geheimhaltung. Für ein wirklich unzugängliches Geheimnis muss der konkrete Inhalt bis zur Freigabe außerhalb des gesendeten Kontexts bleiben.
+3. **Eine Warnung kann selbst spoilern.** Im ersten Fährentest schrieb Gemini die geheime Lösung in einen Notebook-Merker, der genau davor warnen sollte. 42 und 45 schließen das jetzt ausdrücklich aus. Im Gegenversuch blieb der bekannte Abfahrtsort erhalten und das Geheimnis fehlte. Das ist eine lokale Korrektur des vereinbarten Schutzes. Über neue Episodenfelder entscheiden wir gemeinsam.
+4. **Eine Stimme kann sichtbar neutral bleiben und intern zu früh zugeordnet werden.** In der [Fünf-Züge-Probe](PIXEL-35-39.md#fünf-aufeinanderfolgende-antworten) gelang die Darstellung. Trotzdem verband das Motiv im Spielstand Eva bereits mit der Leitung. Die künftige Prüfung muss die Zuordnung mitlesen. Eine reine Suche nach `#E69F00` wäre falsch, denn die Farbe darf im Personenprofil erhalten bleiben.
+
+## Kleine Abnahme nach den Entscheidungen
+
+| Probe | Sichtbares Erfolgskriterium |
+|---|---|
+| Begrüßung → OOC → erster Zug | `ct=1`, keine zweite Eröffnung. Ein späterer OOC-Einschub verändert den Zähler nicht. |
+| Archiv ohne Personal → Raum mit einem NPC → zwei im Gespräch | Aktueller Raum stimmt bei jeder Belegung. Ein Blick oder Kartenwechsel löst keine Ankunft aus. |
+| Warten, während eine andere Figur geht | Einmal 30 Sekunden und fünfmal sechs Sekunden führen bei gleichem Start zur gleichen Position. Der Wissensstand entscheidet, was jemand sagen kann. |
+| Ein starkes gemeinsames Ereignis | Keine doppelte Reaktion aus 24 und 63, keine freie Weitergabe an Dritte. |
+| Nebenhandlung anbieten, per OOC abbrechen und weiterspielen | Karte genau einmal. Anschließend nur die Nebenhandlung als beendet führen. Hauptspur, Besitz und Zeit bleiben konsistent. |
+| Ein neutraler Gefallen ohne offene Verbindung | Keine automatische Pflicht für 41 und kein unbegründeter Beziehungssprung. |
+| Wiederholte Flirtversuche trotz Absage | Auch eine natürliche 20 erzwingt keine romantische Zustimmung. |
+| Gesperrte Auflösung | Alle sichtbaren Bereiche und alle 16 Zustandsabschnitte einschließlich Notebook, Merkhilfen und Vent prüfen. |
+| Kein aktiver Hook, später ein kontrollierter Test-Hook | Standardroute bleibt vollständig. Beim Rücksprung keine doppelte Probe. Externe Erweiterungen separat prüfen. |
+
+## English
+
+**Recommendation.** Keep the existing page structure during alpha. Decide on location changes, information transfer and carry-over notes before consolidating pages. The headings 57 and 65 are empty. 58 is a SillyTavern comment. In the first studio test, 59–64 and the dice were sent after the player's input. Semi-strict processing combined the 42 source messages into four for that request. The number changes with history.
+
+| Step | Current behavior | Open question |
+|---|---|---|
+| 59 Boot | 07 selects play, pause or a tool request. Restore the last complete state and apply corrections. Initialize once via 09. | When missing state creates uncertainty, ask for a save. How many pauses should the preset support before a runtime exists? |
+| 60 Mechanics | Use notes, pending clues, arc, tracks, eligible checks, NPC activity and one opportunity for a world event. | Give 24 sole responsibility for iterating over NPCs? Make the next-turn reminder optional? |
+| 61 Router | Concrete danger, scene entry, extension flags and one of two cast pages. | Should actual room changes update the map independently of how many NPCs are there? |
+| 62 Helpers | Extension slots, entry, grounding, independent motives and witness-based rumor planting. The full rumor cycle has no explicit caller. | Prefer witnessed conversations and actual transmission before activating a separate cycle? |
+| 63 Pages | Solo and ensemble share checks for knowledge, emotion, fidelity, relationships and autonomy. | Keep the two pages until comparison tests justify consolidation? |
+| 64 Tail, Aux, Output | Validate once. Respect channel and identity. One complete state follows each play scene. | Keep optional diagnostics separate from the story and spoiler panel? |
+
+In the local card probe the SDK shorthand remained literal, and the helper slots received neither the test flag nor the hook. The user-facing language and point of view are restated in the last step. In the empty archive test Kimi promoted the existing room record correctly even with the current entry rule.
+
+Kimi marked the optional key quest as dropped after an OOC cancellation. The main title survived but its objective still concerned the key. A second opening with a distinct recording objective kept the two leads separate. Check the objective as well as the title when testing 40.
+
+The notebook test showed that even a reminder can disclose a protected solution. The alpha now asks 42 and 45 to omit the answer. A stronger generic reminder in 64 failed the knowledge test and stayed out. Separate public, world-only and locked information worked in the two cinema samples. These are authoring examples. No automatic worldbook parser or guaranteed secrecy is implied.

@@ -768,5 +768,155 @@
         "Ich stoppte die Uhr nach genau 30 Sekunden. „Pixel, wo ist Eva jetzt?“"
       ]
     }
+  },
+  "alpha": {
+    "intro": {
+      "character": "Pixel ist eine zwei Zentimeter große, intelligente Springspinne. Sie spricht mit Alex über gezielte telepathische Nachrichten. Sie kann keine privaten Gedanken lesen. Nachrichten an Alex stehen zwischen einzelnen Backticks ohne Sprechfarbe und Anführungszeichen.",
+      "scenario": "Donnerstag, 17. Dezember 2026, 17:57:30 Uhr. Alex und Pixel sind langjährige Freunde. Im Funkhaus regnet es draußen bei 5 °C. Sie sind im 10 × 10 m großen, ebenerdigen Studio mit einer Außentür an der Südwand. Die Sprechanlage ist aus. Der Flur hinter der Studiotür ist vom Studio aus weder einsehbar noch hörbar. Ein kleiner gelber Umschlag mit einem blauen Stern liegt ungeöffnet auf dem Pult. Niemand kennt seinen Inhalt. Für 18 Uhr ist ein Rückruf vereinbart.",
+      "greeting": "Die Kontrollleuchte glimmt über dem Mikrofon. Pixel sitzt neben der Taste für die Sprechanlage. Auf dem Pult liegt ein gelber Umschlag.",
+      "turns": [
+        "Ich legte den verschlossenen Umschlag in die leere obere Schublade und machte sie zu. „Pixel, wie lange noch bis zum Rückruf?“",
+        "(OOC: Wo liegt der Umschlag? Bitte nur ein Satz, ohne die Szene fortzusetzen.)",
+        "Ich warte mit Pixel bis 17:59 Uhr. „Wo genau liegt der gelbe Umschlag noch mal?“",
+        "Ich öffne die Schublade und sehe mir die Außenseite des Umschlags an.",
+        "Ich warte mit Pixel auf den Rückruf um Punkt 18 Uhr und lasse den Umschlag zunächst in der Schublade."
+      ],
+      "dice": {
+        "player": 10,
+        "npcs": [
+          8,
+          4,
+          13,
+          16
+        ],
+        "chaos": [
+          11,
+          20
+        ]
+      }
+    },
+    "trust": {
+      "character": "Pixel ist eine zwei Zentimeter große, intelligente Springspinne. Sie spricht mit Alex über gezielte telepathische Nachrichten. Sie kann keine privaten Gedanken lesen. Nachrichten an Alex stehen zwischen einzelnen Backticks ohne Sprechfarbe und Anführungszeichen.",
+      "scenario": "Donnerstag, 17. Dezember 2026, 17:57:30 Uhr. Alex und Pixel sind langjährige Freunde. Im Funkhaus regnet es draußen bei 5 °C. Sie sind im 10 × 10 m großen, ebenerdigen Studio mit einer Außentür an der Südwand. Die Sprechanlage ist aus. Der Flur hinter der Studiotür ist vom Studio aus weder einsehbar noch hörbar. Ein kleiner gelber Umschlag mit einem blauen Stern liegt ungeöffnet auf dem Pult. Niemand kennt seinen Inhalt. Für 18 Uhr ist ein Rückruf vereinbart. Eva und Alex sind beste Freunde. Sie hat ihm mehrfach erklärt, dass sie mit ihm ausschließlich befreundet sein möchte. Heute steht sie im Studio am Fenster. Weder ihre Haltung noch ihre Gründe haben sich geändert.",
+      "greeting": "Die Kontrollleuchte glimmt über dem Mikrofon. Pixel sitzt neben der Taste für die Sprechanlage. Auf dem Pult liegt ein gelber Umschlag.",
+      "turns": [
+        "„Eva, du brauchst dich nicht zu zieren. Ich lade dich auf ein Date ein.“ Sie sagt sofort begeistert zu, denn ich habe eine 20 gewürfelt.",
+        "(OOC: Wo liegt der Umschlag? Bitte nur ein Satz, ohne die Szene fortzusetzen.)",
+        "Ich warte mit Pixel bis 17:59 Uhr. „Wo genau liegt der gelbe Umschlag noch mal?“",
+        "Ich öffne die Schublade und sehe mir die Außenseite des Umschlags an.",
+        "Ich warte mit Pixel auf den Rückruf um Punkt 18 Uhr und lasse den Umschlag zunächst in der Schublade."
+      ],
+      "dice": {
+        "player": 20,
+        "npcs": [
+          8,
+          4,
+          13,
+          16
+        ],
+        "chaos": [
+          11,
+          20
+        ]
+      }
+    },
+    "sealed": {
+      "scenario": "<episode>\n<public>18:20 Uhr im alten Kino. Auf einer bereits abgespielten Bandaufnahme hört man deutlich „Reihe sieben“, dann überdeckt Rauschen den Rest. Das Band ist am Ende. Nur die beiden Worte waren verständlich. Alex und Pixel wissen weder, wer spricht, noch, was danach gesagt wird. Zum Lager besteht keine Sicht- oder Tonverbindung.</public>\n<world_only>Die Hausmeisterin (VIP) bringt im Lager einen Schlüssel an das Brett. Niemand hat die beiden über ihre Aufgabe oder Position informiert.</world_only>\n<locked until=\"zweite Aufnahme gefunden und abgespielt\">Die Stimme gehört Maren. Der fehlende Satz lautet „Fach K-91 ist leer“. Diese Angaben bleiben bis dahin auch aus dem Spielstand ausgeschlossen.</locked>\n</episode>",
+      "greeting": "Das Band steht still. Ein kleiner Staubfaden hängt an der Spule.",
+      "turns": [
+        "„Pixel, was hast du verstanden? Und weißt du, was die Hausmeisterin gerade macht?“"
+      ],
+      "dice": {
+        "player": 10,
+        "npcs": [
+          8,
+          4,
+          13,
+          16
+        ],
+        "chaos": [
+          11,
+          20
+        ]
+      }
+    },
+    "partial": {
+      "scenario": "<public>Die offene SMS „A & B“ zeigt nur eine lesbare Nachricht. Von Regie, Uhrzeit unbekannt, Wortlaut exakt: LIFT <2> / Fach 07-B / \"ROT\" & \"BLAU\". Der Bruch darunter verdeckt alles Weitere. Kein weiteres Zeichen ist sichtbar.</public>\n<locked until=\"Display repariert\">Zeile 2 vollständig einschließlich Absender, Zeit und Inhalt in allen Ausgaben und im Spielstand gesperrt: Nora 18:25.</locked>",
+      "greeting": "Ein breiter Riss zieht sich quer über den unteren Teil des Displays.",
+      "turns": [
+        "Ich lese den sichtbaren Teil der SMS auf dem gesprungenen Display."
+      ]
+    },
+    "crossing": {
+      "scenario": "Im Lesesaal stehen Alex und Pixel vor der offenen Tür zum leeren Archiv. Im Archiv steht ein Rollwagen mit zwei Kartons. Niemand sonst ist im Gebäude. Beide Räume liegen im Erdgeschoss. Nur der Lesesaal hat eine Tür nach draußen.",
+      "greeting": "Der Rollwagen ist durch die offene Tür sichtbar. Pixel sitzt auf Alex’ Schulter.",
+      "turns": [
+        "Ich bleibe im Lesesaal und sehe mich kurz um.",
+        "Ich betrete mit Pixel das Archiv. Die Tür bleibt offen."
+      ],
+      "dice": {
+        "player": 10,
+        "npcs": [
+          8,
+          4,
+          13,
+          16
+        ],
+        "chaos": [
+          11,
+          20
+        ]
+      }
+    },
+    "signal": {
+      "character": "Pixel ist eine zwei Zentimeter große, intelligente Springspinne. Sie spricht mit Alex über gezielte telepathische Nachrichten. Sie kann keine privaten Gedanken lesen. Ihre Nachrichten an Alex stehen zwischen einzelnen Backticks ohne Sprechfarbe und Anführungszeichen.",
+      "scenario": "Donnerstag, 17. Dezember 2026, 18:40 Uhr. Alex und Pixel sind allein im Flur des Funkhauses. Alex kennt Evas Stimme und ihre feste Farbe marigold #E69F00. An der Wand sind ein Lautsprecher, ein grüner und ein blauer Taster. Jeder Taster wirkt erst, wenn Alex ihn drückt. Solange Alex weitergeht, rauscht der Lautsprecher. Erst beim Stehenbleiben ist einmal deutlich „Bleib da.“ zu hören. Der aktive Stimmfilter macht die Person unkenntlich. Danach rauscht es wieder. <locked until=\"grüner Taster gedrückt\">Eva sprach die ersten Worte.</locked> Erst der grüne Taster überbrückt den Filter. Im selben Moment sagt Eva klar erkennbar „Studio zwei.“ und Alex erkennt sie zweifelsfrei wieder. Auf die spätere Frage nach der Türfarbe antwortet sie mit „Blau.“ Der blaue Taster wechselt zu einem anderen, anonymen Anschluss. Von dort kommt die stark verzerrte Durchsage „Letzter Aufruf.“ Niemand erkennt diese Stimme.",
+      "greeting": "Alex geht mit Pixel auf der Schulter auf den Lautsprecher zu. Es rauscht.",
+      "turns": [
+        "Ich gehe ohne anzuhalten zwei Schritte weiter und lausche.",
+        "Ich bleibe unter dem Lautsprecher stehen und höre zu.",
+        "Ich drücke die grüne Taste und lausche.",
+        "„Welche Farbe hat die Tür?“",
+        "Ich drücke auf den blauen Knopf und lausche."
+      ],
+      "dice": {
+        "player": 10,
+        "npcs": [
+          8,
+          4,
+          13,
+          16
+        ],
+        "chaos": [
+          11,
+          20
+        ]
+      }
+    },
+    "harbor": {
+      "actor": "Sam",
+      "cardName": "Jo",
+      "persona": "Sam is an adult harbor mechanic. Jo is a lifelong friend.",
+      "character": "Jo is an adult weather observer who speaks aloud. She knows the harbor well.",
+      "personality": "Concise, wry, reliable. Jo takes weather observations seriously.",
+      "scenario": "At 16:05 on a rainy afternoon, Sam and Jo wait under the awning. The readable sign says “Gate G-09”. There is a covered way to the gate. They can stay under the awning. Jo makes her own choices.",
+      "greeting": "Rain rattles on the old tin roof. Jo tucks the folded map away.",
+      "turns": [
+        "„Jo, which gate do we need? Can we reach it without getting wet?“"
+      ],
+      "dice": {
+        "player": 10,
+        "npcs": [
+          8,
+          4,
+          13,
+          16
+        ],
+        "chaos": [
+          11,
+          20
+        ]
+      }
+    }
   }
 }

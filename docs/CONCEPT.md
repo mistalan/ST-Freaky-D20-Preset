@@ -2,7 +2,7 @@
 
 **English** · [Deutsch](KONZEPT.md)
 
-**Updated 15 December 2026 · Phase 2**
+**Updated 17 December 2026 · Phase 2** · [Import and test the Pixel alpha](PIXEL-ALPHA.md#english)
 
 > Someone can be friendly the first time you meet. Whether they trust you with a secret later depends on what you’ve been through together.
 
@@ -568,7 +568,9 @@ Scenes can consist entirely of prose. Recurring displays use short tags that Sil
 
 **Objects and lore.** Email and recording transcripts join the existing message, document, terminal and notification templates. A transcript covers only the intelligible portion heard so far. An optional aside may add harmless local color. The worldbook takes precedence. Give the reader any context the player character already knows and needs for a choice directly in the prose. Keep secrets protected until their reveal conditions are met.
 
-**Outlook.** The final scope of Lite depends on playtests. Photo and video templates and a possible palette editor are ideas for later. The alpha displays work within the preset.
+**Testing Lite.** Standard uses the dialogue colors and delivery cues in 36. For a direct comparison, switch 36 off and 37 on. Prompt 37 gives recognized voices their saved color only. Independently, the `sfwProfile` setting in 02 reduces the visual options in 31. Lite still needs the embedded regex rules for the console and other templates. Playtests will inform its final scope.
+
+**Future extension.** Colors and style stay in User Settings for now. Before building an editor, check which console and speaker settings SillyTavern’s theme manager can already handle. An extension could bundle the preset and map stable speaker IDs to colors. It would have to restore prior colors on swipes and keep unidentified voices neutral until recognition. Transfer a module in full once the extension can perform these tasks reliably. The model still chooses when and how to illustrate a scene. Photo and video templates remain possibilities for later.
 
 ### Processing and diagnostics
 
@@ -648,7 +650,7 @@ The project builds on [Ryah’s Vexa v1.0](https://github.com/Ryah/ST-Freaky-D20
 1. Keep untouched copies of the original files. Compare the German adventure version with the originals. Keep private chat histories, connection profiles and credentials outside the project.
 2. Remove the twelve disabled placeholders named `Bereinigt 01` through `12` from the working copy’s definitions and prompt orders. Keep dynamic SillyTavern markers, required macros and useful dividers.
 3. Review each prompt together by ID. Record its purpose, dependencies, the decision, the proposed change and a test case. Preserve existing IDs wherever possible.
-4. Review the 151 embedded regex rules alongside the state fields and displays they handle. After each format change, test both new and older saves. Check a full import in a fresh profile.
+4. Review the 153 embedded regex rules alongside the state fields and displays they handle. After each format change, test both new and older saves. Check a full import in a fresh profile.
 5. Try the episode format and ending logic with a prepared case first. Then test the separate generator extension, the default worldbook and the optional Memory Books integration.
 6. Prioritize **Gemini 4 Carbon** and **Kimi** for the complete preset. Use DeepSeek for comparison as needed. Compare how play feels, how well the state carries over, how the game looks and how many tokens it uses. Optimize token use, retest, then finish the documentation and credits for release.
 

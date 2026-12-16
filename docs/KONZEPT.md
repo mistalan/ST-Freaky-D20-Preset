@@ -2,7 +2,7 @@
 
 **Deutsch** · [English](CONCEPT.md)
 
-**Stand 15. Dezember 2026 · Phase 2**
+**Stand 17. Dezember 2026 · Phase 2** · [Pixel-Alpha importieren und testen](PIXEL-ALPHA.md)
 
 > Eine Figur darf beim ersten Treffen freundlich sein. Ob sie einem später ein Geheimnis anvertraut, hängt davon ab, was man zusammen erlebt hat.
 
@@ -568,7 +568,9 @@ Eine Szene darf vollständig aus Text bestehen. Wiederkehrende Anzeigen nutzen k
 
 **Fundstücke und Lore.** E-Mails und Mitschnitte ergänzen die Vorlagen für Nachrichten, Dokumente, Terminals und Benachrichtigungen. Ein Transkript zeigt den bereits gehörten, verständlichen Teil. Eine optionale Randnotiz darf eine harmlose lokale Eigenheit ergänzen. Das Worldbook hat Vorrang. Was die Spielfigur für die nächste Wahl bereits weiß, steht offen im Text. Geheimnisse bleiben bis zur Freigabe geschützt.
 
-**Ausblick.** Die Abgrenzung von Lite bleibt bis zu den Spieltests offen. Foto- und Videovorlagen sowie ein möglicher Farbeditor sind Ideen für später. Für die grafischen Anzeigen der Alpha genügt das Preset.
+**Lite im Test.** Standard nutzt Dialogfarben und Tonfall aus 36. Für einen direkten Vergleich lässt sich 36 ausschalten und 37 einschalten. 37 gibt erkannten Stimmen nur ihre gespeicherte Farbe. Die Einstellung `sfwProfile` in 02 reduziert unabhängig davon die Grafikangebote in 31. Aktuell braucht auch Lite die eingebetteten Regex-Regeln für die Konsole und die übrigen Vorlagen. Über den endgültigen Umfang entscheiden wir nach den Spieltests.
+
+**Spätere Erweiterung.** Farben und Stil bleiben vorerst in den User Settings. Vor einem eigenen Editor prüfen wir, was SillyTaverns Themenverwaltung für die Konsole und einzelne Stimmen bereits leisten kann. Eine Erweiterung könnte das Preset mitliefern und die Zuordnung stabiler Sprecherkennungen zu Farben übernehmen. Sie müsste frühere Farben nach einem Swipe wiederherstellen und unbekannte Stimmen bis zur Identifikation neutral halten. Ein Modul wechselt erst vollständig, sobald es diese Aufgaben zuverlässig erfüllt. Über Motiv, Zeitpunkt und kreative Ausgestaltung freier Grafiken entscheidet weiter das Modell. Foto- und Videovorlagen bleiben Ideen für später.
 
 ### Verarbeitung und Diagnose
 
@@ -648,7 +650,7 @@ Die Grundlage ist [Vexa v1.0 von Ryah](https://github.com/Ryah/ST-Freaky-D20-Pre
 1. Originaldateien unverändert sichern. Die deutsche Abenteuerfassung mit den Originalen vergleichen. Private Chatverläufe, Verbindungsprofile und Zugangsdaten bleiben außerhalb des Projekts.
 2. Die zwölf deaktivierten Platzhalter `Bereinigt 01` bis `12` aus Definitionen und Reihenfolgen der Arbeitskopie entfernen. Dynamische SillyTavern-Marker, benötigte Makros und sinnvolle Trenner erhalten.
 3. Jeden Prompt gemeinsam anhand seiner ID prüfen. Zweck, Abhängigkeiten, Entscheidung, vorgeschlagene Änderung und Testfall festhalten. Bestehende IDs nach Möglichkeit erhalten.
-4. Die 151 eingebetteten Regex-Regeln mit den zugehörigen Zustandsfeldern und Anzeigen prüfen. Bei jeder Formatänderung neue und ältere Spielstände testen. Den vollständigen Import in einem frischen Profil prüfen.
+4. Die 153 eingebetteten Regex-Regeln mit den zugehörigen Zustandsfeldern und Anzeigen prüfen. Bei jeder Formatänderung neue und ältere Spielstände testen. Den vollständigen Import in einem frischen Profil prüfen.
 5. Episodenformat und Abschlusslogik zuerst mit einem vorbereiteten Fall erproben. Anschließend die separate Generator-Extension, das Standard-Worldbook und die optionale Memory-Books-Anbindung testen.
 6. Das vollständige Preset zuerst auf **Gemini 4 Carbon** und **Kimi** abstimmen. DeepSeek dient bei Bedarf als Vergleich. Spielgefühl, Zustandstreue, Anzeige und Verbrauch vergleichen. Danach gezielt Tokens einsparen, erneut testen und Dokumentation und Credits zur Veröffentlichung abschließen.
 
