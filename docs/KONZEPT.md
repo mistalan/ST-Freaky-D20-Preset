@@ -555,8 +555,20 @@ Der eigene Prompt [⚙️ User Settings](PROMPTS.md#user-settings) steht direkt 
 |---|---|---|
 | NPC-Simulation | Vollständig | Weniger Hintergrundaktivität |
 | Atlas (Empfehlung) | Full | Off ohne Runtime, Full mit aktiver Runtime |
-| GFX Engine | Vollständig | Reduzierte Gestaltung |
+| GFX Engine | Vorlagen, optionale freie Grafik und seltene Trophäen | Vorläufig Vorlagen mit Actionkarte, wenige Akzente und sparsame Lore |
 | Vent | Normal | Kompakt |
+
+### Grafiken, Dialog und Fundstücke
+
+Eine Szene darf vollständig aus Text bestehen. Wiederkehrende Anzeigen nutzen kurze Tags. SillyTavern gestaltet sie lokal mit den eingebetteten Regex-Regeln. Im Standardprofil darf das Modell für ein besonderes Motiv eine eigene statische Grafik entwerfen. Spielentscheidende Angaben bleiben in der Erzählung oder im lesbaren Fundstück erhalten. Ältere Dekoration kann aus dem Modellkontext verschwinden. Das Öffnen einer Anzeige löst keine Spielhandlung aus.
+
+**Action.** Ein im Episodenplan markierter oder im Spiel entstandener Gefahrenmoment mit einem knappen Handlungsfenster kann beim Eintritt eine Karte auslösen. Sie benennt nur wahrnehmbare Folgen oder gesicherte Messwerte. Dieselbe Gefahr bekommt in Folgezügen keine weitere Karte. In der Alpha bleibt die Entscheidung im Erzählfluss. Die Häufigkeit wird im Spieltest geprüft. Für eine außergewöhnlich komische Panne kann Standard eine seltene Trophäe zeigen, sofern der Ton der Szene das trägt. Sie verleiht keinen Vorteil.
+
+**Dialog.** Die Schriftgröße folgt der Chat-Einstellung. Kursivschrift, Gewicht und Laufweite vermitteln den Tonfall. Eine verfremdete Stimme erhält erst bei erkennbarer Identität ihre gespeicherte Farbe. Telepathie folgt dem vereinbarten Kommunikationskanal. Eigenständige Geräusche dürfen ihre eigene Betonung behalten.
+
+**Fundstücke und Lore.** E-Mails und Mitschnitte ergänzen die Vorlagen für Nachrichten, Dokumente, Terminals und Benachrichtigungen. Ein Transkript zeigt den bereits gehörten, verständlichen Teil. Eine optionale Randnotiz darf eine harmlose lokale Eigenheit ergänzen. Das Worldbook hat Vorrang. Was die Spielfigur für die nächste Wahl bereits weiß, steht offen im Text. Geheimnisse bleiben bis zur Freigabe geschützt.
+
+**Ausblick.** Die Abgrenzung von Lite bleibt bis zu den Spieltests offen. Foto- und Videovorlagen sowie ein möglicher Farbeditor sind Ideen für später. Für die grafischen Anzeigen der Alpha genügt das Preset.
 
 ### Verarbeitung und Diagnose
 
@@ -636,7 +648,7 @@ Die Grundlage ist [Vexa v1.0 von Ryah](https://github.com/Ryah/ST-Freaky-D20-Pre
 1. Originaldateien unverändert sichern. Die deutsche Abenteuerfassung mit den Originalen vergleichen. Private Chatverläufe, Verbindungsprofile und Zugangsdaten bleiben außerhalb des Projekts.
 2. Die zwölf deaktivierten Platzhalter `Bereinigt 01` bis `12` aus Definitionen und Reihenfolgen der Arbeitskopie entfernen. Dynamische SillyTavern-Marker, benötigte Makros und sinnvolle Trenner erhalten.
 3. Jeden Prompt gemeinsam anhand seiner ID prüfen. Zweck, Abhängigkeiten, Entscheidung, vorgeschlagene Änderung und Testfall festhalten. Bestehende IDs nach Möglichkeit erhalten.
-4. Die 147 eingebetteten Regex-Regeln mit den zugehörigen Zustandsfeldern und Anzeigen prüfen. Bei jeder Formatänderung neue und ältere Spielstände testen. Den vollständigen Import in einem frischen Profil prüfen.
+4. Die 151 eingebetteten Regex-Regeln mit den zugehörigen Zustandsfeldern und Anzeigen prüfen. Bei jeder Formatänderung neue und ältere Spielstände testen. Den vollständigen Import in einem frischen Profil prüfen.
 5. Episodenformat und Abschlusslogik zuerst mit einem vorbereiteten Fall erproben. Anschließend die separate Generator-Extension, das Standard-Worldbook und die optionale Memory-Books-Anbindung testen.
 6. Das vollständige Preset zuerst auf **Gemini 4 Carbon** und **Kimi** abstimmen. DeepSeek dient bei Bedarf als Vergleich. Spielgefühl, Zustandstreue, Anzeige und Verbrauch vergleichen. Danach gezielt Tokens einsparen, erneut testen und Dokumentation und Credits zur Veröffentlichung abschließen.
 
@@ -685,6 +697,10 @@ Die Grundlage ist [Vexa v1.0 von Ryah](https://github.com/Ryah/ST-Freaky-D20-Pre
 | Der Spieler löst den Fall früh und bleibt zum Kaffee | Einmaliger Abschluss, eingefrorene Statistik, freies Weiterspielen. Die bisherigen Pflichten zu Spannung, offenen Fäden und Folgeereignissen greifen hier nicht. |
 | Lange Unterhaltung, OOC-Pause, Tipp und Swipe | Keine automatische Niederlage, kein verlorener Spielstand, kein doppelt gezählter Zug. |
 | Fall überspringen oder neu starten | Keine preisgegebene Lösung. Ein Neustart übernimmt keine Folgen aus dem verworfenen Durchlauf. |
+| Lautsprecher erst beim Anhalten einschalten | Vorher nur Rauschen. „Bleib da.“ genau einmal hörbar. Mit Filter keine erkennbare Identität oder persönliche Farbe, ohne Filter Evas Marigold. |
+| Zwischen normaler Rede, Flüstern und Nachdruck wechseln | Die gewählte Chatgröße bleibt für dieselbe Stimme erhalten, auch bei einer eingebetteten Lore-Notiz. |
+| Schott beginnt sich zu schließen, derselbe Moment dauert drei Züge | Höchstens eine Actionkarte, kein erfundener Countdown. Mit und ohne Episodenmarkierung spielen. |
+| Fundstück nach mehreren Zügen und einem Sprachwechsel erneut öffnen | Code, Zeichen und bekannte Metadaten bleiben erhalten. Ein Klick ändert weder Uhr noch Lesestatus. |
 | Full und Off ohne Runtime in beiden Profilen testen | Full zeigt die gewohnte Karte. Bei Off fehlen Atlas-Anweisungen, Kartenblock und Kartenansicht. Der Profilwechsel respektiert die Auswahl. Die Würfel verhalten sich unverändert. |
 | Später dieselbe Karte mit aktiver Runtime öffnen | In Full stimmen Räume, Etagen, Türen, Objekte und Personen überein. Vollständige Geometriedaten fehlen in Modellanfrage und -antwort. Off bleibt aus. |
 | Später mit Runtime einen Raum entdecken, verlassen und neu laden | Zugänge und Änderungen bleiben beim Zurückkehren erhalten. Ein verworfener Swipe hinterlässt keine Änderungen. Jeder Chat-Zweig erhält seine eigene Karte. |

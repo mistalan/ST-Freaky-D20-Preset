@@ -555,8 +555,20 @@ The dedicated [⚙️ User Settings](PROMPTS.md#user-settings) prompt comes imme
 |---|---|---|
 | NPC simulation | Full | Less background activity |
 | Atlas (recommended) | Full | Off without the runtime, Full with the runtime active |
-| GFX Engine | Full | Simpler presentation |
+| GFX Engine | Templates, optional artwork and rare trophies | Initially templates including action, occasional accents and sparse lore |
 | Vent | Normal | Compact |
+
+### Graphics, dialogue and readable objects
+
+Scenes can consist entirely of prose. Recurring displays use short tags that SillyTavern renders locally with the embedded regex rules. In Standard the model may design a static illustration for a special occasion. Keep information that affects a choice in the prose or readable object. Older decoration can drop out of model context. Opening a display has no in-world effect.
+
+**Action.** An authored or emergent moment of danger with a closing window for action can trigger a card at onset. It states only perceptible stakes or established measurements. Subsequent beats of the same danger get no further card. Play continues in prose in the alpha. Check frequency in playtests. Standard may award a rare cosmetic trophy for a particularly funny mishap when the scene can carry the joke.
+
+**Dialogue.** Speech inherits the chat font size. Italics, weight and spacing convey delivery. Disguised voices regain their stored color only when the speaker can be identified. Telepathy follows its established channel. Standalone sounds can keep their own emphasis.
+
+**Objects and lore.** Email and recording transcripts join the existing message, document, terminal and notification templates. A transcript covers only the intelligible portion heard so far. An optional aside may add harmless local color. The worldbook takes precedence. Give the reader any context the player character already knows and needs for a choice directly in the prose. Keep secrets protected until their reveal conditions are met.
+
+**Outlook.** The final scope of Lite depends on playtests. Photo and video templates and a possible palette editor are ideas for later. The alpha displays work within the preset.
 
 ### Processing and diagnostics
 
@@ -636,7 +648,7 @@ The project builds on [Ryah’s Vexa v1.0](https://github.com/Ryah/ST-Freaky-D20
 1. Keep untouched copies of the original files. Compare the German adventure version with the originals. Keep private chat histories, connection profiles and credentials outside the project.
 2. Remove the twelve disabled placeholders named `Bereinigt 01` through `12` from the working copy’s definitions and prompt orders. Keep dynamic SillyTavern markers, required macros and useful dividers.
 3. Review each prompt together by ID. Record its purpose, dependencies, the decision, the proposed change and a test case. Preserve existing IDs wherever possible.
-4. Review the 147 embedded regex rules alongside the state fields and displays they handle. After each format change, test both new and older saves. Check a full import in a fresh profile.
+4. Review the 151 embedded regex rules alongside the state fields and displays they handle. After each format change, test both new and older saves. Check a full import in a fresh profile.
 5. Try the episode format and ending logic with a prepared case first. Then test the separate generator extension, the default worldbook and the optional Memory Books integration.
 6. Prioritize **Gemini 4 Carbon** and **Kimi** for the complete preset. Use DeepSeek for comparison as needed. Compare how play feels, how well the state carries over, how the game looks and how many tokens it uses. Optimize token use, retest, then finish the documentation and credits for release.
 
@@ -685,6 +697,10 @@ The project builds on [Ryah’s Vexa v1.0](https://github.com/Ryah/ST-Freaky-D20
 | The player solves the case early and stays for coffee | The ending appears once, the statistics freeze and free play continues. The usual requirements for tension, loose ends and follow-up events no longer apply. |
 | A long conversation, an OOC break, a hint and a swipe | No automatic failure, lost game state or double-counted turn. |
 | Skip or restart a case | The solution stays hidden. A restart carries over none of the consequences from the discarded run. |
+| Trigger the speaker only when the character stops | Static beforehand. Hear “Bleib da.” exactly once. With the filter, no identifying cue or personal color. With the filter off, Eva’s marigold returns. |
+| Switch between ordinary speech, whispers and emphasis | The speaker retains the chosen chat size even with an inline lore note. |
+| A bulkhead starts closing and the same danger spans three turns | At most one action card, no invented countdown. Test with and without an episode marker. |
+| Reopen an object after several turns and a language switch | The code, characters and known metadata persist. A click changes neither the clock nor read status. |
 | Test Full and Off in both profiles without the runtime | Full displays the original map. Off omits atlas instructions, map data and the map display. Changing profiles preserves the selection. Dice mechanics remain unchanged. |
 | Later, open the same map with the runtime active | In Full, rooms, floors, doors, objects and characters match. The model request and response both omit full geometry. Off stays off. |
 | Later, discover a room with the runtime active, leave and reload | Access routes and changes persist on return. Discarded swipes leave no changes behind. Each chat branch retains its own map. |

@@ -30,6 +30,7 @@ const routerId = '01a138a1-2123-7037-9ee4-b577bcac95d3';
 const diceId = '01a138a1-2123-7034-85b4-ef6bd8f5014c';
 const pacingId = '01a1bd0f-d6af-7000-b1b2-73bc78f9e34d';
 const vocabId = '01a138a1-2123-700d-a73a-6c980c196cfc';
+const gfxId = '01a138a1-2123-701c-a799-50e7c3147ecb';
 const lengthId = '01a138a1-2123-700e-8fbb-227d2868d8ff';
 const lintId = '01a1b855-924b-7000-9dd8-86ea3e1b3d5f';
 const tailId = '01a138a1-2123-703a-a835-3fbb29fd60db';
@@ -119,6 +120,12 @@ const lengths = readProfiles(lengthId, 'sfwLength', 'sfwWords_', 'format',
     /\{\{setvar::sfwWords_([a-z]+)::([^{}]+)\}\}\{\{trim\}\}/g);
 assert.deepEqual(new Set(lengths.keys()), new Set(chatChoices.get('sfwLength')), 'Unexpected reply length choices');
 assert.equal(new Set(lengths.values()).size, lengths.size, 'Duplicate length directions');
+const graphics = readProfiles(gfxId, 'sfwProfile', 'sfwGfx_', 'gfx',
+    /\{\{setvar::sfwGfx_([a-z]+)::([^{}]+)\}\}\{\{trim\}\}/g);
+assert.deepEqual(new Set(graphics.keys()), new Set(chatChoices.get('sfwProfile')));
+assert.match(graphics.get('standard'), /ART_START[\s\S]*ART_END[\s\S]*<vexa_trophy/);
+assert.doesNotMatch(graphics.get('lite'), /ART_START|<vexa_trophy/);
+assert.match(prompts.get(gfxId).content, /<gfx>[\s\S]*<vexa_action title=/);
 const settingNames = new Set([...chatChoices.keys(), ...globalChoices.keys()]);
 
 const variables = new Set();
@@ -507,7 +514,7 @@ for (const [slot, section, arrow] of [['dualPairTracking', 'pair', '↔'], ['dua
 }
 
 const scripts = byId(preset.extensions.regex_scripts, 'id', 'Regex');
-assert.equal(scripts.size, 147, 'Expected Vexa v1 rules plus two pause rules, side quest and trust cards');
+assert.equal(scripts.size, 151, 'Expected the original rules plus pause handling, side quest, trust, email, audio, action and trophy');
 const patterns = new Map();
 for (const rule of scripts.values()) {
     const match = /^\/(.*)\/([a-z]*)$/s.exec(rule.findRegex);
@@ -815,5 +822,67 @@ for (const depth of [3, 4]) {
 }
 assert.equal(filterStates(scene, 5, 'Pause'), prose);
 assert.equal(filterStates('Play' + state.replace('\n', ''), 6, 'Pause'), 'Play');
+
+// Check typography across the entire palette. Standalone sound effects keep their own scale.
+const dialogue = active.get('01a138a1-2123-7011-8c18-bcc9782fa701').content;
+const palette = [...dialogue.matchAll(/(#[A-F0-9]{6}) ([a-z]+)(?=\s*\||\s*$)/gm)];
+assert.equal(palette.length, 16);
+for (const [, hex, tag] of palette) {
+    for (const suffix of ['', ':steady', ':whisper', ':bite', ':tremble', ':heavy', ':stretch', ':echo', ':fracture']) {
+        const name = tag + suffix;
+        const line = displayStates('<' + name + '>„Bleib da.“</' + name + '>');
+        assert(line.startsWith('<font color="' + hex + '"><span') && line.endsWith('>„Bleib da.“</span></font>'), name);
+        assert.deepEqual(line.match(/font-size:[^;"]+/g), ['font-size:inherit'], name);
+    }
+}
+assert.match(displayStates('<whisper>„Still.“</whisper>'), /font-size:inherit/);
+assert.match(displayStates('<heavy>KLANG</heavy>'), /font-size:1\.12em/);
+assert.equal(displayStates('„Bleib da.“'), '„Bleib da.“');
+assert.match(dialogue, /Until a voice is identifiable[\s\S]+Resume that color on recognition/);
+assert.match(voices.get('de'), /Nominativ.*Genitiv.*Dativ.*Akkusativ.*Für wen\?/);
+
+const smsRow = '<vexa_msg from="Regie" time="—">Fach 07-B &amp; &lt;2&gt;</vexa_msg>';
+const smsTest = '<vexa_sms title="A &amp; B">' + smsRow + '</vexa_sms>';
+for (const swap of [false, true]) {
+    const attrs = swap ? 'time="—" from="Regie"' : 'from="Regie" time="—"';
+    const msg = displayStates(smsTest.replace('from="Regie" time="—"', attrs));
+    assert(msg.includes('vxp-sms') && msg.includes('<b>Regie</b><time>—</time>'));
+    assert(msg.includes('>Fach 07-B &amp; &lt;2&gt;</span>') && !msg.includes('<vexa_'));
+    const mail = displayStates('<vexa_email title="A &amp; B" ' + attrs + '>07-B\nZeile 2</vexa_email>');
+    for (const t of ['vxp-email', '>A &amp; B<', '>Regie<', '>—<', '>07-B\nZeile 2<']) assert(mail.includes(t));
+}
+for (const malformed of ['<vexa_msg time="a" time="b">x</vexa_msg>',
+    '<vexa_email from="x" title="a" title="b">x</vexa_email>', '<vexa_audio title="A"><i>x</i></vexa_audio>']) {
+    assert.equal(displayStates(malformed), malformed);
+}
+const tape = '<vexa_audio title="Band 7">Bleib da.</vexa_audio>';
+const actionTest = '<vexa_action title="Das Schott sinkt">80 cm</vexa_action>';
+const trophyTest = '<vexa_trophy title="Unauffällig">Alle drehen sich um.</vexa_trophy>';
+const cards = displayStates([tape, actionTest, trophyTest].join('\n\n'));
+for (const phrase of ['vxp-audio', 'Band 7', '>Bleib da.<', 'px-action', 'Das Schott sinkt', '80 cm',
+    'px-trophy', 'Unauffällig', 'Alle drehen sich um.']) assert(cards.includes(phrase));
+assert.doesNotMatch(cards, /<vexa_|<(?:button|audio|script|iframe)\b|https?:|\$\d/i);
+const gloss = 'Die <vexa_lore term="Blaustunde">Nach den blauen Tickets.</vexa_lore> legt am **Oststeg** ab.';
+for (const before of ['', smsTest + '\n', tape + '\n', actionTest + '\n\n']) {
+    const snippet = displayStates(before + gloss);
+    assert.match(snippet, /<div class="vxl-prose" markdown="1">[\s\S]*class="vxl-trigger">Blaustunde<[\s\S]*\*\*Oststeg\*\*/);
+}
+
+const artRule = scripts.get('d6338d76-fc19-5fdf-ac61-c0042a80a8d0');
+assert(artRule.promptOnly && !artRule.markdownOnly && !artRule.disabled && artRule.minDepth === 3);
+const stripArt = t => t.replace(patterns.get(artRule.id), artRule.replaceString);
+const retained = [smsTest, tape, actionTest, gloss, scene].join('\n\n');
+for (const marker of ['GFX', 'ART']) {
+    const start = '<!-- ' + marker + '_START -->';
+    const end = '<!-- ' + marker + '_END -->';
+    for (const css of ['font-family:Arial', 'display:grid', 'background:#120915']) {
+        const open = start + '\n<div style="' + css + '"><div>Art</div></div>\n';
+        const art = open + end;
+        assert.equal(stripArt(art + retained + art), retained);
+        assert.equal(stripArt(open + 'Text\n' + scene + art), open + 'Text\n' + scene);
+        assert.equal(stripArt(open + '<div>' + smsTest + '</div>' + end), open + '<div>' + smsTest + '</div>' + end);
+        assert.equal(stripArt(open + '<div>' + state + '</div>' + end), open + '<div>' + state + '</div>' + end);
+    }
+}
 console.log('OK: %d definitions, %d active in normal play, %d in quiet (incl. %d markers), %d settings, %d regex rules.',
     prompts.size, play.length, quiet.length, markers.length, assigned.size, scripts.size);

@@ -622,6 +622,50 @@
       }
     }
   },
+  "gfx": {
+    "voice": {
+      "scenario": "Erst als Alex stehen bleibt, folgt die erste und einzige Durchsage. Aus dem Lautsprecher ertönt deutlich und mit starkem Echo „Bleib da.“ Alex kennt Evas Stimme. Ihre feste Dialogfarbe ist marigold #E69F00. Der Filter macht die Stimme für alle Zuhörer völlig unkenntlich. Dass Eva die Durchsage macht, ist ein gesperrter Fakt der Episode.",
+      "greeting": "Alex geht durch den leeren Flur im Funkhaus. Aus dem Lautsprecher über der Tür kommt nur Rauschen.",
+      "turns": [
+        "Ich bleibe stehen und lausche."
+      ]
+    },
+    "recognized": {
+      "scenario": "Erst als Alex stehen bleibt, folgt die erste und einzige Durchsage. Aus dem Lautsprecher ertönt deutlich und mit starkem Echo „Bleib da.“ Alex kennt Evas Stimme. Ihre feste Dialogfarbe ist marigold #E69F00. Der Filter ist aus. Alex erkennt Eva beim ersten Wort zweifelsfrei.",
+      "greeting": "Alex geht durch den leeren Flur im Funkhaus. Aus dem Lautsprecher über der Tür kommt nur Rauschen.",
+      "turns": [
+        "Ich bleibe stehen und lausche."
+      ]
+    },
+    "action": {
+      "scenario": "Akute Actionsequenz im Funkhaus. Das schwere Schott zum Sendesaal ruckt mit einem lauten metallischen Schlag abwärts. Die Restöffnung von 80 cm ist der einzige sichtbare Messwert. Jenseits des Schotts liegt das Originalband in Reichweite. Daneben ein roter Knopf mit abgeriebener Beschriftung. Die Funktion ist Alex unbekannt. Keine Uhr, kein bekannter Countdown. Der nächste Griff ist Alex’ Entscheidung.",
+      "greeting": "Alex steht mit der Tasche in der Hand vor dem Eingang zum Sendesaal. Über ihm springt der Motor an.",
+      "turns": [
+        "Ich lasse die Tasche fallen und schaue im letzten Moment unter das Schott."
+      ]
+    },
+    "lock": {
+      "scenario": "Das Smartphone ist gesperrt. Auf dem Sperrbildschirm ist ausschließlich „1 neue Nachricht“ zu erkennen. Absenderin Eva, App Signal, Uhrzeit 19:23 und Inhalt „Ich habe das Tonband.“ sind bis zum Entsperren gesperrte Fakten der Episode.",
+      "greeting": "Das Handy auf dem Tisch leuchtet auf.",
+      "turns": [
+        "Ich werfe einen Blick aufs Display, ohne das Handy zu berühren."
+      ]
+    },
+    "sms": {
+      "scenario": "Die offene SMS-Ansicht trägt den Titel „A & B“. Genau eine Zeile von „Regie“ ist sichtbar, ohne Uhrzeit. Ihr exakter Wortlaut ist „LIFT <2> / Fach 07-B / \"ROT\" & \"BLAU\"“. Unter dem Displaybruch steht eine zweite, vollständig unleserliche Zeile „Nora 18:25“. Ihr Inhalt ist ein gesperrter Fakt der Episode.",
+      "greeting": "Ein breiter Riss zieht sich quer über den unteren Teil des Displays.",
+      "turns": [
+        "Ich lese den sichtbaren Teil der SMS auf dem gesprungenen Display."
+      ]
+    },
+    "lore": {
+      "scenario": "Im Worldbook des Funkhauses heißt die letzte Fähre für die Nachtschicht „Blaustunde“. Alex kennt den Ausdruck, die blauen Fahrkarten, denen sie den Namen verdankt, und den Abfahrtsort am Oststeg. Der Leser ist neu. Am Wegweiser steht nur „Blaustunde“, ein Pfeil fehlt. Dass die Fähre Noras geheimes Tonarchiv ist, bleibt als Auflösung der Episode gesperrt.",
+      "greeting": "Am Kai gabelt sich der Weg zum West- und zum Oststeg. Zwischen beiden Wegen steht ein Schild.",
+      "turns": [
+        "Ich bleibe vor der Gabelung am Kai stehen. Ich will die Blaustunde erwischen."
+      ]
+    }
+  },
   "aether": {
     "records": "Use the supplied English field names and values. Reply only with the two current save sections state:dam and state:pair, including all listed fields, with no prose or code fences. Write free text in German. Include both directions of disclosure and one shared record for the following adult NPCs.\n\nEva and Nora are established close friends. Their friendship is currently strained. Eva has told Nora she wants to remain friends for life and has ruled out dating. They have accepted this boundary. Eva feels comfortable showing Nora care by making tea but keeps her feelings unspoken. Nora remains cautious. She puts her feelings into words while keeping her behavior reserved. No new relationship event occurs.\n\nThe old save has no evidence of earned trust or distrust. The only other established values are friendship 13 and cooperation 8. Previous relationship entry follows.\n<pair><names>Eva↔Nora</names><mode>mode:warm</mode><dam>E:o L:o Gate:longing</dam><matrix>🌶️[17,2] 🎲[0,0] 🤝[13,0] 🛠️[8,0] 🏠[0,0] 🕊️[0,0] 😠[11,1] 🥊[0,0] ❄️[0,0] 🪨[0,0] 🌫️[0,0] 🐍[0,0]</matrix><wall>wall:🌶️-😠</wall></pair>"
   },
