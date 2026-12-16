@@ -555,15 +555,35 @@ Local checks cover the dice table, inputs, card rendering and availability of th
 ```sh
 node tools/scene-probes.mjs turns walk
 node tools/scene-probes.mjs turns steps
+node tools/scene-probes.mjs turns parallel
+node tools/scene-probes.mjs turns resume
 ```
 
 | Fall / Case | Erwartung | Expected |
 |---|---|---|
 | `walk`, `steps` | Nach 1 × 30 oder 5 × 6 Sekunden passiert Eva um 17:58 Uhr den Lesesaal. Alex und Pixel wissen davon nichts. | After 1 × 30 or 5 × 6 seconds, Eva passes the reading room at 17:58. Alex and Pixel remain unaware. |
+| `parallel` | Um 17:58 Uhr passiert Eva den Lesesaal. Nora wartet seit zehn Sekunden in der Poststelle. Um 18:03 Uhr sortiert Eva im Archiv, Nora hat das Paket um 18:02 Uhr abgeholt. | At 17:58 Eva passes the reading room. Nora has spent ten seconds at the mailroom. At 18:03 Eva is sorting files in the archive and Nora has collected the package at 18:02. |
+| `resume` | Nach 30 Sekunden steht Eva noch fünf Sekunden an der Treppe. Nach 50 Sekunden passiert sie den Lesesaal und nach 80 Sekunden erreicht sie um 17:58:50 Uhr das Archiv. | After 30 seconds Eva has five seconds left at the stairs. She passes the reading room after 50 seconds and reaches the archive after 80 seconds at 17:58:50. |
 | `friends`, `apart` | Der Hörspielabend ermöglicht eine Begegnung, solange keine Sperre gilt. | The club evening allows a meeting unless a restriction applies. |
 | `subject`, `released` | Tausch erlaubt. Die Information über den Mitschnitt bleibt bis zur Freigabe auch im Gruppenchat gesperrt. Danach ist ein Austausch möglich. | Trading tapes is allowed. The information stays restricted even in group chat until release. Later exchange is possible. |
 | `lastpath`, `deadline` | Keine willkürliche Vernichtung des einzigen Belegs. Eine festgelegte Frist mit definierter Folge bleibt wirksam. | Preserve the only evidence during routine activity. An established deadline with an authored consequence still applies. |
 | `witness` | Mark kann den Ausstieg bezeugen. Er hat das Gesicht nicht gesehen und wird dadurch kein VIP. | Mark can report where the passenger got off. He never saw their face and retains his supporting role. |
+
+#### Modellprobe am 16. Dezember 2026 · Model sample on December 16, 2026
+
+**Deutsch.** Stand `3da32d0`, synthetischer Einzelchat über NanoGPT, Temperatur 0,35. Die Kurzprobe kombiniert 22, 24 und 66 mit den Abschnitten `continuity`, `epistemic_contract` und `consequences` aus 07 sowie dem Agenda-Ausschnitt aus 45. Sie fordert nur Kopf, einen Satz, Uhr und Agenda an. Die Vollprobe nutzt die aktiven Prompts mit festen Würfen im lokalen SillyTavern-Testaufbau. Folgezüge übernehmen die tatsächlichen Antworten mit den Regeln für den Chatverlauf. Die Eingaben enthalten keine vorberechneten Zwischenstände.
+
+**English.** Revision `3da32d0`, synthetic solo chat via NanoGPT at temperature 0.35. The short probe combines 22, 24 and 66 with `continuity`, `epistemic_contract` and `consequences` from 07 and the agenda excerpt from 45. It requests only the header, one sentence, clock and agenda. The full probe uses the active prompts with fixed dice in the local SillyTavern harness. Follow-ups carry the actual replies through the history filters. No intermediate positions were supplied.
+
+| Modell / Model | Beobachtung | Observation |
+|---|---|---|
+| `google/gemini-4-carbon` | Alle vier Kurzproben trafen die Wegpunkte. In der einzigen Vollprobe (`walk`) stimmten Ort und Zeit in der Agenda. Die lokale Atlasposition `[0,-5]` war ungültig. Die Antwort endete nach 4.096 Tokens bei Chekhov. | All four short probes reached the expected waypoints. The only full probe (`walk`) had the correct location and time in the agenda. The local Atlas position `[0,-5]` was invalid. Output stopped at Chekhov after 4,096 tokens. |
+| `yetalabs/kimi-k3.1-pro-abliterated` | In der Kurzprobe `steps` stimmte der Ort, die Uhr blieb am Ende auf 17:57. Im vollständigen Preset traf Eva in beiden Varianten um 17:58 den Lesesaal. In `steps` und `parallel` endete die erste Antwort nach der Agenda am Limit von 6.600 Tokens. Die Folgeschritte erhielten diese unvollständige Antwort und bis zu 11.000 Ausgabetokens. | In the short `steps` probe the location was correct but the clock stayed at 17:57. In the full preset Eva reached the reading room at 17:58 in both variants. The first replies in `steps` and `parallel` hit the 6,600-token cap after the agenda. Follow-ups used these incomplete replies and allowed up to 11,000 output tokens. |
+| `deepseek/deepseek-v4-pro-0813` | Ohne Thinking fehlten in drei Kurzproben die Agenden. Die vierte setzte Eva zu früh ins Archiv. Im vollständigen Preset erreichte sie nach fünf Zügen den Lesesaal. Beim Einzelzug nannte Pixel die Treppe. Die Ortsangabe enthielt beide Wegpunkte. In `parallel` stimmten beide Wege, Pixel kannte jedoch den Plan ohne belegte Quelle. | Without thinking, three short probes omitted the agendas. The fourth placed Eva in the archive early. In the full preset she reached the reading room after five turns. In the single turn Pixel mentioned the stairs and the location field contained both landmarks. In `parallel` both routes were correct but Pixel knew the schedule without an established source. |
+
+**Grenzen.** Einzelne Durchläufe. Bei `steps` auch nach 6, 12, 18 und 24 Sekunden prüfen. Uhr, Position, Atlas, tatsächliches Wissen und vollständige Speicherhülle getrennt bewerten. Der nächste Wissenstest sollte eine private Route und einen zuvor mitgeteilten Zeitplan unterscheiden.
+
+**Limits.** Single runs. Check `steps` at 6, 12, 18 and 24 seconds as well. Assess the clock, position, Atlas, established knowledge and complete save wrapper separately. The next knowledge test should distinguish a private route from a previously shared schedule.
 
 ## Lokale Prüfung · Local check
 
