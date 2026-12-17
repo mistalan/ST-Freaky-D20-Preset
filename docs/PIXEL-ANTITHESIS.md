@@ -2,7 +2,7 @@
 
 [Alpha und Kurztest](PIXEL-ALPHA.md) · [35–39](PIXEL-35-39.md) · [Alle Prompt-IDs](PROMPTS.md) · [English](#english)
 
-**Stand nach der Besprechung.** Die Seitenfolge bleibt. Die [Arbeitsfassung](../presets/Vexa-SFW-Dev.json) trennt Ortswechsel und soziale Szene. Bei einer entscheidenden Lücke im Spielstand fragt Vexa kurz nach. Offen ist vor allem, welche Notizen sie sich in 60 selbst hinterlassen soll.
+**Stand nach der Besprechung.** Die Seitenfolge bleibt. Die [Arbeitsfassung](../presets/Vexa-SFW-Dev.json) trennt Ortswechsel und soziale Szene. Bei einer entscheidenden Lücke im Spielstand fragt Vexa kurz nach. 60 ruft 24 einmal pro Zeitintervall auf und prüft bei Bedarf eine kurze Frage aus dem letzten Spielzug. Die freie Notiz besprechen wir in 45.
 
 **Leseschlüssel.** „Heute“ beschreibt das ausgelieferte Preset. „Arbeitsfassung“ bezeichnet die Änderungen nach dem Export. Der Vergleich bezieht sich auf Ryahs vollständige lokale VEXA-v1.0-Datei und die [Pixel-Alpha](../presets/Vexa-Pixel-Alpha.json), jeweils nach Prompt-ID. Die Überschriften 57 und 65 grenzen den Bereich ein. Die nächste eigenständige Regel ist 66.
 
@@ -77,13 +77,13 @@ SillyTavern setzt die Anweisungen und den bisherigen Chat zu einzelnen Nachricht
 
 **Heute.** Notebook und Story Notes, anwendbare Hinweise, Arc, Tracks, der letzte `heckle`, zulässige Proben, reguläre NPC-Aktivität und schließlich die optionale World Sim. Ryahs ursprüngliche Chekhov-Abfrage prüfte jeden dritten Zug. Pixel fragt nach einem passenden offenen Hinweis. Ein freundliches Geschenk darf einfach ein Geschenk bleiben. Weder der dritte Zug noch ein Souvenir allein begründen einen Treffer.
 
-**Stolperstelle.** 60 ruft 24 in einer Schleife für verfolgte Figuren auf. 24 beschreibt seinerseits die Bearbeitung pro Figur und verlangt einmaligen Zeitfortschritt. Bei drei Personen darf aus einem gemeinsamen Ereignis kein dreifacher Impuls werden. Ebenso dürfen ein früher Wurf und ein später erkannter Handlungsbedarf denselben Versuch nur einmal auflösen.
+**Morgen-Alpha.** 60 ruft 24 in einer Schleife für verfolgte Figuren auf. 24 beschreibt seinerseits die Bearbeitung pro Figur und verlangt einmaligen Zeitfortschritt. Bei drei Personen darf aus einem gemeinsamen Ereignis kein dreifacher Impuls werden. Ebenso dürfen ein früher Wurf und ein später erkannter Handlungsbedarf denselben Versuch nur einmal auflösen.
 
-**Vorschlag für eine kleine Präzisierung.** 60 ruft die Welt einmal für das verstrichene Zeitintervall auf. 24 wählt die nötige Tiefe pro Figur. 23 prüft danach höchstens eine passende Gelegenheit. Fristen gelten auch bei ruhiger World Sim. Bei der Fähre durfte die Trauerszene ruhig bleiben, während das Schiff pünktlich ablegte.
+**Arbeitsfassung.** 60 ruft die Welt einmal für das verstrichene Zeitintervall auf. 24 wählt die nötige Tiefe pro Figur. 23 prüft danach höchstens eine passende Gelegenheit. Fristen gelten auch bei ruhiger World Sim. Bei der Fähre durfte die Trauerszene ruhig bleiben, während das Schiff pünktlich ablegte.
 
 **Was beim Schlüsselbund passiert ist.** Kimi bot einmal die optionale Nebenhandlung an. Alex brach sie per OOC ab. Nach dem nächsten Spielzug stand der Eintrag korrekt auf `dropped`. Der Hauptfall trug weiter den Titel „Die letzte Sendung“, enthielt im Zielfeld aber ebenfalls den Schlüsselbund. In einer zweiten Eröffnung mit dem konkreten Hauptziel „Tonaufnahme anhand der Bandnummer zuordnen“ blieben beide Ziele getrennt. Das spricht dafür, im Lorebook neben dem Titel die offene Hauptfrage zu benennen und bei 40 nach einem Abbruch das Zielfeld erneut zu prüfen. Der zweite Versuch prüfte nur die Eröffnung.
 
-**Offen in 60.** Muss Vexa jedem nächsten Zug eine Aufgabe mitgeben? In der Studioprobe standen drei verschiedene Dinge im Spielstand.
+**Was wir geändert haben.** Ohne konkreten Anlass muss Vexa dem nächsten Zug keine Aufgabe mitgeben. In der ursprünglichen Studioprobe standen drei verschiedene Dinge im Spielstand.
 
 | Feld in 45 | Beispiel aus der Probe, gekürzt | Zweck |
 |---|---|---|
@@ -91,7 +91,7 @@ SillyTavern setzt die Anweisungen und den bisherigen Chat zu einzelnen Nachricht
 | `GremlinNote` | Der Rückruf steht kurz bevor, der Umschlag ist zu. | Freie Gedächtnisstütze. Kein eigener namentlicher Aufruf, 60 liest die Story Notes allgemein. |
 | `heckle` | Keine Ablenkung erfinden, den Rückruf um 18 Uhr beginnen. | Vexa liest in 60 die Anweisung aus dem letzten Zug und prüft, ob sie noch passt. |
 
-Wenn Alex vorher den Stecker zieht, gilt der Termin weiterhin. Ob das Telefon vor Ort klingeln kann, ist eine andere Frage. Mein Vorschlag für `heckle` ist eine einmalige Prüffrage wie „Ist das Telefon noch angeschlossen?“, sofern es einen konkreten Anlass gibt. Sonst genügt `∅`. Ein solcher Vermerk liefert weder einen neuen Hinweis noch ein garantiertes Ereignis. Über `GremlinNote` entscheiden wir mit 45. Beide Felder und die Schleife in 60 sind unverändert.
+Zieht Alex vorher den Stecker, gilt der Termin weiterhin. Ob das Telefon vor Ort klingeln kann, ist eine andere Frage. In der Arbeitsfassung darf `heckle` eine einmalige Prüffrage wie „Ist das Telefon noch angeschlossen?“ enthalten. Ohne konkreten Anlass steht dort `∅`. Eine Frage begründet keine neue Tatsache. 60 prüft sie beim nächsten Spielzug und ignoriert veraltete Notizen. Über `GremlinNote` entscheiden wir mit 45.
 
 ## 61 · Router
 
@@ -178,7 +178,7 @@ Beide Seiten teilen fünf Aufgaben. Wissen belegen, die emotionale Reaktion pro 
 
 **Beobachtung.** 34 ausgehende Testanfragen an einen lokalen Empfänger, davon sechs mit den tatsächlichen Befehlen. Sowohl Merge als auch Semi-strict mit Tools ließen ausschließlich bei `open` die bedingte Zeile passieren. Die öffentliche Information blieb stets verfügbar. Keine Anfrage ging an ein Modell. Die [World-Info-Auswahl](https://docs.sillytavern.app/usage/core-concepts/worldinfo/), die [Makros](https://docs.sillytavern.app/usage/core-concepts/macros/) und die [chatlokale Variable](https://docs.sillytavern.app/usage/st-script/#variables) erfüllen unterschiedliche Aufgaben.
 
-**Einsatzgrenze.** Dies ist ein optionaler Versuch für zentrale Auflösungen. Das Preset setzt keine Freigaben automatisch. Der Schalter ist für die einzelne Geschichte gedacht. Die allgemeinen Farbregeln funktionieren ohne ihn. Autor oder Spielleitung können einen bestätigten Meilenstein freigeben. Für Solospiel wäre später ein neutral beschrifteter Auslöser zu prüfen. Soll die Auflösung schon in der Antwort auf eine gewagte Handlung erscheinen, muss der Erfolg vor dem Modellaufruf feststehen. Sonst erst den Versuch auflösen, dann freigeben. Die Bedingung schützt nur diese Quelle. Der Spieler kann das Lorebook lesen, und das Modell kann raten. Verzweigungen und das Zurücknehmen von Zügen sind ungetestet.
+**Einsatzgrenze.** Dies ist ein optionaler Versuch für zentrale Auflösungen. Das Preset setzt keine Freigaben automatisch. Der Schalter ist für die einzelne Geschichte gedacht. Die allgemeinen Farbregeln funktionieren ohne ihn. Autor oder Spielleitung können einen bestätigten Meilenstein freigeben. Für Solospiel wäre später ein neutral beschrifteter Auslöser zu prüfen. Soll die Auflösung schon in der Antwort auf eine gewagte Handlung erscheinen, muss der Erfolg vor dem Modellaufruf feststehen. Sonst erst den Versuch auflösen, dann freigeben. Die Bedingung schützt nur diese Quelle. Der [Entwurf zu 40–42](PIXEL-40-42.md) behandelt die zusätzliche Frage, wer welches Ereignis wahrnehmen konnte. Der Spieler kann das Lorebook lesen, und das Modell kann raten. Verzweigungen und das Zurücknehmen von Zügen sind ungetestet.
 
 ## Kleine Abnahme nach den Entscheidungen
 
@@ -204,7 +204,7 @@ Beide Seiten teilen fünf Aufgaben. Wissen belegen, die emotionale Reaktion pro 
 | Step | Morning alpha | Development decision |
 |---|---|---|
 | 59 Boot | 07 selects play, pause or a tool request. Restore the last complete state and apply corrections. Initialize once via 09. | If an important fact is unrecoverable, ask one short question before advancing play. |
-| 60 Mechanics | Use notes, pending clues, arc, tracks, eligible checks, NPC activity and one opportunity for a world event. | Give 24 sole responsibility for iterating over NPCs? Make the next-turn reminder optional? |
+| 60 Mechanics | Use notes, pending clues, arc, tracks, eligible checks, NPC activity and one opportunity for a world event. | Call 24 once per interval. Check one optional continuity question on the next play turn. |
 | 61 Router | Concrete danger, scene entry, extension flags and one of two cast pages. | A real change of room, floor or site calls 62 even when empty. Social contact needs its own reason. |
 | 62 Helpers | Extension slots, entry, grounding, independent motives and witness-based rumor planting. | Keep the SDK variables. Use 24 and 45 for actual transfers of information. Test a separate rumor cycle later. |
 | 63 Pages | Solo and ensemble share checks for knowledge, emotion, fidelity, relationships and autonomy. | Keep the two pages until comparison tests justify consolidation. |

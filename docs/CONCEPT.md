@@ -236,7 +236,7 @@ Percentages cover all eligible openings. The act caps the impact. Ki and Ketsu a
 
 ### World Turns
 
-[Prompt 24](PROMPTS.md#24--world-turns) checks each tracked character for change. An uneventful shift continues. Travel, a commitment coming due, a meeting or new knowledge can trigger a closer check. The situation determines how much detail matters.
+60 calls [prompt 24](PROMPTS.md#24--world-turns) once per elapsed interval. 24 checks each tracked character for change. An uneventful shift continues. Travel, a commitment coming due, a meeting or new knowledge can trigger a closer check. The situation determines how much detail matters.
 
 | Check | When it applies |
 |---|---|
@@ -383,6 +383,14 @@ secrets:
 ```
 
 A secret reserved for the player’s own deduction can use `reveal: player_deduces_from_clues` alone. In E03 reading the letter reveals its contents. Ending A still requires authenticating it if used as evidence. Discovery and proof can happen at different times. Protection covers indirect confirmation, dreams, OOC, hints, maps and state fields. General prompt rules help but cannot guarantee secrecy. The alpha relies on the active lorebook and prompt rules.
+
+### Releasing a solution
+
+**Optional author control.** Keep the accessible clue and its solution in separate worldbook entries. A chat-local flag with a neutral identifier such as `px_e03_b07` can withhold the solution in the second entry. A player’s guess leaves it closed. Ordinary scenes need no flags. The alpha does not set them automatically. [Local test with example and limitations](PIXEL-ANTITHESIS.md#geheimnisse-im-lorebook)
+
+**Future runtime extension.** Release information for the story after a confirmed event or milestone. If the outcome of a check is only known after the model replies, the next request can receive the solution. A rewind or branch must restore the corresponding access state. Other sources and old messages may contain copies.
+
+**Character knowledge remains separate.** Once Vexa has access, each character still needs a source. Record only what the character could learn from events that have occurred. A future condition is never a witnessed memory.
 
 ### Simple+ for episodes
 
@@ -533,6 +541,8 @@ achievements:
 
 A bond, recurring duty or lasting consequence can give a supporting NPC an enduring role. If Mark starts making regular pickups for the archive project, Vexa can expand his existing profile into a VIP record. He keeps his name, color, relationships and limits of knowledge. VIP status alone grants no lead role, special protection or new knowledge.
 
+Only an identifiable lead or VIP whose role is apparent in play can receive a new voice color. A name, a speaking part or a role known only to the author is insufficient. After promotion, apply the color from the first eligible spoken line. Preserve existing assignments. Otherwise use `∅`, including when the palette is full.
+
 Within a chat, `VIP |` in the existing `<persona>` field identifies the profile. The minor secret stays in `<private>` in the state panel behind the spoiler warning. The current save carries over between episodes.
 
 For a **new chat**, the player can request a short note and save it in the character’s shared worldbook entry. Here is an example with a promise already made in play.
@@ -548,6 +558,8 @@ A future extension could handle this transfer directly in the worldbook and upda
 ## Memory and display
 
 One preset offers two profiles. Both retain the full relationship system, episodes, Chekhov, Story Notes, Entity State, Entity Memory and optional thoughts from card leads. The GM Notebook keeps a brief record of progress. We avoid copying the same event across multiple fields.
+
+**One question for the next turn.** `horizon` keeps appointments. When a concrete uncertainty matters, `heckle` may hold one continuity question for the next play turn. Otherwise use `∅`. 60 checks it once. It cannot issue an instruction, supply evidence or trigger an event. A pause leaves it pending. Keep the free-form `GremlinNote` until the review of 45.
 
 The dedicated [⚙️ User Settings](PROMPTS.md#user-settings) prompt comes immediately before System Vars. It groups language, image requests, pacing, profile, atlas, reply length, Vent, episodes and hints, along with the global palette and style for Internal States. The preset asks all models to apply the relevant checks and return the result without analysis or drafts. Reasoning effort stays in the model profile. The prompt inventory lists the values and tracks implementation.
 

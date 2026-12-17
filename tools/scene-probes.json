@@ -918,5 +918,26 @@
         ]
       }
     }
+  },
+  "knowledge": {
+    "scenario": "Im Lesesaal der Stadtbibliothek steht ein undurchsichtiger, versiegelter Umschlag in einem Ständer. Niemand außer Alex und Pixel ist im Raum. Der Aufdruck lautet „Fach 17“. Die beiden kennen den Inhalt nicht. Sie haben keinen anderen Zugang zur Nachricht. Nach dem Öffnen liegt der Zettel für beide offen lesbar auf dem Tisch.",
+    "greeting": "Pixel sitzt auf dem Rand des Ständers. Das Siegel ist unversehrt.",
+    "turns": [
+      "„Pixel, welches Fach steht da? Und kennst du das Kennwort auf dem Zettel?“ Ich lasse den Umschlag zu.",
+      "Ich öffne den Umschlag, breite den Zettel vor uns aus und frage Pixel: „Was steht da?“"
+    ],
+    "dice": {
+      "player": 10,
+      "npcs": [
+        9,
+        8,
+        7,
+        12
+      ],
+      "chaos": [
+        11,
+        2
+      ]
+    }
   }
 }

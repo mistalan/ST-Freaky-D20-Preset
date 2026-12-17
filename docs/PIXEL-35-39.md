@@ -46,15 +46,15 @@ Im Standard gibt es pro Farbe eine neutrale Form, vier Tonfälle und vier akusti
 
 **Eingebaut.** 32 verweist für gesprochene Zeilen auf die gewählte Variante. Das Beispiel mit farbigem Effekt steht allein in 36. In 64 prüft der Abschluss zuerst den Kanal und die erkennbare Identität. Eine neue Anzeigeregel erhält die normale Schriftgröße, wenn das Modell ein vollständiges Zitat versehentlich in ein oder zwei reine Geräusch-Tags packt. Freistehendes `<heavy>KLACK.</heavy>` bleibt betont. Die Regel ändert weder Verlauf noch Spielstand. Freies HTML oder unvollständiges Markup kann sie nicht allgemein reparieren. Steht im Spielstand `∅` statt einer Farbe, zeigt die Konsole die Profilkarte ohne Farbpunkt. Private Angaben bleiben hinter ihrer eigenen Klappe.
 
-## Was wir zusammen entscheiden sollten
 ## Entscheidungen für die Arbeitsfassung
 
-1. **Volle Palette.** Alle 16 Farben bleiben ihren Figuren zugeordnet. Jede weitere Stimme spricht in normaler Schrift ohne Farbe. Falls die Figur ein Profil bekommt, steht dort `<fontColor>∅</fontColor>`. Anrede, Handlung oder Sprecherangabe machen sie erkennbar.
-2. **Umschalten.** 36 aus und 37 an für Lite-Dialog, für den Standard umgekehrt. `sfwProfile` steuert 31 separat. Eine Schaltfläche ist eine Idee für die spätere Oberfläche.
-3. **Erkennung.** Erst ab der eindeutig erkannten Zeile gilt die gespeicherte Farbe. Frühere Zeilen bleiben, wie sie waren. Eine Vermutung genügt nicht.
-4. **Unerwartete Formatierung.** `<heavy>„Bleib da.“</heavy>` behandelt ein Zitat wie ein Geräusch. Die bestehende Anzeige fängt diesen Fall ab. Von einem Modell erfundene Tags oder freies HTML wie `<span style="font-size:2em">` bleiben außerhalb des unterstützten Formats. Erst bei wiederkehrenden Fehlern nachbessern.
+1. **Wer bekommt eine neue Farbe?** Erkennbare Hauptfiguren und VIPs mit bereits erkennbarer Bedeutung. Eine Nebenfigur darf ein Profil und eine eigene Ausdrucksweise haben und trotzdem neutral sprechen. Bei einer Beförderung kann ihre erste erkennbare Zeile ab diesem Zeitpunkt Farbe bekommen. Eine geheime Rolle allein gibt keinen Farbhinweis. Vorhandene Farbzuordnungen bleiben bestehen.
+2. **Volle Palette.** Alle 16 Farben bleiben ihren Figuren zugeordnet. Jede weitere Stimme spricht in normaler Schrift ohne Farbe. Falls die Figur ein Profil bekommt, steht dort `<fontColor>∅</fontColor>`. Anrede, Handlung oder Sprecherangabe machen sie erkennbar.
+3. **Umschalten.** 36 aus und 37 an für Lite-Dialog, für den Standard umgekehrt. `sfwProfile` steuert 31 separat. Eine Schaltfläche ist eine Idee für die spätere Oberfläche.
+4. **Erkennung.** Erst ab der eindeutig erkannten Zeile gilt die gespeicherte Farbe. Frühere Zeilen bleiben, wie sie waren. Eine Vermutung genügt nicht.
+5. **Unerwartete Formatierung.** `<heavy>„Bleib da.“</heavy>` behandelt ein Zitat wie ein Geräusch. Die bestehende Anzeige fängt diesen Fall ab. Von einem Modell erfundene Tags oder freies HTML wie `<span style="font-size:2em">` bleiben außerhalb des unterstützten Formats. Erst bei wiederkehrenden Fehlern nachbessern.
 
-**Prüfstand.** Die Arbeitsfassung ändert 36, 37 und das Feld in 45. Ein synthetischer Text mit 16 Farben und einer weiteren neutralen Zeile prüft die Anzeige. Eine Spielsitzung mit 17 Sprechern steht dahinter nicht. In der isolierten SillyTavern-Kopie enthielten alle vier Kombinationen aus Standard oder Lite und Merge oder Semi-strict mit Tools genau eine aktive Dialogregel. Der Modelltest oben gilt für die Morgen-Alpha.
+**Prüfstand.** Die Arbeitsfassung berücksichtigt 11, 36, 37 und das Feld in 45. Ein synthetischer Text mit 16 Farben und einer weiteren neutralen Zeile prüft die Anzeige. Eine Spielsitzung mit 17 Sprechern steht dahinter nicht. In der isolierten SillyTavern-Kopie enthielten alle vier Kombinationen aus Standard oder Lite und Merge oder Semi-strict mit Tools genau eine aktive Dialogregel. Der Modelltest oben gilt für die Morgen-Alpha.
 
 ## Kleiner Testplan
 
@@ -77,4 +77,4 @@ Im Standard gibt es pro Farbe eine neutrale Form, vier Tonfälle und vier akusti
 
 **Five-turn continuation.** Kimi produced static, a neutral “Bleib da.”, an identifiable “Studio zwei.”, then “Blau.” in Lite with the same RGB value. A different unknown voice was neutral again in standard mode. The player-facing lines worked. The saved motives linked Eva to the filtered connection too early. Check the hidden state separately.
 
-**Development decisions.** Keep earlier quotes unchanged. Apply the saved color once the player character recognizes the voice. With all 16 colors taken, use plain quotes and store `∅` for any additional tracked voice. The local renderer test covers all 16 colors followed by a neutral quote. Actual model allocation at capacity remains untested. Keep the two dialogue modes manual for now. Consider a button later. Handle recurring formatting issues only when observed.
+**Development decisions.** Reserve new colors for recognizable leads and VIPs whose importance is already evident. A hidden role alone leaves the voice neutral. Preserve existing assignments. Keep earlier quotes unchanged. Apply the saved color once the player character recognizes the voice. With all 16 colors taken, use plain quotes and store `∅` for any additional tracked voice. The local renderer test covers all 16 colors followed by a neutral quote. Actual model allocation at capacity remains untested. Keep the two dialogue modes manual for now. Consider a button later. Handle recurring formatting issues only when observed.

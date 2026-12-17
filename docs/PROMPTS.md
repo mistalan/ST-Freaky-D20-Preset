@@ -1,6 +1,6 @@
 # Prompt-Inventar · Prompt inventory
 
-[Alpha](PIXEL-ALPHA.md) · [35–39](PIXEL-35-39.md) · [Antithesis](PIXEL-ANTITHESIS.md) · [Konzept](KONZEPT.md) · [Concept](CONCEPT.md) · [Vexa-SFW-Dev.json](../presets/Vexa-SFW-Dev.json) · [VEXA-v1](https://github.com/Ryah/ST-Freaky-D20-Preset/releases/tag/VEXA-v1)
+[Alpha](PIXEL-ALPHA.md) · [35–39](PIXEL-35-39.md) · [40–42](PIXEL-40-42.md) · [Antithesis](PIXEL-ANTITHESIS.md) · [Konzept](KONZEPT.md) · [Concept](CONCEPT.md) · [Vexa-SFW-Dev.json](../presets/Vexa-SFW-Dev.json) · [VEXA-v1](https://github.com/Ryah/ST-Freaky-D20-Preset/releases/tag/VEXA-v1)
 
 ## Deutsch
 
@@ -540,9 +540,9 @@ Local checks cover the dice table, inputs, card rendering and availability of th
 
 ### 24 · World Turns
 
-**Deutsch.** 60 ruft 24 vor dem Zufallsereignis aus 23 für jede erfasste Figur auf. Nach der Vorprüfung greift je nach Rolle und Situation `FULL` (13), `VIP` (5) oder `SUPPORT` (2). Ein entscheidender Moment rechtfertigt die volle Prüfung für jede Rolle. Nur die Auswertungstiefe wechselt. [Bewegung und Begegnungen](KONZEPT.md#world-turns) richten sich nach verstrichener Spielzeit und tatsächlichem Zugang.
+**Deutsch.** 60 ruft 24 einmal pro Zeitintervall auf. 24 prüft alle erfassten Figuren, bevor 23 ein mögliches Zufallsereignis prüft. Nach der Vorprüfung greift je nach Rolle und Situation `FULL` (13), `VIP` (5) oder `SUPPORT` (2). Ein entscheidender Moment rechtfertigt die volle Prüfung für jede Rolle. Nur die Auswertungstiefe wechselt. [Bewegung und Begegnungen](KONZEPT.md#world-turns) richten sich nach verstrichener Spielzeit und tatsächlichem Zugang.
 
-**English.** 60 calls 24 for each tracked character before 23 checks for a chance event. After the change check, role and situation select `FULL` (13), `VIP` (5) or `SUPPORT` (2). A consequential moment warrants a full check for any character without changing their role. [Travel and encounters](CONCEPT.md#world-turns) depend on elapsed story time and actual access.
+**English.** 60 calls 24 once per interval. 24 processes all tracked characters before 23 checks for a chance event. After the change check, role and situation select `FULL` (13), `VIP` (5) or `SUPPORT` (2). A consequential moment warrants a full check for any character without changing their role. [Travel and encounters](CONCEPT.md#world-turns) depend on elapsed story time and actual access.
 
 | ID | Deutsch | English |
 |---|---|---|
@@ -681,11 +681,16 @@ On December 16, 2026 a pre-integration comparison used excerpts and a draft. Sev
 
 | IDs | Arbeitsfassung | Development preset |
 |---|---|---|
-| 36, 37, 45 | Ab Erkennung einfärben. Bei voller Palette neutrale Schrift und `∅` im Profil. | Apply color from recognition onward. When full, use plain quotes and `∅` in the profile. |
+| 11, 36, 37, 45 | Neue Farben für erkennbare Hauptfiguren und VIPs. Sonst neutral, auch bei voller Palette. Bestehende Farben erhalten. | New colors for recognizable leads and VIPs. Use plain quotes otherwise, including at capacity. Keep existing colors. |
+| 45, 60 | Eine optionale Prüffrage für den nächsten Spielzug. 24 einmal pro Zeitintervall. Künftige Auslöser zählen nicht als Erinnerung. | One optional question for the next play turn. Call 24 once per interval. Future triggers never count as memories. |
+| Regex 88, 91, 147 | Nur `ACTIVE` als aktuell markieren. Der Status steht hinter der Beschreibung. | Only `ACTIVE` gets a current marker. Read the status field after the description. |
+| Regex 128, 129 | Alte Sortierung deaktiviert. Die ersten 20 Notizen in Originalreihenfolge behalten. | Disable legacy type sorting. Keep the first 20 notes in source order. |
 | 59 | Bei einer entscheidenden, nicht rekonstruierbaren Lücke vor dem Zug kurz nachfragen. | Ask one brief question before advancing if a consequential fact is missing. |
 | 61, 62 | Den tatsächlichen Wechsel von Raum, Etage oder Ort auch ohne NPCs verbuchen. Sozialen Kontakt gesondert begründen. | Update the location even if empty. Social contact needs its own reason. |
 
 [Besprechung und Test der Geheimnisse · Review and reveal test](PIXEL-ANTITHESIS.md) · [Morgen-Alpha · Morning alpha](PIXEL-ALPHA.md)
+
+**40–42.** [Diskussionsstand und Testfälle](PIXEL-40-42.md) · [Discussion and tests](PIXEL-40-42.md#english). Arbeitsfassung mit 153 Regeln, davon 152 aktiv. Die Morgen-Alpha behält 153 aktive Regeln. The development preset has 152 of 153 rules enabled. The original alpha snapshot still enables all 153.
 
 ### Alpha · Querverweise / Related changes
 
@@ -698,6 +703,7 @@ On December 16, 2026 a pre-integration comparison used excerpts and a draft. Sev
 ```sh
 node tools/check-preset.mjs
 node tools/check-preset.mjs presets/Vexa-Pixel-Alpha.json
+node tools/scene-probes.mjs knowledge secret-kiesel
 ```
 
 Der [Prüfer](../tools/check-preset.mjs) kontrolliert die Ergebnisstufen in 44, die Trennung von Action und Proben, IDs, Reihenfolge, Schalter, Marker, Werte und Geltungsbereich der elf Einstellungen, Aufruftypen, direkte Variablenzugriffe, Würfelplätze und Funktionsaufrufe, Sprachprofile, den Aufruf von `language_prose`, bekannte Verbindungsfelder und Regex-Syntax. Er prüft die drei Längenprofile, die leere Standardwortliste, die acht Aufrufe aus 17, die fünf Tempoprofile, den zentralen Aufruf von Scene Pacing, die Verweise auf die Rollenregeln und den Ausschluss alter Vorgaben. An künstlichen Nachrichten prüft er die Tempoanzeige, die Terminliste und den Gedankenbereich mit je null bis zwei Einträgen, die Spoilerwarnung und die Übernahme eines Motivs nach einer Pause, den Status beider Hauptfiguren, die globalen Makros in Ladeanzeige und Panel, die Vent-Bereinigung und die Auswahl des Spielstands nach einer Pause. Hinzu kommen beide GFX-Profile, 16 Dialogfarben mit je neun Sprechweisen, Kartenvorlagen und beschädigte Grafikblöcke. Makroauswertung, Import, Darstellung im Browser und Modellverhalten erfordern eigene Tests.

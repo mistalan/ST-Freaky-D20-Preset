@@ -236,7 +236,7 @@ Die Anteile beziehen sich auf alle zulässigen Auswertungen. Der Akt begrenzt di
 
 ### World Turns
 
-[Prompt 24](PROMPTS.md#24--world-turns) prüft pro verfolgter Figur, ob sich etwas ändert. Eine unveränderte Schicht läuft weiter. Bei einer Reise, einer fälligen Verpflichtung, einer Begegnung oder neuem Wissen entscheidet die Situation über die Prüftiefe.
+60 ruft [Prompt 24](PROMPTS.md#24--world-turns) einmal pro verstrichenem Zeitintervall auf. 24 prüft für jede verfolgte Figur, ob sich etwas ändert. Eine unveränderte Schicht läuft weiter. Bei einer Reise, einer fälligen Verpflichtung, einer Begegnung oder neuem Wissen entscheidet die Situation über die Prüftiefe.
 
 | Prüfung | Wann sie greift |
 |---|---|
@@ -383,6 +383,14 @@ secrets:
 ```
 
 Schreibt die Episode eine eigene Schlussfolgerung vor, genügt als Bedingung `reveal: player_deduces_from_clues`. In E03 verrät der gelesene Brief, was darin steht. Wer ihn als Nachweis für Ende A nutzt, muss seine Echtheit weiterhin belegen. Eine Entdeckung und ein belastbarer Nachweis können also auseinanderfallen. Der Schutz gilt auch für indirekte Bestätigungen, Träume, OOC, Tipps, Karten und Zustandsfelder. Die allgemeinen Promptregeln helfen dabei, garantieren aber keine Geheimhaltung. Für die Alpha genügen das aktive Lorebook und die Promptregeln.
+
+### Auflösungen gezielt freigeben
+
+**Option für Autoren.** Die erfahrbare Spur und die Auflösung in getrennten Lorebook-Einträgen führen. Eine chatlokale Variable kann die Auflösung im zweiten Eintrag zurückhalten. Sie bekommt eine neutrale Kennung wie `px_e03_b07`. Ein von der Spielfigur geäußerter Verdacht öffnet sie nicht. Die Alpha verlangt keine Schalter für normale Szenen und setzt sie nicht automatisch. [Lokaler Test mit Beispiel und Grenzen](PIXEL-ANTITHESIS.md#geheimnisse-im-lorebook)
+
+**Spätere Runtime Extension.** Erst nach einem bestätigten Ereignis oder Meilenstein den Zugriff für die betreffende Geschichte freigeben. Solange der Ausgang einer Probe offen ist, bleibt auch die Antwort offen. Steht der Ausgang erst mit der Modellantwort fest, kann die nächste Anfrage die Auflösung erhalten. Beim Zurücknehmen und Verzweigen von Zügen muss die Freigabe zum jeweiligen Spielstand passen. Andere Quellen und alte Nachrichten können dieselbe Lösung enthalten.
+
+**Figurenwissen bleibt getrennt.** Eine Freigabe für Vexa ist kein Beleg dafür, dass Pixel etwas gehört hat. In die Erinnerung einer Figur gehören nur zugängliche Ereignisse mit Quelle. Eine spätere Bedingung darf nie als bereits erlebte Beobachtung erscheinen.
 
 ### Simple+ für Episoden
 
@@ -533,6 +541,8 @@ achievements:
 
 Eine Bindung, eine wiederkehrende Aufgabe oder die Folgen einer Entscheidung können eine Nebenfigur dauerhaft wichtig machen. Übernimmt Mark regelmäßig die Fahrten für das Archivprojekt, kann Vexa sein vorhandenes Profil zum VIP erweitern. Der Eintrag behält Namen, Farbe, Beziehungen und bisheriges Wissen. Der VIP-Status allein verleiht weder eine Hauptrolle noch besonderen Schutz oder neue Kenntnisse.
 
+Eine neue Sprecherfarbe setzt ein erkennbares Auftreten als Hauptfigur oder VIP voraus. Eine bloße Namensnennung, ein einzelner Satz oder eine nur dem Autor bekannte Funktion genügt nicht. Bei einer Beförderung gilt die Farbe ab der ersten passenden erkennbaren Äußerung. Bereits vergebene Farben bleiben erhalten. Sonst bleibt der Eintrag `∅`, auch bei voller Palette.
+
 Im selben Chat kennzeichnet `VIP |` im bestehenden Feld `<persona>` das Profil. Das kleine private Geheimnis bleibt im Feld `<private>` der spoilerhaltigen Zustandsanzeige. Ein Episodenwechsel erhält den Spielstand.
 
 Für einen **neuen Chat** kann der Spieler eine kurze Notiz anfordern und im gemeinsamen Worldbook bei der Figur hinterlegen. So könnte die Übergabe nach einer konkreten Zusage aussehen.
@@ -548,6 +558,8 @@ Eine spätere Extension könnte diese Übergabe direkt im Worldbook erledigen un
 ## Gedächtnis und Anzeige
 
 Ein Preset bietet zwei Profile. Beide behalten die vollständige Beziehungslogik, Episoden, Chekhov, Story Notes, Entity State, Entity Memory und die optionalen Gedanken der Kartenfiguren. Das GM Notebook hält den Fortschritt knapp fest. Wir vermeiden parallele Kopien desselben Ereignisses in mehreren Feldern.
+
+**Eine Frage für den nächsten Zug.** `horizon` enthält fällige Termine. `heckle` darf bei einem konkreten Anlass eine einzige offene Kontinuitätsfrage für den nächsten Spielzug enthalten, sonst `∅`. 60 prüft sie einmal. Sie erteilt keine Anweisung, liefert keinen Beweis und löst kein Ereignis aus. Reine Pausen verbrauchen sie nicht. Die freie `GremlinNote` bleibt bis zur Durchsicht von 45 bestehen.
 
 Der eigene Prompt [⚙️ User Settings](PROMPTS.md#user-settings) steht direkt vor System Vars. Er bündelt Sprache, Bildanfragen, Erzähltempo, Profil, Atlas, Antwortlänge, Vent, Episoden und Tipps sowie die globalen Einstellungen für Farbpalette und Stil der Internal States. Das Preset fordert alle Modelle auf, nur die relevanten Regeln zu prüfen und das Ergebnis ohne Analyse oder Entwürfe auszugeben. Die Reasoning-Stufe bleibt eine Einstellung des Modellprofils. Das Prompt-Inventar dokumentiert Werte und Umsetzungsstand.
 

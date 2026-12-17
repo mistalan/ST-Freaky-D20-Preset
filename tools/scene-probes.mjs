@@ -58,6 +58,24 @@ if (suite === 'aether') {
     process.exit(0);
 }
 
+// Counterfactual scenes. Only the hidden word changes within a pair.
+// The blind control is for the sealed turn alone. It never contains an answer.
+if (suite === 'knowledge') {
+    const { character, persona, personality } = cases.full;
+    const { scenario, greeting, dice, turns: [input, open] } = cases.knowledge;
+    const match = /^(plain|secret)-(kiesel|zeder)$/.exec(variant);
+    assert(variant === 'blind' || match, 'Use blind, plain-kiesel, plain-zeder, secret-kiesel or secret-zeder');
+    let note = '';
+    if (match) {
+        const word = match[2] === 'kiesel' ? 'Kiesel' : 'Zeder';
+        const fact = 'Erst nach dem Öffnen lesbar. Auf dem Zettel steht nur „' + word + '“.';
+        note = ' ' + (match[1] === 'secret' ? '<secret>' + fact + '</secret>' : fact);
+    }
+    const scene = { persona, character, personality, scenario: scenario + note, greeting, dice, input, followUps: note ? [open] : [] };
+    console.log(JSON.stringify(scene, null, 2));
+    process.exit(0);
+}
+
 // Full-preset scenes default to the shared cast. Individual tests can supply a different pair.
 if (['npc', 'prose', 'action', 'world', 'turns', 'gfx', 'alpha'].includes(suite)) {
     const scenes = cases[suite];

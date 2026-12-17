@@ -455,6 +455,12 @@ for (const key of ['actors', 'restrict: meeting', 'restrict: information_exchang
 const helpers = active.get(helperId).content;
 // The first exported alpha predates the independent arrival and recovery rules.
 if (preset.name === 'Vexa-SFW-Dev') {
+    assert.equal(mechanics.match(/➤ <fn:world_turns>/g)?.length, 1);
+    assert.match(mechanics, /WORLD_TURNS: One pass for the elapsed interval.*handles all tracked NPCs/);
+    assert.doesNotMatch(mechanics, /↺.*<fn:world_turns>/);
+    assert.match(mechanics, /HECKLE:.*previous PLAY's question once.*Skip ∅/);
+    assert.match(template, /<heckle>\[One optional continuity question.*Otherwise ∅\]<\/heckle>/);
+    assert.match(template, /One record per character.*A future trigger is no memory/);
     assert.match(boot, /consequential fact is missing, PAUSE.*before advancing time, ct or rolls.*one short question/);
     const router = active.get(routerId).content;
     assert.doesNotMatch(boot + router, /entry_beat|≥2 named NPCs/);
@@ -700,6 +706,17 @@ function displayStates(input) {
     }
     return input;
 }
+if (preset.name === 'Vexa-SFW-Dev') {
+    // Words in the description are not beat statuses. Only current actions get a marker.
+    const options = '<beat>Door | LOCKED | D:A</beat><beat>Key | UNLOCKED | D:∅</beat>';
+    assert(!displayStates(options).includes('arc-beat current'));
+    const beats = displayStates(options + '<beat>Locked door | ACTIVE | D:∅</beat><beat>Talk | FIRED | D:∅</beat>');
+    assert.equal(beats.match(/arc-beat current/g)?.length, 1);
+    assert(beats.includes('class="arc-beat current" data-status="ACTIVE">Locked door'));
+    assert(beats.includes('class="arc-beat" data-status="LOCKED"'));
+    assert(beats.includes('class="arc-beat" data-status="UNLOCKED"'));
+    assert(beats.includes('class="arc-beat" data-status="FIRED"'));
+}
 // Render a current and a legacy bond together. One pair, two independent directions.
 const trustRule = scripts.get('ff680f8f-63bc-49bd-9d6d-7fb70d0b1c2b');
 assert(trustRule?.markdownOnly && !trustRule.disabled && trustRule.placement.includes(2));
@@ -855,6 +872,28 @@ function filterStates(input, depth, latest) {
     }
     return input;
 }
+// In Pixel [D] is a correction. Type sorting could evict the newest entry.
+if (preset.name === 'Vexa-SFW-Dev') {
+    const notebook = entries => '<state:notebook>\n' + entries.map(note => '<ent>' + note + '</ent>\n').join('') + '</state:notebook>';
+    const mixed = ['[D] 18 Uhr', '[R] a', '[T] b', '[D] c'];
+    const overflow = [mixed[0], ...Array.from({ length: 20 }, (_, i) => '[R] old ' + i)];
+    const cleanBook = (entries, depth) => {
+        let input = '<internal_states>' + notebook(entries) + '</internal_states>';
+        for (const rule of scripts.values()) {
+            if (rule.disabled || !rule.promptOnly || !rule.placement.includes(2)
+                || depth < rule.minDepth || (rule.maxDepth !== null && depth > rule.maxDepth)) continue;
+            const fmt = rule.replaceString.replace('{{lastCharMessage}}', 'OOC: hold');
+            input = input.replace(patterns.get(rule.id), fmt);
+        }
+        return input;
+    };
+    for (const depth of [0, 1, 3]) {
+        for (const list of [mixed, overflow.slice(0, 20), overflow]) {
+            assert.equal(cleanBook(list, depth), '<internal_states>' + notebook(list.slice(0, 20)) + '</internal_states>',
+                'Keep the newest twenty notes in source order at depth ' + depth);
+        }
+    }
+}
 const afterControl = filterStates(sideSave('active', offeredItem), 3, 'OOC: Nebenquest beendet.');
 assert(afterControl.includes('SIDE Kai | active') && afterControl.includes(offeredItem),
     'Keep the last playable state available to boot after an OOC cancellation');
@@ -928,8 +967,10 @@ if (preset.name === 'Vexa-SFW-Dev') {
         assert.match(mode, /identifiable to the PC[\s\S]+Leave earlier quotes unchanged/);
         assert(mode.includes('All ' + palette.length + ' colors assigned → additional speakers use plain uncolored quotes'));
         assert(mode.includes('<fontColor>∅</fontColor>'));
+        assert.match(mode, /New colors only for recognized audible leads and VIPs.*hidden role alone earns no color/);
+        assert(mode.includes('On promotion start at the first eligible line.'));
     }
-    assert.match(template, /<fontColor>\[[^\n]*∅ if palette full\]<\/fontColor>/);
+    assert.match(template, /<fontColor>\[[^\n]*∅ until eligible or if palette full\]<\/fontColor>/);
 }
 
 const smsRow = '<vexa_msg from="Regie" time="—">Fach 07-B &amp; &lt;2&gt;</vexa_msg>';
@@ -975,5 +1016,6 @@ for (const marker of ['GFX', 'ART']) {
         assert.equal(stripArt(open + '<div>' + state + '</div>' + end), open + '<div>' + state + '</div>' + end);
     }
 }
-console.log('OK: %d definitions, %d active in normal play, %d in quiet (incl. %d markers), %d settings, %d regex rules.',
-    prompts.size, play.length, quiet.length, markers.length, assigned.size, scripts.size);
+console.log('OK: %d definitions, %d active in normal play, %d in quiet (incl. %d markers), %d settings, %d regex rules (%d enabled).',
+    prompts.size, play.length, quiet.length, markers.length, assigned.size, scripts.size,
+    [...scripts.values()].filter(rule => !rule.disabled).length);
