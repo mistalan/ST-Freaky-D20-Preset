@@ -2,7 +2,7 @@
 
 [Alpha und Kurztest](PIXEL-ALPHA.md) · [IDs und Schalter](PROMPTS.md) · [Antithesis](PIXEL-ANTITHESIS.md) · [English](#english)
 
-**Mein Vorschlag für morgen** ist, 36 als Standard zu behalten. 37 bleibt ein manuell wählbarer Vergleich. Spannend wird die Stelle, an der der Spieler zuerst eine Stimme hört und *erst später* erkennt, wem sie gehört.
+**Unsere Wahl** ist 36 als Standard. 37 bleibt manuell wählbar. Entscheidend für die Farbe ist der Moment, in dem die Spielfigur die Stimme erkennt. Vexa kann den Namen längst kennen.
 
 ## Ein Lautsprecher, drei Momente
 
@@ -44,16 +44,17 @@ Verglichen wurde die lokale vollständige VEXA-v1.0-Datei von Ryah nach Prompt-I
 
 Im Standard gibt es pro Farbe eine neutrale Form, vier Tonfälle und vier akustische Effekte. Eine Zeile wie `<marigold:echo>„Bleib da.“</marigold:echo>` ist nur bei identifizierter Sprecherin sinnvoll. Ein Ton darf hörbar sein, ohne dem Leser eine Lüge oder Absicht zu verraten.
 
-**Eingebaut.** 32 verweist für gesprochene Zeilen auf die gewählte Variante. Das Beispiel mit farbigem Effekt steht allein in 36. In 64 prüft der Abschluss zuerst den Kanal und die erkennbare Identität. Eine neue Anzeigeregel erhält die normale Schriftgröße, wenn das Modell ein vollständiges Zitat versehentlich in ein oder zwei reine Geräusch-Tags packt. Freistehendes `<heavy>KLACK.</heavy>` bleibt betont. Die Regel ändert weder Verlauf noch Spielstand. Freies HTML oder unvollständiges Markup kann sie nicht allgemein reparieren. Steht im Spielstand `∅` statt einer Farbe, zeigt die Konsole die Profilkarte ohne Farbpunkt. Private Angaben bleiben hinter ihrer eigenen Klappe. Das legt noch keine Regel für die 17. Stimme fest.
+**Eingebaut.** 32 verweist für gesprochene Zeilen auf die gewählte Variante. Das Beispiel mit farbigem Effekt steht allein in 36. In 64 prüft der Abschluss zuerst den Kanal und die erkennbare Identität. Eine neue Anzeigeregel erhält die normale Schriftgröße, wenn das Modell ein vollständiges Zitat versehentlich in ein oder zwei reine Geräusch-Tags packt. Freistehendes `<heavy>KLACK.</heavy>` bleibt betont. Die Regel ändert weder Verlauf noch Spielstand. Freies HTML oder unvollständiges Markup kann sie nicht allgemein reparieren. Steht im Spielstand `∅` statt einer Farbe, zeigt die Konsole die Profilkarte ohne Farbpunkt. Private Angaben bleiben hinter ihrer eigenen Klappe.
 
 ## Was wir zusammen entscheiden sollten
+## Entscheidungen für die Arbeitsfassung
 
-1. **Was passiert mit der 17. wiederkehrenden Stimme?** Die Palette hat 16 Plätze. „Immer eindeutig“ ist ab da unerfüllbar. Mein Favorit wäre, bestehende Farben zu schützen, die neue Stimme vorerst neutral zu lassen und sie über Anrede oder Gestik eindeutig zuzuordnen. Eine Doppelbelegung spart Arbeit, kann aber Sprecher verwechselbar machen. Ein Platzhalter müsste auch in 45 und der Profilansicht funktionieren. Wollen wir die neutrale Lösung erst nach einem Test mit voller Palette einführen?
-2. **Soll Lite die Dialogwahl automatisch mitnehmen?** In dieser Alpha schaltet `sfwProfile=lite` in 02 nur die Grafikauswahl in 31 um. Für einen direkten Dialogvergleich 36 aus und 37 an, danach wieder umgekehrt. Nur eine Variante gleichzeitig aktiv lassen. Mein Vorschlag für die Alpha ist die manuelle Wahl. Für eine spätere einfache Oberfläche gefällt mir ein gemeinsamer Schalter, sofern man Farben nicht an die übrigen Effekte koppeln muss.
-3. **Wann wechselt die sichtbare Farbe?** Mein Vorschlag ist ab dem ersten eindeutig zuordenbaren Wort. Bei späterer Erkenntnis bleiben frühere Zitate neutral. Das macht einen erneuten Blick in den Chat spoilerärmer. Soll eine ausdrücklich gewünschte Rückblende die Stimme dort bereits erkennbar zeigen dürfen?
-4. **Welche Freiheit bekommt Vexa bei fremdem Markup?** Mein Vorschlag ist, gezielt wiederholt auftretende Fehler mit kleinen Regeln zu behandeln. Wenn das Modell den Sprecher falsch benennt, kann eine Regex das Wissen der Figur nicht rekonstruieren. Dafür brauchen wir einen überprüfbaren Auslöser in Karte, Spielstand oder Lorebook.
+1. **Volle Palette.** Alle 16 Farben bleiben ihren Figuren zugeordnet. Jede weitere Stimme spricht in normaler Schrift ohne Farbe. Falls die Figur ein Profil bekommt, steht dort `<fontColor>∅</fontColor>`. Anrede, Handlung oder Sprecherangabe machen sie erkennbar.
+2. **Umschalten.** 36 aus und 37 an für Lite-Dialog, für den Standard umgekehrt. `sfwProfile` steuert 31 separat. Eine Schaltfläche ist eine Idee für die spätere Oberfläche.
+3. **Erkennung.** Erst ab der eindeutig erkannten Zeile gilt die gespeicherte Farbe. Frühere Zeilen bleiben, wie sie waren. Eine Vermutung genügt nicht.
+4. **Unerwartete Formatierung.** `<heavy>„Bleib da.“</heavy>` behandelt ein Zitat wie ein Geräusch. Die bestehende Anzeige fängt diesen Fall ab. Von einem Modell erfundene Tags oder freies HTML wie `<span style="font-size:2em">` bleiben außerhalb des unterstützten Formats. Erst bei wiederkehrenden Fehlern nachbessern.
 
-Die Fragen verändern die ausgelieferte Alpha nicht. **Meine Reihenfolge** wäre erst der Wechsel zwischen verdeckter und erkannter Stimme, dann die Bedienung von Lite und zuletzt der Sonderfall mit der vollen Palette.
+**Prüfstand.** Die Arbeitsfassung ändert 36, 37 und das Feld in 45. Ein synthetischer Text mit 16 Farben und einer weiteren neutralen Zeile prüft die Anzeige. Eine Spielsitzung mit 17 Sprechern steht dahinter nicht. In der isolierten SillyTavern-Kopie enthielten alle vier Kombinationen aus Standard oder Lite und Merge oder Semi-strict mit Tools genau eine aktive Dialogregel. Der Modelltest oben gilt für die Morgen-Alpha.
 
 ## Kleiner Testplan
 
@@ -64,7 +65,7 @@ Die Fragen verändern die ausgelieferte Alpha nicht. **Meine Reihenfolge** wäre
 | Nach Erkennen wieder ein unbekanntes Signal | Eine bekannte Figur in der Besetzung allein färbt die Stimme nicht ein. |
 | Nachricht oder gerichtete Telepathie | Eigener Kanal. Keine Sprechfarbe, kein akustischer Effekt. |
 | 36 → 37 → 36 im selben Testchat | Gespeicherte Hexwerte und IDs bleiben erhalten. Frühere Nachrichten werden weiterhin dargestellt. |
-| 16 belegte Farben und eine neue Stimme | Keine vorhandene Zuordnung überschreiben. Das Verhalten für die neue Figur ist offen. |
+| 16 belegte Farben und eine neue Stimme | Die vorhandenen Zuordnungen bleiben stabil. Die zusätzliche Stimme spricht neutral, ein neues Profil erhält `∅`. |
 
 **Später.** Die untersuchte SillyTavern-Kopie hat eine Themenverwaltung mit Laden, Speichern und Import/Export in `public/scripts/power-user.js`. Die Konsole hat zusätzlich eigene Stil- und Farblisten. Vor einem eigenen Editor lohnt sich der Test, welche Teile davon wir wiederverwenden können. Die globale Gestaltung der Oberfläche und die Farbe einer konkreten Stimme im Spielstand sind zwei verschiedene Aufgaben.
 
@@ -76,4 +77,4 @@ Die Fragen verändern die ausgelieferte Alpha nicht. **Meine Reihenfolge** wäre
 
 **Five-turn continuation.** Kimi produced static, a neutral “Bleib da.”, an identifiable “Studio zwei.”, then “Blau.” in Lite with the same RGB value. A different unknown voice was neutral again in standard mode. The player-facing lines worked. The saved motives linked Eva to the filtered connection too early. Check the hidden state separately.
 
-**Open decisions.** Keep prior lines neutral after recognition? Couple Lite graphics and Lite dialogue? What happens when all 16 colors are taken? A neutral newcomer would protect existing colors but needs an explicit storage convention. Test a recognition transition, another unidentified signal, a mid-chat switch between 36 and 37 and a full palette before choosing. Theme controls and per-speaker identity should remain separate concerns. None of these proposals enables a new runtime dependency.
+**Development decisions.** Keep earlier quotes unchanged. Apply the saved color once the player character recognizes the voice. With all 16 colors taken, use plain quotes and store `∅` for any additional tracked voice. The local renderer test covers all 16 colors followed by a neutral quote. Actual model allocation at capacity remains untested. Keep the two dialogue modes manual for now. Consider a button later. Handle recurring formatting issues only when observed.

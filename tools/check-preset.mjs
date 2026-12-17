@@ -453,6 +453,16 @@ for (const key of ['actors', 'restrict: meeting', 'restrict: information_exchang
 
 // A rumor is also an information transfer, whether planted or spread later.
 const helpers = active.get(helperId).content;
+// The first exported alpha predates the independent arrival and recovery rules.
+if (preset.name === 'Vexa-SFW-Dev') {
+    assert.match(boot, /consequential fact is missing, PAUSE.*before advancing time, ct or rolls.*one short question/);
+    const router = active.get(routerId).content;
+    assert.doesNotMatch(boot + router, /entry_beat|≥2 named NPCs/);
+    assert.match(router, /DISPATCH[\s\S]+actual change of room, floor or site.*➤ <fn:scene_entry> once, even if empty[\s\S]+5\. ROUTE[\s\S]+npc_count/);
+    const entry = helpers.split('<fn:scene_entry>')[1].split('</fn:scene_entry>')[0];
+    assert.match(entry, /active_map_id and active_level[\s\S]+loc_load to loc_rend under the same ID/);
+    assert.doesNotMatch(entry, /mid-action|npc_count|pay attention/);
+}
 for (const fn of ['gossip_plant', 'gossip_cycle']) {
     const body = helpers.split('<fn:' + fn + '>')[1]?.split('</fn:' + fn + '>')[0];
     assert(body?.includes('<consequences>'), 'Missing episode restrictions in ' + fn);
@@ -907,6 +917,20 @@ assert(!active.get('01a1af5f-4c01-7000-b078-087fa4799a47').content.includes('<pe
     'Keep dialogue suffix examples in the standard color prompt');
 assert.match(dialogue, /Until a voice is identifiable[\s\S]+Resume that color on recognition/);
 assert.match(voices.get('de'), /Nominativ.*Genitiv.*Dativ.*Akkusativ.*Für wen\?/);
+
+// One rendered exchange with every palette slot in use and one extra speaker.
+const crowded = palette.map(([,, tag], n) => '<' + tag + '>„' + (n + 1) + '“</' + tag + '>').join(' ') + ' „17.“';
+const rendered = displayStates(crowded);
+assert.deepEqual([...rendered.matchAll(/<font color="(#[0-9A-F]{6})">/g)].map(m => m[1]), palette.map(m => m[1]));
+assert(rendered.endsWith('</font> „17.“'));
+if (preset.name === 'Vexa-SFW-Dev') {
+    for (const mode of [dialogue, lite.content]) {
+        assert.match(mode, /identifiable to the PC[\s\S]+Leave earlier quotes unchanged/);
+        assert(mode.includes('All ' + palette.length + ' colors assigned → additional speakers use plain uncolored quotes'));
+        assert(mode.includes('<fontColor>∅</fontColor>'));
+    }
+    assert.match(template, /<fontColor>\[[^\n]*∅ if palette full\]<\/fontColor>/);
+}
 
 const smsRow = '<vexa_msg from="Regie" time="—">Fach 07-B &amp; &lt;2&gt;</vexa_msg>';
 const smsTest = '<vexa_sms title="A &amp; B">' + smsRow + '</vexa_sms>';

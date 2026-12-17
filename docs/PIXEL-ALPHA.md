@@ -2,7 +2,9 @@
 
 [Preset mit Regex](../presets/Vexa-Pixel-Alpha.json) · [Einstellungen](PROMPTS.md#user-settings) · [35–39](PIXEL-35-39.md) · [Antithesis](PIXEL-ANTITHESIS.md) · [English](#english)
 
-**Import geprüft.** Diese Spielprobe für Erwachsene enthält die gemeinsam beschlossenen Änderungen bis 34. Die späteren Module bleiben für den Betrieb enthalten. Dort haben wir technische Fehler korrigiert und bereits getroffene Entscheidungen umgesetzt. Die offenen Fragen besprechen wir ab 35. Die vollständige SFW-Durchsicht, Episoden, das austauschbare Standard-Worldbook *Life is Strange* und die Übersetzung aller festen Anzeigen stehen noch aus.
+**Import geprüft.** Diese Spielprobe für Erwachsene enthält die gemeinsam beschlossenen Änderungen bis 34. Die späteren Module bleiben für den Betrieb enthalten. Dort haben wir technische Fehler korrigiert und bereits getroffene Entscheidungen umgesetzt. Die Änderungen nach der Morgenfassung stehen separat in der [Arbeitsfassung](../presets/Vexa-SFW-Dev.json). Die vollständige SFW-Durchsicht, Episoden, das austauschbare Standard-Worldbook *Life is Strange* und die Übersetzung aller festen Anzeigen stehen noch aus.
+
+> **OOC und Kosten.** Auch eine kurze Frage kann fast so viele Eingabetokens wie ein Spielzug verbrauchen. Mehrere Fragen möglichst bündeln. Nach zwei reinen OOC-Antworten in Folge kann in der nächsten Anfrage der letzte vollständige Zustand fehlen. Der Chat bleibt gespeichert. [Messwerte und Rollen](PIXEL-ANTITHESIS.md#was-sillytavern-tatsächlich-schickt)
 
 ## In SillyTavern ausprobieren
 
@@ -33,9 +35,21 @@
 | Pixel kennt einen Weg, den niemand ihr beschrieben hat. | Beide Modelle hielten Evas Zwischenposition fest. Gemini ließ Pixel trotz geschlossener Tür den Lesesaal erraten. Ein allgemeiner Zusatz in 64 half im Gegenversuch nicht. In 24 und 63 getrennt testen, wo Eva ist und woher Pixel das wissen kann. |
 | Auch ein Hinweis im Notebook kann die Lösung verraten. | 42 und 45 schließen gesperrte Fakten in Erinnerungen ausdrücklich aus. Gemini ließ das Tonarchiv im Gegenversuch weg. Kimi deutete im letzten Fährentest intern eine Verbindung zu Nora an. Die Klappe schützt vor versehentlichem Lesen. Wer eine Lösung zuverlässig verbergen will, führt sie erst zur Freigabe in den Modellkontext ein. |
 | Die beschädigte SMS verriet Absender und Uhrzeit. | Beide Modelle ergänzten im freien Szenentext verborgene Angaben. Mit getrennten `public`- und `locked`-Bereichen verbarg Kimi diese Details. Ein Satzzeichen wich ab. In der Kino-Probe trennten beide Modelle die hörbaren Worte von der geheimen zweiten Zeile. Die Bereiche sind Autorenbeispiele, kein Parser. |
-| Zwei reine OOC-Antworten hintereinander | Beim nächsten Zug fehlte der letzte vollständige Spielstand im Modellkontext. Die bisherige Filtertiefe deckt eine Pause ab. Bis zur Entscheidung zu 59 mehrere Fragen möglichst bündeln. |
+| Zwei reine OOC-Antworten hintereinander | Beim nächsten Zug fehlte der letzte vollständige Spielstand im Modellkontext. Die bisherige Filtertiefe deckt eine Pause ab. In der Arbeitsfassung soll Vexa bei wichtigen Lücken kurz nachfragen. |
 | Nebenhandlung abgebrochen, Hauptziel verwechselt | Kimi setzte `dropped`, führte den Schlüsselbund aber weiter im Hauptziel. Mit separat beschriebener Hauptfrage blieb die Eröffnung sauber getrennt. Bei 40 Titel **und** Ziel prüfen. |
 | Bildanfrage | Ein Kimi-Aufruf ohne Werkzeug blieb leer. Die Wiederholung antwortete. Mit einer simulierten `GenerateImage`-Schnittstelle forderte Kimi einmal das Werkzeug an. Es wurde kein Bild erzeugt. |
+
+### Wo die drei Spielstände abwichen
+
+Von den 91 normalen Spielantworten bestanden 68 von 71 bei Kimi und 20 von 20 bei Gemini die äußere Strukturprüfung. Die Szenen und Varianten waren unterschiedlich. Alle drei Ausnahmen meldeten ein reguläres Ende (`stop`).
+
+| Probe mit Kimi | Befund im Rohtext | Sinnvolle Reaktion |
+|---|---|---|
+| `en-clock` | Die äußere Klammer `internal_states` fehlte. Alle 16 Abschnitte waren vorhanden und geordnet. | Die vorhandenen Daten prüfen, bevor man eine Neugenerierung anbietet. |
+| `english` | Alle 16 Abschnitte waren vorhanden. `</state:chekhov>` stand zweimal da. | Die überzählige Marke getrennt von fehlenden Daten behandeln. |
+| `turns-private` | Unpassender Abschluss für `onscreen` und Abbruch im fünften Abschnitt `entityMem` trotz `GFX_END`. | Betroffenen Zug erneut generieren, bevor man weiterspielt. Fehlende Informationen nicht erfinden. |
+
+Die Abschlussprüfung in 45 ist eine Anweisung an das Modell. Die aktuelle Warnung kann einen fehlenden Schlussabschnitt bei vorhandener Endmarke anzeigen. Sie startet keinen weiteren Modellaufruf. Für später wäre eine Prüfung der Abschnittspaare vor einer optionalen Wiederholung sinnvoll.
 
 ### Wie geprüft wurde
 
@@ -49,19 +63,24 @@ Die Arbeitsfassung liegt in [Vexa-SFW-Dev.json](../presets/Vexa-SFW-Dev.json). D
 ```sh
 node tools/check-preset.mjs
 node tools/check-preset.mjs presets/Vexa-Pixel-Alpha.json
-node tools/build-pixel-alpha.mjs --check
 node tools/scene-probes.mjs alpha intro
 node tools/scene-probes.mjs alpha signal
 node tools/scene-probes.mjs alpha sealed
 ```
 
+`node tools/build-pixel-alpha.mjs --check` vergleicht den Export mit dem jeweils aktuellen Entwicklungsstand. Der Vergleich gilt für den Exportzeitpunkt (`dea1dc2`). Spätere Änderungen in der Arbeitsfassung führen bis zum nächsten bewussten Export zu einer Abweichung.
+
 ## English
 
 **Import verified in SillyTavern 1.19.1.** This adult SFW playtest covers agreed changes through 34. Later modules remain in place with targeted compatibility fixes. The full content review, episodes, worldbook and localization of fixed interface labels are still pending.
 
+> **OOC and costs.** A short OOC question can cost almost as many input tokens as a play turn. Group questions in one message. After two consecutive pauses the next request may omit the last complete game state. Your chat stays intact. The working preset has advanced beyond this snapshot.
+
 1. Choose **Chat Completion** and import [Vexa-Pixel-Alpha.json](../presets/Vexa-Pixel-Alpha.json) as a full preset. Enable its 153 embedded regex scripts. Avoid duplicate global copies.
 2. Select your connection and model separately. The custom test connection used **Semi-strict (with tools)**. Adjust the 128,000 context and 12,288 completion limits if needed.
 3. Start a fresh test chat with one character card and one persona. Set `sfwLanguage` to `en` in **02 · ⚙️ User Settings**. This also sets the two global Vexa appearance values to `Sola` and `Afterglow`. Keep 36 on and 37 off for standard dialogue. Switch them manually for Lite dialogue. `sfwProfile` currently affects 31 separately. The atlas, vent, episode and hint switches are pending.
+
+**Structure detail.** The 88 passing replies comprise 68 of 71 Kimi and 20 of 20 Gemini samples across different scenarios. All three Kimi exceptions reported a normal stop. One omitted the outer wrapper, one duplicated the closing Chekhov tag and one ended during section five. The preset does not automatically retry.
 
 **What held up.** Both files preserved every entry, ordering and regex rule across reload and server restart. Updating the earlier snapshot kept one preset entry. Switching to Default and back restored all the rules. Check the connection again after switching because the previous selection can persist. All 320 dialogue samples inherited the expected size and color. The five-turn studio replay preserved one OOC pause, the callback and four collapsed panels. Both models let Eva refuse a date despite a natural 20. Kimi kept the unidentified voice neutral and used Eva’s saved color once she could be recognized, even after switching to Lite. A different unidentified voice was neutral again. The private motives hinted at Eva’s part too early.
 

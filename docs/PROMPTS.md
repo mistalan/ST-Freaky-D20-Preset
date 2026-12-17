@@ -677,6 +677,16 @@ On December 16, 2026 a pre-integration comparison used excerpts and a draft. Sev
 
 **English.** 35 and 38 frame two alternatives. 39 marks the next section. To compare, turn off 36 and turn on 37. Both retain their IDs and share a palette. 36 uses named color and delivery tags. 37 only uses `<font color="#HEX">` for recognized voices. Currently `sfwProfile` only changes 31. Keep regex enabled for the other displays. The new 12,288-token response cap covers the whole completion. The prose guidelines in 19 stay the same.
 
+### Nach dem Alpha-Export · Since the alpha snapshot
+
+| IDs | Arbeitsfassung | Development preset |
+|---|---|---|
+| 36, 37, 45 | Ab Erkennung einfärben. Bei voller Palette neutrale Schrift und `∅` im Profil. | Apply color from recognition onward. When full, use plain quotes and `∅` in the profile. |
+| 59 | Bei einer entscheidenden, nicht rekonstruierbaren Lücke vor dem Zug kurz nachfragen. | Ask one brief question before advancing if a consequential fact is missing. |
+| 61, 62 | Den tatsächlichen Wechsel von Raum, Etage oder Ort auch ohne NPCs verbuchen. Sozialen Kontakt gesondert begründen. | Update the location even if empty. Social contact needs its own reason. |
+
+[Besprechung und Test der Geheimnisse · Review and reveal test](PIXEL-ANTITHESIS.md) · [Morgen-Alpha · Morning alpha](PIXEL-ALPHA.md)
+
 ### Alpha · Querverweise / Related changes
 
 **Deutsch.** 42 und 45 halten gesperrte Lösungen auch aus Warnhinweisen im Notebook heraus. In 64 haben erkennbare Stimmen Vorrang vor einer bloßen Farbzuordnung. Der letzte Ausgabeschritt liest die bereits gewählte Sprache aus 02 und erinnert an die Erzählperspektive aus 08. Die größere Diskussion über 58–65 steht in [Antithesis](PIXEL-ANTITHESIS.md).
@@ -688,7 +698,6 @@ On December 16, 2026 a pre-integration comparison used excerpts and a draft. Sev
 ```sh
 node tools/check-preset.mjs
 node tools/check-preset.mjs presets/Vexa-Pixel-Alpha.json
-node tools/build-pixel-alpha.mjs --check
 ```
 
 Der [Prüfer](../tools/check-preset.mjs) kontrolliert die Ergebnisstufen in 44, die Trennung von Action und Proben, IDs, Reihenfolge, Schalter, Marker, Werte und Geltungsbereich der elf Einstellungen, Aufruftypen, direkte Variablenzugriffe, Würfelplätze und Funktionsaufrufe, Sprachprofile, den Aufruf von `language_prose`, bekannte Verbindungsfelder und Regex-Syntax. Er prüft die drei Längenprofile, die leere Standardwortliste, die acht Aufrufe aus 17, die fünf Tempoprofile, den zentralen Aufruf von Scene Pacing, die Verweise auf die Rollenregeln und den Ausschluss alter Vorgaben. An künstlichen Nachrichten prüft er die Tempoanzeige, die Terminliste und den Gedankenbereich mit je null bis zwei Einträgen, die Spoilerwarnung und die Übernahme eines Motivs nach einer Pause, den Status beider Hauptfiguren, die globalen Makros in Ladeanzeige und Panel, die Vent-Bereinigung und die Auswahl des Spielstands nach einer Pause. Hinzu kommen beide GFX-Profile, 16 Dialogfarben mit je neun Sprechweisen, Kartenvorlagen und beschädigte Grafikblöcke. Makroauswertung, Import, Darstellung im Browser und Modellverhalten erfordern eigene Tests.

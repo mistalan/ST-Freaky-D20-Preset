@@ -1,3 +1,13 @@
+## Pixel · SFW adventure fork
+
+[Deutsche Anleitung](docs/PIXEL-ALPHA.md) · [English guide](docs/PIXEL-ALPHA.md#english) · [Vexa by Ryah](https://github.com/Ryah/ST-Freaky-D20-Preset)
+
+> **Pixel-Alpha · OOC** Auch kurze Fragen laden im normalen Chat das Preset und den Verlauf. Bei Abrechnung nach Tokens kann das fast so viel Eingabe kosten wie ein Spielzug. Bündle mehrere Fragen in einer Nachricht. Nach zwei reinen OOC-Antworten in Folge fehlte im Test der letzte vollständige Spielstand in der nächsten Anfrage. Der Chat blieb erhalten.
+>
+> **Pixel alpha · OOC** Even short questions can use almost as many input tokens as a play turn. Group questions in one message. After two consecutive OOC replies the next test request lost the last complete game state. The saved chat was intact.
+
+---
+
 # Vexa — Alpha v6
 
 **A living-world roleplay engine for SillyTavern.**  
