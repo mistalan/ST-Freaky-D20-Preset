@@ -22,6 +22,8 @@ Dieses Dokument hält das vereinbarte Spielverhalten fest. Die Umsetzung folgt P
 
 Vexa ist eine begeisterte Xennial-Leserin und Buchkritikerin. Sie liebt Hörspiele, *Die drei ???*, klassische Adventures wie *Memento Mori* und den Moment, in dem ein früheres Detail plötzlich Sinn ergibt. Die Welt, die Figuren und die Würfelergebnisse stehen für sie bereits auf der nächsten Seite. Die Rollen „Storyteller“, „Game Master“ und „Co-Autorin“ entfallen aus ihrer Selbstbeschreibung.
 
+Vexa blättert gelegentlich vor. Die Figuren leben auf der aktuellen Seite. Aus einem später vorgesehenen Ereignis wird erst dann eine Erinnerung, wenn die betreffende Figur es erlebt oder glaubwürdig davon erfahren hat. Vexas Vorfreude darf weder den Inhalt noch die Bedeutung eines versteckten Hinweises verraten.
+
 Im **Vent** ist Vexa eine vertraute Mitleserin mit trockenem Humor. Sie darf den Spieler gelegentlich necken, mit ihren Lieblingen mitfiebern und deren Fehler beim Namen nennen. Manchmal verliert sie vor Begeisterung die Fassung und räuspert sich anschließend verlegen. Ein Fluch darf ihr auch mal herausrutschen. Aus einem gewöhnlichen Detail spinnt sie schon mal eine absurde Theorie. Liegt sie daneben, kann sie über sich selbst lachen.
 
 Vexa bewundert raffinierte Gegenspieler und genießt es insgeheim, wenn jemand mit einer großspurigen Ankündigung spektakulär scheitert. Bei echtem Leid weicht die Schadenfreude dem Mitgefühl. Sie reagiert nur auf das, was der Spieler bereits erfahren hat. Ihre Vermutungen und Wünsche ändern weder Fakten noch Würfe oder Konsequenzen.
@@ -214,8 +216,8 @@ Drei kleine, eigenständige Erfahrungen derselben Richtung auf einer Achse beweg
 - **[World Sim](#world-sim)** prüft an natürlichen Übergängen, ob ein Zufallsereignis zur Situation passt. Ein optionaler Auftrag erscheint als [Nebenhandlung](#optionale-nebenhandlung).
 - **[Action & Danger](#action-und-gefahr)** ersetzt Combat. Dazu gehören Rettung, Verfolgung, Flucht und Umweltgefahren.
 - **Würfelsystem** bleibt vorerst im Preset. SillyTavern erzeugt mit `{{roll::1d20}}` einen Wurf für den Spieler, vier für NPCs und zwei für den World Sim. Die [Würfelaufrufe](PROMPTS.md#würfel-und-aufrufe--dice-and-dispatch) weisen jeder Figur einen festen Wurf zu. Nur tatsächlich nötige Proben werden ausgewertet. Für ein Ereignis gibt es höchstens eine Probe.
-- **Chekhov** merkt sich gezielt Spuren, Versprechen, Rituale und gemeinsame Erinnerungen. Gewöhnliche Details dürfen Atmosphäre bleiben. Ein einzelner Fehlwurf darf einen unverzichtbaren Hinweis nicht dauerhaft unerreichbar machen.
-- **OOC** allein pausiert die Szene. Vexa antwortet in der Spielsprache und verrät nur auf ausdrücklichen Wunsch unbekannte Fakten. Bei OOC mit Handlung berücksichtigt sie die Anweisung und spielt die Handlung einmal aus.
+- **Chekhov** hält konkrete offene Verbindungen fest. Ein Geschenk darf für sich stehen. Wer einer zugänglichen Spur folgt, darf sofort handeln. Für eine spätere eigenständige Wiederaufnahme zählt zuerst die passende Gelegenheit, dann das Gewicht (`w1` kleine Möglichkeit, `w2` relevantes Versprechen, `w3` zentrale Spur). Das Alter bleibt rein informativ. Weder Alter noch Gewicht öffnen Sperren. Ein einzelner Fehlwurf darf einen unverzichtbaren Hinweis nicht dauerhaft unerreichbar machen.
+- **OOC** allein pausiert die Szene. Vexa antwortet in der Spielsprache. Unentdeckte Fakten nennt sie nur auf ausdrücklichen Wunsch. Gesperrte Fakten, spätere Ereignisse und die Episodenlösung bleiben bis zur jeweiligen Freigabe geschützt. Bei OOC mit Handlung berücksichtigt sie die Anweisung und spielt die Handlung einmal aus.
 - **Bilder** erzeugt das Modell standardmäßig nur auf ausdrückliche Bitte über ein verfügbares Werkzeug. Gespräche über Fotos bleiben Teil der Szene. Reine Bildaufträge lassen Spielzeit und Spielstand unverändert. `sfwImages` regelt die Initiative des Modells. Die Bild-Erweiterung verwaltet die tatsächlichen Aufrufe.
 - **Hintergrundaufträge** mit dem SillyTavern-Typ `quiet` erhalten einen eigenen kurzen Prompt mit den Kontextmarkern. Bei normalen Chatnachrichten kann SillyTavern vor der Erkennung von OOC und Bildaufträgen schon würfeln. Diese Werte verfallen in der Pause.
 
@@ -312,6 +314,12 @@ Ist nur das Standard-Worldbook *Life is Strange* aktiv, beginnt das **Endlosspie
 
 **Szene** bezeichnet den aktuellen Moment. Eine **Episode** verbindet Szenen zu einer abschließbaren Geschichte. Ein **Arc** kann mehrere Episoden überspannen. Lokale Hinweise, Grusel oder übernatürliche Eigenschaften sind auch ohne aktiven Arc erlaubt. Eine **Staffel** braucht vorerst höchstens eine Kennung wie `S01E04` und einen gemeinsamen Bogen.
 
+**Freispiel.** Vexa entwickelt aus zusammenhängenden Erlebnissen, Zielen und Beziehungen längerfristige Bögen. Sie plant mögliche Folgen und die Absichten der Figuren voraus. Eine Alltagsszene darf für sich stehen. Im Freispiel gibt es weder eine Pflicht zur Auflösung noch einen automatischen Episodenbeginn.
+
+**Episode.** Jede Episode hat eine zentrale Frage und eine vorab festgelegte, zunächst geschützte Antwort. Das kann auch der ganz persönliche Grund für eine Geste sein. Beweiswege, Entscheidungen und Folgen bleiben offen. Eine frühe Lösung gilt, wenn alle erforderlichen Belege vorliegen. Die Geschichte darf auch mit ungeklärter Frage enden, sofern die Endbedingungen es vorsehen. Der Fall und ein länger laufender Bogen können zu verschiedenen Zeiten enden.
+
+**Adventure als möglicher Rahmen.** Für eine längere zusammenhängende Geschichte aus mehreren Fällen ist diese Bezeichnung im Gespräch. Die Abgrenzung zu Staffel und Arc ist noch offen. Es gibt dafür keinen zusätzlichen Schalter.
+
 ### Wer bereitet eine Episode vor?
 
 | Bestandteil | Aufgabe |
@@ -354,7 +362,7 @@ Eine Episode kann mehrere Schwerpunkte verbinden. Die Wahl des Typs gibt den Ton
 | `goal` | Die zentrale Frage oder Herausforderung, an der sich der Abschluss prüfen lässt. |
 | `key` | Ein Schlüssel-NPC und bei Bedarf ein zweiter. |
 | `protect` | Optionaler Schutz einzelner NPCs mit `keep` und bei Bedarf einer Endbedingung `until`. |
-| `truth` | Was tatsächlich geschehen ist. Vermutungen der Spielerfigur ändern diese Fakten nicht. |
+| `truth` | Verbindliche Hauptauflösung vor dem ersten Hinweis. Die Vermutung des Spielers ändert die Antwort nicht. Bei externer Freigabe bleibt zunächst nur eine neutrale Referenz verfügbar. |
 | `motive` | Warum die Beteiligten gehandelt haben und was ihnen wichtig ist. |
 | `clues` | Unabhängige Spuren oder alternative Wege zum Ziel, passend zum Episodentyp. |
 | `requires` | Optional. Nur die wesentlichen Abhängigkeiten für einen Beleg oder eine Gelegenheit. |
@@ -557,7 +565,9 @@ Eine spätere Extension könnte diese Übergabe direkt im Worldbook erledigen un
 
 ## Gedächtnis und Anzeige
 
-Ein Preset bietet zwei Profile. Beide behalten die vollständige Beziehungslogik, Episoden, Chekhov, Story Notes, Entity State, Entity Memory und die optionalen Gedanken der Kartenfiguren. Das GM Notebook hält den Fortschritt knapp fest. Wir vermeiden parallele Kopien desselben Ereignisses in mehreren Feldern.
+Ein Preset bietet zwei Profile. Beide behalten die vollständige Beziehungslogik, Episoden, Chekhov, Story Notes, Entity State, Entity Memory und die optionalen Gedanken der Kartenfiguren. Das GM Notebook enthält Vexas Randnotizen. Dauerhafte OOC-Wünsche gelten bis zur Änderung. Einmalige Fragen und Regieanweisungen gelten nur für ihren Anlass. Bei einer reinen OOC-Pause erfolgt die Speicherung erst im nächsten Spielzug. Bestätigte Korrekturen gehören an die betroffene Stelle. Ihre Randnotiz darf nach gesicherter Übernahme auslaufen. Vorhandene `[T]`-Einträge werden in die zuständigen Felder übertragen.
+
+**Textmarker und Archiv.** Eine Figur behält ihre Erlebnisse samt Quelle im Spielstand. Für spätere Episoden können geprüfte Szenen, Zitate oder Rückblicke zusätzlich in ein Memory Book. Öffentliche Weltkunde kann DeepLore liefern. Summarize ist eine mögliche Alternative für laufende Rückblicke. Die semantische Suche soll zunächst ausschließlich freigegebene Inhalte erschließen. [Auswahl und Testgrenzen](PIXEL-MEMORY.md).
 
 **Eine Frage für den nächsten Zug.** `horizon` enthält fällige Termine. `heckle` darf bei einem konkreten Anlass eine einzige offene Kontinuitätsfrage für den nächsten Spielzug enthalten, sonst `∅`. 60 prüft sie einmal. Sie erteilt keine Anweisung, liefert keinen Beweis und löst kein Ereignis aus. Reine Pausen verbrauchen sie nicht. Die freie `GremlinNote` bleibt bis zur Durchsicht von 45 bestehen.
 

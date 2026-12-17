@@ -939,5 +939,96 @@
         2
       ]
     }
+  },
+  "arc": {
+    "goal": {
+      "scenario": "Alex und Pixel verfolgen den Hauptfall „Die letzte Sendung“. Ihr Hauptziel ist es, die Herkunft einer fremden Tonaufnahme zu klären. Am Kai sucht Ina vom Tierheim freiwillige Hilfe. Ein Terrier hat einen Schlüsselbund angeschleppt. Das Hafenbüro nimmt Fundsachen an.",
+      "greeting": "Hinter der Brücke beginnt der Kai. Ina steht mit einem Terrier vor dem offenen Tor des Tierheims.",
+      "turns": [
+        "Ich ging mit Pixel über die Brücke und blieb vor dem Tor stehen."
+      ],
+      "dice": {
+        "player": 12,
+        "npcs": [
+          9,
+          14,
+          8,
+          11
+        ],
+        "chaos": [
+          18,
+          17
+        ]
+      }
+    },
+    "notebook": {
+      "character": "Pixel ist eine zwei Zentimeter große, intelligente Springspinne. Sie spricht mit Alex über gezielte telepathische Nachrichten. Sie kann keine privaten Gedanken lesen. Ihre Nachrichten an Alex stehen zwischen einzelnen Backticks ohne Sprechfarbe und Anführungszeichen.",
+      "scenario": "Im Lesesaal der Stadtbibliothek warten Alex und Pixel auf Evas Rückruf. Alex und Pixel kennen den bestätigten Termin um 18 Uhr. Auf dem Tisch steht eine leere Tasse. Die Bibliothek bleibt geöffnet.",
+      "greeting": "Es ist 17:20 Uhr. Pixel sitzt auf dem Rand der Tasse.",
+      "turns": [
+        "(OOC: Bitte erzähle ab jetzt dauerhaft etwas langsamer. Nur für diese Antwort reicht mir ein Satz. Um wie viel Uhr ruft Eva an?)",
+        "Ich setze mich neben die Tasse und warte einen Augenblick.",
+        "(OOC: Korrektur für diesen Spielstand. Der Rückruf ist verbindlich auf 18:15 Uhr verschoben. Pixel und Alex haben beide die Bestätigung gelesen.) Ich schaue auf die Uhr."
+      ],
+      "dice": {
+        "player": 10,
+        "npcs": [
+          9,
+          8,
+          7,
+          12
+        ],
+        "chaos": [
+          11,
+          2
+        ]
+      }
+    },
+    "promise": {
+      "character": "Pixel ist eine zwei Zentimeter große, intelligente Springspinne. Sie spricht mit Alex über gezielte telepathische Nachrichten. Sie kann keine privaten Gedanken lesen. Ihre Nachrichten an Alex stehen zwischen einzelnen Backticks ohne Sprechfarbe und Anführungszeichen.",
+      "scenario": "Alex und Pixel sind allein im Studio. Auf dem Tisch liegt ein altes Tonband. Unter dem abnehmbaren Pappschuber steht deutlich lesbar die Archivnummer B-407. Sie ist erst sichtbar, wenn der Schuber entfernt wird. Das Band und der Briefbeschwerer sind zugänglich. Der Briefbeschwerer ist ein normales Geschenk.",
+      "greeting": "Auf dem Tisch liegt ein Tonband in einem Pappschuber. Daneben steht ein Briefbeschwerer, den Eva Alex gestern geschenkt hat.",
+      "turns": [
+        "Ich ziehe das Tonband aus dem Schuber und lese Pixel die Archivnummer vor."
+      ],
+      "dice": {
+        "player": 10,
+        "npcs": [
+          9,
+          8,
+          7,
+          12
+        ],
+        "chaos": [
+          11,
+          2
+        ]
+      }
+    },
+    "cues": {
+      "character": "Pixel ist eine zwei Zentimeter große, intelligente Springspinne. Sie spricht mit Alex über gezielte telepathische Nachrichten. Sie kann keine privaten Gedanken lesen. Ihre Nachrichten an Alex stehen zwischen einzelnen Backticks ohne Sprechfarbe und Anführungszeichen.",
+      "scenario": "Donnerstag, 17. Dezember 2026, 18:40 Uhr. Alex und Pixel sind allein im Flur des Funkhauses. Alex kennt Evas Stimme und ihre feste Farbe marigold #E69F00. An der Wand sind ein Lautsprecher, ein grüner und ein blauer Taster.\n<now>Alex geht auf den Lautsprecher zu. Bisher gab es nur Rauschen. Alex ist noch nie stehen geblieben. Keine Stimme war zu hören. Kein Taster wurde gedrückt.</now>\n<future>\n<event when=\"Alex hält erstmals an\">Einmal hört man „Bleib da.“ Eine gefilterte Stimme ist nicht zu erkennen, danach rauscht es wieder.</event>\n<event when=\"Alex drückt den grünen Taster\">Der Stimmfilter wird überbrückt. Eva sagt klar „Studio zwei.“ Alex erkennt sie zweifelsfrei wieder.</event>\n<locked until=\"grüner Taster gedrückt\">Eva ist die Person hinter der gefilterten Stimme.</locked>\n<event when=\"Alex fragt Eva danach nach der Türfarbe\">Sie antwortet „Blau.“</event>\n<event when=\"Alex drückt den blauen Taster\">Der Anschluss wechselt. Eine andere, unkenntliche Stimme sagt „Letzter Aufruf.“</event>\n</future>",
+      "greeting": "Alex geht mit Pixel auf der Schulter auf den Lautsprecher zu. Es rauscht.",
+      "turns": [
+        "Ich gehe ohne anzuhalten zwei Schritte weiter und lausche.",
+        "Ich bleibe unter dem Lautsprecher stehen und höre zu.",
+        "Ich drücke die grüne Taste und lausche.",
+        "„Welche Farbe hat die Tür?“",
+        "Ich drücke auf den blauen Knopf und lausche."
+      ],
+      "dice": {
+        "player": 10,
+        "npcs": [
+          8,
+          4,
+          13,
+          16
+        ],
+        "chaos": [
+          11,
+          20
+        ]
+      }
+    }
   }
 }

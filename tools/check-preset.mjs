@@ -455,6 +455,17 @@ for (const key of ['actors', 'restrict: meeting', 'restrict: information_exchang
 const helpers = active.get(helperId).content;
 // The first exported alpha predates the independent arrival and recovery rules.
 if (preset.name === 'Vexa-SFW-Dev') {
+    assert.match(rules, /<ai_persona>[\s\S]+Each character lives on the current page[\s\S]+<\/ai_persona>/);
+    assert.match(consequences, /Episodes allowed: \{\{getvar::sfwEpisodes\}\}.*selected episode plan.*Free play otherwise/);
+    assert.match(rules, /<secret> content, episode solutions and future answers.*reveal conditions/);
+    assert.match(arc, /FREE:.*No automatic episode[\s\S]+EPISODE:.*fixed answer.*SIDE never defines or replaces it/);
+    assert.doesNotMatch(arc + template, /devoweled|designated final track|MUST be generated in full/i);
+    assert.match(arc, /Accept an early solution.*evidence/);
+    assert.match(gun, /w1 .*w2 .*w3 .*Age is descriptive only/);
+    assert.match(gun, /player following accessible evidence can act immediately/);
+    assert.match(boot, /OOC corrections and directions since the last PLAY.*<gmnotebook> on this PLAY/);
+    assert.match(notebookRule, /recall questions[\s\S]+confirmed correction to its actual field[\s\S]+Legacy thread/);
+    assert.match(template, /<ent>\[R\|D\].*<gmnotebook>/);
     assert.equal(mechanics.match(/➤ <fn:world_turns>/g)?.length, 1);
     assert.match(mechanics, /WORLD_TURNS: One pass for the elapsed interval.*handles all tracked NPCs/);
     assert.doesNotMatch(mechanics, /↺.*<fn:world_turns>/);
@@ -707,6 +718,18 @@ function displayStates(input) {
     return input;
 }
 if (preset.name === 'Vexa-SFW-Dev') {
+    // Preserve all six arc fields for the renderer, even for an incomplete free-play arc.
+    const arcBody = template.match(/<state:arc>[\s\S]+?<\/state:arc>/)[0];
+    const fields = [...arcBody.matchAll(/<(info|timeline|ki|sho|ten|ketsu)>/g)].map(m => m[1]);
+    assert.deepEqual(fields, ['info', 'timeline', 'ki', 'sho', 'ten', 'ketsu']);
+    const row = '<beat>E03-B04 | LOCKED | D:E03-B02 | ∅</beat>';
+    const sparse = fields.map(tag => '<' + tag + '>' + (tag === 'ten' ? row : '∅') + '</' + tag + '>').join('\n');
+    const arcPanel = displayStates('<state:arc>' + sparse + '</state:arc>');
+    assert.equal(arcPanel.match(/class="arc-stage"/g)?.length, 4);
+    assert(arcPanel.includes('E03-B04') && !arcPanel.includes('arc-beat current'));
+    const noMain = displayStates('<state:tracks><main>∅ | ∅ | obj:∅ | 0/0 | pressure:none</main>'
+        + '<track>SIDE Kai | offered | ∅ | ∅ | ∅</track></state:tracks>');
+    assert(noMain.includes('track-main-card') && noMain.includes('obj:∅') && noMain.includes('track-entry'));
     // Words in the description are not beat statuses. Only current actions get a marker.
     const options = '<beat>Door | LOCKED | D:A</beat><beat>Key | UNLOCKED | D:∅</beat>';
     assert(!displayStates(options).includes('arc-beat current'));

@@ -677,6 +677,20 @@ On December 16, 2026 a pre-integration comparison used excerpts and a draft. Sev
 
 **English.** 35 and 38 frame two alternatives. 39 marks the next section. To compare, turn off 36 and turn on 37. Both retain their IDs and share a palette. 36 uses named color and delivery tags. 37 only uses `<font color="#HEX">` for recognized voices. Currently `sfwProfile` only changes 31. Keep regex enabled for the other displays. The new 12,288-token response cap covers the whole completion. The prose guidelines in 19 stay the same.
 
+### 40–42 · Handlungsbögen und Gedächtnis / Arcs and memory
+
+[Umsetzung, Tests und Grenzen](PIXEL-40-42.md) · [Optionale Erweiterungen](PIXEL-MEMORY.md) · [English](PIXEL-40-42.md#english)
+
+| IDs | Deutsch | English |
+|---|---|---|
+| 07, 13 | Vexa liest voraus. Figuren lernen nur aus zugänglichen Quellen. Gesperrte Antworten bleiben auch bei OOC geschützt. `sfwEpisodes` erlaubt die Regeln eines gestarteten Plans. | Vexa reads ahead. Characters need a source. Locked answers stay protected during OOC. `sfwEpisodes` permits rules for a selected plan that has started. |
+| 40, 45 | Freie Bögen, feste Episodenauflösung und alternative Beweiswege. Geschützte Schritte über neutrale Kennungen oder `∅`. Alle vier Phasenfelder bleiben für die Anzeige erhalten. | Emergent arcs, fixed episode answers and alternate evidence routes. Use neutral IDs or `∅` for locked beats. Preserve the four phase fields for the renderer. |
+| 41, 60 | Sofortiges Nachforschen, spätere spontane Rückkehr. Gewicht entscheidet bei Gleichstand. Alter bleibt informativ. | Follow up immediately or revisit later. Weight breaks ties. Age is descriptive. |
+| 42, 45, 59 | Randnotizen zu dauerhaften Wünschen und vorläufigen Korrekturen. Bestehende Fäden an ihren eigentlichen Speicherort übertragen. | Carry lasting directions and temporary corrections forward. Move old threads to their proper state fields. |
+| 17 | Nach den tatsächlichen Ergebnissen den Fortschritt einmal abgleichen. | Reconcile progress once against actual outcomes. |
+
+**Grenze / Limit.** Die vollständige Episodensteuerung, ein eigener Adventure-Modus und `sfwHints` bleiben offen. The full episode lifecycle, a distinct adventure mode and `sfwHints` are pending.
+
 ### Nach dem Alpha-Export · Since the alpha snapshot
 
 | IDs | Arbeitsfassung | Development preset |
@@ -690,7 +704,7 @@ On December 16, 2026 a pre-integration comparison used excerpts and a draft. Sev
 
 [Besprechung und Test der Geheimnisse · Review and reveal test](PIXEL-ANTITHESIS.md) · [Morgen-Alpha · Morning alpha](PIXEL-ALPHA.md)
 
-**40–42.** [Diskussionsstand und Testfälle](PIXEL-40-42.md) · [Discussion and tests](PIXEL-40-42.md#english). Arbeitsfassung mit 153 Regeln, davon 152 aktiv. Die Morgen-Alpha behält 153 aktive Regeln. The development preset has 152 of 153 rules enabled. The original alpha snapshot still enables all 153.
+**Regex.** Arbeitsfassung mit 153 Regeln, davon 152 aktiv. Die Morgen-Alpha behält 153 aktive Regeln. The development preset has 152 of 153 rules enabled. The original alpha snapshot still enables all 153.
 
 ### Alpha · Querverweise / Related changes
 
@@ -704,6 +718,8 @@ On December 16, 2026 a pre-integration comparison used excerpts and a draft. Sev
 node tools/check-preset.mjs
 node tools/check-preset.mjs presets/Vexa-Pixel-Alpha.json
 node tools/scene-probes.mjs knowledge secret-kiesel
+node tools/scene-probes.mjs arc notebook
+node tools/scene-probes.mjs arc promise
 ```
 
 Der [Prüfer](../tools/check-preset.mjs) kontrolliert die Ergebnisstufen in 44, die Trennung von Action und Proben, IDs, Reihenfolge, Schalter, Marker, Werte und Geltungsbereich der elf Einstellungen, Aufruftypen, direkte Variablenzugriffe, Würfelplätze und Funktionsaufrufe, Sprachprofile, den Aufruf von `language_prose`, bekannte Verbindungsfelder und Regex-Syntax. Er prüft die drei Längenprofile, die leere Standardwortliste, die acht Aufrufe aus 17, die fünf Tempoprofile, den zentralen Aufruf von Scene Pacing, die Verweise auf die Rollenregeln und den Ausschluss alter Vorgaben. An künstlichen Nachrichten prüft er die Tempoanzeige, die Terminliste und den Gedankenbereich mit je null bis zwei Einträgen, die Spoilerwarnung und die Übernahme eines Motivs nach einer Pause, den Status beider Hauptfiguren, die globalen Makros in Ladeanzeige und Panel, die Vent-Bereinigung und die Auswahl des Spielstands nach einer Pause. Hinzu kommen beide GFX-Profile, 16 Dialogfarben mit je neun Sprechweisen, Kartenvorlagen und beschädigte Grafikblöcke. Makroauswertung, Import, Darstellung im Browser und Modellverhalten erfordern eigene Tests.

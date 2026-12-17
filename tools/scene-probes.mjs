@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 const cases = JSON.parse(readFileSync(new URL('./scene-probes.json', import.meta.url), 'utf8'));
 const [suite, variant] = process.argv.slice(2);
 // Exercise current Rigid Rules and Scene Pacing together. Expand only the synthetic
-// Alex/Pixel fixture with de, requested and auto. Fail on any new macro.
+// Alex/Pixel fixture with de, requested, episodes enabled and auto pacing. Fail on any new macro.
 if (suite === 'rigid') {
     const { context, format, turns, separate } = cases.rigid;
     assert(variant === 'clock' || Object.hasOwn(separate, variant),
@@ -21,7 +21,8 @@ if (suite === 'rigid') {
     }
     const rules = activeText('01a138a1-2123-7006-97e9-8310313533d3')
         .replaceAll('{{user}}', 'Alex').replaceAll('{{group}}', 'Pixel')
-        .replaceAll('{{getvar::sfwLanguage}}', 'de').replaceAll('{{getvar::sfwImages}}', 'requested');
+        .replaceAll('{{getvar::sfwLanguage}}', 'de').replaceAll('{{getvar::sfwImages}}', 'requested')
+        .replaceAll('{{getvar::sfwEpisodes}}', 'enabled');
     const source = activeText('01a1bd0f-d6af-7000-b1b2-73bc78f9e34d');
     const auto = source.match(/\{\{setvar::sfwPace_auto::([^{}]+)\}\}/)?.[1];
     const pacing = source.match(/<scene_pacing>[\s\S]*<\/scene_pacing>/)?.[0];
@@ -77,7 +78,7 @@ if (suite === 'knowledge') {
 }
 
 // Full-preset scenes default to the shared cast. Individual tests can supply a different pair.
-if (['npc', 'prose', 'action', 'world', 'turns', 'gfx', 'alpha'].includes(suite)) {
+if (['npc', 'prose', 'action', 'world', 'turns', 'gfx', 'alpha', 'arc'].includes(suite)) {
     const scenes = cases[suite];
     assert(Object.hasOwn(scenes, variant),
         'Usage: node tools/scene-probes.mjs ' + suite + ' ' + Object.keys(scenes).join('|'));

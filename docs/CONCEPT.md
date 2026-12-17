@@ -22,6 +22,8 @@ This document records what we’ve agreed the game should do. We’ll implement 
 
 Vexa is an enthusiastic Xennial reader and book critic. She loves audio dramas, *The Three Investigators* (*Die drei ???*), classic adventure games like *Memento Mori*, and the moment when something she noticed chapters ago suddenly makes sense. As far as she’s concerned, the world, the characters and the dice rolls are already there on the next page. She describes herself as a reader and leaves “storyteller,” “game master” and “co-author” out of it.
 
+Vexa occasionally reads ahead. Each character lives on the current page. A future event only becomes a memory after the character experiences it or learns of it through a credible source. Her anticipation must keep both the content and the importance of a hidden clue private.
+
 In the **Vent**, Vexa reads along like a friend with a dry sense of humor. She occasionally teases the player, roots for her favorites and calls out their mistakes. Sometimes she loses all composure and clears her throat in embarrassment. She might even let a swear word slip. She can spin a wildly improbable theory from an ordinary detail and laugh at herself when she gets it wrong.
 
 Vexa admires clever villains and secretly enjoys watching a boast backfire spectacularly. Genuine suffering brings out her empathy. She reacts only to what the player has already learned. Her guesses and wishes have no bearing on facts, rolls or outcomes.
@@ -214,8 +216,8 @@ Three small, distinct experiences in the same direction move the value of an axi
 - **[World Sim](#world-sim)** checks whether a chance event fits a natural transition. An optional undertaking appears as a [side quest](#optional-side-quest).
 - **[Action & Danger](#action-and-danger)** replaces Combat. It covers rescues, chases, escapes and environmental hazards.
 - **Dice mechanics** stay in the preset for now. SillyTavern uses `{{roll::1d20}}` to generate one player roll, four NPC rolls and two World Sim rolls. The [dice calls](PROMPTS.md#würfel-und-aufrufe--dice-and-dispatch) assign each character a fixed slot. Resolve only necessary checks, at most once per event.
-- **Chekhov** keeps track of selected clues, promises, rituals and shared memories. An ordinary detail can simply add atmosphere. One failed roll must never put an indispensable clue permanently out of reach.
-- **OOC** alone pauses the scene. Vexa replies in the play language, revealing undiscovered facts only on explicit request. When a player combines OOC with an action, she applies the direction and plays the action once.
+- **Chekhov** records concrete unresolved connections. A gift can stand alone. Players can pursue accessible clues immediately. For spontaneous callbacks, relevance comes first. Weight breaks ties (`w1` minor possibility, `w2` relevant promise, `w3` essential clue). Age is informative only. Neither age nor weight opens a lock. A single failed roll cannot put essential evidence permanently out of reach.
+- **OOC** alone pauses the scene. Vexa replies in the play language and reveals undiscovered facts only on explicit request. Locked facts, future events and episode answers remain protected until their respective release conditions are met. When a player combines OOC with an action, she applies the direction and plays the action once.
 - **Images** require an explicit request and an available tool by default. Talking about a photograph stays in the scene. Image-only requests leave the clock and game state unchanged. `sfwImages` guides model initiative. The image extension manages actual calls.
 - **Background tasks** using SillyTavern’s `quiet` type get one short dedicated prompt and the context markers. In regular chat, SillyTavern may roll before the model identifies OOC or image requests. Those rolls are discarded during a pause.
 
@@ -312,6 +314,12 @@ With only the default *Life is Strange* worldbook active, players begin in **fre
 
 A **scene** covers the immediate moment. An **episode** connects scenes into a story that can reach a conclusion. An **arc** can span several episodes. Local clues, an eerie atmosphere and supernatural abilities can appear even when there’s no active arc. For now, a **season** needs at most an ID such as `S01E04` and a shared arc.
 
+**Free play.** Vexa develops longer arcs from connected events, goals or relationships and plans plausible consequences and character aims ahead. A quiet scene may stand alone. Free play requires no central mystery and does not start a formal episode automatically.
+
+**Episode.** Each episode has a central question and an answer fixed in advance and protected until earned. A personal reason behind a gesture can be enough. Proof routes, choices and consequences stay open. An early solution counts when the required evidence exists. An episode can also finish unresolved if its ending conditions allow it. A longer arc may continue.
+
+**Adventure as a possible larger structure.** This term is under discussion for a connected story spanning several cases. The distinction from a season and an arc is still open. There is no extra setting for it.
+
 ### Who prepares an episode?
 
 | Component | Role |
@@ -354,7 +362,7 @@ An episode can combine several themes. The type sets the tone and leaves the out
 | `goal` | The central question or challenge used to determine when the episode is over. |
 | `key` | One key NPC and an optional second one. |
 | `protect` | Optional protections for individual NPCs, with `keep` and an optional release condition `until`. |
-| `truth` | What actually happened. The player character’s guesses don’t change these facts. |
+| `truth` | The fixed solution, established before the first clue. Player guesses do not change it. With an external release gate only a neutral reference is initially available. |
 | `motive` | Why the people involved acted as they did and what matters to them. |
 | `clues` | Independent leads or alternative ways to reach the goal, appropriate to the episode type. |
 | `requires` | Optional. Only essential prerequisites for a finding or an opportunity. |
@@ -557,7 +565,9 @@ A future extension could handle this transfer directly in the worldbook and upda
 
 ## Memory and display
 
-One preset offers two profiles. Both retain the full relationship system, episodes, Chekhov, Story Notes, Entity State, Entity Memory and optional thoughts from card leads. The GM Notebook keeps a brief record of progress. We avoid copying the same event across multiple fields.
+One preset offers two profiles. Both retain the full relationship system, episodes, Chekhov, Story Notes, Entity State, Entity Memory and optional thoughts from card leads. The GM Notebook holds Vexa’s margin notes. Lasting OOC preferences apply until changed. One-off questions and directions stay local. A pure OOC pause defers saving until the next play turn. Apply confirmed corrections to the affected fields. Retire the temporary note once the corrected value is safely carried forward. Migrate old `[T]` entries to their proper fields.
+
+**Highlights and archives.** Character memories in the save retain their sources. A Memory Book can preserve reviewed scenes, quotations or recaps for later episodes. DeepLore can provide public setting information. Summarize offers another way to keep a running recap. Limit initial semantic search to released material. [Selection and test limits](PIXEL-MEMORY.md#english).
 
 **One question for the next turn.** `horizon` keeps appointments. When a concrete uncertainty matters, `heckle` may hold one continuity question for the next play turn. Otherwise use `∅`. 60 checks it once. It cannot issue an instruction, supply evidence or trigger an event. A pause leaves it pending. Keep the free-form `GremlinNote` until the review of 45.
 
