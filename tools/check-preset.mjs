@@ -183,9 +183,23 @@ assert.deepEqual(play.slice(cardStart, cardStart + 10).map(p => p.marker ? p.ide
 ], 'The character wrapper must contain only the three card markers');
 const enabledText = play.map(p => p.content).join('\n');
 const rules = active.get(rigidRulesId).content;
+const frozenAlpha = preset.name === 'Vexa-Pixel-Alpha' && preset.extensions.regex_scripts.length === 153;
+const frame = rules.match(/^<sys>\s*(<pixel>[\s\S]+?<\/pixel>)\s*(?=<request>)/)?.[1];
+if (!frozenAlpha) {
+    assert.equal(preset.new_example_chat_prompt, '[Voice example only. Events here are not shared memories.]',
+        'Label each sample separately from the active chat');
+    assert(frame, 'Open the system prompt with the Pixel premise before request routing');
+    assert.match(frame, /The joy of discovery belongs to the player\.[\s\S]*Knowledge is personal\.[\s\S]*Plan ahead\. Stay curious\. Trust the reader\./);
+}
+for (const trigger of [...playTriggers, 'quiet']) {
+    const body = forTrigger(trigger).map(p => p.content).join('\n');
+    const wanted = trigger === 'quiet' || frozenAlpha ? 0 : 1;
+    assert.equal(body.match(/<pixel>/g)?.length ?? 0, wanted, 'Unexpected Pixel premise for ' + trigger);
+    assert.equal(body.match(/<\/pixel>/g)?.length ?? 0, wanted, 'Unbalanced Pixel premise for ' + trigger);
+}
 assert(active.has(headerId) && rules.includes('T:HH:MM') && !rules.includes('status codes and time format'),
     'Keep technical time locks separate from the localized header');
-assert.match(rules, /^<sys>\s*<request>[\s\S]*OOC alone → PAUSE[\s\S]*\{\{getvar::sfwImages\}\}[\s\S]*GenerateImage[\s\S]*<\/request>/,
+assert.match(frame ? rules.replace(frame, '') : rules, /^<sys>\s*<request>[\s\S]*OOC alone → PAUSE[\s\S]*\{\{getvar::sfwImages\}\}[\s\S]*GenerateImage[\s\S]*<\/request>/,
     'Missing early OOC or image handling');
 assert.match(active.get(bootId)?.content ?? '', /<request> FIRST[\s\S]*<page:boot>[\s\S]*ct=1/);
 // An opening NPC needs an agenda and relationship before mechanics can use either.
@@ -419,7 +433,7 @@ assert.doesNotMatch(rules + mechanics + dnd + action, /hostile first|spoiler que
 assert.match(dnd, /Preserve valid deductions[\s\S]+<epistemic_contract>/);
 assert.match(dnd, /Only a natural 1 → critical failure \| natural 20 → critical success/);
 assert.equal(dnd.match(/critical failure/gi)?.length, 1, 'Only the unmodified 1 can critically fail');
-if (preset.name === 'Vexa-Pixel-Alpha' && preset.extensions.regex_scripts.length === 153) {
+if (frozenAlpha) {
     // The frozen alpha snapshot predates the new d20 rules.
     assert.match(dnd, /^Δ≥8 critical success \| 0…7 success \| −3…−1 minor failure \| −7…−4 moderate failure \| Δ≤−8 major failure\.$/m);
 } else {

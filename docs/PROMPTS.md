@@ -142,6 +142,12 @@ Bei ausgeschaltetem Prompt 05 entfallen beide Zusatzanweisungen. NPCs können we
 
 Disabling 05 removes both extra instructions. NPCs can still interact and the model may record relationships. 09 and 24 run independently of optional pair records in 45. See the Aether section for the old and new card formats.
 
+### 07 · Pixel
+
+Das Leitbild `<pixel>` steht direkt unter `<sys>` in der ersten Systemnachricht der getesteten Spielanfragen. Der nächste Block `<request>` bleibt die erste Entscheidung. Quiet verwendet weiterhin 69 ohne die Präambel.
+
+The `<pixel>` premise opens `<sys>` in the first system message of the tested play requests. The following `<request>` block remains the first decision. Quiet still uses 69 without the premise.
+
 ### 07.1 · Vexa
 
 **Deutsch.** In 07 definiert `<ai_persona>` Vexas Stimme als Mitleserin. Das Feld `<persona>` in 45 gehört weiterhin den NPCs. Nur die Vent-Anweisung in 45 wurde angeglichen, weil sie zuvor Kommentare über verborgene Ereignisse verlangte. Die übrigen Rigid Rules und die Stilregeln in 15–17 prüfen wir separat.
@@ -718,11 +724,11 @@ On December 16, 2026 a pre-integration comparison used excerpts and a draft. Sev
 
 ### 46–56 · Platzhalter und Lorebook / Markers and lorebook
 
-[Schlüsselwörter, OOC und Quiet](PIXEL-46-56.md) · [English](PIXEL-46-56.md#english)
+[Spielprobe, Schlüsselwörter, OOC und Quiet](PIXEL-46-56.md) · [English](PIXEL-46-56.md#english)
 
-**Deutsch.** Die Reihenfolge bleibt erhalten. Der statische Test sichert zusätzlich die Grenzen der Charakterkarte. Für gesperrte Lorebook-Einträge die Aufruftypen ausdrücklich auswählen. Eine normale OOC-Frage kann ein Schlüsselwort aktivieren.
+**Deutsch.** Die Reihenfolge bleibt erhalten. Der statische Test sichert die Grenzen der Charakterkarte. Das bestehende Feld `new_example_chat_prompt` kennzeichnet jeden Beispieldialog in 55 als Stimmprobe. Die Begrüßung gehört zum Verlauf in 56. Für gesperrte Lorebook-Einträge die Aufruftypen ausdrücklich auswählen. Eine normale OOC-Frage kann ein Schlüsselwort aktivieren.
 
-**English.** Order is unchanged. The static check also verifies the character card boundaries. Select generation types explicitly for protected lorebook entries. An OOC question in normal chat can activate a keyword.
+**English.** Order is unchanged. The static check verifies the character card boundaries. The existing `new_example_chat_prompt` field labels each example in 55 as a voice sample. The greeting belongs to the history in 56. Select generation types explicitly for protected lorebook entries. An OOC question in normal chat can activate a keyword.
 
 ### Nach dem Alpha-Export · Since the alpha snapshot
 
