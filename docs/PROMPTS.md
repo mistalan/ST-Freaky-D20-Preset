@@ -20,9 +20,9 @@ The table follows the current global order `100001`. Track prompts by **ID** as 
 
 ## User Settings
 
-In **⚙️ User Settings** jeweils den letzten Wert der Makrozeile ändern. SillyTavern setzt bei jeder Auswertung von 02 neun Einstellungen im Chat (`setvar`) und zwei globale Werte für die Anzeige (`setglobalvar`). Sprachprofil, Bildanfragen, Erzähltempo, Antwortlänge, Farbpalette, Stil und die Profilwahl für GFX sind angebunden. Die übrigen vier Spieloptionen folgen schrittweise. So schaltet `off` den Atlas noch nicht ab.
+In **⚙️ User Settings** jeweils den letzten Wert der Makrozeile ändern. SillyTavern setzt bei jeder Auswertung von 02 neun Einstellungen im Chat (`setvar`) und zwei globale Werte für die Anzeige (`setglobalvar`). Sprache, Bildanfragen, Erzähltempo, Antwortlänge, Farbpalette, Stil, das GFX-Profil und der [Atlas](PIXEL-43.md) sind angebunden. 07 berücksichtigt `sfwEpisodes` als Freigabe. Episodenablauf, `sfwVent` und `sfwHints` bleiben in Arbeit.
 
-In **⚙️ User Settings**, edit the last value on each macro line. SillyTavern sets nine chat-local preferences (`setvar`) and two global display values (`setglobalvar`) when 02 runs. The language profile, image requests, pacing, reply length, palette, style and the GFX profile are connected. We’ll connect the other four preferences module by module. For now, `off` does not yet disable the atlas.
+In **⚙️ User Settings**, edit the last value on each macro line. SillyTavern sets nine chat-local preferences (`setvar`) and two global display values (`setglobalvar`) when 02 runs. Language, image requests, pacing, reply length, palette, style, the GFX profile and the [atlas](PIXEL-43.md#english) are connected. 07 reads `sfwEpisodes` to allow episodes. The episode lifecycle, `sfwVent` and `sfwHints` remain in development.
 
 | Variable | Vorgabe · Default | Auswahl · Choices | Zuständiges Modul · Target |
 |---|---|---|---|
@@ -30,7 +30,7 @@ In **⚙️ User Settings**, edit the last value on each macro line. SillyTavern
 | `sfwImages` | `requested` | `off`, `requested`, `suggest`, `auto` | Rigid Rules, GenerateImage |
 | `sfwPacing` | `auto` | `auto`, `extra_slow`, `slow`, `flow`, `push` | Scene Pacing |
 | `sfwProfile` | `standard` | `standard`, `lite` | GFX (active), NPC simulation and Internal States (planned) |
-| `sfwAtlas` | `full` | `full`, `off` | Atlas |
+| `sfwAtlas` | `full` | `full`, `off` | [43 · Atlas](PIXEL-43.md) |
 | `sfwLength` | `standard` | `compact`, `standard`, `extended` | Output Length |
 | `sfwVent` | `normal` | `normal`, `compact` | Vent |
 | `sfwEpisodes` | `enabled` | `enabled`, `disabled` | Episodes |
@@ -361,11 +361,11 @@ node tools/scene-probes.mjs rigid sight
 
 **Anzeige.** Die reine Anzeigeregel `03 - Wrapper` (`f053e22c-389d-5ce2-a7ed-ab054e877bac`) setzt **Internal States · ⚠ Spoiler** in die Kopfzeile der Konsole. `70 - Default Collapse` klappt sie wie bisher ein. Die Warnung kostet keine Prompt-Tokens. Ein fehlerhafter Zustandsblock kann die Darstellung umgehen.
 
-Die 16 Abschnitte bleiben erhalten. Ohne passendes Interview genügt `<state:thoughts>∅</state:thoughts>`. Jede gezeigte Figur braucht `name` und `tQ1` bis `tQ5` in Reihenfolge, leere Antworten als `∅`. Alte Spielstände können noch frühere NPC-Interviews zeigen. Die vorhandenen Regex-Regeln rendern die mitgelieferten Daten. Sie können weder Rollen noch Spoiler prüfen.
+Full hat 16 Abschnitte, Off hat 15. Beide führen `state:thoughts`. Ohne passendes Interview genügt `<state:thoughts>∅</state:thoughts>`. Jede gezeigte Figur braucht `name` und `tQ1` bis `tQ5` in Reihenfolge, leere Antworten als `∅`. Alte Spielstände können noch frühere NPC-Interviews zeigen. Die vorhandenen Regex-Regeln rendern die mitgelieferten Daten. Sie können weder Rollen noch Spoiler prüfen.
 
 **Display.** The display-only rule `03 - Wrapper` (`f053e22c-389d-5ce2-a7ed-ab054e877bac`) labels the summary **Internal States · ⚠ Spoiler**. `70 - Default Collapse` keeps the console closed initially. The warning adds no prompt tokens. Malformed state can bypass rendering.
 
-All 16 sections remain. Use `<state:thoughts>∅</state:thoughts>` when there is no suitable interview. Each included character needs `name` and `tQ1` through `tQ5` in order, with `∅` for blank answers. Older saves can still show past NPC interviews. The existing regex rules render the supplied data. They cannot verify roles or check for spoilers.
+Full has 16 sections and Off has 15. Both include `state:thoughts`. Use `<state:thoughts>∅</state:thoughts>` when there is no suitable interview. Each included character needs `name` and `tQ1` through `tQ5` in order, with `∅` for blank answers. Older saves can still show past NPC interviews. The existing regex rules render the supplied data. They cannot verify roles or check for spoilers.
 
 ### 09 · Spielstart · First Turn Init
 
@@ -377,9 +377,9 @@ All 16 sections remain. Use `<state:thoughts>∅</state:thoughts>` when there is
 | 07, 09, 11 | Startbesetzung und spätere Zugänge nutzen dieselben Regeln für Identität, Farben, Emotionen und Beziehungen. Karten und Lore können eine Vorgeschichte vorgeben. Namensvorschläge gelten nur für neu erfundene Namen. | Initial cast and later arrivals share identity, color, emotion and relationship rules. Cards and lore can establish history. Naming suggestions apply only when inventing names. |
 | 24, 27, 45 | Einheitliche Schreibweise `TFDY` wie in 26. Räumliche Schritte bei unbekanntem Ort zurückstellen. 45 verwendet `state:offscreen_agendas`. Räume erst beim Betreten von `loc_load` nach `loc_rend` übernehmen. | Use `TFDY` as in 26. Defer spatial steps for unknown locations. 45 uses `state:offscreen_agendas`. Promote a room from `loc_load` to `loc_rend` only on entry. |
 
-**Offen.** Die Startwerte in 28, die Atlas-Umschaltung und ein Spieltest mit größeren Figurenlisten folgen separat. Die statische Prüfung kontrolliert die Reihenfolge der Anweisungen. Ob ein Modell ihnen folgt, muss der Spieltest zeigen.
+**Offen.** Den ersten Zug mit größerer Besetzung testen. Die Startwerte in 28 und die [Atlas-Umschaltung](PIXEL-43.md) haben eigene Prüfungen.
 
-**Pending.** Initial values in 28, the Atlas switch and a larger cast playtest remain separate tasks. Static checks verify instruction order. Playtests must verify model behavior.
+**Pending.** Test the first turn with a larger cast. Initial values in 28 and [atlas switching](PIXEL-43.md#english) have their own checks.
 
 ### 10 und 11 · NPC-Verhalten und Figurenprofile · NPC agency and profiles
 
@@ -512,7 +512,7 @@ These times are independent display fixtures. Temperature conversion, date rollo
 | 41, 44, 45 | Andenken erst bei Erwerb in `inv`. Ein Andenken kann praktisch nützlich sein. Chekhov braucht einen eigenen offenen Zusammenhang. Zusätzliche Fallhinweise als kritischer Bonus erfordern eine explizite Episodenregel. | Add keepsakes to `inv` on acquisition. Practical uses are allowed. Chekhov needs a separate unresolved connection. Critical bonus evidence requires an explicit episode rule. |
 | 40, 64 | Einmalig beim ersten sichtbaren Angebot eine eigene Zeile mit Titel vor den Internal States. Die Regex gestaltet die Karte nur für die Anzeige. | At the first visible invitation, emit one title line before Internal States. The regex styles it for display only. |
 
-`Pixel - Optional side quest` · `6e8fe1a4-6c54-4021-8c4e-e50cc6f733ee` · 148. Regex-Regel / regex rule 148
+`Pixel - Optional side quest` · `6e8fe1a4-6c54-4021-8c4e-e50cc6f733ee` · 150. Regex-Regel / regex rule 150
 
 ```xml
 <pixel_sidequest label="Optionale Nebenhandlung">Der Schlüsselbund</pixel_sidequest>
@@ -604,12 +604,12 @@ node tools/scene-probes.mjs turns shared
 
 | Regex | ID | Deutsch | English |
 |---|---|---|---|
-| 14 | `b99cdd3f-9c96-5587-8bb6-8d929cd3b515` | Frühe Emotionspräfixe und doppeltes SAL bereinigen. | Strip legacy prefixes and duplicate SAL. |
-| 16 | `cf35e166-fa48-51bd-ad41-f27b317984a5` | Frühere Schreibweisen von Stimmung und Emotion lesen. | Read older mood and emotion prefixes. |
-| 67 | `51c8a8cd-b8e1-5b2f-9698-37cabd5ca6f8` | Öffnung je Richtung, qualitative Filter. Alte Zähler bleiben lesbar. | Directional openness and qualitative filters. Older counters remain readable. |
-| 69 | `42df2fa2-db9e-54c9-b03a-82e09d669df8` | Altes Format mit 🌶️ und 😠 bleibt eine eigene Anzeige. | Legacy 🌶️ and 😠 records keep their own display. |
-| 147 | `a2a110ca-a2fe-5021-bbb1-504a6e9b70fa` | Neue Achse und Konfliktmarkierung in beiden Richtungen. | New axis and highlighting for either order of the opposing symbols. |
-| 149 | `ff680f8f-63bc-49bd-9d6d-7fb70d0b1c2b` | Neue Paaranzeige mit 🛡️ und 👁️. Keine gemeinsame Öffnungsstufe. | Current 🛡️ and 👁️ pair display. Openness stays on the directional cards. |
+| 15 | `b99cdd3f-9c96-5587-8bb6-8d929cd3b515` | Frühe Emotionspräfixe und doppeltes SAL bereinigen. | Strip legacy prefixes and duplicate SAL. |
+| 17 | `cf35e166-fa48-51bd-ad41-f27b317984a5` | Frühere Schreibweisen von Stimmung und Emotion lesen. | Read older mood and emotion prefixes. |
+| 69 | `51c8a8cd-b8e1-5b2f-9698-37cabd5ca6f8` | Öffnung je Richtung, qualitative Filter. Alte Zähler bleiben lesbar. | Directional openness and qualitative filters. Older counters remain readable. |
+| 71 | `42df2fa2-db9e-54c9-b03a-82e09d669df8` | Altes Format mit 🌶️ und 😠 bleibt eine eigene Anzeige. | Legacy 🌶️ and 😠 records keep their own display. |
+| 149 | `a2a110ca-a2fe-5021-bbb1-504a6e9b70fa` | Neue Achse und Konfliktmarkierung in beiden Richtungen. | New axis and highlighting for either order of the opposing symbols. |
+| 151 | `ff680f8f-63bc-49bd-9d6d-7fb70d0b1c2b` | Neue Paaranzeige mit 🛡️ und 👁️. Keine gemeinsame Öffnungsstufe. | Current 🛡️ and 👁️ pair display. Openness stays on the directional cards. |
 
 #### Spielproben · Model probes
 
@@ -637,14 +637,14 @@ node tools/scene-probes.mjs aether records
 
 | Regex | Deutsch | English |
 |---|---|---|
-| 4 | Endet ein Spielstand mit `GFX_END` vor dem Ende von `state:vent`, erscheint ein Hinweis zum Neugenerieren. Während der Übertragung bleibt die Ladeanzeige aktiv. | A state ending in `GFX_END` without closing `state:vent` displays a regeneration notice. The progress bar remains active during streaming. |
-| 63, 147 | `∅` im Farbfeld ergibt ein neutrales Profil mit geschlossener Privatansicht. Die Spoilerwarnung bricht in schmalen Spalten um. | An empty color marker `∅` renders as a neutral profile with the private panel closed. The spoiler warning wraps in narrow columns. |
-| 110–118 | Dialoge erben die Chatgröße, auch das alte Flüstern. 133–136 bleiben für Geräusche erhalten. | Speech inherits chat size, including legacy whispers. Standalone sound effects 133–136 keep their scale. |
-| 124 | Ab Nachrichtentiefe 3 nur vollständige dekorative DIV-Blöcke mit passenden `ART`- oder alten `GFX`-Marken entfernen. An einer weiteren Marke, einem Spielstand oder einer Vorlage stoppen. | From message depth 3, remove only complete decorative DIVs with matching `ART` or legacy `GFX` markers. Stop at a new boundary, save or prop. |
-| 132 | Anonyme direkte Rede in ein oder zwei Geräusch-Tags bleibt in normaler Größe. Nur vollständige Zitate in einer Zeile. | Preserve chat size for anonymous speech inside one or two sound tags. Match complete single-line quotes only. |
-| 137–142 | Absender und Zeit in beiden Reihenfolgen erkennen. Größere Beschriftungen und sprachneutrale Bezeichnungen. | Accept either order of sender and time. Larger labels and language-neutral headings. |
-| 145 | Lore-Absatz für Markdown freigeben. Fokus und Maus zeigen die Zusatzinformation im verfügbaren Platz. | Enable Markdown in lore paragraphs. Focus or hover reveals the aside within the available space. |
-| 150–153 | E-Mail, hörbarer Ausschnitt, Action und Trophäe. Titel und Texte in der gewählten Sprache. | Email, audible excerpt, action and trophy. Use the play language for titles and text. |
+| 5 | Endet ein Spielstand mit `GFX_END` vor dem Ende von `state:vent`, erscheint ein Hinweis zum Neugenerieren. Während der Übertragung bleibt die Ladeanzeige aktiv. | A state ending in `GFX_END` without closing `state:vent` displays a regeneration notice. The progress bar remains active during streaming. |
+| 64, 149 | `∅` im Farbfeld ergibt ein neutrales Profil mit geschlossener Privatansicht. Die Spoilerwarnung bricht in schmalen Spalten um. | An empty color marker `∅` renders as a neutral profile with the private panel closed. The spoiler warning wraps in narrow columns. |
+| 112–120 | Dialoge erben die Chatgröße, auch das alte Flüstern. 135–138 bleiben für Geräusche erhalten. | Speech inherits chat size, including legacy whispers. Standalone sound effects 135–138 keep their scale. |
+| 126 | Ab Nachrichtentiefe 3 nur vollständige dekorative DIV-Blöcke mit passenden `ART`- oder alten `GFX`-Marken entfernen. An einer weiteren Marke, einem Spielstand oder einer Vorlage stoppen. | From message depth 3, remove only complete decorative DIVs with matching `ART` or legacy `GFX` markers. Stop at a new boundary, save or prop. |
+| 134 | Anonyme direkte Rede in ein oder zwei Geräusch-Tags bleibt in normaler Größe. Nur vollständige Zitate in einer Zeile. | Preserve chat size for anonymous speech inside one or two sound tags. Match complete single-line quotes only. |
+| 139–144 | Absender und Zeit in beiden Reihenfolgen erkennen. Größere Beschriftungen und sprachneutrale Bezeichnungen. | Accept either order of sender and time. Larger labels and language-neutral headings. |
+| 147 | Lore-Absatz für Markdown freigeben. Fokus und Maus zeigen die Zusatzinformation im verfügbaren Platz. | Enable Markdown in lore paragraphs. Focus or hover reveals the aside within the available space. |
+| 152–155 | E-Mail, hörbarer Ausschnitt, Action und Trophäe. Titel und Texte in der gewählten Sprache. | Email, audible excerpt, action and trophy. Use the play language for titles and text. |
 
 ```xml
 <vexa_email title="Studio" from="Regie" time="—">Fach 07-B</vexa_email>
@@ -691,20 +691,49 @@ On December 16, 2026 a pre-integration comparison used excerpts and a draft. Sev
 
 **Grenze / Limit.** Die vollständige Episodensteuerung, ein eigener Adventure-Modus und `sfwHints` bleiben offen. The full episode lifecycle, a distinct adventure mode and `sfwHints` are pending.
 
+### 43 · Atlas
+
+[Umschalten, Testfälle und Grenzen](PIXEL-43.md) · [English](PIXEL-43.md#english)
+
+| IDs | Deutsch | English |
+|---|---|---|
+| 02, 09, 43, 45 | `sfwAtlas` wählt `full` mit 16 Abschnitten oder `off` mit 15. Bestehende Karten bleiben in alten Nachrichten. | `sfwAtlas` selects `full` with 16 sections or `off` with 15. Saved messages retain their maps. |
+| 24, 61, 62, 64 | Wegezeit, Stockwerk, Zugang und Wahrnehmung in beiden Varianten prüfen. Kartenpflege nur in Full. | Check travel time, floor, access and perception in both modes. Update maps only in Full. |
+| Regex 6, 12, 28, 57, 58, 149, 156 | Ladeanzeige, Spielfigur, Türen, Raumnamen und Übergabe des letzten Spielstands. | Progress display, player marker, doors, room labels and handoff of the latest save. |
+| Regex 4, 65 | Eindeutige Fehler bei Erinnerungen, Profilen und Gedanken für Anzeige und Modell korrigieren. | Repair distinctive closing errors in memories, profiles and thoughts for display and model input. |
+
+### 44–45 · Würfel und Spielstand / Dice and state
+
+[Entenangeln, Spielstände und offene Punkte](PIXEL-44-45.md) · [English](PIXEL-44-45.md#english)
+
+| IDs | Deutsch | English |
+|---|---|---|
+| 20, 44, 45 | Bei einer natürlichen 1 auf einen Versuch das konkrete Hindernis zeigen und festhalten. Verbleibende Versuche und verfügbare Methoden getrennt behandeln. | Show and retain the obstacle after a natural 1 on an attempted action. Remaining attempts and available methods are separate. |
+| 45, 59 | `ct` zählt PLAY-Züge. Vorgeschichte und Versuche zählen nicht mit. Unveränderte dauerhafte Einträge erhalten. | `ct` counts PLAY turns. Ignore backstory and the number of attempts. Retain unchanged persistent records. |
+| Regex 155 | Bei schmalen Trophäen das Symbol verkleinern. | Give the title more space on narrow trophy cards. |
+
+### 46–56 · Platzhalter und Lorebook / Markers and lorebook
+
+[Schlüsselwörter, OOC und Quiet](PIXEL-46-56.md) · [English](PIXEL-46-56.md#english)
+
+**Deutsch.** Die Reihenfolge bleibt erhalten. Der statische Test sichert zusätzlich die Grenzen der Charakterkarte. Für gesperrte Lorebook-Einträge die Aufruftypen ausdrücklich auswählen. Eine normale OOC-Frage kann ein Schlüsselwort aktivieren.
+
+**English.** Order is unchanged. The static check also verifies the character card boundaries. Select generation types explicitly for protected lorebook entries. An OOC question in normal chat can activate a keyword.
+
 ### Nach dem Alpha-Export · Since the alpha snapshot
 
 | IDs | Arbeitsfassung | Development preset |
 |---|---|---|
 | 11, 36, 37, 45 | Neue Farben für erkennbare Hauptfiguren und VIPs. Sonst neutral, auch bei voller Palette. Bestehende Farben erhalten. | New colors for recognizable leads and VIPs. Use plain quotes otherwise, including at capacity. Keep existing colors. |
 | 45, 60 | Eine optionale Prüffrage für den nächsten Spielzug. 24 einmal pro Zeitintervall. Künftige Auslöser zählen nicht als Erinnerung. | One optional question for the next play turn. Call 24 once per interval. Future triggers never count as memories. |
-| Regex 88, 91, 147 | Nur `ACTIVE` als aktuell markieren. Der Status steht hinter der Beschreibung. | Only `ACTIVE` gets a current marker. Read the status field after the description. |
-| Regex 128, 129 | Alte Sortierung deaktiviert. Die ersten 20 Notizen in Originalreihenfolge behalten. | Disable legacy type sorting. Keep the first 20 notes in source order. |
+| Regex 90, 93, 149 | Nur `ACTIVE` als aktuell markieren. Der Status steht hinter der Beschreibung. | Only `ACTIVE` gets a current marker. Read the status field after the description. |
+| Regex 130, 131 | Alte Sortierung deaktiviert. Die ersten 20 Notizen in Originalreihenfolge behalten. | Disable legacy type sorting. Keep the first 20 notes in source order. |
 | 59 | Bei einer entscheidenden, nicht rekonstruierbaren Lücke vor dem Zug kurz nachfragen. | Ask one brief question before advancing if a consequential fact is missing. |
 | 61, 62 | Den tatsächlichen Wechsel von Raum, Etage oder Ort auch ohne NPCs verbuchen. Sozialen Kontakt gesondert begründen. | Update the location even if empty. Social contact needs its own reason. |
 
 [Besprechung und Test der Geheimnisse · Review and reveal test](PIXEL-ANTITHESIS.md) · [Morgen-Alpha · Morning alpha](PIXEL-ALPHA.md)
 
-**Regex.** Arbeitsfassung mit 153 Regeln, davon 152 aktiv. Die Morgen-Alpha behält 153 aktive Regeln. The development preset has 152 of 153 rules enabled. The original alpha snapshot still enables all 153.
+**Regex.** Die Arbeitsfassung enthält 156 Regeln, 155 davon aktiv. Frühere Positionsangaben ändern sich durch die neuen Regeln 4 und 65. Im Zweifel die ID verwenden. Die Morgen-Alpha behält 153 aktive Regeln. The development preset enables 155 of 156 rules. New rules at positions 4 and 65 shift later entries. Prefer the ID over older position references. The original alpha snapshot still enables all 153.
 
 ### Alpha · Querverweise / Related changes
 
@@ -722,6 +751,6 @@ node tools/scene-probes.mjs arc notebook
 node tools/scene-probes.mjs arc promise
 ```
 
-Der [Prüfer](../tools/check-preset.mjs) kontrolliert die Ergebnisstufen in 44, die Trennung von Action und Proben, IDs, Reihenfolge, Schalter, Marker, Werte und Geltungsbereich der elf Einstellungen, Aufruftypen, direkte Variablenzugriffe, Würfelplätze und Funktionsaufrufe, Sprachprofile, den Aufruf von `language_prose`, bekannte Verbindungsfelder und Regex-Syntax. Er prüft die drei Längenprofile, die leere Standardwortliste, die acht Aufrufe aus 17, die fünf Tempoprofile, den zentralen Aufruf von Scene Pacing, die Verweise auf die Rollenregeln und den Ausschluss alter Vorgaben. An künstlichen Nachrichten prüft er die Tempoanzeige, die Terminliste und den Gedankenbereich mit je null bis zwei Einträgen, die Spoilerwarnung und die Übernahme eines Motivs nach einer Pause, den Status beider Hauptfiguren, die globalen Makros in Ladeanzeige und Panel, die Vent-Bereinigung und die Auswahl des Spielstands nach einer Pause. Hinzu kommen beide GFX-Profile, 16 Dialogfarben mit je neun Sprechweisen, Kartenvorlagen und beschädigte Grafikblöcke. Makroauswertung, Import, Darstellung im Browser und Modellverhalten erfordern eigene Tests.
+Der [Prüfer](../tools/check-preset.mjs) kontrolliert die Ergebnisstufen in 44, die Trennung von Action und Proben, IDs, Reihenfolge, Schalter, Marker, Werte und Geltungsbereich der elf Einstellungen, Aufruftypen, direkte Variablenzugriffe, Würfelplätze und Funktionsaufrufe, Sprachprofile, den Aufruf von `language_prose`, bekannte Verbindungsfelder und Regex-Syntax. Er prüft die drei Längenprofile, die leere Standardwortliste, die acht Aufrufe aus 17, die fünf Tempoprofile, den zentralen Aufruf von Scene Pacing, die Verweise auf die Rollenregeln und den Ausschluss alter Vorgaben. An künstlichen Nachrichten prüft er die Tempoanzeige, die Terminliste und den Gedankenbereich mit je null bis zwei Einträgen, die Spoilerwarnung und die Übernahme eines Motivs nach einer Pause, den Status beider Hauptfiguren, die globalen Makros in Ladeanzeige und Panel, die Vent-Bereinigung und die Auswahl des Spielstands nach einer Pause. Hinzu kommen beide GFX-Profile, 16 Dialogfarben mit je neun Sprechweisen, Kartenvorlagen und beschädigte Grafikblöcke. Für 43 prüft er beide Atlas-Varianten, Kartenmarker, die Übergabe ohne Karte und fehlerhafte Abschnittsenden und Gedankenfelder. Makroauswertung, Import, Darstellung im Browser und Modellverhalten erfordern eigene Tests.
 
-The [check](../tools/check-preset.mjs) verifies the outcome bands in 44, separation of action prose and checks, IDs, ordering, toggles, markers, values and scopes of all eleven settings, generation triggers, literal variable reads, dice slots and dispatch, language profiles, the `language_prose` call, known connection fields and regex syntax. It also checks the three length profiles, the empty default word list, all eight calls to the checks in 17, the five pacing profiles, the central Scene Pacing call and the references to the role rules, and rejects legacy instructions. Synthetic messages test the pace display, the schedule and Thoughts panel with zero to two entries each, the spoiler warning and retention of a motive across a pause, the status of both leads, global macro references in the loading indicator and panel, Vent cleanup and state selection after a pause. It also checks both GFX profiles, 16 dialogue colors with nine delivery styles each, card templates and damaged artwork blocks. Macro evaluation, import, browser rendering and model behavior require separate tests.
+The [check](../tools/check-preset.mjs) verifies the outcome bands in 44, separation of action prose and checks, IDs, ordering, toggles, markers, values and scopes of all eleven settings, generation triggers, literal variable reads, dice slots and dispatch, language profiles, the `language_prose` call, known connection fields and regex syntax. It also checks the three length profiles, the empty default word list, all eight calls to the checks in 17, the five pacing profiles, the central Scene Pacing call and the references to the role rules, and rejects legacy instructions. Synthetic messages test the pace display, the schedule and Thoughts panel with zero to two entries each, the spoiler warning and retention of a motive across a pause, the status of both leads, global macro references in the loading indicator and panel, Vent cleanup and state selection after a pause. It also checks both GFX profiles, 16 dialogue colors with nine delivery styles each, card templates and damaged artwork blocks. For 43 it checks both atlas modes, map markers, handoff without a map and malformed section and thought endings. Macro evaluation, import, browser rendering and model behavior require separate tests.

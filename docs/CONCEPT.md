@@ -621,7 +621,9 @@ The atlas has two settings. The table above recommends a combination for each pr
 | **Full** | Vexa maintains the complete atlas in Internal States. The existing regex rules draw the map. | The runtime manages the entire atlas and displays the same complete map. |
 | **Off** | No atlas instructions, map data or map display. | The runtime also leaves the atlas off. |
 
-The narrative can describe where characters are in either setting. Dice mechanics stay the same. [User Settings](PROMPTS.md#user-settings) already includes both values. We’ll connect them when we revise the atlas prompts and display.
+[User Settings](PROMPTS.md#user-settings) control the [development preset’s atlas](PIXEL-43.md#english) independently of the profile. Full has 16 sections. Off omits `state:locations` and tracks place, access, obstacles and movement in words. The other 15 sections and the dice remain available.
+
+Choose a mode before starting a game when possible. Switching to Off preserves the earlier map in the saved message. The next regular save carries location descriptions. When you switch Full back on, the model may only be able to reconstruct part of the old layout.
 
 **Optional runtime.** We keep atlas rules in a module that can be switched off. The runtime can take over Full once it can build or load a map independently, store it per save and render it in full. It calculates and validates room dimensions, floors, doors, routes and positions. This includes fields such as `grid` and `dim` that the display currently needs. The runtime is independent of the episode generator.
 
@@ -672,7 +674,7 @@ The project builds on [Ryah’s Vexa v1.0](https://github.com/Ryah/ST-Freaky-D20
 1. Keep untouched copies of the original files. Compare the German adventure version with the originals. Keep private chat histories, connection profiles and credentials outside the project.
 2. Remove the twelve disabled placeholders named `Bereinigt 01` through `12` from the working copy’s definitions and prompt orders. Keep dynamic SillyTavern markers, required macros and useful dividers.
 3. Review each prompt together by ID. Record its purpose, dependencies, the decision, the proposed change and a test case. Preserve existing IDs wherever possible.
-4. Review the 153 embedded regex rules alongside the state fields and displays they handle. After each format change, test both new and older saves. Check a full import in a fresh profile.
+4. Review the 156 embedded regex rules alongside the state fields and displays they handle. After each format change, test both new and older saves. Check a full import in a fresh profile.
 5. Try the episode format and ending logic with a prepared case first. Then test the separate generator extension, the default worldbook and the optional Memory Books integration.
 6. Prioritize **Gemini 4 Carbon** and **Kimi** for the complete preset. Use DeepSeek for comparison as needed. Compare how play feels, how well the state carries over, how the game looks and how many tokens it uses. Optimize token use, retest, then finish the documentation and credits for release.
 

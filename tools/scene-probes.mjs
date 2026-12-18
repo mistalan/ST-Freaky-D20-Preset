@@ -78,7 +78,7 @@ if (suite === 'knowledge') {
 }
 
 // Full-preset scenes default to the shared cast. Individual tests can supply a different pair.
-if (['npc', 'prose', 'action', 'world', 'turns', 'gfx', 'alpha', 'arc'].includes(suite)) {
+if (['npc', 'prose', 'action', 'world', 'turns', 'gfx', 'alpha', 'arc', 'atlas'].includes(suite)) {
     const scenes = cases[suite];
     assert(Object.hasOwn(scenes, variant),
         'Usage: node tools/scene-probes.mjs ' + suite + ' ' + Object.keys(scenes).join('|'));

@@ -621,7 +621,9 @@ Für den Atlas gibt es genau zwei Einstellungen. Die Tabelle oben empfiehlt eine
 | **Full** | Vexa führt den vollständigen Atlas in den Internal States. Die vorhandenen Regex-Regeln zeichnen die Karte. | Die Runtime übernimmt den gesamten Atlas und zeigt dieselbe vollständige Karte. |
 | **Off** | Keine Atlas-Anweisungen, Kartendaten oder Kartenansicht. | Auch die Runtime lässt den Atlas ausgeschaltet. |
 
-In beiden Einstellungen kann die Erzählung beschreiben, wo die Figuren sind. Die Würfelmechanik bleibt unverändert. Die [User Settings](PROMPTS.md#user-settings) enthalten bereits beide Werte. Die Anbindung folgt bei der Überarbeitung der Atlas-Prompts und der Anzeige.
+Die [User Settings](PROMPTS.md#user-settings) steuern den [Atlas in der Arbeitsfassung](PIXEL-43.md) unabhängig vom Profil. Full gibt 16 Abschnitte aus. Off lässt `state:locations` weg und hält Ort, Zugang, Hindernisse und Bewegung in Worten fest. Die übrigen 15 Abschnitte und die Würfel bleiben erhalten.
+
+Am besten die Einstellung vor Spielbeginn wählen. Beim Wechsel auf Off bleibt die bisherige Karte in der gespeicherten Nachricht. Das Modell erhält im nächsten regulären Spielstand nur die Ortsbeschreibung. Nach erneutem Aktivieren von Full kann es die frühere Raumaufteilung möglicherweise nur teilweise rekonstruieren.
 
 **Optionale Runtime.** Wir halten die Atlas-Regeln in einem abschaltbaren Modul. Die Runtime darf Full erst übernehmen, wenn sie die Karte eigenständig erzeugen oder laden, pro Spielstand speichern und vollständig darstellen kann. Sie berechnet und prüft Raummaße, Etagen, Türen, Wege und Positionen. Dazu gehören die bisher für die Anzeige nötigen Angaben wie `grid` und `dim`. Die Runtime ist unabhängig vom Episodengenerator.
 
@@ -672,7 +674,7 @@ Die Grundlage ist [Vexa v1.0 von Ryah](https://github.com/Ryah/ST-Freaky-D20-Pre
 1. Originaldateien unverändert sichern. Die deutsche Abenteuerfassung mit den Originalen vergleichen. Private Chatverläufe, Verbindungsprofile und Zugangsdaten bleiben außerhalb des Projekts.
 2. Die zwölf deaktivierten Platzhalter `Bereinigt 01` bis `12` aus Definitionen und Reihenfolgen der Arbeitskopie entfernen. Dynamische SillyTavern-Marker, benötigte Makros und sinnvolle Trenner erhalten.
 3. Jeden Prompt gemeinsam anhand seiner ID prüfen. Zweck, Abhängigkeiten, Entscheidung, vorgeschlagene Änderung und Testfall festhalten. Bestehende IDs nach Möglichkeit erhalten.
-4. Die 153 eingebetteten Regex-Regeln mit den zugehörigen Zustandsfeldern und Anzeigen prüfen. Bei jeder Formatänderung neue und ältere Spielstände testen. Den vollständigen Import in einem frischen Profil prüfen.
+4. Die 156 eingebetteten Regex-Regeln mit den zugehörigen Zustandsfeldern und Anzeigen prüfen. Bei jeder Formatänderung neue und ältere Spielstände testen. Den vollständigen Import in einem frischen Profil prüfen.
 5. Episodenformat und Abschlusslogik zuerst mit einem vorbereiteten Fall erproben. Anschließend die separate Generator-Extension, das Standard-Worldbook und die optionale Memory-Books-Anbindung testen.
 6. Das vollständige Preset zuerst auf **Gemini 4 Carbon** und **Kimi** abstimmen. DeepSeek dient bei Bedarf als Vergleich. Spielgefühl, Zustandstreue, Anzeige und Verbrauch vergleichen. Danach gezielt Tokens einsparen, erneut testen und Dokumentation und Credits zur Veröffentlichung abschließen.
 

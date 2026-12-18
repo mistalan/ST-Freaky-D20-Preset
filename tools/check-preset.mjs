@@ -36,6 +36,7 @@ const lintId = '01a1b855-924b-7000-9dd8-86ea3e1b3d5f';
 const tailId = '01a138a1-2123-703a-a835-3fbb29fd60db';
 const languageId = '35be7b21-558e-4e46-9406-01a5c1be3bb4';
 const paceOptions = ['auto', 'extra_slow', 'slow', 'flow', 'push'];
+const atlasId = '01a1432f-0c7e-7000-a1a6-cf93f9b34dd8';
 const statesId = '01a138a1-2123-7027-a6e6-2b54afa6bcb4';
 const chatChoices = new Map([
     ['sfwPacing', paceOptions],
@@ -172,6 +173,14 @@ assert.match(active.get(backgroundId).content, /^<background_task>[\s\S]+<\/back
 assert.doesNotMatch(quiet.map(p => p.content).join('\n'), /\{\{|<page:/, 'Background preset runs game macros or pages');
 
 const play = forTrigger('normal');
+// Only the card fields belong inside the character wrapper. Keep persona,
+// both world-info slots, examples and history outside it in this order.
+const cardStart = play.findIndex(p => p.identifier === 'worldInfoBefore');
+assert.deepEqual(play.slice(cardStart, cardStart + 10).map(p => p.marker ? p.identifier : p.content), [
+    'worldInfoBefore', 'personaDescription', '<character_card>',
+    'charDescription', 'charPersonality', 'scenario', '</character_card>',
+    'worldInfoAfter', 'dialogueExamples', 'chatHistory',
+], 'The character wrapper must contain only the three card markers');
 const enabledText = play.map(p => p.content).join('\n');
 const rules = active.get(rigidRulesId).content;
 assert(active.has(headerId) && rules.includes('T:HH:MM') && !rules.includes('status codes and time format'),
@@ -419,7 +428,19 @@ assert.match(active.get(routerId).content, /➤ <fn:pluginFlagChk>[\s\S]*➤ <fn
 assert.equal(enabledText.split(d20).length - 1, (active.has(dndId) ? 5 : 0) + (active.has(worldSimId) ? 2 : 0),
     'Unexpected number of pre-rolled dice');
 
-const template = active.get(statesId)?.content;
+// Atlas clauses have no nested conditionals. SillyTavern treats 'off' as false.
+// Expand only these simple branches. Other macros (especially the dice) stay untouched.
+const atlasToggle = '{{if .sfwAtlas}}';
+const modularAtlas = active.get(atlasId)?.content.includes(atlasToggle);
+function atlasBranch(text, full) {
+    return text.replace(/\{\{if \.sfwAtlas\}\}([\s\S]*?)\{\{\/if\}\}/g, (_, pair) => {
+        const [yes, no = '', unexpected] = pair.split('{{else}}');
+        assert(yes && unexpected === undefined && !pair.includes('{{if'), 'Invalid Atlas branch');
+        return (full ? yes : no).trim();
+    });
+}
+const templateSource = active.get(statesId)?.content;
+const template = atlasBranch(templateSource, true);
 assert(template, 'Missing active Internal States template');
 const notebookRule = active.get('01a138a1-2123-7025-aeb0-a4532689891c')?.content;
 assert(notebookRule, 'Missing active GM Notebook');
@@ -430,8 +451,37 @@ assert.equal(stateNames.length, 16);
 assert.equal(new Set(stateNames).size, stateNames.length);
 assert.deepEqual([...template.matchAll(/^<\/state:([A-Za-z_]+)>$/gm)].map(m => m[1]), stateNames);
 assert(template.includes('FINAL PLAY CHECK: ' + stateNames.length + ' sections'));
+if (preset.name === 'Vexa-SFW-Dev') assert(modularAtlas, 'Missing Atlas switch');
+if (modularAtlas) {
+    assert.match(dnd, /On a natural 1 for an attempted action,.*even with attempts left.*world\.obstacles/);
+    const full = atlasBranch(enabledText, true);
+    const off = atlasBranch(enabledText, false);
+    assert.equal(atlasBranch(active.get(atlasId).content, false).trim(), '');
+    assert.match(full, /<internal_atlas_spec>\nPERSISTENCE:[\s\S]*<\/internal_atlas_spec>/);
+    assert.equal(full.match(/➤ <fn:atlas>/g)?.length, 2);
+    assert.match(full, /<state:locations>[\s\S]+<map_index>[\s\S]+<loc_rend>[\s\S]+<\/state:locations>/);
+    assert.doesNotMatch(off, /internal_atlas_spec|fn:atlas|loc_(?:rend|load)|state:locations|active_map_id|active_level|map_index|<grid>|<bbox>|<occupants>|\bcoordinates\b|\bgeometry\b|room_id|\.sfwAtlas/i);
+    const compact = atlasBranch(templateSource, false);
+    const retained = stateNames.filter(name => name !== 'locations');
+    assert.equal(retained.length, 15);
+    assert.deepEqual([...compact.matchAll(/^<state:([\w]+)>$/gm)].map(m => m[1]), retained);
+    assert.deepEqual([...compact.matchAll(/^<\/state:([\w]+)>$/gm)].map(m => m[1]), retained);
+    assert(compact.includes('FINAL PLAY CHECK: 15 sections'));
+    assert.match(compact, /<room>.*<\/room>\s*<user_pos>.*in words.*<\/user_pos>\s*<entries>.*<\/entries>\s*<obstacles>.*<\/obstacles>\s*<audio>/);
+    for (const text of [full, off]) {
+        assert.match(text, /➤ <fn:scene_entry> once, even if empty/);
+        assert.match(text, /<fn:scene_entry>\n[\s\S]+?⇤\n<\/fn:scene_entry>/);
+        assert.match(text, /Check access, doors and stairs/);
+        assert.match(text, /<ct>\[PLAY count .*previous PLAY ct \+ 1.*attempt numbers.*<\/ct>/);
+        assert.match(text, /Carry unchanged persistent records forward.*no applicable entries/);
+        assert.match(text, /FINAL PLAY CHECK: 1[56] sections in order, matching opening and closing tags/);
+        assert(!text.includes('If a block has no updates'));
+        assert.equal(text.split(d20).length, enabledText.split(d20).length);
+        assert.equal(text.match(/➤ <fn:world_turns>/g)?.length, 1);
+    }
+}
 // Check the NPC update paths, including their common checks after a time jump.
-const turns = active.get(worldTurnsId)?.content ?? '';
+const turns = atlasBranch(active.get(worldTurnsId)?.content ?? '', true);
 const update = turns.match(/<fn:world_turns>\n([\s\S]*?)\n<\/fn:world_turns>/)?.[1];
 assert(update?.includes('0. CHANGE:') && update.includes('<npc_creation>'), 'Missing NPC change or role check');
 const levels = [...update.matchAll(/^(FULL|VIP|SUPPORT) \| .*\n([\s\S]+?)\n\n/gm)];
@@ -442,8 +492,11 @@ for (const [, name, body] of levels) {
     assert.deepEqual(numbers, Array.from({ length: count }, (_, n) => n + 1), 'Wrong check list for ' + name);
     assert(!body.includes('⇤'), 'Do not bypass shared checks in ' + name);
 }
-assert.match(update, /ALL DEPTHS including time jumps:[\s\S]*➤ <fn:pathfind target="room_id">[\s\S]*<consequences>[\s\S]*remaining solutions/);
-assert.match(turns, /<fn:pathfind target="room_id">[\s\S]*elapsed time[\s\S]*<\/fn:pathfind>/);
+const destination = modularAtlas ? 'destination' : 'room_id';
+const travelCall = '<fn:pathfind target="' + destination + '">';
+assert(update.split('ALL DEPTHS including time jumps:')[1]?.includes('➤ ' + travelCall));
+assert.match(update.split('➤ ' + travelCall)[1] ?? '', /<consequences>[\s\S]*remaining solutions/);
+assert.match(turns.split(travelCall)[2] ?? '', /elapsed time[\s\S]*<\/fn:pathfind>/);
 assert.match(turns, /<fn:offScreenChk>\nAudit only/);
 assert.match(tail, /➤ <fn:offScreenChk>/);
 assert.doesNotMatch(turns + template, /movement (?:token|budget)|infinite movement|Manhattan distance/i);
@@ -554,7 +607,7 @@ for (const [slot, section, arrow] of [['dualPairTracking', 'pair', '↔'], ['dua
 }
 
 const scripts = byId(preset.extensions.regex_scripts, 'id', 'Regex');
-assert.equal(scripts.size, 153, 'Expected all embedded regex rules, including the incomplete state warning');
+assert.equal(scripts.size, modularAtlas ? 156 : 153, 'Unexpected number of embedded regex rules');
 const patterns = new Map();
 for (const rule of scripts.values()) {
     const match = /^\/(.*)\/([a-z]*)$/s.exec(rule.findRegex);
@@ -695,6 +748,97 @@ for (const [id, input] of [
     const panel = input.replace(patterns.get(id), rule.replaceString);
     assert(panel.includes('data-ist-theme="{{getglobalvar::frankenSIM.mainTheme}}"'), rule.scriptName + ': missing theme');
     assert(panel.includes('data-ist-style="{{getglobalvar::frankenSIM.mainStyle}}"'), rule.scriptName + ': missing style');
+}
+if (modularAtlas) {
+    // Use real embedded rules. Only substitute the two ST variables used by these fixtures.
+    const marker = '57429b48-b2e7-5ac7-9732-8ac9da5ffa85';
+    const origin = '970a572b-b62d-5a46-8723-84aa020380e2';
+    const doorway = 'd9b35b6a-2301-598a-bbd5-79fb8ca09741';
+    const omitMap = '50e71799-1d84-4fde-a82b-ce2ba6f5c2f5';
+    const endings = '360a9c24-b2f6-4d85-a43b-c779ff2dfe8b';
+    const whenFull = '{{if {{.sfwAtlas != off}}}}';
+    function apply(id, input, full = true) {
+        const rule = scripts.get(id);
+        const re = patterns.get(id);
+        assert(rule && !rule.disabled && rule.placement.includes(2), 'Missing active state rule ' + id);
+        const pattern = rule.findRegex.slice(1, rule.findRegex.lastIndexOf('/')).replaceAll('{{user}}', 'Alex')
+            .replace(whenFull + '(?!){{/if}}', full ? '(?!)' : '');
+        return input.replace(new RegExp(pattern, re.flags), rule.replaceString);
+    }
+    const css = scripts.get('a2a110ca-a2fe-5021-bbb1-504a6e9b70fa').replaceString;
+    assert(css.includes(':has(>.ist-atlas-occ-src>.ist-room-user)>.ist-atlas-room-name{align-items:flex-start'));
+    const progress = scripts.get('853dc65e-a67f-5859-96e4-0a6714bae950').replaceString;
+    assert(progress.includes(whenFull) && progress.split(whenFull)[1].split('{{/if}}')[0].includes('>LOCATIONS<'));
+    assert(scripts.get(omitMap).promptOnly && !scripts.get(omitMap).markdownOnly);
+    assert.equal(scripts.get(omitMap).substituteRegex, 1);
+    const before = '<state:offscreen_agendas>Eva</state:offscreen_agendas>\n';
+    const section = '<state:locations><map_index>tower</map_index></state:locations>\n';
+    const after = '<state:entityMem>Pixel</state:entityMem>';
+    const history = before + section + after;
+    assert.equal(apply(omitMap, history), history);
+    assert.equal(apply(omitMap, history, false), before + after);
+    for (const other of [section, before + after, before + section, before + '<state:locations>' + history]) {
+        // An unclosed prefix must never consume another section or the next save.
+        assert.equal(apply(omitMap, other, false), other.replace(history, before + after));
+    }
+
+    assert(scripts.get(marker).markdownOnly && !scripts.get(marker).promptOnly);
+    assert.equal(scripts.get(marker).substituteRegex, 2, 'The persona name must be escaped');
+    const room = (id, map, z) => '<loc_rend><id>' + id + '</id><map_id>' + map + '</map_id><name>Absatz</name>'
+        + '<dim>5x5x3</dim><grid>[0,0,' + z + ']</grid><occupants>Pixel [2,3]</occupants></loc_rend>';
+    const upper = room('b', 'tower', 1);
+    const scene = pos => '<state:world><ct>2</ct><loc>Turm – Absatz</loc><user_pos>' + pos + '</user_pos></state:world>'
+        + '<state:locations><map_index><active_map_id>tower</active_map_id><active_level>1</active_level></map_index>'
+        + room('c', 'hotel', 1) + room('a', 'tower', 0) + upper + '</state:locations>';
+    for (const pos of ['[1,2.5]', 'Alex [1,2.5], am Fenster', 'Alex: [1, 2.5]']) {
+        const input = scene(pos);
+        const result = input.replace(upper, upper.replace('Pixel', 'You [1,2.5] | Pixel'));
+        assert.equal(apply(marker, input), result);
+        assert.equal(apply(marker, result), result);
+    }
+    for (const input of [scene('∅'), scene('Eva [2,3]'), scene('[1,2,1]'), scene('[2,3] [1,2]'),
+        scene('[2,3]').replace(upper, upper.replaceAll('loc_rend', 'loc_load'))]) {
+        assert.equal(apply(marker, input), input, 'No invented player position');
+    }
+    const start = '<span class="ist-room-exit-layer"><span class="ist-exit-grid-source">[-5,0,-1]</span>';
+    const doors = 'E:hall [0,2] | W:a [-5,2,-1] | W:b [-5,2,0] | W:c [-5,2,1,1]';
+    const exits = '<span class="ist-exit-source">' + doors + '</span></span>';
+    const layer = apply(origin, start);
+    assert(layer.includes('data-exit-level="-1"'));
+    const layout = scripts.get('382991c9-1e4b-5967-81a3-948ca4ef7da9').replaceString;
+    assert(layout.includes('data-exit-level="$12"'));
+    for (const prefix of [layer, '<span class="ist-atlas-exit-layer" data-exit-level="-1">']) {
+        const out = apply(doorway, prefix + exits);
+        assert.equal(out.match(/class="ist-door-marker"/g)?.length, 2);
+        assert(out.includes('Door E:hall') && out.includes('Door W:a') && !out.includes('Door W:b'));
+    }
+    // Kimi copied wrong closing tags from the last save. Repair only these
+    // unambiguous boundaries on display and in the next model input.
+    assert(scripts.get(endings).markdownOnly && scripts.get(endings).promptOnly);
+    const valid = '<state:entityMem><ent_mem>Eva</ent_mem>\n</state:entityMem>\n'
+        + '<state:entity_state><ent_col>∅</ent_col></state:entity_state>\n<state:thoughts>∅</state:thoughts>';
+    const typo = valid.replace('</state:entity_state>', '</state:entityState>').replace('</state:entityMem>', '</state:entity_state>');
+    assert.equal(apply(endings, typo), valid);
+    assert.equal(apply(endings, valid), valid);
+    const paired = 'bff45fa6-bc36-46c9-b7e7-fb66ee6c6241';
+    assert(scripts.get(paired).markdownOnly && scripts.get(paired).promptOnly);
+    assert([...scripts.keys()].indexOf(paired) < [...scripts.keys()].indexOf(thoughtCard.id));
+    const answers = '<ent_think><name>Pixel</name><tQ1>A</tQ1><tQ2>B</tQ2><tQ3>C</tQ3>'
+        + '<tQ4>One step</tQ4>\n<tQ5>∅</tQ5></ent_think>';
+    const mistaken = answers.replace('</tQ4>', '</tQ5>');
+    assert.equal(apply(paired, mistaken), answers);
+    assert.equal(apply(paired, answers), answers);
+    const compactPair = mistaken.replace('<tQ5>∅', 'Well played.');
+    assert.equal(apply(paired, compactPair), answers.replace('∅', 'Well played.'));
+    assert.equal(apply(paired, compactPair + mistaken), answers.replace('∅', 'Well played.') + answers);
+    const missing = mistaken.replace('<tQ5>∅</tQ5>', '');
+    assert.equal(apply(paired, missing), missing, 'No invented answers');
+    assert.equal(apply(paired, missing + answers), missing + answers, 'Keep interviews separate');
+    for (const text of ['<state:entityMem>∅</state:entity_state><state:entity_state>',
+        '<state:entityMem><ent_mem>Eva</ent_mem></state:entity_state><state:world>',
+        '<state:entity_state></state:world></ent_col></state:entityState><state:thoughts>']) {
+        assert.equal(apply(endings, text), text, 'Do not reconstruct ambiguous sections');
+    }
 }
 // Exercise the real display chain, including legacy interviews and streaming.
 const spoilerLabel = '⚠ Spoiler';

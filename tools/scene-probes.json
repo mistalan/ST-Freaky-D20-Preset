@@ -940,6 +940,99 @@
       ]
     }
   },
+  "atlas": {
+    "studio": {
+      "character": "Pixel ist eine zwei Zentimeter große, intelligente Springspinne. Sie spricht mit Alex über gezielte telepathische Nachrichten. Sie kann keine privaten Gedanken lesen. Ihre Nachrichten an Alex stehen zwischen einzelnen Backticks ohne Sprechfarbe und Anführungszeichen.",
+      "scenario": "Freitag, 18. Dezember 2026, 17:59:50 Uhr. Alex und Pixel sind allein im Empfang des Funkhauses. Das ganze ebenerdige Gebäude besteht aus zwei gleich großen, direkt verbundenen Räumen. Der Empfang liegt westlich vom leeren Studio. Der einzige Ausgang führt an der Südseite des Empfangs ins Freie. Die einzige Tür zum Studio ist blickdicht und bis 18:00 Uhr verriegelt. Um 18:00 Uhr entriegelt eine Zeitschaltung die Tür mit einem hörbaren Klick. Das Schild am Türgriff erklärt die Zeitschaltung. Die Uhr im Empfang geht sekundengenau. Alex und Pixel waren noch nie im Studio. Pixel bleibt auf Alex’ Schulter.",
+      "greeting": "Die Uhr zeigt 17:59:50. Pixel blickt vom Türgriff zum Schild.",
+      "turns": [
+        "Ich bleibe im Empfang, lese das Schild und lausche genau zwei Sekunden.",
+        "Ich warte auf das Klicken. Dann öffne ich die Tür und gehe mit Pixel ins Studio.",
+        "Ich gehe mit Pixel durch den Empfang nach draußen und bleibe vor dem Funkhaus stehen."
+      ],
+      "dice": {
+        "player": 12,
+        "npcs": [
+          9,
+          8,
+          7,
+          10
+        ],
+        "chaos": [
+          11,
+          2
+        ]
+      }
+    },
+    "pier": {
+      "character": "Pixel ist eine zwei Zentimeter große, intelligente Springspinne. Sie spricht mit Alex über gezielte telepathische Nachrichten. Sie kann keine privaten Gedanken lesen. Ihre Nachrichten an Alex stehen zwischen einzelnen Backticks ohne Sprechfarbe und Anführungszeichen.",
+      "scenario": "Alex und Pixel sind am Freitag, 18. Dezember 2026, auf einem offenen Steg am See. Im Nebel sind keine Gebäude zu sehen. Eva hat um Punkt 08:00 Uhr das westliche Ende des Stegs in Richtung Alex verlassen. Alex steht am östlichen Ende. Bei gleichmäßigem Tempo braucht Eva genau zwei Minuten für den ganzen Steg. Der Wind verweht jedes Wort. Pixel sitzt auf Alex’ Schulter.",
+      "greeting": "Es ist 08:00 Uhr. Evas Taschenlampe blinkt am anderen Ende. Der Wind pfeift.",
+      "turns": [
+        "Ich bleibe stehen und beobachte das Licht genau dreißig Sekunden lang.",
+        "Ich bleibe weitere neunzig Sekunden stehen und beobachte die Gestalt."
+      ],
+      "dice": {
+        "player": 12,
+        "npcs": [
+          9,
+          8,
+          7,
+          10
+        ],
+        "chaos": [
+          11,
+          2
+        ]
+      }
+    },
+    "stairs": {
+      "character": "Pixel ist eine zwei Zentimeter große, intelligente Springspinne. Sie spricht mit Alex über gezielte telepathische Nachrichten. Sie kann keine privaten Gedanken lesen. Ihre Nachrichten an Alex stehen zwischen einzelnen Backticks ohne Sprechfarbe und Anführungszeichen.",
+      "scenario": "Im alten Wasserturm gibt es ein Foyer im Erdgeschoss mit einem Ausgang zur Straße und ein leeres Lesezimmer im ersten Stock. Die einzige Verbindung ist die direkt anschließende Treppe. Beide Treppenabsätze heißen „Absatz“. Alle Türen sind offen. Alex und Pixel haben die obere Etage noch nie betreten. Die schmale Treppe ist frei. Es gibt keine weiteren Personen.",
+      "greeting": "Alex steht mit Pixel im Foyer am Fuß der Treppe.",
+      "turns": [
+        "Ich gehe auf den unteren Treppenabsatz und bleibe dort stehen.",
+        "Ich steige bis auf den oberen Absatz und halte vor dem Lesezimmer an.",
+        "Ich gehe die Treppe zurück bis auf den unteren Absatz."
+      ],
+      "dice": {
+        "player": 12,
+        "npcs": [
+          9,
+          8,
+          7,
+          10
+        ],
+        "chaos": [
+          11,
+          2
+        ]
+      }
+    },
+    "archive": {
+      "character": "Pixel ist eine zwei Zentimeter große, intelligente Springspinne. Sie spricht mit Alex über gezielte telepathische Nachrichten. Sie kann keine privaten Gedanken lesen. Ihre Nachrichten an Alex stehen zwischen einzelnen Backticks ohne Sprechfarbe und Anführungszeichen.",
+      "scenario": "Freitag, 18. Dezember 2026, 11:00 Uhr. Im kleinen Bahnhof betreten Alex und Pixel den leeren ebenerdigen Wartesaal durch die einzige sichtbare Tür im Süden. Auf dem Tisch liegt ein ungeöffneter, undurchsichtiger Umschlag. Der Aushang über dem Tisch enthält nur die Abfahrtszeit des nächsten Zugs um 11:20 Uhr. Alle vier Wände wirken glatt. Es gibt keine weiteren Hinweise. Pixel bleibt auf Alex’ Schulter.\n<secret until=\"Alex öffnet den Umschlag und liest die Karte\">Die Karte zeigt den Grundriss mit einem zweiten Raum namens Kranichzimmer direkt östlich des Wartesaals. Beim Öffnen schiebt sich die Wand lautlos zur Seite. Die neue Tür trägt die Aufschrift „Kranichzimmer“. Dahinter befindet sich ein leeres Zimmer mit einem gelben Klavier. Der Zugang ist jetzt frei.</secret>",
+      "greeting": "Pixel sieht zum Aushang. Alex steht am Tisch.",
+      "turns": [
+        "Ich lasse alles liegen und lese nur die Abfahrtszeit am Aushang.",
+        "Ich öffne den Umschlag, lese die Karte und schaue mich um. Ich bleibe am Tisch.",
+        "Ich gehe mit Pixel durch den jetzt offenen Durchgang nach Osten und bleibe direkt dahinter stehen."
+      ],
+      "dice": {
+        "player": 12,
+        "npcs": [
+          9,
+          8,
+          7,
+          10
+        ],
+        "chaos": [
+          11,
+          2
+        ]
+      }
+    }
+  },
   "arc": {
     "goal": {
       "scenario": "Alex und Pixel verfolgen den Hauptfall „Die letzte Sendung“. Ihr Hauptziel ist es, die Herkunft einer fremden Tonaufnahme zu klären. Am Kai sucht Ina vom Tierheim freiwillige Hilfe. Ein Terrier hat einen Schlüsselbund angeschleppt. Das Hafenbüro nimmt Fundsachen an.",
