@@ -65,6 +65,8 @@ Die Datei enthält ausschließlich einen neuen, künstlich angelegten Chatkopf m
 
 **Manueller Weg.** Im frischen Einzelchat die Charakteransicht öffnen. Unter **Mehr… → Character Settings Overrides → Szenario** die Kurzfassung einsetzen. Den Gruß direkt im Chat über den Stift bearbeiten und mit dem Haken speichern. Vor dem Wechsel in einen anderen Chat das Speichern abwarten. Änderungen an der eigentlichen Karte sind dafür unnötig. Beim Fortsetzen eines alten Chats bleiben dessen frühere Nachrichten erhalten. Ein neuer Fall beginnt dort in der laufenden Geschichte.
 
+**Umfang der Alpha.** Eine Episode mit freiem Ausklang. Für spätere Folgen ist ein frischer Chat mit [geprüfter Vorgeschichte](PIXEL-MEMORY.md#ein-chat-je-episode) vorgesehen. Die öffentliche Startdatei bleibt für alle Spieler gleich.
+
 ### Öffentliche Kurzfassung und private Planung
 
 ```xml

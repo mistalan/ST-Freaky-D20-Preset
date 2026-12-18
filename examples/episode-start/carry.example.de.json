@@ -1,0 +1,43 @@
+{
+  "episode_carry": {
+    "from": "E03",
+    "result": "PARTIAL",
+    "events": [
+      {
+        "fact": "Die Herkunft der Aufnahme ist belegt. Das Motiv bleibt offen.",
+        "knownBy": [
+          "Alex",
+          "Pixel"
+        ]
+      }
+    ],
+    "bonds": [
+      {
+        "fact": "Nora hat Alex erlaubt, sich wieder bei ihr zu melden.",
+        "knownBy": [
+          "Nora",
+          "Alex"
+        ]
+      }
+    ],
+    "keepsakes": [
+      {
+        "fact": "Miro hat Pixel eine kleine Schleife geschenkt. Sie trägt sie noch.",
+        "knownBy": [
+          "Miro",
+          "Pixel"
+        ]
+      }
+    ],
+    "promises": [
+      {
+        "fact": "Alex hat Nora versprochen, den Kassettenrekorder zurückzubringen.",
+        "knownBy": [
+          "Alex",
+          "Nora"
+        ]
+      }
+    ],
+    "achievements": []
+  }
+}

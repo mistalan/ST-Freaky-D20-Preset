@@ -344,7 +344,7 @@ In einem neuen Episodenchat ersetzt eine **öffentliche Kurzfassung** das Karten
 
 Die **Startnachricht** in 56 spielt den ersten Moment aus. Äußere Tatsachen gelten beim ersten Spielzug bereits. Dialog, Gefühle, Absichten, Zustimmung und Entscheidungen der Spielerfigur bleiben beim Spieler. Eine Vorgabe der Begrüßung wird erst durch Übernahme verbindlich. Bei einem für den weiteren Verlauf entscheidenden, unauflösbaren Widerspruch genügt eine kurze OOC-Rückfrage.
 
-Der Story Creator soll für einen frischen Chat Kurzfassung und Begrüßung gemeinsam vorbereiten. Läuft das Spiel schon, bleiben Verlauf und Nachricht 0 erhalten. Der Übergang beginnt in der aktuellen Szene. Wie Fortschritt und Erinnerungen zwischen eigenständigen Chats übernommen werden, bleibt eine separate Aufgabe.
+Für die Alpha spielen wir eine Episode. Für eine spätere Reihe erproben wir **einen frischen Einzelchat je Episode**. Der Story Creator soll Kurzfassung und Begrüßung gemeinsam vorbereiten. Im bisherigen Chat bleiben Verlauf, Nachricht 0 und der freie Ausklang erhalten. Wer dort weitererzählt, setzt in der aktuellen Szene an.
 
 **Beispiel für die Alpha.** Die [kleine E04-Startdatei](../examples/episode-start/E04-Pixel.de.jsonl) demonstriert beides mit einer vorhandenen Pixel-Karte. Es gibt dazu eine [Anleitung für den Import](PIXEL-46-56.md#episodenstart-im-einzelchat). Der Test enthält keinen vollständigen Episodenplan. Eine eigenständige optionale Pixel-Beispielkarte mit Fähigkeiten, Stimme, Telepathie, fiktiven Dialogen und alternativen Einstiegen folgt nach der Promptprüfung. Das Preset bleibt unabhängig von ihr.
 
@@ -490,7 +490,7 @@ Falls bereits eine Begegnung den Fall gefährdet, wählt der Autor `restrict: me
 | `PAUSED` | Fortschritt und Fallzähler ruhen. Beim Fortsetzen denselben Stand verwenden. |
 | `CLOSED` | Ergebnis und Statistik einfrieren, Abschluss einmal anzeigen, Plan aus der aktiven Simulation nehmen. Anschließend freier Ausklang in derselben Welt. |
 
-Der Spieler darf pausieren, fortsetzen, aufgeben, überspringen oder neu beginnen. Ein Neustart braucht den gesicherten Ausgangszustand oder einen frischen Chat-Zweig. Der globale Weltzähler bleibt von einem neuen Fall unabhängig. Ein bereits abgeschlossener Plan darf sich durch seine bloße Präsenz im Lorebook nicht erneut aktivieren.
+Der Spieler darf pausieren, fortsetzen, aufgeben, überspringen oder neu beginnen. Ein Neustart braucht den gesicherten Ausgangszustand oder einen frischen Chat-Zweig. Der Fall hat einen eigenen Zähler. `ct` zählt die Spielzüge im Chat. In einem neuen Chat mit Begrüßung und Rückblick beginnt der erste PLAY bei 1. Beim Fortsetzen eines Spielstands läuft `ct` weiter. Ein abgeschlossener Fall bleibt auch bei geladenem Plan geschlossen.
 
 Kishōtenketsu bietet eine flexible Orientierung. **Ki** führt Situation und Anlass ein, **Shō** vertieft sie, **Ten** ändert die Perspektive und **Ketsu** verbindet Auflösung und Ausklang. Phasen dürfen sich überlappen, wiederholen oder entfallen. Der Spieler kann eine überzeugende Lösung früher finden.
 
@@ -546,7 +546,8 @@ In E03 sichert `keep: alive` Noras Überleben. Wäre ein Gespräch unverzichtbar
 - **Spielzüge** zählen angenommene, ausgespielte Handlungen und Gespräche einschließlich des Lösungszugs. OOC, Tipps, Bilder, verworfene Antwortvarianten, Pause und Epilog erhöhen den Zähler nicht.
 - **Abschlusskarte** zeigt einmalig Titel, Ergebnis, Spielzüge, verstrichene Spielzeit, gegebenenfalls wichtige Hinweise, angeforderte Tipps, Entscheidungen, Zusammenfassung und bekannte Folgen. Kein Fortschrittsprozentsatz, erzwungener Cliffhanger oder automatischer Folgefall.
 - **Konsequenzen** betreffen einen bis zwei Schlüssel-NPCs. Richtwert sind ein bis drei besondere Erinnerungen pro Episode. Eine dezente Einblendung wie „Sie wird sich daran erinnern“ bleibt selten. Spätere Folgen können so klein sein wie eine unerwartete Einladung.
-- **Chronik** verdichtet abgeschlossene Episoden. Die Welt, bestehende Bindungen und offene übergreifende Fragen bleiben erhalten. Ein bereits geklärter Fall bleibt abgeschlossen.
+- **Chronik** hält pro Episode einen kurzen, lesbaren Rückblick fest. Er nennt auch wichtige Beziehungen, offene Zusagen und tatsächlich verdiente Andenken oder Erfolge. In der Arbeitsfassung steht er einmal vor der eingeklappten Konsole. Die Gestaltung als Karte folgt später.
+- **Übergabe** soll nach dem Ausklang den aktuellen Stand in einem kleinen, geprüften JSON zusammenfassen. Dazu gehören nur bleibende Folgen und die Figuren, die davon erfahren haben. Bei acht Folgen bleiben acht Rückblicke im Archiv. In den nächsten Chat kommt eine aktualisierte Auswahl. Eine spätere Rückgabe des Rekorders erledigt die Zusage, auch wenn sie in der Chronik noch offen war. [Versuch mit SillyTavern](PIXEL-MEMORY.md#ein-chat-je-episode)
 
 ### Errungenschaften als späterer Ausbau
 
@@ -567,9 +568,9 @@ Eine Bindung, eine wiederkehrende Aufgabe oder die Folgen einer Entscheidung kö
 
 Eine neue Sprecherfarbe setzt ein erkennbares Auftreten als Hauptfigur oder VIP voraus. Eine bloße Namensnennung, ein einzelner Satz oder eine nur dem Autor bekannte Funktion genügt nicht. Bei einer Beförderung gilt die Farbe ab der ersten passenden erkennbaren Äußerung. Bereits vergebene Farben bleiben erhalten. Sonst bleibt der Eintrag `∅`, auch bei voller Palette.
 
-Im selben Chat kennzeichnet `VIP |` im bestehenden Feld `<persona>` das Profil. Das kleine private Geheimnis bleibt im Feld `<private>` der spoilerhaltigen Zustandsanzeige. Ein Episodenwechsel erhält den Spielstand.
+Im selben Chat kennzeichnet `VIP |` im bestehenden Feld `<persona>` das Profil. Das kleine private Geheimnis bleibt im Feld `<private>` der spoilerhaltigen Zustandsanzeige. Ein Ausklang im selben Chat erhält den Spielstand.
 
-Für einen **neuen Chat** kann der Spieler eine kurze Notiz anfordern und im gemeinsamen Worldbook bei der Figur hinterlegen. So könnte die Übergabe nach einer konkreten Zusage aussehen.
+Für einen **neuen Chat** kann der Spieler eine kurze Notiz anfordern. Dauerhafte Figurenmerkmale können im eigenen Worldbook stehen. Persönliche Folgen und Zusagen gehören in die Übergabe dieses Spielverlaufs. Ein Beispiel für eine tatsächlich gemachte Zusage folgt.
 
 > OOC: Schreib mir bitte eine kurze Lorebook-Notiz für Mark als wiederkehrenden VIP.
 
@@ -577,7 +578,7 @@ Für einen **neuen Chat** kann der Spieler eine kurze Notiz anfordern und im gem
 
 Die Notiz enthält nur aufgedeckte Informationen. Private Geheimnisse und gesperrte Fakten bleiben außen vor. Die Anfrage ändert weder die Rolle noch das Worldbook. Ohne übertragenen Spielstand kann ein neuer Chat nur an die mitgegebenen Informationen anknüpfen. Die konkrete Folge einer Episode gehört bei Bedarf in `carry`.
 
-Eine spätere Extension könnte diese Übergabe direkt im Worldbook erledigen und den vorhandenen Eintrag derselben Figur aktualisieren.
+Eine spätere Extension könnte die Übergabe für den gewählten Spielverlauf aktualisieren. Veröffentlichtes Episodenbuch und persönliche Kopie des Chatstarts bleiben getrennt.
 
 ## Gedächtnis und Anzeige
 

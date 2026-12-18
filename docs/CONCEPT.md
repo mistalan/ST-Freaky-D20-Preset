@@ -344,7 +344,7 @@ A new episode chat replaces the card scenario with a **public brief** at 52. Inc
 
 The **opening message** in 56 establishes external circumstances once. The player retains control of their character’s dialogue, feelings, intentions, consent and choices. Opening assumptions about these become binding only when adopted by the player. A brief OOC question is appropriate if a consequential contradiction prevents play.
 
-For fresh chats Story Creator should prepare both the brief and greeting together. In an ongoing game preserve message zero and history. Introduce the next episode through the current scene. Carrying progress and memories into a separate chat is a distinct concern.
+The alpha covers one episode. For a future series we will try **a fresh individual chat for each episode**. Story Creator should prepare the brief and greeting together. Keep the original history, message zero and open epilogue available in the previous chat. Anyone continuing there picks up in the current scene.
 
 **Alpha example.** The [E04 chat starter](../examples/episode-start/E04-Pixel.de.jsonl) demonstrates both fields with an existing Pixel card. See the [import instructions](PIXEL-46-56.md#english). The file contains no full episode plan. An optional standalone Pixel card with abilities, voice, telepathy, fictional dialogue samples and alternate openings is planned after prompt review. The framework remains character independent.
 
@@ -490,7 +490,7 @@ If the meeting itself would compromise the case, use `restrict: meeting` and omi
 | `PAUSED` | Hold progress and the episode turn count. Resume from the same state. |
 | `CLOSED` | Freeze the outcome and statistics, show the ending once and retire the active plan. Let the player wind down in free play in the same world. |
 
-The player can pause, resume, give up, skip or restart. Restarting requires a saved starting state or a fresh chat branch. The global turn count is independent of the episode. A completed plan must stay closed even if its entry remains in the lorebook.
+The player can pause, resume, give up, skip or restart. Restarting requires a saved starting state or a fresh chat branch. Count episode turns separately. The chat counter `ct` starts at 1 on the first PLAY after a greeting and recap in a fresh chat. Resuming a save continues its counter. A completed case stays closed even while its plan is loaded.
 
 Kishōtenketsu offers a flexible structure. **Ki** introduces the situation and the event that sets things in motion. **Shō** develops them. **Ten** shifts the perspective. **Ketsu** brings the resolution and its aftermath together. Phases can overlap, recur or be skipped. The player can find a convincing solution early.
 
@@ -546,7 +546,8 @@ In E03, `keep: alive` ensures Nora survives. If a conversation were essential, `
 - **Turns** count accepted actions and conversations played out in the scene, including the turn that resolves the episode. OOC messages, hints, images, discarded replies, pauses and the epilogue add nothing to the count.
 - **The closing card** appears once. It shows the title, outcome, turn count, elapsed game time, relevant clues where applicable, hints requested, decisions, a recap and known consequences. There’s no progress percentage, forced cliffhanger or automatic follow-up case.
 - **Consequences** involve one or two key NPCs. Aim for one to three significant memories per episode. Use a subtle notice like “She’ll remember that” sparingly. A later consequence might be as small as an unexpected invitation.
-- **The episode history** condenses completed episodes. The world, existing relationships and larger unanswered questions carry over. A solved case stays solved.
+- **The archive** keeps one readable recap per episode. Include lasting relationships, open commitments and keepsakes or achievements actually earned. The development preset places it once before the collapsed console. Card styling can follow later.
+- **The handoff** should capture current consequences and who learned them as a short, reviewed JSON record after the epilogue. After eight episodes the archive holds eight recaps. The next chat receives one updated selection. Returning a recorder in the epilogue settles the promise even if the closing recap still lists it as outstanding. [SillyTavern experiment](PIXEL-MEMORY.md#english)
 
 ### Future achievements
 
@@ -567,9 +568,9 @@ A bond, recurring duty or lasting consequence can give a supporting NPC an endur
 
 Only an identifiable lead or VIP whose role is apparent in play can receive a new voice color. A name, a speaking part or a role known only to the author is insufficient. After promotion, apply the color from the first eligible spoken line. Preserve existing assignments. Otherwise use `∅`, including when the palette is full.
 
-Within a chat, `VIP |` in the existing `<persona>` field identifies the profile. The minor secret stays in `<private>` in the state panel behind the spoiler warning. The current save carries over between episodes.
+Within a chat, `VIP |` in the existing `<persona>` field identifies the profile. The minor secret stays in `<private>` in the state panel behind the spoiler warning. An epilogue in the same chat preserves the save.
 
-For a **new chat**, the player can request a short note and save it in the character’s shared worldbook entry. Here is an example with a promise already made in play.
+For a **new chat**, the player can request a short note. Stable traits can live in their own worldbook. Keep personal consequences and promises with the corresponding playthrough. Here is an example of a promise already made in play.
 
 > OOC: Please write a short lorebook note for Mark as a returning VIP.
 
@@ -577,7 +578,7 @@ For a **new chat**, the player can request a short note and save it in the chara
 
 The note includes only disclosed information. It omits private secrets and locked facts. The request leaves both the character’s role and the worldbook untouched. Without a transferred save, a new chat can only use the information supplied. Put episode-specific consequences in `carry` where relevant.
 
-A future extension could handle this transfer directly in the worldbook and update the same character’s existing entry.
+A future extension could update the handoff for the selected playthrough. Keep the published episode book and the personal copy of the chat starter separate.
 
 ## Memory and display
 

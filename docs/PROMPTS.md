@@ -730,6 +730,11 @@ On December 16, 2026 a pre-integration comparison used excerpts and a draft. Sev
 
 **English.** Order is unchanged. The static check verifies the character card boundaries. The existing `new_example_chat_prompt` field labels each example in 55 as a voice sample. The greeting belongs to the history in 56. 07 preserves player agency from the opening. 44 accounts for expertise from persona or profile once before a check. 52 carries the chat-specific public episode brief. Give VIPs attributed samples in their own lorebook entries. Select generation types explicitly for protected lorebook entries. An OOC question in normal chat can activate a keyword.
 
+### Pilotfolge · Pilot episode
+
+- **07, 17, 40, 45, 59, 64** · [Einmaliger Abschluss](PIXEL-ANTITHESIS.md#abschluss-des-pilotfalls) mit eigenem Fallzähler in den bisherigen Tracks. Der Epilog bleibt spielbar. · One public recap, one episode track with its own turn count and an open epilogue.
+- **09, 41** · [Übergabeprobe](PIXEL-MEMORY.md#ein-chat-je-episode) mit bekannter Vorgeschichte. Eine im Gruß unterstellte Zusage bindet erst nach Bestätigung. · A [reviewed handoff](PIXEL-MEMORY.md#english) supplies prior history. The player must adopt a promise attributed to them in the greeting.
+
 ### Nach dem Alpha-Export · Since the alpha snapshot
 
 | IDs | Arbeitsfassung | Development preset |

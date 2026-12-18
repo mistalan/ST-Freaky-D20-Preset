@@ -549,6 +549,20 @@ if (preset.name === 'Vexa-SFW-Dev') {
     assert.match(arc, /Accept an early solution.*evidence/);
     assert.match(gun, /w1 .*w2 .*w3 .*Age is descriptive only/);
     assert.match(gun, /player following accessible evidence can act immediately/);
+    assert.match(gun, /greeting facts valid under <player_agency>.*unaccepted PC commitments/);
+    // A recap cannot create an obligation, repeat a reward or serve as a save.
+    assert.match(active.get(firstTurnId).content, /episode_carry is prior history.*Never replay.*inherit turns/);
+    const ending = arc.match(/<episode_end>\n([\s\S]+?)\n<\/episode_end>/)?.[1];
+    assert(ending && ending.includes('Disabled, no selected plan or already closed'));
+    for (const outcome of ['SUCCESS', 'PARTIAL', 'FAILURE', 'ALTERNATE', 'ABANDONED', 'SKIPPED']) {
+        assert(ending.includes(outcome), 'Missing episode outcome ' + outcome);
+    }
+    assert.match(ending, /public recap.*important bonds.*actually earned.*hidden answers/);
+    assert.match(lint, /<fn:stateLint>[\s\S]*?actual outcomes.*Check the episode outcome once per <episode_end>/);
+    assert.match(rules, /Explicit OOC quit.*On PAUSE.*defer recording it to the next PLAY/);
+    assert.match(boot, /episode exits since last PLAY.*without another recap or case turn/);
+    assert.match(template, /EP id \| active\/paused\/closed \| turns \| start date\/time \| result/);
+    assert.match(tail, /<page:output>[\s\S]+?<episode_end> after the scene unless already given on PAUSE.*End with one complete <internal_states>/);
     assert.match(boot, /OOC corrections and directions since the last PLAY.*<gmnotebook> on this PLAY/);
     assert.match(notebookRule, /recall questions[\s\S]+confirmed correction to its actual field[\s\S]+Legacy thread/);
     assert.match(template, /<ent>\[R\|D\].*<gmnotebook>/);
@@ -907,6 +921,11 @@ if (preset.name === 'Vexa-SFW-Dev') {
     const noMain = displayStates('<state:tracks><main>∅ | ∅ | obj:∅ | 0/0 | pressure:none</main>'
         + '<track>SIDE Kai | offered | ∅ | ∅ | ∅</track></state:tracks>');
     assert(noMain.includes('track-main-card') && noMain.includes('obj:∅') && noMain.includes('track-entry'));
+    // The episode uses the current track renderer alongside optional side quests.
+    const ep = displayStates('<state:tracks><track>EP E03 | closed | 6 | Fri 17:40 | PARTIAL Fri 17:52</track>'
+        + '<track>SIDE Kai | dropped | ∅ | ∅ | ∅</track></state:tracks>');
+    assert.equal(ep.match(/class="track-entry"/g)?.length, 2);
+    assert(ep.includes('EP E03') && ep.includes('PARTIAL Fri 17:52') && ep.includes('SIDE Kai'));
     // Words in the description are not beat statuses. Only current actions get a marker.
     const options = '<beat>Door | LOCKED | D:A</beat><beat>Key | UNLOCKED | D:∅</beat>';
     assert(!displayStates(options).includes('arc-beat current'));

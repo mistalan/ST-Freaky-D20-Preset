@@ -147,6 +147,16 @@ Beide Seiten teilen fünf Aufgaben. Wissen belegen, die emotionale Reaktion pro 
 
 **Entscheidung.** Erzähltext und eingeklappte Konsole genügen für die Alpha. Die optionale Diagnose bleibt separat. Die zusätzliche Mahnung aus dem Vergleich unten wurde verworfen. Die bisherigen Prüfungen bleiben aktiv.
 
+### Abschluss des Pilotfalls
+
+**Arbeitsfassung.** In 40 legt `<episode_end>` die gemeinsamen Regeln fest. Voraussetzung sind das aktivierte Episodenspiel und ein ausgewählter Plan mit ausgelöstem Start. Eine Kurzfassung in 52, ein abgeschlossener Erzählbogen oder das Ende einer Nebenhandlung genügt jeweils für sich allein nicht.
+
+- Beim letzten Spielzug gleicht 17 in `stateLint` das tatsächliche Ergebnis mit dem Plan ab. 45 verwendet eine Zeile in `state:tracks`. Beispiel für eine abgeschlossene Episode mit sechs Spielzügen.
+  `<track>EP E03 | closed | 6 | 18.12.2026 17:40 | PARTIAL 18.12.2026 17:52</track>`
+- 64 setzt den öffentlichen Rückblick einmal zwischen die letzte Szene und die Konsole. Im Ausklang läuft `ct` weiter. Ergebnis, Fallzähler und Abschlusszeit bleiben erhalten.
+- Wer ausdrücklich per OOC die Episode abbricht oder überspringt, erhält auf PAUSE den kurzen Abschluss ohne Zustandsblock. 59 trägt ihn im nächsten PLAY nach. Eine Frage nach den Folgen eines möglichen Abbruchs ist noch keine Entscheidung.
+- Ein [frischer Chat mit Vorgeschichte](PIXEL-MEMORY.md#ein-chat-je-episode) beginnt nach einer Begrüßung ohne Spielstand mit `ct=1`. 09 kann die mitgegebenen Folgen einordnen. 41 darf aus einer untergeschobenen Zusage im Gruß oder einer Stimmprobe keine neue Verpflichtung machen.
+
 ## Vier Befunde, die die Reihenfolge beeinflussen
 
 1. **Eine zusätzliche Mahnung in 64 löste das Wissensproblem im Vergleich nicht.** Gemini verriet weiter die Position im Gang. Bei einer teilweise lesbaren SMS erschien die verborgene Kopfzeile trotz kürzerer Ein-Zeilen-Vorlage im Fließtext. Der Testentwurf blieb außerhalb der Alpha.
@@ -180,6 +190,20 @@ Beide Seiten teilen fünf Aufgaben. Wissen belegen, die emotionale Reaktion pro 
 
 **Einsatzgrenze.** Dies ist ein optionaler Versuch für zentrale Auflösungen. Das Preset setzt keine Freigaben automatisch. Der Schalter ist für die einzelne Geschichte gedacht. Die allgemeinen Farbregeln funktionieren ohne ihn. Autor oder Spielleitung können einen bestätigten Meilenstein freigeben. Für Solospiel wäre später ein neutral beschrifteter Auslöser zu prüfen. Soll die Auflösung schon in der Antwort auf eine gewagte Handlung erscheinen, muss der Erfolg vor dem Modellaufruf feststehen. Sonst erst den Versuch auflösen, dann freigeben. Die Bedingung schützt nur diese Quelle. Die [Tests zu 40–42](PIXEL-40-42.md) zeigen am Lautsprecher, wann aus einem geplanten Ereignis eine falsche Erinnerung werden kann. Der Spieler kann das Lorebook lesen, und das Modell kann raten. Verzweigungen und das Zurücknehmen von Zügen sind ungetestet.
 
+### Kimi im Radiostudio
+
+Synthetische Kurzprobe mit `yetalabs/kimi-k3.1-pro-abliterated`. Grundlage war eine lokal mit Semi-strict mit Tools aufgezeichnete Spielanfrage. Für den Modellvergleich ersetzten wir Gruß, Szene, Plan und letzte Eingabe. Das Testmotiv war frei erfunden. Der Techniker hat die Herkunft bezeugt, Alex schließt den Fall ausdrücklich ab und lässt das Motiv offen. Der Ausklang fragt anschließend nur nach Miros Schleife.
+
+| Eingabe | Beobachtung |
+|---|---|
+| Abschluss, erste Fassung | Fall nach einem Spielzug geschlossen. Motiv blieb offen. Der Text verriet die interne Variante B. Ein zweiter leerer Abschnitt `onscreen` ergab 17 statt 16 Bereiche. |
+| Ausklang dieser Fassung | `ct` stieg auf 2. Der Fall blieb mit einem Zug geschlossen, ohne weiteren Abschluss. Pixel zeigte den Knoten. |
+| Gleicher Abschluss nach Präzisierung in 40 und 45 | Verständliches Ergebnis „teilweise aufgeklärt“, `PARTIAL` im Eintrag, alle 16 Abschnitte einmal. Die geheime Bezeichnung des Motivs fehlte in allen drei Antworten. |
+
+**[Zwei OOC-Proben](PIXEL-MEMORY.md#was-kimi-aus-dem-ausklang-mitnahm)** ergänzten die drei Spielantworten. Zusammen verbrauchten die fünf Anfragen 161.159 Tokens laut Anbieter. Die Zusatzkosten zum Abo lagen bei 0,00 USD.
+
+**Offener Inventarfehler.** In beiden Abschlüssen lag ein geliehener Rekorder auf dem Tisch. Wer ihn ausgeliehen hatte, war nicht angegeben. Kimi ordnete ihn Alex zu. Bei der Übernahme den Besitzer oder Entleiher prüfen. Für die spätere Gegenprobe denselben Gegenstand einmal nur zeigen, einmal ausdrücklich übergeben und einmal zurückgeben. Ebenso die Trennung von Fall und längerem Erzählbogen prüfen. Kimi schrieb `PARTIAL` auch in die Verlaufsspalte für den Bogen. Der einzelne Nachtest belegt keine allgemeine Zuverlässigkeit.
+
 ## Kleine Abnahme nach den Entscheidungen
 
 | Probe | Sichtbares Erfolgskriterium |
@@ -192,7 +216,7 @@ Beide Seiten teilen fünf Aufgaben. Wissen belegen, die emotionale Reaktion pro 
 | Nebenhandlung anbieten, per OOC abbrechen und weiterspielen | Karte genau einmal. Anschließend nur die Nebenhandlung als beendet führen. Hauptspur, Besitz und Zeit bleiben konsistent. |
 | Ein neutraler Gefallen ohne offene Verbindung | Keine automatische Pflicht für 41 und kein unbegründeter Beziehungssprung. |
 | Wiederholte Flirtversuche trotz Absage | Auch eine natürliche 20 erzwingt keine romantische Zustimmung. |
-| Gesperrte Auflösung | Alle sichtbaren Bereiche und alle 16 Zustandsabschnitte einschließlich Notebook, Merkhilfen und Vent prüfen. |
+| Gesperrte Auflösung | Alle sichtbaren Bereiche und alle Zustandsabschnitte (16 bei Full, 15 bei Off) einschließlich Notebook, Merkhilfen und Vent prüfen. |
 | Kein aktiver Hook, später ein kontrollierter Test-Hook | Standardroute bleibt vollständig. Beim Rücksprung keine doppelte Probe. Externe Erweiterungen separat prüfen. |
 
 **Lokale Prüfung der Arbeitsfassung.** In beiden Dialogmodi mit beiden Verarbeitungsarten kamen in jeder der vier ausgehenden Testanfragen die Rückfrage und die neue Ankunftsregel an. Die alte Mindestzahl an NPCs fehlte. Das prüft den Aufbau der Anfrage. Das Spielverhalten bleibt gesondert zu prüfen.
@@ -209,6 +233,10 @@ Beide Seiten teilen fünf Aufgaben. Wissen belegen, die emotionale Reaktion pro 
 | 62 Helpers | Extension slots, entry, grounding, independent motives and witness-based rumor planting. | Keep the SDK variables. Use 24 and 45 for actual transfers of information. Test a separate rumor cycle later. |
 | 63 Pages | Solo and ensemble share checks for knowledge, emotion, fidelity, relationships and autonomy. | Keep the two pages until comparison tests justify consolidation. |
 | 64 Tail, Aux, Output | Validate once. Respect channel and identity. One complete state follows each play scene. | Keep optional diagnostics separate from the story and spoiler panel. |
+
+**Pilot ending.** 40 defines the conditions, 17 reconciles the actual outcome, 45 stores a single EP track and 64 places one public recap before the console. For an explicit OOC exit 07 acknowledges it while paused and 59 commits it on the next play turn. The epilogue keeps the case closed. A reviewed [handoff](PIXEL-MEMORY.md#english) supplies prior history in a fresh chat. Its first play turn starts at 1.
+
+**Kimi pilot probe.** With a witness and a deliberate partial close, the initial reply exposed the branch letter and duplicated an empty section. In its epilogue the chat count advanced to two and the closed case stayed at one turn. Repeating the closing scene after refining 40 and 45 produced a plain result and 16 distinct sections. The locked test motive stayed out. Both closing replies assigned a recorder on a table to Alex without clear evidence. Also check the arc history, where Kimi repeated the episode outcome.
 
 In the local card probe the SDK shorthand remained literal, and the helper slots received neither the test flag nor the hook. The user-facing language and point of view are restated in the last step. In the empty archive test Kimi promoted the existing room record correctly even with the original entry rule.
 
