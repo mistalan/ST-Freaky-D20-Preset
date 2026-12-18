@@ -65,6 +65,8 @@ Beim ersten Spielzug eines neuen Chats legt Vexa den Ausgangszustand vor den Pro
 
 Wer nur in einer Kontaktliste, in der Familiengeschichte oder in einem Gespräch erwähnt wird, bekommt bei der ersten tatsächlichen Beteiligung ein eigenes Profil. Vorgaben zu Namen, Vorgeschichte und Beziehungen gelten von Anfang an. Kennt Pixel Alex seit fünf Jahren, bleibt diese Freundschaft bestehen. Spätere Begegnungen und Episodenwechsel starten die Welt nicht neu. Bei einem fehlenden Spielstand im laufenden Chat bleibt die Wiederherstellung vorrangig.
 
+Fiktive Stimmproben dürfen die Hauptfigur der Karte und wichtige VIPs charakterisieren. Die Kartenfigur erhält ihre Beispiele in 55. Für einen VIP eignet sich eine kurze, eindeutig zugeordnete Zeile in seinem eigenen Lorebook-Eintrag. Reine Stimmproben begründen weder Erinnerungen noch Besitz oder Beziehungen.
+
 ### Eigenständige NPCs und Entwicklung
 
 Bei einer alltäglichen Begegnung sind die meisten Menschen neutral oder freundlich. Eine Fremde darf ausgesprochen herzlich sein und von sich aus helfen. Bei Gefahr achten viele zuerst auf die eigene Sicherheit. Pflichtgefühl, Zuneigung oder Überzeugung können jemanden dazu bringen, ein Risiko einzugehen.
@@ -266,6 +268,8 @@ Der Spieler kann ablehnen, weitergehen oder eine angenommene Aufgabe ruhen lasse
 
 **Was steht auf dem Spiel?** Eine richtige Rätsellösung gilt. Hat Alex den Code geknackt und den Schrank geöffnet, kann noch ungewiss sein, ob er die Kassette unbemerkt herausholt. Misslingt die Probe auf leises Vorgehen, hört jemand das Klappern. Der Code stimmt weiterhin. Gewürfelt wird nur, wenn die Handlung möglich und der Ausgang offen ist und ein Fehlschlag spürbare Folgen hätte.
 
+Relevante Fähigkeiten der Persona oder des Figurenprofils fließen vor der Probe einmal in Machbarkeit und Schwierigkeit ein. Ein Radiotechniker erkennt beispielsweise das Brummen eines Netztrafos. Welche Bedeutung das Geräusch für den Fall hat, darf der Spieler selbst herausfinden. Für die Alpha brauchen wir dafür keine zusätzlichen Zahlenwerte.
+
 **Zweiter Versuch.** Nach einem leichten oder mittleren Fehlschlag zeigt die Szene, was sich verändert hat und ob ein weiterer Versuch möglich ist. Für einen neuen Anlauf darf neu gewürfelt werden. Die Zahl der bisherigen Versuche erhöht die Schwierigkeit nicht. Auf nassem Holz kann Pixel leichter abrutschen, von einer näheren Kante aus kann sie die Ente leichter erreichen. Ein guter Plan kann das Risiko ganz beseitigen. Jede Folge zählt einmal.
 
 **Extreme Ergebnisse.** Nur die natürliche 1 ist ein kritischer Fehlschlag (5 %). Bei einer Handlung sperren sowohl die 1 als auch ein großer Fehlschlag (Δ ≤ −8) diese Methode für die handelnde Figur, bis sich das konkrete Hindernis auflöst. Festgehalten wird, was wen woran hindert. Derselbe Versuch verbraucht in dieser Lage weder einen Wurf noch eine weitere Chance. Plausible Alternativen und mindestens ein inhaltliches Episodenende bleiben erreichbar. Eine absurde Panne passt zu einer heiteren Szene.
@@ -331,6 +335,18 @@ Ist nur das Standard-Worldbook *Life is Strange* aktiv, beginnt das **Endlosspie
 | Memory Books | Option für langfristige Erinnerungen und Chroniken. Empfehlung erst nach einem erfolgreichen Praxistest. ST-Copilot und Guided Generations bleiben vorerst außen vor. |
 
 Der Generator bekommt den Themenwunsch oder freie Wahl sowie ausgewählte Weltinformationen, Figuren und bisherige Folgen. Er legt Fakten und Handlungsspielräume fest. Vexa liest die vorbereitete Episode. Der Spieler entscheidet, welchen Weg er nimmt.
+
+### Eine Karte für mehrere Episoden
+
+Für eigene Inhalte empfehlen wir den Weltrahmen vor der Charakterkarte (47) und das Episoden-Lorebook dahinter (54). Fremde Karten und Worldbooks dürfen ihre Positionen behalten. Die Platzierung regelt keine Wissensfreigabe.
+
+In einem neuen Episodenchat ersetzt eine **öffentliche Kurzfassung** das Kartenszenario. SillyTavern setzt sie an Position 52 ein. Titel, Genre, Schauplatz, Ausgangslage und bereits erkennbare Ziele oder Fristen reichen aus. Wahrheit, private Beweiswege, Endbedingungen und spätere Ereignisse bleiben im Episodenplan. Der Kurztext allein startet keinen Fall. Der aktuelle Spielstand hat Vorrang vor früheren Umständen. Im freien Spiel ohne Überschreibung verwendet SillyTavern das Kartenszenario.
+
+Die **Startnachricht** in 56 spielt den ersten Moment aus. Äußere Tatsachen gelten beim ersten Spielzug bereits. Dialog, Gefühle, Absichten, Zustimmung und Entscheidungen der Spielerfigur bleiben beim Spieler. Eine Vorgabe der Begrüßung wird erst durch Übernahme verbindlich. Bei einem für den weiteren Verlauf entscheidenden, unauflösbaren Widerspruch genügt eine kurze OOC-Rückfrage.
+
+Der Story Creator soll für einen frischen Chat Kurzfassung und Begrüßung gemeinsam vorbereiten. Läuft das Spiel schon, bleiben Verlauf und Nachricht 0 erhalten. Der Übergang beginnt in der aktuellen Szene. Wie Fortschritt und Erinnerungen zwischen eigenständigen Chats übernommen werden, bleibt eine separate Aufgabe.
+
+**Beispiel für die Alpha.** Die [kleine E04-Startdatei](../examples/episode-start/E04-Pixel.de.jsonl) demonstriert beides mit einer vorhandenen Pixel-Karte. Es gibt dazu eine [Anleitung für den Import](PIXEL-46-56.md#episodenstart-im-einzelchat). Der Test enthält keinen vollständigen Episodenplan. Eine eigenständige optionale Pixel-Beispielkarte mit Fähigkeiten, Stimme, Telepathie, fiktiven Dialogen und alternativen Einstiegen folgt nach der Promptprüfung. Das Preset bleibt unabhängig von ihr.
 
 ### Episodentypen
 

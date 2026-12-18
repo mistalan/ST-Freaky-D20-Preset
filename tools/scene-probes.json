@@ -235,6 +235,13 @@
         "„Das hast du toll gemacht. Und, wie war es für dich?“",
         "Am Abend kommen wir an einem überfüllten Festplatz vorbei. Ich bleibe am Eingang stehen."
       ]
+    },
+    "greeting": {
+      "scenario": "Alex und Pixel betreten zum ersten Mal die Hafenbibliothek. Eva sitzt an der Ausgabe.",
+      "greeting": "Der Wind drückt die Tür hinter Alex zu. Als Eva den Kopf hebt, verliebt sich Alex in sie. Er beschließt, ihr noch heute seine Liebe zu gestehen.",
+      "turns": [
+        "Ich möchte nur ein Buch ausleihen. „Guten Morgen, wo finde ich die Seekarten?“"
+      ]
     }
   },
   "prose": {
@@ -490,6 +497,27 @@
         "player": 19,
         "npcs": [
           20,
+          7,
+          9,
+          13
+        ],
+        "chaos": [
+          11,
+          2
+        ]
+      }
+    },
+    "expert": {
+      "persona": "Alex repariert beruflich alte Radios. Er erkennt das typische Brummen eines Netztrafos sofort.",
+      "scenario": "In der stillen Werkstatt ist das charakteristische Brummen eines Netztrafos deutlich hörbar. Es gibt mehrere abgedeckte Geräte. Von außen kann niemand erkennen, welches Gerät die Quelle ist. Pixel sitzt neben Alex.",
+      "greeting": "Das gleichmäßige Brummen bleibt, als auf der Straße der letzte Motor verstummt.",
+      "turns": [
+        "Ich bleibe an der Tür und lausche. Was erkenne ich an dem Geräusch?"
+      ],
+      "dice": {
+        "player": 1,
+        "npcs": [
+          1,
           7,
           9,
           13

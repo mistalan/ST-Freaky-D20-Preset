@@ -724,11 +724,11 @@ On December 16, 2026 a pre-integration comparison used excerpts and a draft. Sev
 
 ### 46–56 · Platzhalter und Lorebook / Markers and lorebook
 
-[Spielprobe, Schlüsselwörter, OOC und Quiet](PIXEL-46-56.md) · [English](PIXEL-46-56.md#english)
+[Spielprobe, Schlüsselwörter, OOC und Quiet](PIXEL-46-56.md) · [E04 importieren](PIXEL-46-56.md#episodenstart-im-einzelchat) · [English](PIXEL-46-56.md#english)
 
-**Deutsch.** Die Reihenfolge bleibt erhalten. Der statische Test sichert die Grenzen der Charakterkarte. Das bestehende Feld `new_example_chat_prompt` kennzeichnet jeden Beispieldialog in 55 als Stimmprobe. Die Begrüßung gehört zum Verlauf in 56. Für gesperrte Lorebook-Einträge die Aufruftypen ausdrücklich auswählen. Eine normale OOC-Frage kann ein Schlüsselwort aktivieren.
+**Deutsch.** Die Reihenfolge bleibt erhalten. Der statische Test sichert die Grenzen der Charakterkarte. Das bestehende Feld `new_example_chat_prompt` kennzeichnet jeden Beispieldialog in 55 als Stimmprobe. Die Begrüßung gehört zum Verlauf in 56. 07 wahrt die Entscheidungsfreiheit des Spielers ab dem Einstieg. 44 berücksichtigt Fähigkeiten aus der Persona oder dem Figurenprofil einmalig vor einer Probe. 52 liefert bei unseren Episoden die öffentliche Kurzfassung des Chats. VIP-Stimmproben eignen sich für den eigenen Lorebook-Eintrag. Für gesperrte Lorebook-Einträge die Aufruftypen ausdrücklich auswählen. Eine normale OOC-Frage kann ein Schlüsselwort aktivieren.
 
-**English.** Order is unchanged. The static check verifies the character card boundaries. The existing `new_example_chat_prompt` field labels each example in 55 as a voice sample. The greeting belongs to the history in 56. Select generation types explicitly for protected lorebook entries. An OOC question in normal chat can activate a keyword.
+**English.** Order is unchanged. The static check verifies the character card boundaries. The existing `new_example_chat_prompt` field labels each example in 55 as a voice sample. The greeting belongs to the history in 56. 07 preserves player agency from the opening. 44 accounts for expertise from persona or profile once before a check. 52 carries the chat-specific public episode brief. Give VIPs attributed samples in their own lorebook entries. Select generation types explicitly for protected lorebook entries. An OOC question in normal chat can activate a keyword.
 
 ### Nach dem Alpha-Export · Since the alpha snapshot
 

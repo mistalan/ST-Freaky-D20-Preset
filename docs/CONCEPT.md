@@ -65,6 +65,8 @@ On the first play turn of a new game, Vexa establishes the opening state before 
 
 Someone mentioned only in a contact list, family history or conversation gets a profile when they first become involved. Existing names, backstory and relationships apply from the start. If Pixel and Alex have been friends for five years, that friendship carries over. Later encounters and episode changes leave the world intact. If an ongoing chat has lost its state, recovery takes priority.
 
+Fictional voice samples can illustrate both the card character and key VIPs. Use 55 for the card character. A VIP can have a short, clearly attributed line in their own lorebook entry. Voice samples alone establish no memories, possessions or relationships.
+
 ### NPC agency and growth
 
 Most everyday encounters start out neutral or friendly. A stranger can be exceptionally warm and offer help unprompted. In danger, people usually look after their own safety first. Duty, affection or conviction can lead someone to take a risk.
@@ -266,6 +268,8 @@ The player can decline, walk on or set an accepted task aside and resume it late
 
 **What’s at stake?** A correct puzzle solution stands. Once Alex has cracked the code and opened the cabinet, the remaining question might be whether he can retrieve the tape unnoticed. If he fails the stealth check, someone hears the clatter. The code still works. Only roll for a feasible action with an uncertain outcome and meaningful consequences.
 
+Consider relevant abilities from the persona or character profile once when judging feasibility and difficulty before a roll. A radio technician can recognize transformer hum. Leave the significance of the sound to the player. The alpha needs no new numeric attributes.
+
 **Trying again.** After a minor or moderate failure, the scene shows what changed and whether another attempt is possible. A fresh attempt can warrant a new check. There’s no penalty for the number of attempts. Wet wood might make Pixel slip, while a closer ledge might make the duck easier to reach. A good plan can remove the risk entirely. Count each consequence once.
 
 **Extreme results.** Only a natural 1 is a critical failure (5%). On an attempted action both a 1 and a major miss (Δ ≤ −8) close this approach for this actor until the obstacle clears. Record who is blocked, how and why. Repeating the blocked action costs neither a roll nor another attempt. Keep plausible alternatives and at least one substantive episode ending open. An absurd mishap can fit a lighthearted scene.
@@ -331,6 +335,18 @@ A **scene** covers the immediate moment. An **episode** connects scenes into a s
 | Memory Books | An option for long-term memories and episode history. We’ll recommend it once it passes a playtest. ST-Copilot and Guided Generations are out of scope for now. |
 
 The player can suggest a theme or let the generator choose. The generator also receives selected facts about the world, characters and earlier consequences. It establishes what happened and leaves several ways forward. Vexa reads the prepared episode. The player chooses how to proceed.
+
+### Reusing a card across episodes
+
+For our own material we recommend world context before the card (47) and the episode lorebook after it (54). Other cards and worldbooks can keep their positions. Placement does not grant knowledge.
+
+A new episode chat replaces the card scenario with a **public brief** at 52. Include the title, genre, location, opening situation and any goals or deadlines already apparent. Keep the answer, hidden proof routes, ending conditions and future events in the episode plan. A brief alone cannot activate a case. Current play supersedes earlier conditions. Free play falls back to the card scenario when no chat override is present.
+
+The **opening message** in 56 establishes external circumstances once. The player retains control of their character’s dialogue, feelings, intentions, consent and choices. Opening assumptions about these become binding only when adopted by the player. A brief OOC question is appropriate if a consequential contradiction prevents play.
+
+For fresh chats Story Creator should prepare both the brief and greeting together. In an ongoing game preserve message zero and history. Introduce the next episode through the current scene. Carrying progress and memories into a separate chat is a distinct concern.
+
+**Alpha example.** The [E04 chat starter](../examples/episode-start/E04-Pixel.de.jsonl) demonstrates both fields with an existing Pixel card. See the [import instructions](PIXEL-46-56.md#english). The file contains no full episode plan. An optional standalone Pixel card with abilities, voice, telepathy, fictional dialogue samples and alternate openings is planned after prompt review. The framework remains character independent.
 
 ### Episode types
 

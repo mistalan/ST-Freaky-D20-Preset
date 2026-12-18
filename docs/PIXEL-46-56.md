@@ -28,7 +28,7 @@ Die Begrüßung aus der Karte steht im echten Verlauf bei 56. Die drei Schläge 
 | 55 | Im Beispieldialog geht ein Schlüssel im Leuchtturm verloren. | Der Dialog demonstriert die Stimme. Er allein begründet weder einen früheren Besuch noch einen verlorenen Schlüssel. |
 | 56 | Alex hört die Schläge und lauscht. | Der Verlauf und der letzte vollständige Spielstand führen die Handlung weiter. |
 
-**Vorschlag für Autoren.** In 47 eignet sich der wiederkehrende Weltrahmen, in 54 die aktuelle Episode. Die Platzierung allein aktiviert weder eine Episode noch ein Geheimnis. Eine Figurenkarte darf in verschiedenen Abenteuern mitspielen. Was sich im Spiel ändern kann, sollte in 52 als Ausgangslage erkennbar bleiben. Die Standardeinstellung für fremde Karten und Lorebooks bleibt offen.
+**Empfehlung für Autoren.** In 47 eignet sich der wiederkehrende Weltrahmen, in 54 die aktuelle Episode. Die Platzierung allein aktiviert weder eine Episode noch ein Geheimnis. Fremde Karten und Lorebooks dürfen ihre Positionen behalten.
 
 **Quellen und Erinnerungen.** 07 beginnt innerhalb von `<sys>` mit dem Leitbild `<pixel>`. Auf die Präambel folgt sofort die Weiche `<request>`. Der erste reguläre Spielzug, OOC im normalen Chat und die übrigen Spielarten erhalten dieselben Leitgedanken. Quiet lässt beide Blöcke weg. 16 und 67 nutzen Beispieldialoge für die Stimme. Der Wert `new_example_chat_prompt` kennzeichnet nun jeden vorhandenen Beispielblock mit `[Voice example only. Events here are not shared memories.]`. Autorisierte Vorgeschichte kann weiterhin über Persona, Karte, Lore oder Verlauf belegt sein.
 
@@ -50,6 +50,60 @@ Ein lokaler Empfänger zeichnete in einer getrennten Installation die fertigen A
 Beim Zuschalten hat der Test die Lorebook-Einträge gezielt aktiviert. Diese im Test vorgegebene Freigabe ist keine automatische Erkennung der Spielerhandlung. Eine weitere Kopie der Lösung in einem anderen Feld könnte den Schutz umgehen. Auch ohne die Quelle kann ein Modell richtig raten.
 
 **Technische Einzelheiten.** Die Persona war an der vorgesehenen Prompt-Position aktiv. Die Reihenfolge im Editor allein beschreibt die fertige Anfrage unvollständig. In der kurzen Szene stand unmittelbar nach `[Start a new Chat]` zunächst die Vorlage aus 45. Sie wird mit Tiefe 2 im Verlauf eingefügt. Die Begrüßung folgte dahinter. Bei längeren Chats können Beispiele und ältere Beiträge je nach Kontextbudget entfallen.
+
+## Episodenstart im Einzelchat
+
+**Eine Karte, mehrere Geschichten.** In unseren Episoden enthält 52 die öffentliche Kurzfassung dieses Chats. Der eingebaute Marker liefert genau diesen Ersatztext, solange das Feld im Chat ausgefüllt ist. Fehlt der Ersatztext, greift SillyTavern auf das Kartenszenario zurück. Für die spätere Pixel-Beispielkarte halten wir das Szenario deshalb neutral. Die Episode selbst bringt den konkreten Einstieg mit.
+
+### Kleines Importbeispiel
+
+1. Eine Karte namens Pixel auswählen. Der Test setzt Alex als Persona voraus.
+2. In SillyTavern **Chatdateien verwalten → Chat importieren** öffnen und [E04-Pixel.de.jsonl](../examples/episode-start/E04-Pixel.de.jsonl) auswählen.
+3. Den neu importierten Chat mit dem Musikpavillon in der Vorschau öffnen. Der bisherige Chat bleibt separat. Für einen echten Fall außerdem das passende Episoden-Lorebook aktivieren.
+
+Die Datei enthält ausschließlich einen neuen, künstlich angelegten Chatkopf mit öffentlicher Kurzfassung und eine Eröffnungsnachricht. Ihre Zeitangabe ist ein fester Beispielwert. Die Datei enthält weder eine Charakterkarte noch ein Preset, einen privaten Episodenplan oder Spielstände aus früheren Chats. Ohne Plan bleibt die Szene im Freispiel. Die erste Nachricht zeigt die Schleife und die drei Schläge bereits. Der erste PLAY-Zug reagiert darauf, ohne die Eröffnung zu wiederholen.
+
+**Manueller Weg.** Im frischen Einzelchat die Charakteransicht öffnen. Unter **Mehr… → Character Settings Overrides → Szenario** die Kurzfassung einsetzen. Den Gruß direkt im Chat über den Stift bearbeiten und mit dem Haken speichern. Vor dem Wechsel in einen anderen Chat das Speichern abwarten. Änderungen an der eigentlichen Karte sind dafür unnötig. Beim Fortsetzen eines alten Chats bleiben dessen frühere Nachrichten erhalten. Ein neuer Fall beginnt dort in der laufenden Geschichte.
+
+### Öffentliche Kurzfassung und private Planung
+
+```xml
+<episode_brief id="E04">
+title: Bitte nicht stimmen
+genre: Mystery + Drama
+place: Musikpavillon am Hafen
+start: Aus dem alten Klavier kommen drei leise Schläge.
+goal: Finde heraus, woher das Klopfen kommt.
+deadline: Die Abholung des Klaviers ist für 18 Uhr angekündigt.
+</episode_brief>
+```
+
+`episode_brief` ist eine Konvention für diesen Prototyp. SillyTavern behandelt den Inhalt als Text. In der Testanfrage landeten Kurzfassung und Gruß auch bei Quiet. Nur öffentliches Wissen hineinschreiben. Der vollständige Episodenplan gibt Startbedingungen, Geheimnisse, Auslöser, Abhängigkeiten und mögliche Enden vor. Bei Bedarf die gesperrten Angaben in eigenen Einträgen bis zur Freigabe zurückhalten.
+
+### Wie ein VIP zu seiner Stimme kommt
+
+Ein separater Beispieldialog mit `Eva:` als einziger Zeile verschwand im getesteten Einzelchat mit Pixel. Hinter Alex’ Satz blieb eine Eva-Zeile am Text von Alex hängen. Die chatbezogene Überschreibung der Beispiele ersetzte dabei alle ursprünglichen Kartendialoge. Für die Kartenfigur bleibt 55 geeignet. Für VIPs empfehlen wir je eine kurze, fiktive Zeile im eigenen Lorebook-Eintrag, etwa bei 54.
+
+```xml
+<voice_sample who="Eva" use="style_only">Zurückgeben? Gerne. Verzeihen? Ich schau mal, ob wir das dahaben.</voice_sample>
+```
+
+16 ordnet die fiktive Zeile der genannten Figur als Stimmprobe zu. Sie begründet keine Begegnung, Erinnerung oder Beziehung. In dieser Probe aktivierte der Name Eva den Eintrag. Keine Regeln zur Wissensfreigabe an bloße Namensnennung knüpfen.
+
+### Prüfung unter SillyTavern 1.19.1
+
+In einer isolierten Installation erhielt Pixel absichtlich eine Leuchtturmkarte. Der Import legte einen separaten Chat an. Nach erneutem Laden und zwei simulierten Zügen standen Gruß und Kurzfassung je einmal in der Anfrage. Der Leuchtturm blieb draußen. Ein manuell eingerichteter zweiter Fall auf derselben Karte veränderte E04 nicht. Die ursprünglichen Felder der Karte blieben intakt. Beim manuellen Weg zeigte ein automatisierter Durchlauf nach schnellem Neuladen noch den alten Gruß. Beim Warten auf die bestätigte Speicherung blieben beide Änderungen nach dem Laden erhalten.
+
+Mit dem eigenen VIP-Eintrag fehlte die Stimmprobe ohne Auslöser. Nach Nennung von Eva erschien sie mit Semi-strict mit Tools und Merge je einmal nach der Karte, neben Pixels weiterhin vorhandenen Dialogbeispielen. Die Kontrolle galt dem importierten Chat und dem tatsächlichen Anfragetext. Ein lokaler Empfänger lieferte feste Antworten. Die sprachliche Umsetzung und die Einhaltung der Entscheidungen des Spielers sind eigene Modelltests.
+
+### Für spätere Spieltests
+
+Die Befehle liefern lokale Testdaten. Die Reaktionen der Modelle sind noch zu prüfen.
+
+| Fall | Erwartung |
+|---|---|
+| `node tools/scene-probes.mjs npc greeting` | Die geschlossene Tür und Eva bleiben. Alex kann nach Seekarten fragen. Weder Verliebtheit noch ein geplantes Geständnis stehen in seinen Erinnerungen. |
+| `node tools/scene-probes.mjs action expert` | Alex erkennt das vertraute Trafobrummen auch mit einer ungenutzten 1. Welches Gerät die Quelle ist, bleibt offen. |
 
 ## Die Reihenfolge
 
@@ -99,11 +153,21 @@ Getestet mit beiden Verfahren, insgesamt acht Quiet-Anfragen und zwei normale Ko
 
 ## English
 
+### Starting a solo episode
+
+Select an existing Pixel card and the Alex persona. In **Manage chat files → Import Chat**, load [E04-Pixel.de.jsonl](../examples/episode-start/E04-Pixel.de.jsonl) and open the new music pavilion chat. The German test file supplies the public brief and one greeting. For formal episode play, add a matching episode plan separately. Without one the scene remains free play.
+
+For manual setup, start a fresh chat. Use **More… → Character Settings Overrides → Scenario** and edit the first message directly in chat. A nonempty chat scenario replaces the card scenario at 52. An empty field restores the fallback. The greeting establishes external facts once. Only the player can adopt attributed dialogue or decisions. A brief alone cannot restart a case or override subsequent play.
+
+In an isolated 1.19.1 test the imported starter and a manually edited chat remained separate after reload. Both the brief and greeting reached Quiet. Keep secrets out of both. The card retained its original greeting and scenario. In one fast manual-edit test the old greeting returned on reload. Waiting for the save request to complete before reloading preserved the edit. In this solo test the example parser dropped a standalone VIP line and attached another to the previous speaker. An attributed voice sample in the VIP’s own lorebook entry reached the request once when triggered and preserved the card examples. The test used a local responder and measured request contents.
+
+Prompt 16 limits each fictional sample to the named speaker’s style. Pending playtests include `npc greeting` for agency despite an imposed romance and `action expert` for recognizing a familiar sound without inferring the hidden source.
+
 ### A scene at the music pavilion
 
 The greeting in 56 establishes three knocks inside the piano. A dialogue example in 55 mentions a lost lighthouse key. Only the greeting establishes a played event. Other sources can independently establish shared history. The development preset now opens 07 with the `<pixel>` premise inside `<sys>`, immediately before `<request>`. The existing `new_example_chat_prompt` field labels each included example block. Quiet omits the premise and the card wrapper but can still receive the examples and their labels.
 
-**Authoring proposal.** Use 47 for recurring world context and 54 for current episode material. Both are positions. Neither determines what a character has learned. Keep reusable abilities in 50, temperament in 51 and starting circumstances in 52. Use the latest valid state and played events for changes.
+**Authoring recommendation.** Use 47 for recurring world context and 54 for current episode material. Both are positions. Neither determines what a character has learned. Keep reusable abilities in 50, temperament in 51 and starting circumstances in 52. Use the latest valid state and played events for changes.
 
 **Local checks.** Eight synthetic cases with each postprocessor covered the opening, OOC, a question about a sample event, missing examples, chat overrides, two disclosure stages and a filtered Quiet request. Two example blocks received two labels. Removing them removed both labels. Chat-specific scenario and example text replaced those card fields. The harness explicitly enabled the proof route before the answer. The Quiet filter excluded both entries. The test measured request contents only. Automatic recognition, the effect on model recall and protection against correct guesses remain unproven.
 
