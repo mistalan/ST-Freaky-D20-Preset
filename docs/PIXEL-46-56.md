@@ -45,6 +45,8 @@ Alle acht Trefferfolgen waren bei Semi-strict mit Tools und Merge gleich. Der Ve
 
 ## Hintergrundaufgaben und 69
 
+**Was ist Quiet?** SillyTavern kann für eine Hilfsaufgabe eine eigene Modellanfrage stellen, etwa um eine Bildbeschreibung zu formulieren. Es entsteht kein regulärer Spielzug. Die Anfrage kann trotzdem Kontext enthalten und Tokens verbrauchen. Eine im Chat getippte OOC-Frage läuft unter Normal. Quiet ist auch vom internen Denken des Modells unabhängig.
+
 Für diesen zweiten Test lag die Lösung als eigener konstanter Eintrag hinter der Karte. Die Aufgabe war eine Bildbeschreibung. 69 war aktiv. Die Spielregeln aus 07 und die Würfel fehlten erwartungsgemäß.
 
 | Eingrenzung des geschützten Eintrags | Quiet mit `skipWIAN=false` | Quiet mit `skipWIAN=true` | Normaler Zug |
@@ -63,5 +65,7 @@ Keep the public scene and the unrevealed solution in separate entries. For the p
 We verified the order of the eight dynamic markers in a separate SillyTavern 1.19.1 installation. Only description, personality and scenario sit inside the card wrapper. World Info, persona, examples and history remain outside.
 
 Two sets of eight chat requests gave the same result under Semi-strict with Tools and Merge. With a two-message scan, a literal phrase in an OOC question or in the previous Story Notes activated the entry. A paraphrase describing the actual action missed it. Authoring should distinguish text matches, player actions and actual knowledge.
+
+Quiet is a separate generation for a utility task such as drafting an image description. It can still carry context and use tokens. An OOC message typed in chat uses Normal. Neither operation controls the model’s internal reasoning.
 
 Eight local Quiet requests and two regular control turns confirmed that the per-entry trigger filter kept the protected entry out of Quiet while preserving public lore. The `skipWIAN` flag alone did not remove the Before/After entries on this path. All replies in this marker test were simulated locally. The result establishes what reached the request, without assessing model behavior. Keep the entry inactive until disclosure when it must remain outside context. No live lorebook or marker was changed.

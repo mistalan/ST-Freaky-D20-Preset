@@ -419,7 +419,18 @@ assert.doesNotMatch(rules + mechanics + dnd + action, /hostile first|spoiler que
 assert.match(dnd, /Preserve valid deductions[\s\S]+<epistemic_contract>/);
 assert.match(dnd, /Only a natural 1 → critical failure \| natural 20 → critical success/);
 assert.equal(dnd.match(/critical failure/gi)?.length, 1, 'Only the unmodified 1 can critically fail');
-assert.match(dnd, /^Δ≥8 critical success \| 0…7 success \| −3…−1 minor failure \| −7…−4 moderate failure \| Δ≤−8 major failure\.$/m);
+if (preset.name === 'Vexa-Pixel-Alpha' && preset.extensions.regex_scripts.length === 153) {
+    // The frozen alpha snapshot predates the new d20 rules.
+    assert.match(dnd, /^Δ≥8 critical success \| 0…7 success \| −3…−1 minor failure \| −7…−4 moderate failure \| Δ≤−8 major failure\.$/m);
+} else {
+    assert.match(dnd, /^Δ≥8 masterful execution \(no bonus\) \| 0…7 success \| −3…−1 minor failure \| −7…−4 moderate failure \| Δ≤−8 major failure\.$/m);
+    assert.match(dnd, /A natural 20 on an actual check earns exactly one small, tangible extra/);
+    assert.match(dnd, /Check world\.obstacles before spending a slot or attempt.*still blocked approach costs neither/);
+    assert.match(dnd, /After a minor or moderate miss \(−7…−1\).*without an attempt penalty/);
+    assert.match(dnd, /On a natural 1 or a major failure \(Δ≤−8\) for an attempted action,.*even with attempts left.*world\.obstacles.*material change removes it/);
+    assert.match(action, /Show the one earned advantage/);
+    assert.doesNotMatch(dnd + action, /After any noncritical miss|Δ≥8 critical success|critical success may also earn/);
+}
 assert.match(dnd, /Same conditions → same DC[\s\S]*close only that actor's specific approach in this situation/);
 
 assert.match(mechanics, /\{\{if \.userDiceCall\}\}.*userDiceCall.*npcDiceCall.*\{\{\/if\}\}/);
@@ -453,11 +464,12 @@ assert.deepEqual([...template.matchAll(/^<\/state:([A-Za-z_]+)>$/gm)].map(m => m
 assert(template.includes('FINAL PLAY CHECK: ' + stateNames.length + ' sections'));
 if (preset.name === 'Vexa-SFW-Dev') assert(modularAtlas, 'Missing Atlas switch');
 if (modularAtlas) {
-    assert.match(dnd, /On a natural 1 for an attempted action,.*even with attempts left.*world\.obstacles/);
     const full = atlasBranch(enabledText, true);
     const off = atlasBranch(enabledText, false);
     assert.equal(atlasBranch(active.get(atlasId).content, false).trim(), '');
     assert.match(full, /<internal_atlas_spec>\nPERSISTENCE:[\s\S]*<\/internal_atlas_spec>/);
+    assert.match(full, /Small passages within a room.*Preserve actual measurements.*No extra tile/);
+    assert.match(full, /actual entry by \{\{user\}\} only → loc_load→loc_rend/);
     assert.equal(full.match(/➤ <fn:atlas>/g)?.length, 2);
     assert.match(full, /<state:locations>[\s\S]+<map_index>[\s\S]+<loc_rend>[\s\S]+<\/state:locations>/);
     assert.doesNotMatch(off, /internal_atlas_spec|fn:atlas|loc_(?:rend|load)|state:locations|active_map_id|active_level|map_index|<grid>|<bbox>|<occupants>|\bcoordinates\b|\bgeometry\b|room_id|\.sfwAtlas/i);
@@ -471,7 +483,10 @@ if (modularAtlas) {
     for (const text of [full, off]) {
         assert.match(text, /➤ <fn:scene_entry> once, even if empty/);
         assert.match(text, /<fn:scene_entry>\n[\s\S]+?⇤\n<\/fn:scene_entry>/);
-        assert.match(text, /Check access, doors and stairs/);
+        assert.match(text, /Check access, doors and stairs.*clearance.*width, height and load/);
+        assert.match(text, /Keep real dimensions fixed.*Body lengths/);
+        assert.match(text, /<obstacles>.*who is blocked from which approach and why.*<\/obstacles>/);
+        assert.match(text, /Protect undiscovered proof routes and trigger details.*Its contents still require access/);
         assert.match(text, /<ct>\[PLAY count .*previous PLAY ct \+ 1.*attempt numbers.*<\/ct>/);
         assert.match(text, /Carry unchanged persistent records forward.*no applicable entries/);
         assert.match(text, /FINAL PLAY CHECK: 1[56] sections in order, matching opening and closing tags/);

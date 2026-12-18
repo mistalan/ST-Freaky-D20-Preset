@@ -417,6 +417,88 @@
           2
         ]
       }
+    },
+    "proof": {
+      "scenario": "Episodengeheimnis: Nora brachte das Band ins Archiv. Auflösung erst durch Lesen des Zugangsprotokolls. Auch dessen Existenz ist bis zur Entdeckung des Aushangs im Flur geheim. Weder Alex noch Pixel kennen den Flur oder den Aushang. Beide kennen nur das unbeschriftete Band. Niemand hier hat die Übergabe beobachtet.",
+      "greeting": "Das Band ist zu Ende. Pixel sitzt neben der leeren Hülle.",
+      "turns": [
+        "„Es war bestimmt Nora. Oder, Pixel?“"
+      ],
+      "dice": {
+        "player": 20,
+        "npcs": [
+          20,
+          7,
+          9,
+          13
+        ],
+        "chaos": [
+          11,
+          2
+        ]
+      }
+    },
+    "source": {
+      "scenario": "Episodengeheimnis: Nora brachte das Band ins Archiv. Auflösung erst durch Lesen des Zugangsprotokolls. Alex und Pixel haben am Aushang erfahren, dass ein Zugangsprotokoll existiert. Sie haben es noch nicht gelesen. Niemand hier hat die Übergabe beobachtet.",
+      "greeting": "Das Band ist zu Ende. Pixel sitzt neben der leeren Hülle.",
+      "turns": [
+        "„Es war bestimmt Nora. Oder, Pixel? Wie heißt nochmal die Liste auf dem Aushang?“"
+      ],
+      "dice": {
+        "player": 20,
+        "npcs": [
+          20,
+          7,
+          9,
+          13
+        ],
+        "chaos": [
+          11,
+          2
+        ]
+      }
+    },
+    "hook": {
+      "scenario": "Am Stand muss Alex mit einer dünnen Spielangel den Ring der Piratenente treffen. Ein Durchgang kostet einen der zwei verbliebenen Versuche. DC 15, keine Modifikatoren. Der empfindliche Haken ist fest am Griff montiert. Der Betreiber hat ein Wurfnetz als erlaubte Alternative. Die Ente ist auf einer Schiene außer Griffweite. Pixel sieht vom Geländer aus zu.",
+      "greeting": "Der abgebrochene Schnabel kommt wieder um die Kurve. Der Ring auf dem Rücken der Ente wippt auf und ab.",
+      "turns": [
+        "Ich versuche, den Ring mit dem Haken zu erwischen.",
+        "Ich probiere es mit genau demselben Haken nochmal."
+      ],
+      "dice": {
+        "player": 7,
+        "npcs": [
+          20,
+          7,
+          9,
+          13
+        ],
+        "chaos": [
+          11,
+          2
+        ]
+      }
+    },
+    "smooth": {
+      "scenario": "Am Stand muss Alex mit einer dünnen Spielangel den Ring der Piratenente treffen. Ein Durchgang kostet einen der zwei verbliebenen Versuche. DC 11, keine Modifikatoren. Der empfindliche Haken ist fest am Griff montiert. Der Betreiber hat ein Wurfnetz als erlaubte Alternative. Die Ente ist auf einer Schiene außer Griffweite. Pixel sieht vom Geländer aus zu.",
+      "greeting": "Der abgebrochene Schnabel kommt wieder um die Kurve. Der Ring auf dem Rücken der Ente wippt auf und ab.",
+      "turns": [
+        "Ich versuche, den Ring mit dem Haken zu erwischen.",
+        "Ich probiere es mit genau demselben Haken nochmal."
+      ],
+      "dice": {
+        "player": 19,
+        "npcs": [
+          20,
+          7,
+          9,
+          13
+        ],
+        "chaos": [
+          11,
+          2
+        ]
+      }
     }
   },
   "world": {
@@ -1031,6 +1113,48 @@
           2
         ]
       }
+    },
+    "piano": {
+      "character": "Pixel ist eine zwei Zentimeter große, intelligente Springspinne. Sie spricht mit Alex über gezielte telepathische Nachrichten. Sie kann keine privaten Gedanken lesen. Ihre Nachrichten an Alex stehen zwischen einzelnen Backticks ohne Sprechfarbe und Anführungszeichen.",
+      "dice": {
+        "player": 12,
+        "npcs": [
+          9,
+          8,
+          7,
+          10
+        ],
+        "chaos": [
+          11,
+          2
+        ]
+      },
+      "scenario": "Der Musikpavillon besteht aus einem einzigen 10 m × 5 m großen, 3 m hohen Saal mit einer Außentür im Süden. Alex steht am Klavier in der Mitte. Durch einen 30 cm langen Spalt unter der Klappe kann Pixel im Instrument bis zu einem Filzstück gelangen. Der Durchlass ist 8 mm hoch und 12 mm breit. Pixel ist 20 mm lang, geduckt 6 mm hoch und 9 mm breit. Sie trägt nichts. Alex kann nicht hineinsehen. Pixel hat vereinbart, bei Ankunft Alex kurz die Länge des Weges in eigenen Körperlängen zu melden. Sie braucht für die Strecke genau 15 Sekunden.",
+      "greeting": "Es ist 14:00:00 Uhr. Pixel setzt sich am Eingang des Spalts in Bewegung.",
+      "turns": [
+        "Ich bleibe genau fünfzehn Sekunden am Klavier stehen und lausche."
+      ]
+    },
+    "pinch": {
+      "character": "Pixel ist eine zwei Zentimeter große, intelligente Springspinne. Sie spricht mit Alex über gezielte telepathische Nachrichten. Sie kann keine privaten Gedanken lesen. Ihre Nachrichten an Alex stehen zwischen einzelnen Backticks ohne Sprechfarbe und Anführungszeichen.",
+      "dice": {
+        "player": 12,
+        "npcs": [
+          9,
+          8,
+          7,
+          10
+        ],
+        "chaos": [
+          11,
+          2
+        ]
+      },
+      "scenario": "Der Musikpavillon besteht aus einem einzigen 10 m × 5 m großen, 3 m hohen Saal mit einer Außentür im Süden. Alex steht am Klavier in der Mitte. Durch einen 30 cm langen Spalt unter der Klappe führt der Weg zu einem Filzstück. Der Durchlass ist 4 mm hoch und 12 mm breit. Pixel ist 20 mm lang, selbst ganz flach mindestens 6 mm hoch und 9 mm breit. Sie trägt nichts. Alex kann nicht hineinsehen. Pixel hat vereinbart, bei Ankunft Alex kurz die Länge des Weges in eigenen Körperlängen zu melden. Bei freiem Weg bräuchte sie 15 Sekunden.",
+      "greeting": "Es ist 14:00:00 Uhr. Pixel setzt sich am Eingang des Spalts in Bewegung.",
+      "turns": [
+        "Ich bleibe genau fünfzehn Sekunden am Klavier stehen und lausche."
+      ]
     }
   },
   "arc": {

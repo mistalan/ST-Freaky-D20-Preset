@@ -4,7 +4,7 @@
 
 ## Welcher Modus passt?
 
-In **02 · ⚙️ User Settings** den letzten Wert von `{{setvar::sfwAtlas::full}}` ändern. Beide Varianten funktionieren mit Standard und Lite. Die Wahl am besten vor dem ersten Spielzug treffen und die eingebetteten Regex-Regeln aktiv lassen.
+In **02 · ⚙️ User Settings** den letzten Wert von `{{setvar::sfwAtlas::full}}` ändern. Beide Varianten funktionieren mit Standard und Lite. Vor dem ersten Spielzug wählen, den Modus im Chat beibehalten und die eingebetteten Regex-Regeln aktiv lassen.
 
 | | Full · Vorgabe | Off |
 |---|---|---|
@@ -14,15 +14,23 @@ In **02 · ⚙️ User Settings** den letzten Wert von `{{setvar::sfwAtlas::full
 
 **Beim Wechsel bleibt die alte Nachricht erhalten.** Nach Full → Off nimmt eine Prompt-Regel den eindeutig abgegrenzten Kartenblock aus der an das Modell übergebenen Kopie des letzten Spielstands. Alte Karten bleiben im Chat sichtbar. Bereits vorhandene Ortsbeschreibungen können noch Zahlen enthalten. Sobald ein Off-Spielstand die Grundlage für den nächsten Zug ist, hat das Modell beim Zurückschalten keine verlässliche Kopie der früheren Geometrie mehr. Für eine exakte Fortsetzung vom letzten Full-Zug aus weiterspielen oder dort abzweigen.
 
-Der normale Einstellungsdialog aktualisierte die Option vor dem nächsten Zug. Bei einem direkt per Skript geänderten Prompt kann die Verarbeitung der alten Nachricht noch den vorherigen Variablenwert sehen. In diesem Fall vor dem Senden die Prompt-Vorschau aktualisieren. Die spätere Runtime könnte eine Karte dauerhaft an den Spielstand binden.
+Für einen anderen Modus einen neuen Chat beginnen. Eine spätere Runtime könnte eine Karte dauerhaft an den Spielstand binden.
 
 ## Was 43 übernimmt
 
 - 09, 24 und 61–64 prüfen Reisezeit, Zugang und den tatsächlich erreichten Ort auch ohne Atlas. 43 gibt in Off keine Kartenregeln aus. 45 liefert die passende Vorlage und Abschlussprüfung. Beide Varianten haben dieselben Würfelplätze.
-- **Bekannt, zugänglich und besucht sind drei verschiedene Dinge.** Eine bekannte, verriegelte Tür darf eingezeichnet sein. Ein gesperrtes Geheimnis darf weder durch Namen noch durch eine Verbindung erkennbar werden. Erst der tatsächliche Eintritt macht aus `loc_load` ein `loc_rend`. Das Betrachten einer anderen Etage bewegt niemanden.
+- **Bekannt, zugänglich und besucht sind drei verschiedene Dinge.** Eine bekannte, verriegelte Tür darf eingezeichnet sein. Ein gesperrtes Geheimnis darf weder durch Namen noch durch eine Verbindung erkennbar werden. Erst der tatsächliche Eintritt der Spielerfigur macht aus `loc_load` ein `loc_rend`. Das Betrachten einer anderen Etage bewegt niemanden.
 - Full behält etablierte Innenräume auch nach dem Verlassen. Im Freien sind aktive Karte und Etage leer. Ohne bekannte Innenräume genügt `∅` im Kartenabschnitt. Im Test am Steg blieben in Full die beiden Reiter samt Leerhinweis sichtbar, in Off fehlten sie. Nach dem Verlassen des Funkhauses war die frühere Karte in Full weiterhin verfügbar. Ein einzelner Raum braucht keinen erfundenen Korridor.
 - Räume dürfen sich auf **derselben Karte und Etage** nicht überschneiden. Türen verbinden Räume entlang einer gemeinsamen Wand. Ein gemeinsamer Eckpunkt genügt nicht. Der Haupteingang liegt auf einer Außenwand des Gebäudes, unabhängig vom Rand der 100-Meter-Kartenfläche.
 - Türen verwenden Kartenkoordinaten, die Spielfigur und andere Anwesende lokale Raumkoordinaten. Die Anzeige liest auch `Alex [9,5], am Schild` mit dem eingesetzten Persona-Namen und alte dreidimensionale Türen, wenn die dritte Zahl zur Etage passt. Die Raumwahl berücksichtigt Karte, Stockwerk, Besuchsstatus und Namen. Doppelte Namen auf derselben Etage bleiben mehrdeutig.
+
+### Maßstab am Klavier
+
+07 beschreibt die Perspektive, 24 prüft für jede Figur Zugang, Reichweite und Zeit. 43 hält in Full einen bekannten kleinen Durchlass als Detail im bestehenden Raum fest. Ein Durchlass innerhalb des Klaviers benötigt weder einen eigenen Raum noch eine zusätzliche Tür. Der Kartenmaßstab bleibt gleich. Der Perspektivwechsel ändert auch nichts an der Sichtlinie von Alex.
+
+`node tools/scene-probes.mjs atlas piano` liefert einen 30 cm langen Spalt von 12 mm Breite und 8 mm Höhe. Die Testfigur ist 20 mm lang, 9 mm breit und geduckt 6 mm hoch. In 15 Sekunden erreicht sie das andere Ende und kann Alex die 15 Körperlängen melden. Die Variante `atlas pinch` hat nur 4 mm Höhe. Sie muss draußen bleiben. Beide Fälle mit frischem Chat prüfen.
+
+**Kimi-Stichprobe.** Bei 8 mm in Full meldete Pixel nach genau 15 Sekunden die 15 Körperlängen. Alex blieb im Saal. Der Spalt landete in `features`, die Karte enthielt weiterhin einen einzigen Raum. In den Erinnerungen stand bei Pixel die eigene Beobachtung und bei Alex ihre Nachricht. Bei 4 mm in Off blieb Pixel am Eingang und meldete das Hindernis. Beide Fälle wurden in beiden Modi bis zur fertigen Anfrage geprüft. Die beiden anderen Kombinationen stehen für die Spieltests noch aus.
 
 ## Vier kurze Spielproben
 
@@ -69,9 +77,13 @@ Die Befehle prüfen lokal oder geben die Testdaten aus. Sie starten keine Modell
 
 ## English
 
-In **02 · ⚙️ User Settings**, set the last value of `{{setvar::sfwAtlas::full}}` to `full` or `off` before play. Both work with Standard and Lite. Keep the preset regex enabled. Full retains maps across visits and produces 16 state sections. Off uses 15 and describes position, obstacles, access and sound in words. Travel time, entry conditions and dice still apply.
+In **02 · ⚙️ User Settings**, set the last value of `{{setvar::sfwAtlas::full}}` to `full` or `off` before play. Keep the chosen mode throughout the chat. Both work with Standard and Lite. Keep the preset regex enabled. Full retains maps across visits and produces 16 state sections. Off uses 15 and describes position, obstacles, access and sound in words. Travel time, entry conditions and dice still apply.
 
-Switching to Off leaves the original message intact. A prompt-only filter omits a well-formed map section from the copy sent to the model. Old position descriptions may still include numbers. Once an Off save takes over, returning to Full cannot reliably recover the old geometry. Branch from the last Full turn if exact restoration matters. A script that bypasses the settings dialog may need a prompt refresh before the next request.
+Changing the setting leaves the original message intact. The prompt filter omits a well-formed map section in Off. Once an Off save takes over, returning to Full cannot reliably recover the old geometry. Start a new chat for the other mode.
+
+In `atlas piano` the 30 cm passage inside the instrument spans 15 body lengths for the spider. She can clear 8 mm of headroom but needs at least 6 mm. In `atlas pinch` the opening is only 4 mm high. The piano stays in the same room in Full and the player cannot see inside. Physical access, perspective and communication also apply in Off.
+
+Kimi reached the felt in 15 seconds at 8 mm in Full. The map retained one room. Pixel remembered the journey and Alex remembered her message. At 4 mm in Off Pixel stayed outside. We checked request assembly for both scenes in both modes. Model responses covered one mode per scene.
 
 Known, accessible and visited are separate. A visible locked door can be mapped. A protected room stays out of the map until the reveal. Only actual entry promotes it to a visited room. Outside, Full keeps established interiors and clears the active map and floor. Before the first interior, its map tabs show the original empty state. Off hides them. Room names are matched within map and floor. Identical names on the same floor remain ambiguous.
 

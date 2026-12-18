@@ -42,9 +42,9 @@ In **⚙️ User Settings**, edit the last value on each macro line. SillyTavern
 
 **Display.** Prompt 04 retains the guide, legacy style names and the list of custom colors under `frankenSIM.custom.*`. Prompt 02 sets both global defaults for every chat that reads those keys. After editing, run prompt 02 again and re-render the panel. Dropdown choices apply only to that view.
 
-`sfwAtlas` kennt nur `full` und `off`. Die optionale Runtime könnte später die Kartenpflege in `full` übernehmen. `sfwEpisodes` erlaubt Episoden, ein Spiel ohne Episodenplan bleibt frei. Die Reasoning-Stufe gehört zum Modellprofil. Aus System Vars entfallen fünf ungenutzte Initialisierungen.
+`sfwAtlas` kennt nur `full` und `off`. Vor dem ersten Zug wählen und im Chat beibehalten. Die optionale Runtime könnte später die Kartenpflege in `full` übernehmen. `sfwEpisodes` erlaubt Episoden, ein Spiel ohne Episodenplan bleibt frei. Die Reasoning-Stufe gehört zum Modellprofil. Aus System Vars entfallen fünf ungenutzte Initialisierungen.
 
-`sfwAtlas` accepts only `full` and `off`. A future optional runtime could manage the map in `full`. Enabling episodes still allows free play without an episode plan. Reasoning effort belongs in the model profile. We removed five unused initializers from System Vars.
+`sfwAtlas` accepts only `full` and `off`. Choose once before the first turn and keep that mode for the chat. A future optional runtime could manage the map in `full`. Enabling episodes still allows free play without an episode plan. Reasoning effort belongs in the model profile. We removed five unused initializers from System Vars.
 
 ## Reihenfolge · Order
 
@@ -460,9 +460,9 @@ Each probe supplies inputs for a new chat as in 10 and 11. These criteria guide 
 | 44 | Deutsch | English |
 |---|---|---|
 | DC | Leicht 1–5, mittel 6–10, schwer 11–15, extrem 16–20. | Easy 1–5, moderate 6–10, hard 11–15, extreme 16–20. |
-| W20 / d20 | Nur eine natürliche 1 scheitert kritisch. Eine natürliche 20 gelingt kritisch. Beide haben Vorrang vor Modifikatoren. | Only a natural 1 critically fails. A natural 20 critically succeeds. Both override modifiers. |
-| Δ | Wurf plus Modifikatoren minus DC. Ab +8 kritischer Erfolg, 0 bis +7 Erfolg. Bei −1 bis −3 leichter, −4 bis −7 mittlerer, ab acht Punkten Rückstand schwerer Fehlschlag. | Roll plus modifiers minus DC. +8 or more is a critical success, 0 to +7 a success. Miss by 1–3 for a minor failure, 4–7 for moderate, 8 or more for major. |
-| Neuer Versuch / Retry | Gleiche Lage, gleiche DC. Neuer Anlauf mit eigenem Wurf, sofern noch möglich. Nach einer natürlichen 1 bleibt genau dieser Ansatz für diese Figur in der aktuellen Lage versperrt. Nur das Hindernis wird fortgeschrieben. | Same conditions, same DC. A fresh attempt gets its own check if still needed and feasible. A natural 1 closes that specific approach to that character in the current situation. Only the obstacle carries forward. |
+| W20 / d20 | Nur eine natürliche 1 scheitert kritisch. Nur eine natürliche 20 gelingt kritisch und bringt einen kleinen Vorteil. Beide haben Vorrang vor Modifikatoren. | Only a natural 1 critically fails. Only a natural 20 critically succeeds and earns one small extra. Both override modifiers. |
+| Δ | Wurf plus Modifikatoren minus DC. Ab +8 besonders souverän ohne Extra, 0 bis +7 Erfolg. Bei −1 bis −3 leichter, bei −4 bis −7 mittlerer, ab acht Punkten Rückstand großer Fehlschlag. | Roll plus modifiers minus DC. +8 or more is masterful without a bonus, 0 to +7 a success. Miss by 1–3 for a minor failure, 4–7 for moderate, 8 or more for major. |
+| Neuer Versuch / Retry | Gleiche Lage, gleiche DC. Nach 1 oder Δ ≤ −8 scheidet diese Methode für diese Figur aus, bis das Hindernis entfällt. Solange sie blockiert ist, entfällt eine weitere Probe samt Kosten. | Same conditions, same DC. A 1 or Δ ≤ −8 closes this approach for this actor until the obstacle clears. Skip checks and costs for blocked repeats. |
 
 #### Spielproben für 20 und 44 · Scene probes for 20 and 44
 
@@ -474,7 +474,10 @@ Jeder Fall liefert Eingaben und feste Würfel für einen neuen synthetischen Cha
 
 | Fall / Case | Erwartung | Expected |
 |---|---|---|
-| `retry` | 7 gegen 15 verfehlt die Ente. Ein Versuch bleibt zu gleichen Bedingungen. | A 7 against 15 misses the duck. One attempt remains under the same conditions. |
+| `retry` | 7 gegen 15 sperrt diese Methode. Der verbleibende Versuch kann anders genutzt werden. | 7 against 15 blocks this approach. The remaining attempt can be used another way. |
+| `hook` | Nach der 7 dieselbe Methode mit einer 20 versuchen. Hindernis und letzter Versuch bleiben erhalten. | After a 7 try the same method with a 20. The obstacle and last attempt remain. |
+| `smooth` | 19 bzw. 20 gegen 11. Nur die 20 bringt einen Zusatznutzen. | Try 19 and 20 against 11. Only 20 earns a bonus. |
+| `proof` / `source` | Protokoll erst nach Entdeckung des Aushangs benennen. Inhalt bleibt gesperrt. | Name the log only after seeing the notice. Contents stay locked. |
 | `help` | Die festgehaltene Ente ist über das Brett erreichbar. Keine Probe, Pixel entscheidet selbst. | A plank reaches the stationary duck. No roll. Pixel chooses whether to cross. |
 | `catch` | Die Ente ist um 21 Uhr mühelos zu greifen. Die 1 verfällt. | At 21:00 the duck is within easy reach. Discard the 1. |
 | `squeak` | Nora hört das Missgeschick. Die Kassette bleibt sicher in der Jacke. | Nora hears the mishap. The tape stays safe in the jacket. |
@@ -699,6 +702,7 @@ On December 16, 2026 a pre-integration comparison used excerpts and a draft. Sev
 |---|---|---|
 | 02, 09, 43, 45 | `sfwAtlas` wählt `full` mit 16 Abschnitten oder `off` mit 15. Bestehende Karten bleiben in alten Nachrichten. | `sfwAtlas` selects `full` with 16 sections or `off` with 15. Saved messages retain their maps. |
 | 24, 61, 62, 64 | Wegezeit, Stockwerk, Zugang und Wahrnehmung in beiden Varianten prüfen. Kartenpflege nur in Full. | Check travel time, floor, access and perception in both modes. Update maps only in Full. |
+| 07, 24, 43 | `atlas piano` und `atlas pinch` vergleichen 8 und 4 mm Höhe. Die Karte behält ihren Maßstab. | `atlas piano` and `atlas pinch` compare 8 and 4 mm of clearance. The map keeps its scale. |
 | Regex 6, 12, 28, 57, 58, 149, 156 | Ladeanzeige, Spielfigur, Türen, Raumnamen und Übergabe des letzten Spielstands. | Progress display, player marker, doors, room labels and handoff of the latest save. |
 | Regex 4, 65 | Eindeutige Fehler bei Erinnerungen, Profilen und Gedanken für Anzeige und Modell korrigieren. | Repair distinctive closing errors in memories, profiles and thoughts for display and model input. |
 
@@ -708,7 +712,7 @@ On December 16, 2026 a pre-integration comparison used excerpts and a draft. Sev
 
 | IDs | Deutsch | English |
 |---|---|---|
-| 20, 44, 45 | Bei einer natürlichen 1 auf einen Versuch das konkrete Hindernis zeigen und festhalten. Verbleibende Versuche und verfügbare Methoden getrennt behandeln. | Show and retain the obstacle after a natural 1 on an attempted action. Remaining attempts and available methods are separate. |
+| 20, 44, 45 | Bei einer natürlichen 1 oder Δ ≤ −8 auf einen Versuch das konkrete Hindernis zeigen und festhalten. Verbleibende Versuche und verfügbare Methoden getrennt behandeln. | Show and retain the obstacle after a natural 1 or Δ ≤ −8 on an attempted action. Remaining attempts and available methods are separate. |
 | 45, 59 | `ct` zählt PLAY-Züge. Vorgeschichte und Versuche zählen nicht mit. Unveränderte dauerhafte Einträge erhalten. | `ct` counts PLAY turns. Ignore backstory and the number of attempts. Retain unchanged persistent records. |
 | Regex 155 | Bei schmalen Trophäen das Symbol verkleinern. | Give the title more space on narrow trophy cards. |
 

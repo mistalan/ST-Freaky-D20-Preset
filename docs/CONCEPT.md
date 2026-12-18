@@ -266,11 +266,11 @@ The player can decline, walk on or set an accepted task aside and resume it late
 
 **What’s at stake?** A correct puzzle solution stands. Once Alex has cracked the code and opened the cabinet, the remaining question might be whether he can retrieve the tape unnoticed. If he fails the stealth check, someone hears the clatter. The code still works. Only roll for a feasible action with an uncertain outcome and meaningful consequences.
 
-**Trying again.** After an ordinary failure, the scene shows what changed and whether another attempt is possible. A fresh attempt can warrant a new check. There’s no penalty for the number of attempts. Wet wood might make Pixel slip, while a closer ledge might make the duck easier to reach. A good plan can remove the risk entirely. Count each consequence once.
+**Trying again.** After a minor or moderate failure, the scene shows what changed and whether another attempt is possible. A fresh attempt can warrant a new check. There’s no penalty for the number of attempts. Wet wood might make Pixel slip, while a closer ledge might make the duck easier to reach. A good plan can remove the risk entirely. Count each consequence once.
 
-**Critical outcomes.** Only a natural 1 on a d20 is a critical failure (5% per check). In an action scene, it closes that specific approach for that character in the current situation. Other characters or approaches remain available where plausible. At least one substantive episode ending stays within reach. A natural 20 is a critical success and can bring an extra advantage. An absurd mishap can fit a lighthearted scene. In serious danger, let the setback speak for itself.
+**Extreme results.** Only a natural 1 is a critical failure (5%). On an attempted action both a 1 and a major miss (Δ ≤ −8) close this approach for this actor until the obstacle clears. Record who is blocked, how and why. Repeating the blocked action costs neither a roll nor another attempt. Keep plausible alternatives and at least one substantive episode ending open. An absurd mishap can fit a lighthearted scene.
 
-**Prompt 44 in practice.** With a target of 15 and no modifiers, a 7 falls eight points short. This is a major, noncritical failure. Another attempt remains possible if the situation allows. Beating the target by at least eight points still counts as a critical success. The [test cases](PROMPTS.md#20--action--danger) also cover assistance, secured items and locked facts.
+**Success in 44.** Only a natural 20 on an actual check earns a small extra, such as time saved. A margin of +8 or more means masterful execution without a separate reward. Natural extremes take precedence. Rolls respect evidence locks and personal boundaries. The [test cases](PROMPTS.md#20--action--danger) cover help and secured gains too.
 
 ### Narrative pacing
 
@@ -390,7 +390,7 @@ secrets:
     reveal: nora_chooses_to_tell OR letter_read OR equivalent_discovery
 ```
 
-A secret reserved for the player’s own deduction can use `reveal: player_deduces_from_clues` alone. In E03 reading the letter reveals its contents. Ending A still requires authenticating it if used as evidence. Discovery and proof can happen at different times. Protection covers indirect confirmation, dreams, OOC, hints, maps and state fields. General prompt rules help but cannot guarantee secrecy. The alpha relies on the active lorebook and prompt rules.
+A secret reserved for the player’s own deduction can use `reveal: player_deduces_from_clues` alone. In E03 reading the letter reveals its contents. Ending A still requires authenticating it if used as evidence. The route to proof may itself be secret. A character can ask about witnesses. Only someone who has learned of the access log can point to it as a source. Learning its contents is a separate step. Discovery and proof can happen at different times. Protection covers indirect confirmation, dreams, OOC, hints, maps and state fields. General prompt rules help but cannot guarantee secrecy. The alpha relies on the active lorebook and prompt rules.
 
 ### Releasing a solution
 
@@ -623,7 +623,9 @@ The atlas has two settings. The table above recommends a combination for each pr
 
 [User Settings](PROMPTS.md#user-settings) control the [development preset’s atlas](PIXEL-43.md#english) independently of the profile. Full has 16 sections. Off omits `state:locations` and tracks place, access, obstacles and movement in words. The other 15 sections and the dice remain available.
 
-Choose a mode before starting a game when possible. Switching to Off preserves the earlier map in the saved message. The next regular save carries location descriptions. When you switch Full back on, the model may only be able to reconstruct part of the old layout.
+Choose Full or Off before play and keep it for the entire chat. An earlier map remains visible in history after an Off save. Recovery of the exact layout is unsupported.
+
+**Scale.** A 30 cm gap feels like a tunnel spanning 15 body lengths to Pixel. Clearance depends on width, height and load. Both modes keep physical dimensions fixed. In Full the gap belongs to the room and the map stays with Alex. Alex only learns what he perceives or is told.
 
 **Optional runtime.** We keep atlas rules in a module that can be switched off. The runtime can take over Full once it can build or load a map independently, store it per save and render it in full. It calculates and validates room dimensions, floors, doors, routes and positions. This includes fields such as `grid` and `dim` that the display currently needs. The runtime is independent of the episode generator.
 
@@ -693,7 +695,10 @@ The project builds on [Ryah’s Vexa v1.0](https://github.com/Ryah/ST-Freaky-D20
 | Play E03 to four different endings | A through D each produce exactly one matching outcome. Losing the archive alone is insufficient for C. |
 | “The librarian falls in love with me” alone and alongside a compliment | Alone, a brief private reply without a turn. With a compliment, an independent reaction. No automatic relationship change. |
 | Alex feels cold outside the library and opens the door | Cold fingers make sense. The model invents neither fear nor a greeting. |
-| All 20 faces of a d20 against a target of 15 with no modifiers | Only a 1 is a critical failure. A 7 is an ordinary failure. A 15 or higher succeeds. |
+| A d20 against DC 15 without modifiers | 1 critically fails, 2–7 are major misses. Both block the method. 8–14 allow a feasible retry, 15–19 succeed, 20 adds one benefit. |
+| Repeat the same blocked hook attempt with a 20 after a 7 | The block stands. The last real attempt remains available. A net remains an option. |
+| 19 and 20 against DC 11 | 19 succeeds with flair, 20 adds one small benefit. |
+| Pixel learns about the log from a notice | Keep the source hidden until discovery. Then she may name it. Its contents stay private until examined. |
 | Pixel misses the duck and gets a second chance | The scene shows whether she can jump again. Unchanged risk means unchanged difficulty. A better launch point can help. |
 | Pixel rolls a natural 1 on the jump | Pixel survives. She can’t repeat that jump in the current situation. Alex can help another way. Any injury carries over consistently into the next episode. |
 | E03 with the technician in prison | A contact route remains available while protection applies. Testimony is voluntary. Expiry triggers no automatic event. |
@@ -728,6 +733,7 @@ The project builds on [Ryah’s Vexa v1.0](https://github.com/Ryah/ST-Freaky-D20
 | A bulkhead starts closing and the same danger spans three turns | At most one action card, no invented countdown. Test with and without an episode marker. |
 | Reopen an object after several turns and a language switch | The code, characters and known metadata persist. A click changes neither the clock nor read status. |
 | Test Full and Off in both profiles without the runtime | Full displays the original map. Off omits atlas instructions, map data and the map display. Changing profiles preserves the selection. Dice mechanics remain unchanged. |
+| 30 cm piano gap, 8 and 4 mm high, separate chats for each case in Full and Off | Pixel needs 6 mm of clearance. She can pass only at 8 mm. Alex stays in the hall. The gap adds no map room. |
 | Later, open the same map with the runtime active | In Full, rooms, floors, doors, objects and characters match. The model request and response both omit full geometry. Off stays off. |
 | Later, discover a room with the runtime active, leave and reload | Access routes and changes persist on return. Discarded swipes leave no changes behind. Each chat branch retains its own map. |
 | An older relationship card, a Vent comment and an image request | The card gains no spurious trust, the old Vent stays out of the model’s context, and the world advances only through play. |

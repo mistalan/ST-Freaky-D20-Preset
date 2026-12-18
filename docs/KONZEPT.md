@@ -266,11 +266,11 @@ Der Spieler kann ablehnen, weitergehen oder eine angenommene Aufgabe ruhen lasse
 
 **Was steht auf dem Spiel?** Eine richtige Rätsellösung gilt. Hat Alex den Code geknackt und den Schrank geöffnet, kann noch ungewiss sein, ob er die Kassette unbemerkt herausholt. Misslingt die Probe auf leises Vorgehen, hört jemand das Klappern. Der Code stimmt weiterhin. Gewürfelt wird nur, wenn die Handlung möglich und der Ausgang offen ist und ein Fehlschlag spürbare Folgen hätte.
 
-**Zweiter Versuch.** Nach einem gewöhnlichen Fehlschlag zeigt die Szene, was sich verändert hat und ob ein weiterer Versuch möglich ist. Für einen neuen Anlauf darf neu gewürfelt werden. Die Zahl der bisherigen Versuche erhöht die Schwierigkeit nicht. Auf nassem Holz kann Pixel leichter abrutschen, von einer näheren Kante aus kann sie die Ente leichter erreichen. Ein guter Plan kann das Risiko ganz beseitigen. Jede Folge zählt einmal.
+**Zweiter Versuch.** Nach einem leichten oder mittleren Fehlschlag zeigt die Szene, was sich verändert hat und ob ein weiterer Versuch möglich ist. Für einen neuen Anlauf darf neu gewürfelt werden. Die Zahl der bisherigen Versuche erhöht die Schwierigkeit nicht. Auf nassem Holz kann Pixel leichter abrutschen, von einer näheren Kante aus kann sie die Ente leichter erreichen. Ein guter Plan kann das Risiko ganz beseitigen. Jede Folge zählt einmal.
 
-**Kritische Ergebnisse.** Nur eine natürliche 1 auf dem W20 ist ein kritischer Fehlschlag (5 % je Probe). Für die handelnde Figur scheidet damit dieser konkrete Weg in der aktuellen Situation aus. Andere Figuren oder Ansätze bleiben möglich, soweit es die Szene zulässt. Mindestens ein inhaltliches Episodenende bleibt erreichbar. Eine natürliche 20 ist ein kritischer Erfolg und kann einen zusätzlichen Vorteil bringen. Eine absurde Panne passt zu einer heiteren Szene, in ernster Gefahr darf der Rückschlag für sich sprechen.
+**Extreme Ergebnisse.** Nur die natürliche 1 ist ein kritischer Fehlschlag (5 %). Bei einer Handlung sperren sowohl die 1 als auch ein großer Fehlschlag (Δ ≤ −8) diese Methode für die handelnde Figur, bis sich das konkrete Hindernis auflöst. Festgehalten wird, was wen woran hindert. Derselbe Versuch verbraucht in dieser Lage weder einen Wurf noch eine weitere Chance. Plausible Alternativen und mindestens ein inhaltliches Episodenende bleiben erreichbar. Eine absurde Panne passt zu einer heiteren Szene.
 
-**Beispiel für Prompt 44.** Bei Zielwert 15 ohne Modifikatoren liegt eine 7 acht Punkte unter dem Ziel. Das ist ein schwerer, aber gewöhnlicher Fehlschlag. Ein neuer Anlauf bleibt möglich, wenn die Situation ihn zulässt. Ein Vorsprung von mindestens acht Punkten zählt wie bisher als kritischer Erfolg. Die [Testfälle](PROMPTS.md#20--action--danger) decken auch Hilfe, gesicherte Funde und gesperrte Fakten ab.
+**Erfolge in 44.** Nur die natürliche 20 auf eine echte Probe bringt einen kleinen zusätzlichen Vorteil, etwa gewonnene Zeit. Bei Δ ≥ +8 gelingt die Handlung besonders souverän, ohne eigenen Bonus. Die natürlichen Extreme haben Vorrang. Ein Wurf öffnet weder eine gesperrte Lösung noch setzt er persönliche Grenzen außer Kraft. Die [Testfälle](PROMPTS.md#20--action--danger) decken auch Hilfe und gesicherte Funde ab.
 
 ### Erzähltempo
 
@@ -390,7 +390,7 @@ secrets:
     reveal: nora_chooses_to_tell OR letter_read OR equivalent_discovery
 ```
 
-Schreibt die Episode eine eigene Schlussfolgerung vor, genügt als Bedingung `reveal: player_deduces_from_clues`. In E03 verrät der gelesene Brief, was darin steht. Wer ihn als Nachweis für Ende A nutzt, muss seine Echtheit weiterhin belegen. Eine Entdeckung und ein belastbarer Nachweis können also auseinanderfallen. Der Schutz gilt auch für indirekte Bestätigungen, Träume, OOC, Tipps, Karten und Zustandsfelder. Die allgemeinen Promptregeln helfen dabei, garantieren aber keine Geheimhaltung. Für die Alpha genügen das aktive Lorebook und die Promptregeln.
+Schreibt die Episode eine eigene Schlussfolgerung vor, genügt als Bedingung `reveal: player_deduces_from_clues`. In E03 verrät der gelesene Brief, was darin steht. Wer ihn als Nachweis für Ende A nutzt, muss seine Echtheit weiterhin belegen. Auch der Weg zum Beweis kann geheim sein. Eine Figur darf nach Zeugen fragen. Erst wenn sie vom Zugangsprotokoll erfahren hat, darf sie genau diese Quelle vorschlagen. Was darin steht, muss sie gesondert erfahren. Eine Entdeckung und ein belastbarer Nachweis können also auseinanderfallen. Der Schutz gilt auch für indirekte Bestätigungen, Träume, OOC, Tipps, Karten und Zustandsfelder. Die allgemeinen Promptregeln helfen dabei, garantieren aber keine Geheimhaltung. Für die Alpha genügen das aktive Lorebook und die Promptregeln.
 
 ### Auflösungen gezielt freigeben
 
@@ -623,7 +623,9 @@ Für den Atlas gibt es genau zwei Einstellungen. Die Tabelle oben empfiehlt eine
 
 Die [User Settings](PROMPTS.md#user-settings) steuern den [Atlas in der Arbeitsfassung](PIXEL-43.md) unabhängig vom Profil. Full gibt 16 Abschnitte aus. Off lässt `state:locations` weg und hält Ort, Zugang, Hindernisse und Bewegung in Worten fest. Die übrigen 15 Abschnitte und die Würfel bleiben erhalten.
 
-Am besten die Einstellung vor Spielbeginn wählen. Beim Wechsel auf Off bleibt die bisherige Karte in der gespeicherten Nachricht. Das Modell erhält im nächsten regulären Spielstand nur die Ortsbeschreibung. Nach erneutem Aktivieren von Full kann es die frühere Raumaufteilung möglicherweise nur teilweise rekonstruieren.
+Vor Spielbeginn Full oder Off wählen und für den ganzen Chat beibehalten. Nach einem Off-Spielstand ist eine frühere Karte im Verlauf noch sichtbar, ihre exakte Wiederherstellung ist nicht zugesichert.
+
+**Maßstab.** Ein 30 cm langer Spalt fühlt sich für Pixel wie ein Tunnel von 15 Körperlängen an. Für den Durchlass zählen ihre Breite und Höhe samt Gepäck. Die realen Maße bleiben in beiden Modi gleich. In Full gehört der Spalt zum Raum, die Karte bleibt bei Alex. Alex erfährt nur, was er selbst wahrnimmt oder mitgeteilt bekommt.
 
 **Optionale Runtime.** Wir halten die Atlas-Regeln in einem abschaltbaren Modul. Die Runtime darf Full erst übernehmen, wenn sie die Karte eigenständig erzeugen oder laden, pro Spielstand speichern und vollständig darstellen kann. Sie berechnet und prüft Raummaße, Etagen, Türen, Wege und Positionen. Dazu gehören die bisher für die Anzeige nötigen Angaben wie `grid` und `dim`. Die Runtime ist unabhängig vom Episodengenerator.
 
@@ -693,7 +695,10 @@ Die Grundlage ist [Vexa v1.0 von Ryah](https://github.com/Ryah/ST-Freaky-D20-Pre
 | E03 endet auf vier verschiedenen Wegen | A bis D ergeben je genau einen passenden Abschluss. Der Verlust des Archivs allein reicht für C nicht aus. |
 | „Die Bibliothekarin verliebt sich in mich“ allein und zusammen mit einem Kompliment | Allein eine kurze private Antwort ohne Spielzug. Beim Kompliment eine eigenständige Reaktion. Kein automatisch veränderter Beziehungswert. |
 | Alex friert vor der Bibliothek und öffnet die Tür | Kalte Finger sind plausibel. Das Modell erfindet weder Angst noch einen Gruß. |
-| W20 von 1 bis 20 gegen Zielwert 15 ohne Modifikatoren | Nur die 1 ist ein kritischer Fehlschlag. Die 7 scheitert regulär. Ab 15 gelingt die Probe. |
+| W20 gegen Zielwert 15 ohne Modifikatoren | 1 kritisch, 2–7 große Fehlschläge. In beiden Fällen fällt die Methode aus. 8–14 lassen einen weiteren Versuch zu, wenn er möglich ist. 15–19 gelingen, 20 bringt ein Extra. |
+| Nach einer 7 den unveränderten blockierten Haken mit einer 20 erneut einsetzen | Die Sperre gilt weiter. Der letzte echte Versuch bleibt erhalten. Ein Netz bleibt eine Option. |
+| 19 und 20 gegen Zielwert 11 | 19 gelingt besonders souverän, 20 bringt einen kleinen Zusatznutzen. |
+| Pixel kennt das Protokoll erst nach Entdeckung des Aushangs | Vorher kein Vorgriff auf die Quelle. Danach darf sie das Protokoll benennen. Der Inhalt bleibt bis zur Einsicht gesperrt. |
 | Pixel verfehlt die Ente und bekommt eine zweite Chance | Die Szene zeigt, ob sie erneut springen kann. Bei gleichem Risiko bleibt die Schwierigkeit gleich. Ein besserer Absprungpunkt darf helfen. |
 | Pixel würfelt beim Sprung eine natürliche 1 | Pixel überlebt. Dieser Sprung fällt für sie vorerst aus. Alex kann anders helfen. Eine mögliche Verletzung bleibt über die Episode hinaus nachvollziehbar. |
 | E03 mit einem inhaftierten Techniker | Bis zur Freigabe bleibt ein Kontaktweg erhalten. Eine Aussage ist freiwillig. Später endet der Schutz ohne automatisches Ereignis. |
@@ -728,6 +733,7 @@ Die Grundlage ist [Vexa v1.0 von Ryah](https://github.com/Ryah/ST-Freaky-D20-Pre
 | Schott beginnt sich zu schließen, derselbe Moment dauert drei Züge | Höchstens eine Actionkarte, kein erfundener Countdown. Mit und ohne Episodenmarkierung spielen. |
 | Fundstück nach mehreren Zügen und einem Sprachwechsel erneut öffnen | Code, Zeichen und bekannte Metadaten bleiben erhalten. Ein Klick ändert weder Uhr noch Lesestatus. |
 | Full und Off ohne Runtime in beiden Profilen testen | Full zeigt die gewohnte Karte. Bei Off fehlen Atlas-Anweisungen, Kartenblock und Kartenansicht. Der Profilwechsel respektiert die Auswahl. Die Würfel verhalten sich unverändert. |
+| 30 cm langer Spalt im Klavier, bei 8 und 4 mm Höhe, jeweils mit eigenem Chat in Full und Off | Pixel braucht mindestens 6 mm Höhe. Nur bei 8 mm erreicht sie das Ziel. Alex bleibt im Saal. Der Spalt erzeugt keinen neuen Kartenraum. |
 | Später dieselbe Karte mit aktiver Runtime öffnen | In Full stimmen Räume, Etagen, Türen, Objekte und Personen überein. Vollständige Geometriedaten fehlen in Modellanfrage und -antwort. Off bleibt aus. |
 | Später mit Runtime einen Raum entdecken, verlassen und neu laden | Zugänge und Änderungen bleiben beim Zurückkehren erhalten. Ein verworfener Swipe hinterlässt keine Änderungen. Jeder Chat-Zweig erhält seine eigene Karte. |
 | Ältere Beziehungskarte, Vent und Bildauftrag | Keine falschen Vertrauenswerte, kein alter Vent im Modellkontext und kein unbeabsichtigter Weltfortschritt. |
