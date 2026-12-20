@@ -159,9 +159,14 @@ for (const id of markers) assert(active.get(id)?.marker, 'Missing or disabled ma
 assert(active.has(languageId) && active.get(rigidRulesId)?.content.includes('{{getvar::sfwLanguage}}'),
     'Rigid Rules and Language & Voice must use the play language');
 // SillyTavern filters by generation type before expanding macros. Empty trigger lists match all.
+const frozenAlpha = preset.name === 'Vexa-Pixel-Alpha' && preset.extensions.regex_scripts.length === 153;
 const playTriggers = ['normal', 'continue', 'impersonate', 'swipe', 'regenerate'];
+const fullTurn = ['normal', 'swipe', 'regenerate'];
+const pagesId = '01a138a1-2123-7039-8742-d0e6af5aef71';
+const startOnly = new Set([worldSimId, dndId, bootId, mechanicsId, routerId, helperId, pagesId, tailId, diceId]);
 for (const [id, prompt] of prompts) {
-    const expected = markers.includes(id) ? [] : id === backgroundId ? ['quiet'] : playTriggers;
+    const expected = markers.includes(id) ? [] : id === backgroundId ? ['quiet']
+        : frozenAlpha ? playTriggers : startOnly.has(id) ? fullTurn : [...fullTurn, 'continue'];
     assert.deepEqual(new Set(prompt.injection_trigger ?? []), new Set(expected), 'Wrong generation types: ' + prompt.name);
 }
 const forTrigger = type => [...active.values()].filter(p =>
@@ -173,6 +178,26 @@ assert.match(active.get(backgroundId).content, /^<background_task>[\s\S]+<\/back
 assert.doesNotMatch(quiet.map(p => p.content).join('\n'), /\{\{|<page:/, 'Background preset runs game macros or pages');
 
 const play = forTrigger('normal');
+if (!frozenAlpha) {
+    for (const type of fullTurn) assert.deepEqual(forTrigger(type).map(p => p.identifier), play.map(p => p.identifier));
+    assert.deepEqual(forTrigger('impersonate').map(p => p.identifier), markers);
+    assert.match(preset.impersonation_prompt, /unsent.*\{\{user\}\}.*voice.*tense.*only what this character knows.*Preserve secrets.*only the draft/);
+    const task = active.get(backgroundId).content;
+    assert.match(task, /only the requested source material.*player-facing.*player-accessible.*unrevealed answers and conditional secrets/);
+    const resume = forTrigger('continue');
+    assert.deepEqual(resume.map(p => p.identifier), play.map(p => p.identifier).filter(id => !startOnly.has(id)));
+    assert(resume.some(p => p.identifier === statesId), 'Continuation needs the save template');
+    assert.doesNotMatch(resume.map(p => p.content).join('\n'), /^<page:\w+>$|\{\{roll::|^<diceRolls>$/m);
+    assert.equal(preset.continue_prefill, false, 'The continuation nudge must run');
+    assert.equal(preset.continue_postfix, '', 'Continuation may begin inside an XML tag or word');
+    assert.match(preset.continue_nudge_prompt, /exact cutoff.*same turn.*advance time or ct again.*missing suffix.*invent outcomes or roll/);
+    for (const [prefix, suffix, expected] of [
+        ['<state:wor', 'ld>', '<state:world>'],
+        ['<ct>8</ct></state:', 'world>', '<ct>8</ct></state:world>'],
+        ['Schlei', 'fe', 'Schleife'],
+        ['Sie wartet', ' noch.', 'Sie wartet noch.'],
+    ]) assert.equal(prefix + preset.continue_postfix + suffix, expected);
+}
 // Only the card fields belong inside the character wrapper. Keep persona,
 // both world-info slots, examples and history outside it in this order.
 const cardStart = play.findIndex(p => p.identifier === 'worldInfoBefore');
@@ -183,7 +208,6 @@ assert.deepEqual(play.slice(cardStart, cardStart + 10).map(p => p.marker ? p.ide
 ], 'The character wrapper must contain only the three card markers');
 const enabledText = play.map(p => p.content).join('\n');
 const rules = active.get(rigidRulesId).content;
-const frozenAlpha = preset.name === 'Vexa-Pixel-Alpha' && preset.extensions.regex_scripts.length === 153;
 const frame = rules.match(/^<sys>\s*(<pixel>[\s\S]+?<\/pixel>)\s*(?=<request>)/)?.[1];
 if (!frozenAlpha) {
     assert.match(enabledText, /<npc_voice>[\s\S]*fictional voice sample for its named speaker’s style only[\s\S]*<\/npc_voice>/);
@@ -196,7 +220,7 @@ if (!frozenAlpha) {
 }
 for (const trigger of [...playTriggers, 'quiet']) {
     const body = forTrigger(trigger).map(p => p.content).join('\n');
-    const wanted = trigger === 'quiet' || frozenAlpha ? 0 : 1;
+    const wanted = trigger === 'quiet' || trigger === 'impersonate' || frozenAlpha ? 0 : 1;
     assert.equal(body.match(/<pixel>/g)?.length ?? 0, wanted, 'Unexpected Pixel premise for ' + trigger);
     assert.equal(body.match(/<\/pixel>/g)?.length ?? 0, wanted, 'Unbalanced Pixel premise for ' + trigger);
 }
@@ -569,10 +593,38 @@ if (preset.name === 'Vexa-SFW-Dev') {
     assert.equal(mechanics.match(/➤ <fn:world_turns>/g)?.length, 1);
     assert.match(mechanics, /WORLD_TURNS: One pass for the elapsed interval.*handles all tracked NPCs/);
     assert.doesNotMatch(mechanics, /↺.*<fn:world_turns>/);
-    assert.match(mechanics, /HECKLE:.*previous PLAY's question once.*Skip ∅/);
+    assert.match(mechanics, /HECKLE:.*previous PLAY's question once.*state:story_notes\.heckle.*Skip ∅/);
     assert.match(template, /<heckle>\[One optional continuity question.*Otherwise ∅\]<\/heckle>/);
     assert.match(template, /One record per character.*A future trigger is no memory/);
-    assert.match(boot, /consequential fact is missing, PAUSE.*before advancing time, ct or rolls.*one short question/);
+    assert.match(boot, /including PLAY with OOC or images.*Skip PAUSE and tool-only messages/);
+    assert.match(boot, /unrecoverable fact previously established for the player, PAUSE.*before advancing time, ct or rolls.*one short question.*Never ask for hidden facts/);
+    assert.doesNotMatch(enabledText, /\bmessage_(?:trigger|target|react)\b/);
+    // Keep the content flag reserved by AetherKit and all ten extension slots.
+    assert.match(boot, /FLAG content: Calm\/Conflict\/Combat/);
+    for (const prefix of ['flag', 'hookCall']) {
+        for (let i = 1; i <= 5; i++) assert(helpers.includes('{{getvar::' + prefix + i + '}}'));
+    }
+
+    // Only named page definitions have their own line. Exclude SDK examples in helper comments.
+    const routes = [...enabledText.matchAll(/^<page:(\w+)>\n([\s\S]*?)^<\/page:\1>$/gm)]
+        .map(([, page, body]) => [page, [...body.matchAll(/⇥ <page:(\w+)>/g)].map(m => m[1])]);
+    assert.deepEqual(routes, [
+        ['boot', ['mechanics']], ['mechanics', ['router']], ['router', ['solo', 'ensemble']],
+        ['solo', ['tail']], ['ensemble', ['tail']], ['tail', ['aux']], ['aux', ['output']], ['output', []],
+    ], 'Unexpected play route');
+
+    // 41 owns the description, 45 owns weight and age. The optional cycle has no caller.
+    assert.equal(enabledText.split('g:desc:knows:{names}').length - 1, 1);
+    assert.match(gun, /concrete unresolved consequence.*g:desc:knows:\{names\}.*reveal locks/);
+    assert.match(template, /<bullet>\[description\] \| w\[number\] age\[number\]<\/bullet>/);
+    assert.doesNotMatch(enabledText, /g:W:\d+:Age:/i);
+    assert.match(worldSim, /<fn:gossip_plant>.*actual transmission/);
+    assert.match(helpers, /<fn:gossip_plant>\n[\s\S]*?actual witnesses[\s\S]*?state:entityMem.*V:WITNESSED.*V:TOLD_BY.*V:GOSSIP[\s\S]*?<chekhov>.*No spread or fire here/);
+    assert.doesNotMatch(enabledText, /gossip_cycle|\bK\(g\)|\bAXIS_TICK\b/, 'Keep automatic rumor propagation outside the model context');
+    assert.equal(active.get('01a138a1-2123-7033-b90b-375379086879')?.name, '━Antithesis');
+    assert.equal(active.get('01a1d1ce-5e8f-7000-b25f-e20e5b760650')?.name, '╒══ PLAY ROUTE ══╕');
+    assert.match(rules.split('<request>')[1].split('</request>')[0], /RECOVERY:.*missing save fact.*clear unquoted answer.*Resume the pending action once.*OOC alone stays PAUSE.*Withdrawal alone → PAUSE/);
+    assert.match(boot, /Leave the unresolved action pending per <request>/);
     const router = active.get(routerId).content;
     assert.doesNotMatch(boot + router, /entry_beat|≥2 named NPCs/);
     assert.match(router, /DISPATCH[\s\S]+actual change of room, floor or site.*➤ <fn:scene_entry> once, even if empty[\s\S]+5\. ROUTE[\s\S]+npc_count/);
@@ -580,7 +632,7 @@ if (preset.name === 'Vexa-SFW-Dev') {
     assert.match(entry, /active_map_id and active_level[\s\S]+loc_load to loc_rend under the same ID/);
     assert.doesNotMatch(entry, /mid-action|npc_count|pay attention/);
 }
-for (const fn of ['gossip_plant', 'gossip_cycle']) {
+for (const fn of frozenAlpha ? ['gossip_plant', 'gossip_cycle'] : ['gossip_plant']) {
     const body = helpers.split('<fn:' + fn + '>')[1]?.split('</fn:' + fn + '>')[0];
     assert(body?.includes('<consequences>'), 'Missing episode restrictions in ' + fn);
 }
@@ -599,6 +651,21 @@ assert.match(active.get(bootId).content, /<scene_pacing>[\s\S]*⇥ <page:mechani
 assert(!prompts.has('157af29f-a896-46b7-93b0-9bc4452d8580'), 'Retired Slow Pacing override');
 assert.doesNotMatch(enabledText, /<anti_resolution>|end mid-tension|filler (?:is default|first)|never repeat timestamp|default 5[–-]7 minutes|at least 100 turns|200\+ ticks|never start and resolve scenes/i,
     'A legacy pacing constraint is still active');
+if (!frozenAlpha) {
+    assert.match(paces.get('extra_slow'), /Fixed deadlines still apply/);
+    assert.match(pacing.content, /A short reply or a future date alone never requests a jump/);
+    assert.match(pacing.content, /scene has genuinely closed.*may end the day.*last chance to act before a known deadline/);
+    assert.match(pacing.content, /explicitly reverses your cut via OOC.*before the next action.*knowledge gained after the cut/);
+    assert.match(pacing.content, /actual start if it occurs.*delays, cancellations and missed deadlines per <continuity>/);
+    const fidelity = active.get(fidelityId).content;
+    assert.match(fidelity, /SOURCE:.*greeting per <player_agency>.*Dialogue examples guide only.*voice per <npc_voice>/);
+    assert.match(fidelity, /TEMPERAMENT:.*Preserve earned growth per <agency>.*core principles.*episode or season/);
+    assert.match(fidelity, /card or persona traits.*always.*never.*current convictions.*boundaries and refusals.*<player_agency>/);
+    const npcSlots = dnd.match(/<fn:npc_dice>\n([\s\S]*?)\n<\/fn:npc_dice>/)?.[1];
+    assert.match(npcSlots, /Before filtering checks or reading dice.*slots 1–4.*card co-leads.*previous state:onscreen ent_on order.*first involvement/);
+    assert.match(npcSlots, /skips, exits and returns for this PLAY.*actual check.*owner's slot.*fifth NPC.*only that check pending/);
+    assert.doesNotMatch(npcSlots, /left to right/);
+}
 const paceValues = ['SLOW', 'FLOW', 'PUSH'];
 for (const value of paceValues) assert(pacing.content.includes(value), 'Missing pace: ' + value);
 assert.equal(enabledText.split('<pacing>').length - 1, 1, 'Reserve <pacing> for the state field');
@@ -610,7 +677,7 @@ const sola = active.get('01a138a1-2123-7017-99ce-f13573d1d0c4')?.content;
 const tide = active.get('01a138a1-2123-7018-ac93-2147ba57b2de')?.content;
 const matrix = active.get('01a138a1-2123-7019-a63c-19c9a574f4d3')?.content;
 const dam = active.get('01a138a1-2123-701a-82d3-523337b378a9')?.content;
-const pages = active.get('01a138a1-2123-7039-8742-d0e6af5aef71')?.content;
+const pages = active.get(pagesId)?.content;
 assert.match(sola, /elapsed story time.*trigger.*temperament.*original anchor/);
 assert.doesNotMatch(sola + tide + matrix + dam, /3 turns|per.turn|blast radius|open never decays|MUST be ≥3/i);
 assert.match(tide, /one complete English branch/i);
@@ -625,7 +692,7 @@ for (const path of [update, ...['solo', 'ensemble'].map(page => pages.split('<pa
 assert.match(matrix, /0 unsupported.*8–11 established.*19–20 exceptional/);
 assert.match(matrix, /At \+3 or -3.*reset acc to 0/);
 assert.match(matrix, /Legacy 🌶️\/😠.*only from established history.*\[0,0\]/);
-assert.match(helpers, /Philia\(n,k\)≥8/);
+if (frozenAlpha) assert.match(helpers, /Philia\(n,k\)≥8/);
 assert.doesNotMatch(helpers, /(?:Philia|Echthros)_acc/);
 assert.match(pacing.content, /platonic for life.*refuse permanently.*Repeated pressure/);
 assert.match(dam, /guarded → cautious → receptive → comfortable → open/);
@@ -909,6 +976,18 @@ function displayStates(input) {
     return input;
 }
 if (preset.name === 'Vexa-SFW-Dev') {
+    // A witness, direct testimony, hearsay and one open consequence survive the display rules.
+    const news = 'g:Licht im Turm nach Schließung:knows:{Eva,Mark,Nora} | w2 age0';
+    const panel = displayStates('<state:entityMem><ent_mem><name>Eva</name>'
+        + '<mem>Licht im Turm | T:17:42 | V:WITNESSED | C:CERTAIN</mem></ent_mem>'
+        + '<ent_mem><name>Mark</name><mem>Eva berichtet vom Licht | T:17:48 | V:TOLD_BY | C:PARTIAL</mem></ent_mem>'
+        + '<ent_mem><name>Nora</name><mem>Laut Mark hat Eva Licht gesehen | T:17:55 | V:GOSSIP | C:PARTIAL</mem>'
+        + '</ent_mem></state:entityMem><state:chekhov><chamber><bullet>' + news + '</bullet></chamber>'
+        + '<locked>∅</locked><fired>∅</fired></state:chekhov>');
+    assert(panel.includes('<div class="ck-bullet">' + news + '</div>'));
+    assert.match(panel, /Licht im Turm.*17:42.*WITNESSED.*CERTAIN.*Eva berichtet vom Licht.*17:48.*TOLD_BY.*PARTIAL.*Laut Mark hat Eva Licht gesehen.*17:55.*GOSSIP.*PARTIAL/s);
+    assert.doesNotMatch(panel, /<\/?(?:mem|ent_mem|bullet|state:chekhov|state:entityMem)>/);
+
     // Preserve all six arc fields for the renderer, even for an incomplete free-play arc.
     const arcBody = template.match(/<state:arc>[\s\S]+?<\/state:arc>/)[0];
     const fields = [...arcBody.matchAll(/<(info|timeline|ki|sho|ten|ketsu)>/g)].map(m => m[1]);

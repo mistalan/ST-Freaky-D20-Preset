@@ -82,6 +82,8 @@ Der Spieler darf eine Begegnung ausgestalten. Mark knurrt beim Einsteigen, ohne 
 
 Die Profiltiefe hängt von der Rolle ab, unabhängig davon, wer gerade im Mittelpunkt steht. Vorgegebene Namen bleiben erhalten. Bei neuen Namen achtet Vexa auf Ort, Zeit, Sprache und Vielfalt.
 
+„Immer“ und „nie“ in Charakterzügen aus Karte oder Persona stehen für starke Gewohnheiten, Widerwillen oder heutige Überzeugungen. „Sie wird ihrem Bruder nie vergeben“ kann bedeuten, dass sie sich Vergebung heute nicht vorstellen kann. Eine Versöhnung bleibt offen. Verbindliche Zusagen, Fähigkeiten, Tatsachen, persönliche Grenzen und ein Nein gelten weiter. Über seine Figur entscheidet der Spieler.
+
 Tagesform wechselt schnell. Wer sich heute trotz Angst vor eine Gruppe stellt, kann morgen vor dem vollen Festplatz zurückschrecken. Veränderungen an Grundprinzipien und tief verwurzelten Eigenschaften entwickeln sich durch wiederholte Erfahrungen über mehrere Episoden, etwa im Verlauf einer Staffel. Im Endlosspiel gilt ein vergleichbar langer Zeitraum. Auch Rückschritte sind möglich.
 
 ### Sprache und Länge
@@ -222,6 +224,7 @@ Drei kleine, eigenständige Erfahrungen derselben Richtung auf einer Achse beweg
 - **OOC** allein pausiert die Szene. Vexa antwortet in der Spielsprache. Unentdeckte Fakten nennt sie nur auf ausdrücklichen Wunsch. Gesperrte Fakten, spätere Ereignisse und die Episodenlösung bleiben bis zur jeweiligen Freigabe geschützt. Bei OOC mit Handlung berücksichtigt sie die Anweisung und spielt die Handlung einmal aus.
 - **Bilder** erzeugt das Modell standardmäßig nur auf ausdrückliche Bitte über ein verfügbares Werkzeug. Gespräche über Fotos bleiben Teil der Szene. Reine Bildaufträge lassen Spielzeit und Spielstand unverändert. `sfwImages` regelt die Initiative des Modells. Die Bild-Erweiterung verwaltet die tatsächlichen Aufrufe.
 - **Hintergrundaufträge** mit dem SillyTavern-Typ `quiet` erhalten einen eigenen kurzen Prompt mit den Kontextmarkern. Bei normalen Chatnachrichten kann SillyTavern vor der Erkennung von OOC und Bildaufträgen schon würfeln. Diese Werte verfallen in der Pause.
+- **Spielerentwürfe** bleiben bei Wissen und Stimme der Spielerfigur. **Fortsetzen** ergänzt nur eine abgebrochene Antwort im selben Zug. Beide Aufrufe kommen wie Hintergrundaufträge ohne neue Würfe aus. Auto-Continue ausgeschaltet lassen, da ein einziger Satz einen Zug abschließen kann. [Hilfsanfragen und Wissensgrenzen](PIXEL-69.md)
 
 ### World Sim
 
@@ -266,6 +269,8 @@ Der Spieler kann ablehnen, weitergehen oder eine angenommene Aufgabe ruhen lasse
 
 **Im Entwicklungspreset (Prompts 20 und 44).** Die Szene läuft im normalen Erzählfluss. Wer zuerst handeln kann, ergibt sich aus der Situation. Eine gute Idee kann die Gefahr sofort beenden. Verletzungen und andere Folgen wirken erzählerisch weiter. Eine eigene HTML/CSS-Gestaltung soll den Beginn einer Actionszene erkennbar machen. Runden und Aktionspunkte bleiben dem [späteren Zusatzmodul](#optionaler-rundenmodus) vorbehalten.
 
+**Würfelplätze.** Vor der Prüfung reserviert 44 für die anwesenden Fokusfiguren einschließlich Kartenfiguren vier feste Plätze in der bisherigen `ent_on`-Reihenfolge. Neue Beteiligte folgen nach dem ersten Mitwirken. Ein Aussetzen oder Weggehen gibt den Platz im laufenden Zug nicht frei. Nur eine tatsächliche Probe verbraucht den eigenen Wurf. Eine fünfte notwendige Probe bleibt offen. Gewöhnliche Handlungen gehen weiter.
+
 **Was steht auf dem Spiel?** Eine richtige Rätsellösung gilt. Hat Alex den Code geknackt und den Schrank geöffnet, kann noch ungewiss sein, ob er die Kassette unbemerkt herausholt. Misslingt die Probe auf leises Vorgehen, hört jemand das Klappern. Der Code stimmt weiterhin. Gewürfelt wird nur, wenn die Handlung möglich und der Ausgang offen ist und ein Fehlschlag spürbare Folgen hätte.
 
 Relevante Fähigkeiten der Persona oder des Figurenprofils fließen vor der Probe einmal in Machbarkeit und Schwierigkeit ein. Ein Radiotechniker erkennt beispielsweise das Brummen eines Netztrafos. Welche Bedeutung das Geräusch für den Fall hat, darf der Spieler selbst herausfinden. Für die Alpha brauchen wir dafür keine zusätzlichen Zahlenwerte.
@@ -297,6 +302,8 @@ In **⚙️ User Settings** bestimmt `sfwPacing` die Vorliebe für den Erzählfl
 | `push` | Übergänge kürzen und die unmittelbaren Folgen einer Handlung zeigen. |
 
 Die Anzeige `SLOW`, `FLOW` oder `PUSH` beschreibt die aktuelle Antwort. Bei `extra_slow` darf eine Szene rasch enden. Bei `push` kann ein stiller Moment wichtig bleiben. Keines der Profile beschleunigt Beziehungen oder schreibt eine Mindestzahl an Zügen vor.
+
+Nach einem abgeschlossenen Abschnitt darf Vexa selbst zum nächsten bedeutsamen Moment wechseln und auch einen Tag beenden. Sie lässt offene Gespräche, Entscheidungen und die letzte Eingriffsmöglichkeit vor einer bekannten Frist ausspielen. Auf ausdrücklichen OOC-Einspruch korrigiert sie den selbst gesetzten Sprung anhand der verfügbaren Fakten. Eine reine OOC-Korrektur pausiert. In der nächsten Szene zählt nur noch das Wissen aus dem gültigen Verlauf.
 
 Bei einem Zeitsprung setzt die Erzählung am Ziel oder vor einer früheren, bereits angelegten Entscheidung wieder ein. Kalender, Fristen, Aufenthaltsorte und laufende Vorhaben folgen der verstrichenen Zeit. Der Sprung zählt als **ein Spielzug**. Vexa würfelt die ausgelassenen Wochen nicht einzeln aus. Aus verstrichener Zeit allein entstehen weder gelöste Rätsel noch Vertrauen oder romantische Meilensteine.
 
@@ -598,6 +605,8 @@ Der eigene Prompt [⚙️ User Settings](PROMPTS.md#user-settings) steht direkt 
 | Vent | Normal | Kompakt |
 
 ### Grafiken, Dialog und Fundstücke
+
+**Hotspots (geplant).** Die bestehende Übersichtsgrafik erhält die eigene, standardmäßig eingeklappte Kategorie „Gegenstände im Raum“. Beim Aufbau der Szene berücksichtigt das Modell interessante Gegenstände. Das Episoden-Lorebook legt fest, welche davon für die Handlung wichtig sind. Die Übersicht zeigt nur wahrnehmbare Objekte und behandelt alle gleich. Weder Farbe noch Symbol oder Reihenfolge verraten ihre Bedeutung. Zuerst ist etwa das Gemälde sichtbar. Der Tresor dahinter erscheint erst nach seiner Entdeckung. Bei eingeschalteten Tipps darf eine Begleitfigur nach den Regeln für aktive Hilfe dezent auf einen übersehenen Gegenstand aufmerksam machen, den sie selbst bemerkt hat.
 
 Eine Szene darf vollständig aus Text bestehen. Wiederkehrende Anzeigen nutzen kurze Tags. SillyTavern gestaltet sie lokal mit den eingebetteten Regex-Regeln. Im Standardprofil darf das Modell für ein besonderes Motiv eine eigene statische Grafik entwerfen. Spielentscheidende Angaben bleiben in der Erzählung oder im lesbaren Fundstück erhalten. Ältere Dekoration kann aus dem Modellkontext verschwinden. Das Öffnen einer Anzeige löst keine Spielhandlung aus.
 

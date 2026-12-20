@@ -71,9 +71,9 @@ Die beiden letzten Szenen haben unterschiedliche Vorinformationen und Fragen. Si
 
 Die isolierte SillyTavern-Kopie zeigte alle neun Konsolen bei 1.440, 390 und 320 Pixel Breite mit den erwarteten Reitern. Die Kontrolle galt dem äußeren Layout, den Reitern und dem Kartenmarker. Das mögliche Überdecken einzelner Beschriftungen auf schmalen Karten bleibt ein eigener Punkt.
 
-### Für die gemeinsame Prüfung
+### Vergabe der vier NPC-Würfe
 
-**Wer bekommt bei mehr als vier Beteiligten eine Probe?** 44 reserviert vier Plätze für anwesende Spotlight-NPCs in ihrer Reihenfolge. Die Plätze werden vor dem Überspringen unbeteiligter Figuren vergeben. Für die fünfte Figur bleibt eine nötige Probe offen. Ich würde das für die Alpha beibehalten, normale Handlungen zulassen und nur das konkrete unsichere Ergebnis vertagen. Eine Vergabe an die ersten vier tatsächlich Handelnden wäre eine Regeländerung.
+**Entscheidung zu 44 und 68.** Die bisherigen `ent_on`-Einträge der anwesenden Fokusfiguren bestimmen die Reihenfolge. Neue Beteiligte kommen nach ihrem ersten Mitwirken hinzu. Eine übersprungene oder abwesende Figur gibt ihren bereits reservierten Platz im laufenden Zug nicht frei. Nur ihre eigene Probe verbraucht den Wurf. Wenn alle vier Plätze belegt sind, wartet nur die weitere nötige Probe. [Spielproben zu 66–68](PIXEL-66-68.md#spielproben-für-die-abnahme)
 
 ## 45 · Was kann kaputtgehen?
 
@@ -131,4 +131,4 @@ Across 22 selected Kimi atlas outputs all section counts matched. Three had the 
 
 The revised retry wording produced a jammed hook on a 1, a normal miss on a 7 and a successful catch on a 15. Five of eight earlier action starts had a turn count of 2. A more precise field definition produced 1 in three targeted replays. The preset now clarifies both points and carries unchanged records forward. A follow-up reused the jammed-hook save and supplied a 20. The unchanged approach stayed blocked and the last genuine attempt remained available. Both new station continuations produced all five thought fields after the previous mistakes were corrected.
 
-Four fixed NPC slots remain under discussion. Check turn counting in the final suite. Only straightforward, repeatable repairs belong in the preset. The local commands print test inputs only.
+Reserve four slots for present spotlight NPCs in prior `ent_on` order. Append newcomers by first involvement. Keep each slot for the turn. A fifth necessary check remains pending. Check turn counting in the final suite. Only straightforward, repeatable repairs belong in the preset. The local commands print test inputs only.

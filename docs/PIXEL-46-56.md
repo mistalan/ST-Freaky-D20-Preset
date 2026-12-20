@@ -6,7 +6,7 @@
 
 Lege die sichtbare Szene und die geschützte Auflösung in **getrennten Einträgen** ab. Im öffentlichen Text darf der verschlossene Umschlag vorkommen. Name, Zugang und Inhalt des verborgenen Raums gehören in den geschützten Eintrag. Auch das Wissen, wie die Lösung überprüft werden kann, kann bereits ein Hinweis sein.
 
-**Ein praktischer Schutz für Hintergrundanfragen.** Im Lorebook-Editor am jeweiligen geschützten Eintrag unter **Filter to Generation Triggers** die Spielarten **Normal, Continue, Impersonate, Swipe und Regenerate** auswählen. **Quiet** frei lassen. Eine leere Auswahl erlaubt in dieser Version alle Arten. Wer den Eintrag bei „Imitieren“ ebenfalls ausschließen will, lässt auch Impersonate frei. Getestet wurde der Ausschluss von Quiet.
+**Schutz bei Hilfsanfragen.** Im Lorebook-Editor am jeweiligen geschützten Eintrag unter **Filter to Generation Triggers** die Spielarten **Normal, Continue, Swipe und Regenerate** auswählen. **Quiet und Impersonate** frei lassen. Eine leere Auswahl erlaubt in dieser Version alle Arten. Getestet wurde der Ausschluss von Quiet. Die Empfehlung für Spielerentwürfe folgt aus [69](PIXEL-69.md).
 
 Der Filter gilt für diesen Eintrag. Informationen, die zusätzlich im Szenario, in der Charakterkarte oder im Verlauf stehen, können weiterhin übertragen werden. Eine OOC-Nachricht im normalen Chat läuft als Normal. Ein Modell kann den Eingangstext erst nach der Zusammenstellung als OOC erkennen.
 
@@ -173,7 +173,7 @@ The greeting in 56 establishes three knocks inside the piano. A dialogue example
 
 **Local checks.** Eight synthetic cases with each postprocessor covered the opening, OOC, a question about a sample event, missing examples, chat overrides, two disclosure stages and a filtered Quiet request. Two example blocks received two labels. Removing them removed both labels. Chat-specific scenario and example text replaced those card fields. The harness explicitly enabled the proof route before the answer. The Quiet filter excluded both entries. The test measured request contents only. Automatic recognition, the effect on model recall and protection against correct guesses remain unproven.
 
-Keep the public scene and the unrevealed solution in separate entries. For the private entry, select **Normal, Continue, Impersonate, Swipe and Regenerate** in **Filter to Generation Triggers** and leave **Quiet** unchecked. An empty selection allows all request types in the tested version. Material copied into the card, scenario, another entry or chat can still reach the model.
+Keep the public scene and the unrevealed solution in separate entries. For the private entry, select **Normal, Continue, Swipe and Regenerate** in **Filter to Generation Triggers** and leave **Quiet and Impersonate** unchecked. The earlier test covered Quiet. Excluding Impersonate is a precaution for [player drafts](PIXEL-69.md#english). An empty selection allows all request types in the tested version. Material copied into the card, scenario, another entry or chat can still reach the model.
 
 We verified the order of the eight dynamic markers in a separate SillyTavern 1.19.1 installation. Only description, personality and scenario sit inside the card wrapper. World Info, persona, examples and history remain outside.
 

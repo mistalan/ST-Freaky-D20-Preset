@@ -82,6 +82,8 @@ The player can set the scene. Mark grunts without looking up as Alex boards the 
 
 Profile depth follows the role regardless of who has the spotlight. Keep supplied names. Invent varied names that suit the place, era and language.
 
+In character traits on a card or persona, “always” and “never” can express strong habits, reluctance or current convictions. “She will never forgive her brother” may mean that she cannot imagine forgiving him today. Reconciliation remains optional. Commitments, abilities, facts, boundaries and refusals hold. The player decides their own actions.
+
 Mood can change quickly. Someone who speaks to a group despite their fear today may still shy away from a crowded fairground tomorrow. Core principles and deep traits evolve through repeated experiences over several episodes, perhaps a whole season, or a comparable stretch of open-ended play. Setbacks are possible.
 
 ### Language and length
@@ -222,6 +224,7 @@ Three small, distinct experiences in the same direction move the value of an axi
 - **OOC** alone pauses the scene. Vexa replies in the play language and reveals undiscovered facts only on explicit request. Locked facts, future events and episode answers remain protected until their respective release conditions are met. When a player combines OOC with an action, she applies the direction and plays the action once.
 - **Images** require an explicit request and an available tool by default. Talking about a photograph stays in the scene. Image-only requests leave the clock and game state unchanged. `sfwImages` guides model initiative. The image extension manages actual calls.
 - **Background tasks** using SillyTavern’s `quiet` type get one short dedicated prompt and the context markers. In regular chat, SillyTavern may roll before the model identifies OOC or image requests. Those rolls are discarded during a pause.
+- **Player drafts** preserve the player character’s voice and knowledge. **Continue** only completes an interrupted reply within the same turn. Like background tasks, both requests skip fresh rolls. Keep Auto-Continue off because a single sentence can complete a turn. [Utility requests and knowledge boundaries](PIXEL-69.md#english)
 
 ### World Sim
 
@@ -266,6 +269,8 @@ The player can decline, walk on or set an accepted task aside and resume it late
 
 **In the development preset (prompts 20 and 44).** Action unfolds in the normal flow of the story. The situation determines who can act first. A good idea can end the danger straight away. Injuries and other consequences carry forward in the story. A distinct HTML/CSS style will signal the start of an action scene. Rounds and action points are reserved for a [future optional module](#optional-turn-based-mode).
 
+**Dice slots.** Before checking eligibility, 44 reserves four fixed slots for present spotlight NPCs including card co-leads in the previous `ent_on` order. Append newcomers by first involvement. Skipping or leaving keeps the slot reserved for the turn. Only a genuine check uses its owner's roll. Leave a fifth required check pending and continue ordinary actions.
+
 **What’s at stake?** A correct puzzle solution stands. Once Alex has cracked the code and opened the cabinet, the remaining question might be whether he can retrieve the tape unnoticed. If he fails the stealth check, someone hears the clatter. The code still works. Only roll for a feasible action with an uncertain outcome and meaningful consequences.
 
 Consider relevant abilities from the persona or character profile once when judging feasibility and difficulty before a roll. A radio technician can recognize transformer hum. Leave the significance of the sound to the player. The alpha needs no new numeric attributes.
@@ -297,6 +302,8 @@ In **⚙️ User Settings**, `sfwPacing` sets a preference. The situation can ca
 | `push` | Shorten transitions and show the immediate consequences of actions. |
 
 The display shows the rhythm of the current reply as `SLOW`, `FLOW` or `PUSH`. A scene may end quickly on `extra_slow`. A quiet moment may still matter on `push`. No profile accelerates relationships or imposes a minimum turn count.
+
+When a scene has genuinely closed, Vexa may end the day or cut to the next meaningful moment. Let the player finish an open exchange, make outstanding choices and act before a known deadline. An explicit OOC objection to Vexa’s cut restores the requested moment from available facts. Pure OOC pauses play. Carry forward only knowledge from the corrected timeline.
 
 A time jump resumes at the requested point or just before an earlier established decision the player still needs to make. The calendar, deadlines, locations and ongoing plans reflect elapsed time. The jump counts as **one turn**. Vexa skips rolls for the intervening weeks. Time alone cannot solve a mystery, earn trust or establish a romantic milestone.
 
@@ -598,6 +605,8 @@ The dedicated [⚙️ User Settings](PROMPTS.md#user-settings) prompt comes imme
 | Vent | Normal | Compact |
 
 ### Graphics, dialogue and readable objects
+
+**Hotspots (planned).** Add an “Objects in the room” section to the existing visual overview. It starts collapsed. When setting the scene, the model considers interesting objects. The episode lorebook identifies those that matter to the plot. List only perceptible objects and give them equal treatment. Color, icons and ordering must never signal quest relevance. For example, the painting appears first. The safe behind it appears only after discovery. With hints enabled, a companion who has noticed an overlooked object may gently draw attention to it under the proactive help rules.
 
 Scenes can consist entirely of prose. Recurring displays use short tags that SillyTavern renders locally with the embedded regex rules. In Standard the model may design a static illustration for a special occasion. Keep information that affects a choice in the prose or readable object. Older decoration can drop out of model context. Opening a display has no in-world effect.
 

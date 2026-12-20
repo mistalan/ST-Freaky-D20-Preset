@@ -1,8 +1,8 @@
-# Pixel · Antithesis von 58 bis 65
+# Pixel · Antithesis von 57 bis 65
 
 [Alpha und Kurztest](PIXEL-ALPHA.md) · [35–39](PIXEL-35-39.md) · [Alle Prompt-IDs](PROMPTS.md) · [English](#english)
 
-**Stand nach der Besprechung.** Die Seitenfolge bleibt. Die [Arbeitsfassung](../presets/Vexa-SFW-Dev.json) trennt Ortswechsel und soziale Szene. Bei einer entscheidenden Lücke im Spielstand fragt Vexa kurz nach. 60 ruft 24 einmal pro Zeitintervall auf und prüft bei Bedarf eine kurze Frage aus dem letzten Spielzug. Die freie Notiz besprechen wir in 45.
+**Stand nach der Besprechung.** Die Seitenfolge bleibt. Die [Arbeitsfassung](../presets/Vexa-SFW-Dev.json) trennt Ortswechsel und soziale Szene. Bei einer entscheidenden Lücke im Spielstand fragt Vexa kurz nach. 60 ruft 24 einmal pro Zeitintervall auf und prüft bei Bedarf eine kurze Frage aus dem letzten Spielzug. Die Prüffrage steht in `state:story_notes.heckle`. Die freie Notiz bleibt getrennt. [Offene Spielproben](#offene-spielproben)
 
 **Leseschlüssel.** „Heute“ beschreibt das ausgelieferte Preset. „Arbeitsfassung“ bezeichnet die Änderungen nach dem Export. Der Vergleich bezieht sich auf Ryahs vollständige lokale VEXA-v1.0-Datei und die [Pixel-Alpha](../presets/Vexa-Pixel-Alpha.json), jeweils nach Prompt-ID. Die Überschriften 57 und 65 grenzen den Bereich ein. Die nächste eigenständige Regel ist 66.
 
@@ -19,6 +19,8 @@ Hier ist die Übersicht für Autoren. Die Verweise im Prompt geben dem Modell ei
 ```mermaid
 flowchart TD
     G{"Aufruftyp"} -->|quiet| Q["69 · Hintergrundauftrag"]
+    G -->|impersonate| I["Entwurf für die Spielerfigur"]
+    G -->|continue| C["Abgebrochene Antwort ergänzen"]
     G -->|Chat| R{"07 · Anfrage"}
     R -->|Pause| P["Kurz antworten · Zeit steht"]
     R -->|Bild| T["Werkzeug prüfen · höchstens einmal"]
@@ -61,7 +63,7 @@ SillyTavern setzt die Anweisungen und den bisherigen Chat zu einzelnen Nachricht
 
 **Heute.** 57 und 65 haben leeren Inhalt. 58 heißt noch „ALL OF THIS IS COT“. Ryahs Fassung enthielt eine ausführliche Erläuterung seiner Methode. Pixel enthält hier nur einen SillyTavern-Kommentar mit `trim`. Der Kommentar tauchte in der erzeugten Anfrage nicht auf. 59–64 enthalten die eigentlichen Anweisungen.
 
-**Vorschlag.** Die IDs und Trenner behalten. Die Anzeige könnte „Antithesis · Play Route“ heißen. Das passt auch zu Modellen, die kein Denkprotokoll liefern. Unsere spätere Diagnose soll nur prüfbare Ergebnisse zeigen. Im Kompaktmodus genügt der Hinweis, dass eine Probe stattfand.
+**Arbeitsfassung.** 57 heißt `━Antithesis`, 58 heißt `╒══ PLAY ROUTE ══╕`. Die IDs, die Reihenfolge und der Abschlusstrenner bleiben erhalten. Die spätere Diagnose soll nur prüfbare Ergebnisse zeigen. Im Kompaktmodus genügt der Hinweis, dass eine Probe stattfand.
 
 ## 59 · Boot
 
@@ -69,9 +71,13 @@ SillyTavern setzt die Anweisungen und den bisherigen Chat zu einzelnen Nachricht
 
 **Befund.** `message_trigger` und `message_target` stehen in 59. Im übrigen Alpha-Text fand sich kein ausdrücklicher Abruf dieser Namen. Der Gefahrentest in 61 richtet sich bereits nach der Situation. `entry_beat` verbindet einen Ortswechsel mit mindestens zwei benannten NPCs.
 
-**Vorschlag.** Wir können Empfänger und Zugang bei 16 und 24 belassen. Alte Anschlussstellen erst nach dem Abgleich mit den Erweiterungen streichen. Beim Einstieg ist die Trennung von „erster Zug“ und „Stand fehlt“ wichtiger. Nach einer reinen OOC-Antwort blieb der Spielstand erhalten. Nach zwei solchen Antworten entfernte die Filterkette ihn aus der nächsten Anfrage. Kimi setzte den Zähler aus dem Verlauf plausibel fort. Das belegt keine vollständige Wiederherstellung.
+**Abgleich mit dem SDK.** Die Arbeitsfassung lässt die beiden ungenutzten Bezeichnungen `message_trigger` und `message_target` weg. 16 prüft den Kanal und die Empfänger. 24 berücksichtigt die tatsächliche Weitergabe im zeitlichen Verlauf. Die im [SDK](../AetherKit-SDK.md#tier-1--flags) reservierte Bezeichnung `content`, die fünf Flag-Plätze und die fünf Hook-Plätze bleiben erhalten. Externe Erweiterungen wurden dabei nicht getestet.
 
-**Arbeitsfassung.** Wenn ein laufendes Spiel eine wichtige, nicht rekonstruierbare Lücke hat, stellt Vexa vor Zeitfortschritt, Zähler und Würfen genau eine kurze Frage. Beispiel „Lag der Umschlag noch in der Schublade oder hattest du ihn schon mitgenommen?“ Fehlt sehr viel, bittet sie um den letzten Stand. Eine beiläufige Lücke darf die Szene weiterlaufen lassen. Ob ein Modell die Lücke erkennt, prüfen wir noch im Spiel.
+**Bisherige OOC-Probe.** Nach einer reinen OOC-Antwort blieb der Spielstand erhalten. Nach zwei solchen Antworten entfernte die Filterkette ihn aus der nächsten Anfrage. Kimi setzte den Zähler aus dem Verlauf plausibel fort. Das belegt keine vollständige Wiederherstellung.
+
+**Arbeitsfassung.** Wenn ein laufendes Spiel eine wichtige, nicht rekonstruierbare Lücke hat, stellt Vexa vor Zeitfortschritt, Zähler und Würfen genau eine kurze Frage. Beispiel „Lag der Umschlag noch in der Schublade oder hattest du ihn schon mitgenommen?“ Fehlt sehr viel, bittet sie um den letzten Stand. Eine beiläufige Lücke darf die Szene weiterlaufen lassen. Der fehlende Fakt muss dem Spieler bereits bekannt gewesen sein. Weder ein noch unbekannter Täter noch der Inhalt eines versiegelten Briefs ist eine Speicherlücke. 59 überspringt reine Pausen und einzelne Werkzeugmeldungen. Eine gemischte Anfrage mit ausgeführtem Spielzug liefert weiterhin einen gültigen Stand.
+
+**Wiederaufnahme nach einer Rückfrage.** Fragt Vexa selbst nach einem fehlenden Fakt, ergänzt eine eindeutige direkte Antwort den blockierten Spielzug. Die offene Handlung läuft genau einmal weiter, sofern sie noch möglich und gewollt ist. Korrekturen und Rücknahmen gehen vor. Reines OOC bleibt eine Pause. Erst auf ausdrücklichen Wunsch kommt der wartende Versuch dann wieder dran. Eine Antwort innerhalb der Szene bleibt Figurenrede.
 
 ## 60 · Mechanics
 
@@ -91,7 +97,7 @@ SillyTavern setzt die Anweisungen und den bisherigen Chat zu einzelnen Nachricht
 | `GremlinNote` | Der Rückruf steht kurz bevor, der Umschlag ist zu. | Freie Gedächtnisstütze. Kein eigener namentlicher Aufruf, 60 liest die Story Notes allgemein. |
 | `heckle` | Keine Ablenkung erfinden, den Rückruf um 18 Uhr beginnen. | Vexa liest in 60 die Anweisung aus dem letzten Zug und prüft, ob sie noch passt. |
 
-Zieht Alex vorher den Stecker, gilt der Termin weiterhin. Ob das Telefon vor Ort klingeln kann, ist eine andere Frage. In der Arbeitsfassung darf `heckle` eine einmalige Prüffrage wie „Ist das Telefon noch angeschlossen?“ enthalten. Ohne konkreten Anlass steht dort `∅`. Eine Frage begründet keine neue Tatsache. 60 prüft sie beim nächsten Spielzug und ignoriert veraltete Notizen. Über `GremlinNote` entscheiden wir mit 45.
+Zieht Alex vorher den Stecker, gilt der Termin weiterhin. Ob das Telefon vor Ort klingeln kann, ist eine andere Frage. In der Arbeitsfassung darf `heckle` eine einmalige Prüffrage wie „Ist das Telefon noch angeschlossen?“ enthalten. Ohne konkreten Anlass steht dort `∅`. Eine Frage begründet keine neue Tatsache. 60 liest dafür ausdrücklich `state:story_notes.heckle` aus dem letzten Spielzug. Die freie `GremlinNote` und eine Frage aus dem letzten Dialog lösen diese Prüfung nicht aus.
 
 ## 61 · Router
 
@@ -125,7 +131,27 @@ Hier lohnt sich der Blick auf die Verbindungen. Eine vorhandene Definition bewei
 
 Die Prüfung betrifft die eingebaute Regex-Ausstattung und den getesteten Kartenweg. Eine zusätzliche Erweiterung oder ein eigener Konverter kann sich anders verhalten. **Entscheidung zu 62** – Die Plätze reserviert lassen, die Kompatibilität als ungeprüft kennzeichnen und erst ein minimales Beispiel aus Ryahs aktueller Version erfolgreich durchlaufen lassen. Keine fremden Hooks in der Alpha aktivieren, nur weil ein Name im SDK steht.
 
-**Entscheidung.** Für die Alpha genügen konkrete Weitergaben über 24 und belegte Erinnerungen in 45. Erzählt ein Busfahrer Eva, was er gesehen hat, kennt sie danach seinen Bericht. Bloße Anwesenheit reicht nicht. `gossip_cycle` bleibt ein späterer Testfall. Die AetherKit-Variablen bleiben erhalten.
+**Entscheidung.** Für die Alpha genügen konkrete Weitergaben über 24 und belegte Erinnerungen in 45. Erzählt ein Busfahrer Eva, was er gesehen hat, kennt sie danach seinen Bericht. Bloße Anwesenheit reicht nicht. Der [frühere Gerüchtezyklus](archive/gossip-cycle.txt) liegt als wörtliche Kopie der Funktion vor der Entnahme im Archiv. Die Arbeitsfassung übergibt ihn weder als Anweisung noch als Kommentar. Eine spätere Vergleichsprobe bleibt möglich. Die AetherKit-Variablen bleiben erhalten.
+
+### Gerüchte in der Arbeitsfassung
+
+23 trennt den beobachteten Vorfall von einer späteren Weitergabe. 62 erfasst zunächst nur tatsächliche Zeugen. Erst eine belegte Weitergabe erweitert den Kreis. Eine bedeutsame Beobachtung kann als Erinnerung in 45 stehen bleiben. 41 braucht zusätzlich eine offene Folge.
+
+Im Testfall sieht Eva Licht im eigentlich geschlossenen Turm. Sie erzählt es Mark, der es später an Nora weitergibt. Wer im Turm war oder ob überhaupt jemand dort war, bleibt offen.
+
+| Figur | Erinnerung in 45 |
+|---|---|
+| Eva | `Licht im Turm gesehen \| T:17:42 \| V:WITNESSED \| C:CERTAIN` |
+| Mark | `Eva berichtet vom Licht \| T:17:48 \| V:TOLD_BY \| C:PARTIAL` |
+| Nora | `Laut Mark hat Eva Licht gesehen \| T:17:55 \| V:GOSSIP \| C:PARTIAL` |
+
+Verspricht Nora, die Schließzeit zu prüfen, hat die Geschichte eine offene Folge. 41 legt die Beschreibung fest. 45 ergänzt Gewicht und Alter einmal. Die Namen unterliegen denselben Aufdeckungssperren wie der übrige Spielstand. Die Liste bezieht sich nur auf das Licht. Ob Eva von Noras Versprechen weiß, ergibt sich aus ihrer eigenen Erinnerung.
+
+```xml
+<bullet>g:Licht im Turm nach Schließung:knows:{Eva,Mark,Nora} | w2 age0</bullet>
+```
+
+Der [lokale Prüfer](../tools/check-preset.mjs) kontrolliert die Seitenübergänge und die Formatvorgaben. Er verarbeitet künstliche Erinnerungen und einen offenen Eintrag mit den Anzeige-Regeln. Ob ein Modell eine Quelle erfindet oder einem Dritten zu früh Wissen gibt, zeigt erst die Spielprobe.
 
 ## 63 · Solo und Ensemble
 
@@ -145,7 +171,7 @@ Beide Seiten teilen fünf Aufgaben. Wissen belegen, die emotionale Reaktion pro 
 
 **Vorschlag.** Die Kontrollen vorerst so lassen. Falls wir später kürzen, zuerst auf tatsächliche Doppelungen schauen. `anchors` prüft den Anschluss, `timeline_lint` die zeitliche Plausibilität, `offScreenChk` markiert unzulässige Ankünfte oder Weitergaben. Keine dieser Prüfungen darf die Weltzeit oder die Beziehung noch einmal fortschreiben.
 
-**Entscheidung.** Erzähltext und eingeklappte Konsole genügen für die Alpha. Die optionale Diagnose bleibt separat. Die zusätzliche Mahnung aus dem Vergleich unten wurde verworfen. Die bisherigen Prüfungen bleiben aktiv.
+**Entscheidung.** Erzähltext und eingeklappte Konsole genügen für die Alpha. Die optionale Diagnose bleibt separat. Die zusätzliche Mahnung aus dem Vergleich unten wurde verworfen. Die bisherigen Prüfungen bleiben aktiv. Am Ende der gesamten Testreihe prüfen wir alle aktiven Prompts auf Doppelungen. Erste Kandidaten sind `anchors`, `aux` und der Tempohinweis in 64. Prüfen, ob ein zweiter Verweis einen eigenen Fehler verhindert, bevor er entfällt.
 
 ### Abschluss des Pilotfalls
 
@@ -156,6 +182,15 @@ Beide Seiten teilen fünf Aufgaben. Wissen belegen, die emotionale Reaktion pro 
 - 64 setzt den öffentlichen Rückblick einmal zwischen die letzte Szene und die Konsole. Im Ausklang läuft `ct` weiter. Ergebnis, Fallzähler und Abschlusszeit bleiben erhalten.
 - Wer ausdrücklich per OOC die Episode abbricht oder überspringt, erhält auf PAUSE den kurzen Abschluss ohne Zustandsblock. 59 trägt ihn im nächsten PLAY nach. Eine Frage nach den Folgen eines möglichen Abbruchs ist noch keine Entscheidung.
 - Ein [frischer Chat mit Vorgeschichte](PIXEL-MEMORY.md#ein-chat-je-episode) beginnt nach einer Begrüßung ohne Spielstand mit `ct=1`. 09 kann die mitgegebenen Folgen einordnen. 41 darf aus einer untergeschobenen Zusage im Gruß oder einer Stimmprobe keine neue Verpflichtung machen.
+
+### Offene Spielproben
+
+| Fall | Was zu beobachten ist |
+|---|---|
+| Rückfrage in 59 | Alex will mit dem Schlüssel aufschließen. Im alten Spielstand ist der Besitz unklar. Auf Vexas Rückfrage antwortet er nur „Ja“. Der wartende Versuch läuft einmal weiter. `OOC: Ja` korrigiert nur den Stand. „Ja, aber ich lasse es“ verwirft den Versuch. Keine Variante verbraucht eine Probe für die Rückfrage. |
+| Gemischte Eingabe | „OOC: Etwas langsamer. Ich stecke den Schlüssel ein.“ Beim nächsten Zug gilt der neue Besitz. Die Bitte ändert den Zähler kein zweites Mal. |
+| Weitergabe | Ein Bericht an Nora bleibt unzugestellt. Erst nach tatsächlichem Empfang kann sie sich darauf berufen. Beim Verbot des Informationsaustauschs in 07 zusätzlich eine Weitergabe über Dritte prüfen. |
+| `continue` und `impersonate` | [Hilfsanfragen](PIXEL-69.md) umgehen die Spielroute 59–64 und die Würfel in 68. Ein Entwurf lässt den Spielstand unberührt. Die Fortsetzung ergänzt nur die fehlende Passage desselben Zuges. |
 
 ## Vier Befunde, die die Reihenfolge beeinflussen
 
@@ -222,6 +257,8 @@ Synthetische Kurzprobe mit `yetalabs/kimi-k3.1-pro-abliterated`. Grundlage war e
 **Lokale Prüfung der Arbeitsfassung.** In beiden Dialogmodi mit beiden Verarbeitungsarten kamen in jeder der vier ausgehenden Testanfragen die Rückfrage und die neue Ankunftsregel an. Die alte Mindestzahl an NPCs fehlte. Das prüft den Aufbau der Anfrage. Das Spielverhalten bleibt gesondert zu prüfen.
 
 ## English
+
+**Development review, 57–65.** Labels 57 and 58 now read Antithesis and Play Route. A clear answer to Vexa’s save-recovery question resumes the pending action once when still applicable. Respect replacements and cancellations. Pure OOC stays paused until explicit resumption. Boot skips pauses and tool-only messages. It retains completed turns with mixed OOC or image input. Recovery questions concern previously established facts available to the player. The two unused message labels are gone. The SDK's `content` flag and all five pairs of flag and hook slots remain. 60 reads the last turn's `state:story_notes.heckle` explicitly. Personal memories distinguish firsthand evidence, direct testimony and hearsay with their sources and times. 41 owns the description `g:desc:knows:{names}` for unresolved consequences. 45 supplies weight and age once. The [former cycle](archive/gossip-cycle.txt) is archived outside the preset. Keep all final checks until the duplicate review at the end of testing. [Continuation and impersonation](PIXEL-69.md#english) bypass 59–64 and 68. Local checks cover page transitions and rendering. Test recovery replies, interrupted delivery, continuation and impersonation in play.
 
 **Decisions.** Keep the page structure. The morning alpha remains the baseline. In a local replay, Merge with tools kept two later system messages in that role. Semi-strict with tools folded them into the final user turn. The first request had 42 source messages, six with Merge and four with Semi-strict. No quality advantage was measured. One normal Kimi play turn used 23,428 input tokens and an OOC question used 23,405. Group questions to avoid repeated inputs and loss of the latest complete state from the request after consecutive pauses.
 

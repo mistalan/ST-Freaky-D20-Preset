@@ -106,8 +106,8 @@ In **⚙️ User Settings**, edit the last value on each macro line. SillyTavern
 | 54 | World Info (After) | Marker | On | Same | `worldInfoAfter` |
 | 55 | Example Messages | Marker | On | Same | `dialogueExamples` |
 | 56 | Chat History | Marker | On | Same | `chatHistory` |
-| 57 | ━Chain of Thought | Divider | On | Same | `01a138a1-2123-7033-b90b-375379086879` |
-| 58 | ╒══ ALL OF THIS IS COT ══╕ | System | On | Text | `01a1d1ce-5e8f-7000-b25f-e20e5b760650` |
+| 57 | ━Antithesis | Divider | On | Name | `01a138a1-2123-7033-b90b-375379086879` |
+| 58 | ╒══ PLAY ROUTE ══╕ | System | On | Text | `01a1d1ce-5e8f-7000-b25f-e20e5b760650` |
 | 59 | Antithesis - Boot | User | On | Text | `01a138a1-2123-7035-bc48-3003c00f10c4` |
 | 60 | Antithesis - Mechanics | User | On | Text | `01a138a1-2123-7036-b552-8bf36d3eb226` |
 | 61 | Antithesis - Router | User | On | Text | `01a138a1-2123-7037-9ee4-b577bcac95d3` |
@@ -196,9 +196,9 @@ The `<pixel>` premise opens `<sys>` in the first system message of the tested pl
 
 **Images.** `sfwImages` controls model initiative. `off` tells the model to skip image tool calls. `requested` requires an explicit request. `suggest` allows rare Vent suggestions followed by consent. `auto` also permits occasional autonomous calls that may incur charges. Availability and billing depend on the extension and provider. Direct image commands remain independent.
 
-**Aufruftypen.** Bei `quiet` bleiben im Preset die acht Kontextmarker und 69 übrig. Das gilt auch für andere Hintergrundaufträge. Erweiterungen können eigene Inhalte hinzufügen. Bei `normal`, `continue`, `impersonate`, `swipe` und `regenerate` entfällt 69. Bei normalem OOC können die Spielmakros schon gelaufen sein. Die Würfe verfallen.
+**[Aufruftypen](PIXEL-69.md).** Nur `quiet` verwendet 69 mit den acht Kontextmarkern. `impersonate` nutzt die acht Marker und den Entwurfsauftrag. `continue` behält 45 und überspringt 23, 44, 59–64 und 68. Diese drei Aufrufe würfeln nicht neu. Erweiterungen können eigene Inhalte hinzufügen. Bei gewöhnlichem OOC im Chat können die Spielmakros schon gelaufen sein. Die Würfe verfallen.
 
-**Generation types.** For `quiet`, the preset keeps the eight context markers and 69. This includes other background tasks. Extensions can add their own content. The preset omits 69 for `normal`, `continue`, `impersonate`, `swipe` and `regenerate`. Ordinary OOC input may already have run the game macros. Those rolls are discarded.
+**[Generation types](PIXEL-69.md#english).** Only `quiet` uses 69 with the eight context markers. `impersonate` uses the eight markers and the draft instruction. `continue` keeps 45 and skips 23, 44, 59–64 and 68. All three avoid fresh rolls. Extensions can add their own content. Ordinary OOC input in chat may already have run the game macros. Those rolls are discarded.
 
 **Wiedereinstieg.** Die beiden neuen Regex-Regeln `SFW · Resume after one pause` zusammen und in Reihenfolge aktiviert lassen. In Tiefe 3–4 prüfen sie die letzte KI-Antwort über `{{lastCharMessage}}` und entfernen die temporäre Kopie im selben Durchlauf. Endet die Antwort mit einem Zustandsblock, entfällt der ältere Stand. So bleibt nach einer OOC-Frage samt Antwort der letzte Spielstand verfügbar. Die beiden bisherigen Filter greifen ab Tiefe 5. Der gespeicherte Chat bleibt unverändert.
 
@@ -222,9 +222,11 @@ The `<pixel>` premise opens `<sys>` in the first system message of the tested pl
 | 44 / 23 | Beide aktiv ergeben sieben Würfe, nur 44 fünf, nur 23 zwei. Sind beide aus, entfällt der Würfelblock. | Both on give seven rolls, 44 alone five, 23 alone two. Both off omit the dice block. |
 | 20 / 61 | Nur aktives Action & Danger liefert einen Aufruf. AetherKit-Flags werden vor Hooks geprüft. | Only an active Action & Danger module supplies a call. AetherKit flags are checked before hooks. |
 
-**Grenzen.** SillyTavern setzt die Würfelwerte ein. Das Modell wendet die Regeln an. Fehlende Werte dürfen weder erfunden noch durch andere Würfe ersetzt werden. Bei der Überarbeitung der Gerüchte klären, wann `gossip_cycle` laufen soll. 23 schließt den Aufruf bei der Ereigniserzeugung explizit aus. Die [Diagnoseanzeige](KONZEPT.md#verarbeitung-und-diagnose) ist geplant.
+**Grenzen.** SillyTavern setzt die Würfelwerte ein. Das Modell wendet die Regeln an. Fehlende Werte dürfen weder erfunden noch durch andere Würfe ersetzt werden. Der [automatische Gerüchtezyklus](archive/gossip-cycle.txt) liegt außerhalb des Presets. Weitergaben brauchen eine tatsächliche Quelle. Die [Diagnoseanzeige](KONZEPT.md#verarbeitung-und-diagnose) ist geplant.
 
-**Limits.** SillyTavern supplies the rolls. The model applies the rules. Missing values cannot be invented or borrowed from another slot. When reviewing rumors, decide when `gossip_cycle` should run. 23 explicitly excludes it during event generation. The [diagnostic display](CONCEPT.md#processing-and-diagnostics) is planned.
+**Limits.** SillyTavern supplies the rolls. The model applies the rules. Missing values cannot be invented or borrowed from another slot. The [automatic rumor cycle](archive/gossip-cycle.txt) lives outside the preset. Sharing a rumor requires a real source. The [diagnostic display](CONCEPT.md#processing-and-diagnostics) is planned.
+
+[66–68 · Tempo, Kartentreue und Würfel / Pacing, card fidelity and dice](PIXEL-66-68.md)
 
 ### 07.4 · Scene Pacing
 
@@ -558,7 +560,7 @@ Local checks cover the dice table, inputs, card rendering and availability of th
 | 07, 24 | Optionale [Kontaktsperren](KONZEPT.md#begegnungen-und-informationsaustausch) gelten beim jeweiligen Ereignis, auch im Zeitsprung. Freie Hintergrundereignisse erhalten den letzten regulären Lösungsweg. Echte Fristen gelten. | Optional [contact restrictions](CONCEPT.md#meetings-and-information-exchange) apply at the event time even across jumps. Discretionary events preserve the last regular solution path. Deadlines still apply. |
 | 24, 43, 45 | Abreise, Ziel und Fortschritt in `agenda`, Ankunft oder Abschlussbedingung in `end`. Alte `Budget`-Angaben beim Übernehmen ignorieren. Bei Bedarf zugängliche Türen und Treppen prüfen. Die Atlasfelder bleiben erhalten. | Keep departure, destination and progress in `agenda`, arrival or completion condition in `end`. Ignore old `Budget` counts on resume. Check accessible doors and stairs when needed. Atlas fields stay in place. |
 | 05, 24, 45 | Gemeinsames Erlebnis einmal auflösen und bedeutsame Erinnerungen pro Figur getrennt erhalten. Auch bei ausgeschaltetem 05 möglich. | Resolve a shared event once and keep significant memories per participant. This also applies with 05 off. |
-| 62, 64 | Grenzen für Gerüchte beim Anlegen und Weitergeben beachten. Der spätere Aufruf von `gossip_cycle` bleibt offen. `offScreenChk` prüft das Ergebnis ohne zweite Bewegung. | Respect limits when planting or spreading rumors. Scheduling `gossip_cycle` remains open. `offScreenChk` reviews the outcome without advancing a second time. |
+| 62, 64 | Grenzen für Gerüchte beim Anlegen und Weitergeben beachten. Der frühere automatische Zyklus liegt im Archiv. `offScreenChk` prüft das Ergebnis ohne zweite Bewegung. | Respect limits when planting or spreading rumors. The former automatic cycle is archived. `offScreenChk` reviews the outcome without advancing a second time. |
 
 #### Spielproben für 24 · World Turns probes
 

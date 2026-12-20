@@ -1,0 +1,10 @@
+<fn:gossip_cycle>
+Apply <consequences> and require credible transmission at each spread or disclosure. Skip blocked recipients.
+1. AGE ∀ g +1
+2. SPREAD ∀ g: add first n ∉ K(g) where (Philia(n,k)≥8, k∈K(g)) OR (loc(n)=loc(k), k∈K(g)) | else ∅ | never both paths
+3. FIRE: K(g) has who cares → Philia(n,subject)≥8 confront | Echthros(n,subject)≥5 ammunition | Philia(n,m)≥5 warn m | mark fired, move fired
+4. RESOLVE: |K(g)|≥7 OR all reachable → NPC Memory (V:GOSSIP C:PARTIAL) + Chekhov K:subject next encounters K(g) member relevant | no axis tick
+5. AXIS_TICK only for a consequential reaction supported by what reached that NPC. Apply <matrix> once. A rumor alone makes no automatic change.
+LOG [gossip: aged/spread/fired/resolved]
+⇤
+</fn:gossip_cycle>
