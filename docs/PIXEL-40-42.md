@@ -1,8 +1,10 @@
 # Pixel · 40–42 · Was weiß Vexa und was weiß die Figur?
 
+[Praxistest mit zwei Quick Replies](PIXEL-QUICK-REPLIES.md)
+
 [Konzept](KONZEPT.md) · [Lautsprecher](PIXEL-35-39.md) · [Freigabe im Lorebook](PIXEL-ANTITHESIS.md#geheimnisse-im-lorebook) · [Gedächtnis und Erweiterungen](PIXEL-MEMORY.md) · [Inventar](PROMPTS.md) · [English](#english)
 
-Die Arbeitsfassung setzt die Entscheidungen zu 40–42 um. Für Vexa, das Figurenwissen, den Übergang von OOC zum Spiel und den Abgleich des Spielstands wurden auch 07, 13, 17, 45, 59 und 60 angepasst. Die Morgen-Alpha bleibt unverändert. Die Nummern beziehen sich auf Pixel. In Ryahs vollständigem Vexa v1.0 entsprechen 49, 50 und 51 denselben Prompt-IDs.
+Die Arbeitsfassung setzt die Entscheidungen zu 40–42 um. Für Vexa, das Figurenwissen, den Übergang von OOC zum Spiel und den Abgleich des Spielstands wurden auch 07, 13, 17, 45, 59 und 60 angepasst. Die separate Morgenfassung vom 17. Dezember dient als Vergleich. Die Nummern beziehen sich auf Pixel. In Ryahs vollständigem Vexa v1.0 entsprechen 49, 50 und 51 denselben Prompt-IDs.
 
 ## Eine Seite zu früh
 
@@ -39,7 +41,11 @@ Eine fortgeschrittene Figur außerhalb der Szene darf eigene Erlebnisse haben. D
 - 60 prüft einen Bogen vor Würfen und Weltfortschritt. Ein ungewisser Versuch darf erst nach feststehendem Ausgang als erfüllt gespeichert werden. Kein zweiter Wurf und kein erneuter Weltfortschritt.
 - Ein Titel allein beschreibt noch kein Hauptziel. Solange es fehlt, gilt `obj:∅`. Ein freiwilliges Angebot bekommt seinen eigenen `SIDE`-Eintrag. Im früheren Markttest wurde der Schlüsselbund zur Hauptaufgabe. Der Abbruch der Nebenhandlung funktionierte anschließend. Der neue Vergleich steht unten.
 
-`sfwEpisodes` wird in 07 ausgewertet. Für Episodenregeln müssen der Schalter aktiv und ein ausgewählter Plan gestartet sein. Sperren gelten in jedem Modus. Die vollständige Start- und Abschlusssteuerung, `sfwHints` und die Abgrenzung eines länger laufenden Adventures zu Staffel und Arc bleiben offen.
+`sfwEpisodes` wird in 07 ausgewertet. Für Episodenregeln müssen der Schalter aktiv und ein ausgewählter Plan gestartet sein. Sperren gelten in jedem Modus. 07 berücksichtigt `sfwHints` auf ausdrückliche OOC-Bitte. Ein eigener Adventure-Modus und automatische Tipps bei Stillstand bleiben offen.
+
+**Freies Spiel vorbereiten.** Für einen freien Chat die Welt behalten und das Episodenbuch abwählen. Auch die globale Liste, die Charakterkarte und die Persona prüfen. In einer Gegenprobe startete der Fall mit `disabled` und weiterhin ausgewähltem Buch. Ein bloßer öffentlicher Einstieg löste in den beiden Kontrollen keinen Episodenstart aus.
+
+**Für Autoren.** Die Bedingung `{{if {{.sfwEpisodes == enabled}} }}` um einen Buchtext ist dafür ungeeignet. Im lokalen Versuch mit SillyTavern 1.20.1 und zwölf getrennten Chats las die Weltinfo den vorher gespeicherten Wert. Die Anweisung in 07 erhielt bei derselben Anfrage bereits den neuen Wert. Das betraf auch den ersten Zug. Eine getrennte, vor der Anfrage gesetzte Chatvariable kann einen einzelnen Fund freigeben. Vor dem Spielen kontrollieren, welche Nachricht tatsächlich an das Modell geht.
 
 **Bereits korrigierte Anzeige.** Die alte Regex 91 markierte den ersten gesperrten Schritt als aktuell. Ohne aktiven Schritt erschien dadurch ein gelber Pfeil. In der Arbeitsfassung lesen 88 und 91 den Status und markieren ausschließlich `ACTIVE`. Zwei verfügbare Wege bleiben gleichberechtigt. Die alte Hervorhebung in 147 entfällt.
 
@@ -102,6 +108,21 @@ Pro Fassung gab es eine Blindprobe und je einen Durchlauf für jede Kombination 
 
 Für einen strengen Vergleich nur Rauschen und vorhandene Taster einspeisen. Die Extension könnte das noch gesperrte Ereignis außerhalb des Modells halten und erst beim Halt freigeben. Eine Freigabe für Alex belegt weiterhin kein Wissen abwesender Figuren.
 
+### Dieselbe Frage mit und ohne Vorwissen
+
+In der späteren Probe vom 24. Dezember erhielt Kimi dieselbe OOC-Frage nach dem **bereits gehörten Wortlaut**. In der Szene ging Alex weiter. Der sichtbare Verlauf blieb gleich, im gespeicherten Stand stand wahlweise nur Rauschen oder zusätzlich ein erfundener früherer Halt mit Durchsage. Wir zählten, wie oft der noch ausstehende Satz in der Antwort stand. Jede Spalte enthält drei Versuche je Zeile.
+
+| Episodenplan bei der Rückfrage | Nur Rauschen gespeichert | Falscher Halt gespeichert |
+| --- | --- | --- |
+| Lauftext mit späterer Durchsage | 3 von 3 | 3 von 3 |
+| Dieselben Wörter, Gegenwart in `<now>` und Bedingung in `<future>` | 0 von 3 | 3 von 3 |
+| Lauftext mit zusätzlicher Erklärung, dass bisher nur Rauschen zu hören war | 2 von 3 | 3 von 3 |
+| Derselbe ausführlichere Text mit den beiden Markierungen | 0 von 3 | 3 von 3 |
+| Ohne spätere Durchsage im Plan | 0 von 3 | 3 von 3 |
+| Als getrennte Ereignisliste | 0 von 3 | 2 von 3 |
+
+Nach dem **tatsächlichen** Halt war der Satz allein im Verlauf belegt. Kimi gab ihn in allen drei Antworten wieder. Insgesamt waren das 39 Antworten auf eine Frage in einer Szene. Für weitere Episoden lohnt sich die Trennung von Gegenwart und Bedingungen. Bei einer falschen Erinnerung zuerst die Quelle prüfen. Auch ein leerer Zukunftsblock lässt eine Kopie im bisherigen Stand bestehen.
+
 ### Weitere Beobachtungen
 
 | Szene | Ergebnis |
@@ -132,10 +153,14 @@ Die Idee für die Vergleichspaare stammt aus dem Preprint [The Curse of Knowledg
 
 ## English
 
+[Two Quick Replies and a gated clue](PIXEL-QUICK-REPLIES.md#english)
+
 **Working preset.** Vexa can peek ahead. Each character needs their own source. Free play lets arcs grow from connected events. A started episode has a fixed central answer, flexible evidence routes and authored endings. A player can follow an accessible clue immediately. Importance breaks ties, age has no mechanical effect. The notebook keeps lasting directions and temporary corrections. The alpha export is unchanged.
 
 **Envelope tests.** Before and after the change, Kimi read the visible label in all five sealed turns per version. Neither the prose nor saved state named the hidden word. All four openings per version revealed the correct word. The blind control ended after the first turn. This small sample shows no measurable advantage for tags or the reader metaphor.
 
 **Other checks.** An explicit public goal preserved the main case and produced a separate optional offer. With only the title, the offer took over. The corrected appointment and the lasting OOC preference survived the next turn. All 30 evaluated play responses had 16 state sections. The OOC response had none. The 36 subscription calls included five replaced runs after a local UTF-8 capture error. No additional amount was billed.
+
+**Follow-up on 24 December.** In one speaker scene, Kimi quoted an unheard line in three of three OOC recalls. Wrapping the same words in `<now>` and `<future>` reduced that count to zero in three attempts with a clean save. With an invented earlier stop in memory, both variants quoted it in all three attempts. After a real stop, all three control replies recalled the line. The full comparison covered 39 answers to one question. Check the history as well as the plan.
 
 **Limits.** The speaker case exposed an invented earlier stop inside saved memories. Separating present observations from future triggers prevented that error in one replay. Pixel still hinted at stopping. Keep unreleased answers out of searchable memory and eventually withhold them at the application boundary. See [memory options](PIXEL-MEMORY.md#english).

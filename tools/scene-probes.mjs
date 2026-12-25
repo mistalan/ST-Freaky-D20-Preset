@@ -22,6 +22,7 @@ if (suite === 'rigid') {
     const rules = activeText('01a138a1-2123-7006-97e9-8310313533d3')
         .replaceAll('{{user}}', 'Alex').replaceAll('{{group}}', 'Pixel')
         .replaceAll('{{getvar::sfwLanguage}}', 'de').replaceAll('{{getvar::sfwImages}}', 'requested')
+        .replaceAll('{{getvar::sfwHints}}', 'enabled')
         .replaceAll('{{getvar::sfwEpisodes}}', 'enabled');
     const source = activeText('01a1bd0f-d6af-7000-b1b2-73bc78f9e34d');
     const auto = source.match(/\{\{setvar::sfwPace_auto::([^{}]+)\}\}/)?.[1];

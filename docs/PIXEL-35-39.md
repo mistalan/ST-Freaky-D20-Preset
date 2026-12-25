@@ -1,6 +1,6 @@
 # Pixel · 35–39 · Wer spricht?
 
-[Alpha und Kurztest](PIXEL-ALPHA.md) · [IDs und Schalter](PROMPTS.md) · [Antithesis](PIXEL-ANTITHESIS.md) · [English](#english)
+[Alpha und Kurztest](PIXEL-ALPHA-DEC17.md) · [IDs und Schalter](PROMPTS.md) · [Antithesis](PIXEL-ANTITHESIS.md) · [English](#english)
 
 **Unsere Wahl** ist 36 als Standard. 37 bleibt manuell wählbar. Entscheidend für die Farbe ist der Moment, in dem die Spielfigur die Stimme erkennt. Vexa kann den Namen längst kennen.
 

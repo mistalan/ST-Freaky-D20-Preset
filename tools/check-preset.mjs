@@ -571,6 +571,7 @@ if (preset.name === 'Vexa-SFW-Dev') {
     assert.match(arc, /FREE:.*No automatic episode[\s\S]+EPISODE:.*fixed answer.*SIDE never defines or replaces it/);
     assert.doesNotMatch(arc + template, /devoweled|designated final track|MUST be generated in full/i);
     assert.match(arc, /Accept an early solution.*evidence/);
+    assert.match(arc, /player-made detour.*when earned.*milestone.*proof and reveal conditions.*choice.*unrelated favors optional/i);
     assert.match(gun, /w1 .*w2 .*w3 .*Age is descriptive only/);
     assert.match(gun, /player following accessible evidence can act immediately/);
     assert.match(gun, /greeting facts valid under <player_agency>.*unaccepted PC commitments/);
@@ -586,7 +587,21 @@ if (preset.name === 'Vexa-SFW-Dev') {
     assert.match(rules, /Explicit OOC quit.*On PAUSE.*defer recording it to the next PLAY/);
     assert.match(boot, /episode exits since last PLAY.*without another recap or case turn/);
     assert.match(template, /EP id \| active\/paused\/closed \| turns \| start date\/time \| result/);
-    assert.match(tail, /<page:output>[\s\S]+?<episode_end> after the scene unless already given on PAUSE.*End with one complete <internal_states>/);
+    assert.match(tail, /<page:output>[\s\S]+?<episode_end> after the scene unless already given on PAUSE.*End with (?:<!-- GFX_START -->, )?one complete <internal_states>/);
+    if (pagesUseSharedResponse()) {
+        assert.match(tail, /End with <!-- GFX_START -->, one complete <internal_states> per <internal_states_spec>, then <!-- GFX_END -->\. Close each section once by name/);
+        assert.match(tail, /direct OOC questions leave locked answers undisclosed/);
+        assert.match(rules, /OOC hints on request: \{\{getvar::sfwHints\}\}.*known evidence.*link.*possible next move/);
+        assert.match(template, /\{\{getvar::sfwVent\}\}.*compact = one short line/);
+        assert.match(template, /Wrap only <internal_states> in <!-- GFX_START --> and <!-- GFX_END -->/);
+        assert.match(gun, /Keep authored future events, undiscovered tests and their triggers in the source/);
+        assert.match(active.get(diceId).content, /natural 20 on a userRoll or npcRoll check earns one tangible extra.*chaos_trigger and chaos_band only in World Sim/);
+        assert.match(rules, /Remembering an object grants no ownership.*Possession alone reveals no history/);
+        assert.doesNotMatch(rules, /A remembered object proves possession/);
+        assert.match(active.get(statesId).content, /WITNESSED covers only details personally perceived.*INFERRED estimate/);
+        assert.match(active.get(diceId).content, /Match the names to npcRoll left to right.*Include the active card lead.*discard the first number.*with the second.*Never shift left.*No fifth roll/);
+        assert.match(active.get(dndId).content, /specified participation order controls the opening.*Routine work.*reserves/);
+    }
     assert.match(boot, /OOC corrections and directions since the last PLAY.*<gmnotebook> on this PLAY/);
     assert.match(notebookRule, /recall questions[\s\S]+confirmed correction to its actual field[\s\S]+Legacy thread/);
     assert.match(template, /<ent>\[R\|D\].*<gmnotebook>/);
@@ -653,6 +668,15 @@ assert.doesNotMatch(enabledText, /<anti_resolution>|end mid-tension|filler (?:is
     'A legacy pacing constraint is still active');
 if (!frozenAlpha) {
     assert.match(paces.get('extra_slow'), /Fixed deadlines still apply/);
+    if (!process.argv[2]) {
+        // Current development text only. Older explicit imports retain their own wording.
+        assert.match(rules, /alternate approaches.*fixed evidence or a visibility limit.*manufacture proof/);
+        assert.match(outputLength, /clue or action can land in a few lines/);
+        assert.match(template, /knownBy list.*V:TOLD_BY memory dated now.*One source per <mem>/);
+        assert.match(pacing.content, /gesture carry the entire turn.*question arise from the speaker/);
+        assert.match(pacing.content, /last confirmed clock plus the exact elapsed duration.*remaining interval playable/);
+        assert.match(tail, /closing beat against <scene_pacing>/);
+    }
     assert.match(pacing.content, /A short reply or a future date alone never requests a jump/);
     assert.match(pacing.content, /scene has genuinely closed.*may end the day.*last chance to act before a known deadline/);
     assert.match(pacing.content, /explicitly reverses your cut via OOC.*before the next action.*knowledge gained after the cut/);
@@ -685,7 +709,20 @@ const examples = [...tide.matchAll(/\[([A-Za-z]+)→([A-Za-z]+)→([A-Za-z]+)\]/
 assert.deepEqual(examples.filter(m => m[1] !== 'Primary').map(m => m[1]),
     ['Love', 'Joy', 'Surprise', 'Anger', 'Sadness', 'Fear']);
 assert.match(tide, /no salient feeling → ∅/);
-for (const path of [update, ...['solo', 'ensemble'].map(page => pages.split('<page:' + page + '>')[1]?.split('</page:')[0])]) {
+function pagesUseSharedResponse() {
+    return active.get(pagesId)?.content.includes('<fn:npc_response>\n');
+}
+function responsePath(page) {
+    const path = pages.split('<page:' + page + '>')[1]?.split('</page:')[0];
+    if (!pagesUseSharedResponse()) return path;
+    const blocks = [...pages.matchAll(/<fn:npc_response>\n([\s\S]*?)⇤\n<\/fn:npc_response>/g)];
+    assert.equal(blocks.length, 1, 'Expected one NPC response definition');
+    assert.equal(path?.split('➤ <fn:npc_response>').length, 2, 'Expected one shared NPC call on ' + page);
+    assert.match(path, /➤ <fn:npc_response>\s*⇥ <page:tail>/);
+    assert.match(blocks[0][1], /<knowledge_sanity>[\s\S]+<fn:emotion>[\s\S]+<fn:character_fidelity>[\s\S]+<fn:axes target="X">[\s\S]+<agency>/);
+    return path.replace('➤ <fn:npc_response>', blocks[0][1]);
+}
+for (const path of [update, ...['solo', 'ensemble'].map(responsePath)]) {
     assert.equal(path?.split('➤ <fn:emotion>').length, 2, 'One emotion call before evaluating recipients');
     assert.match(path, /➤ <fn:emotion>[^↺]+↺ per relevant target ➤ <fn:axes target="X">/);
 }
@@ -784,7 +821,8 @@ assert.match(worldTemplate, /<time>.*include seconds.*17:57:36 Uhr.*5:57:36 PM.*
 assert.match(rules, /<continuity>[\s\S]*established seconds in state:world\.time[\s\S]*shared schedule supports an estimate[\s\S]*<\/continuity>/);
 assert.match(rules, /<knowledge_sanity>[\s\S]*TOLD_BY requires an actual speaker, recipient and disclosure[\s\S]*<\/knowledge_sanity>/);
 assert.match(template, /<state:entityMem>[\s\S]*TOLD_BY[\s\S]*<\/state:entityMem>/);
-assert.match(turns, /<fn:offScreenChk>[\s\S]*route knowledge per <knowledge_sanity>[\s\S]*<\/fn:offScreenChk>/);
+assert.match(turns, /<fn:offScreenChk>[\s\S]*(?:route knowledge|travel facts they received) per <knowledge_sanity>[\s\S]*<\/fn:offScreenChk>/);
+if (pagesUseSharedResponse()) assert.match(turns, /Elapsed time alone reveals no route, destination or waypoint.*itinerary supports an estimate, never an observation/);
 // The World tab supplies its own icons. The raw display fields share the header's locale.
 for (const field of ['time', 'date', 'weather']) {
     const instruction = worldTemplate.split('<' + field + '>')[1]?.split('</' + field + '>')[0];
@@ -814,6 +852,37 @@ for (const pace of paceValues) {
         for (const field of Object.values(header)) {
             assert(panel.includes(field) && summary?.includes(field), 'Lost localized World field: ' + field);
         }
+    }
+}
+// The spoiler boundary must survive even a malformed header. Only parse known fields.
+if (scripts.has('360a9c24-b2f6-4d85-a43b-c779ff2dfe8b')) {
+    const worldSample = (body) => '<internal_states><state:world>' + body
+        + '<room>quiet</room><user_pos>∅</user_pos><entries>∅</entries><obstacles>∅</obstacles>'
+        + '<audio>∅</audio><pacing>FLOW</pacing></state:world>'
+        + '<state:vent><vent>Never in the headline</vent></state:vent></internal_states>';
+    const wide = displayStates(worldSample('<ct>4</ct><loc>Old House</loc><time>18:00</time><weather>Wind > 50 km/h</weather>'));
+    assert(wide.includes('data-p="world"') && wide.includes('Wind > 50 km/h'));
+    const headed = [
+        '<seed>hidden</seed><ct>4</ct><loc>Old House</loc><time>18:00</time><precise_time>18:00:29</precise_time><date>Monday</date><weather>Rain</weather>',
+        '<ct>4</ct><time>18:00</time><loc>Old House</loc><weather>Rain</weather>',
+        '<ct>4</ct><loc>Old House</loc><time>18:00</time> stray <weather>Rain</weather>',
+    ];
+    for (const head of headed) {
+        const rendered = displayStates(worldSample(head));
+        const summary = rendered.match(/<summary>([\s\S]*?)<\/summary>/)?.[1];
+        for (const item of ['Old House', '18:00', 'Rain']) assert(summary?.includes(item));
+        assert(!summary.includes('stray') && !summary.includes('18:00:29'));
+        assert(rendered.includes('data-p="world"') && rendered.includes('CT 4'));
+        assert(rendered.includes('class="w-loc">📍 Old House') && rendered.includes('🕰 18:00'));
+        if (head.includes('Monday')) assert(summary.includes('Monday'));
+    }
+    for (const head of [...headed, '<broken>Not for the reader</broken>', '<ct>4</ct><loc>Partial</loc>', '']) {
+        const rendered = displayStates('A visible remark.\n\n' + worldSample(head) + '\nVisible ending.');
+        const group = rendered.match(/<details class="ist-wrap"[^>]*><summary>([\s\S]*?)<\/summary>/);
+        assert(group?.[1].includes('⚠ Spoiler') && !group[0].includes(' open>'));
+        assert(!group[1].includes('Never in the headline') && !group[1].includes('Not for the reader'));
+        assert(rendered.indexOf('Never in the headline') > group.index && rendered.indexOf('Never in the headline') < rendered.lastIndexOf('</details>'));
+        assert(rendered.startsWith('A visible remark.') && rendered.endsWith('Visible ending.'));
     }
 }
 // Co-lead injuries share the existing status field with the player character.
@@ -934,6 +1003,76 @@ if (modularAtlas) {
     const typo = valid.replace('</state:entity_state>', '</state:entityState>').replace('</state:entityMem>', '</state:entity_state>');
     assert.equal(apply(endings, typo), valid);
     assert.equal(apply(endings, valid), valid);
+    if (pagesUseSharedResponse()) {
+        const spaces = '65b69482-de62-555e-8e5b-deaae0ba8162';
+        assert(scripts.get(spaces).promptOnly);
+        assert(scripts.get(spaces).markdownOnly);
+        assert.equal(apply(spaces, '<state:vent>Hi</\nstate:vent>'), '<state:vent>Hi</state:vent>');
+        assert.equal(apply(spaces, '</state:unknown> and </\nunknown:vent>'), '</state:unknown> and </\nunknown:vent>');
+        assert.match(template, /<track>EP \[id\] \| \[status\] \| \[integer\].*CODE @ end date\/time/);
+        assert.match(template, /Four pipes.*PARTIAL @.*Copy closed records unchanged/);
+        assert.match(active.get(bootId).content, /stateless greeting counts as zero.*First PLAY → ct=1.*subsequent PLAY add one/);
+        assert.match(template, /Other tracks only[\s\S]+?<track>\[name\] \| \[status\]/);
+        const intact = '<state:onscreen><ent_on>Eva</ent_on>\n</state:onscreen>\n<state:offscreen_agendas>∅</state:offscreen_agendas>';
+        const duplicate = intact.replace('</state:onscreen>', '</state:onscreen_agendas>\n</state:onscreen>');
+        assert.equal(apply(endings, duplicate), intact);
+        assert.equal(apply(endings, intact), intact);
+        const wrongEnd = intact.replace('</state:onscreen>', '</state:onscreen_agendas>');
+        assert.equal(apply(endings, wrongEnd), intact);
+        const memGood = '<state:entityMem><ent_mem><name>Test</name></ent_mem>\n</state:entityMem>\n<state:entity_state>';
+        const memBad = memGood.replace('</state:entityMem>', '</state:entityState>');
+        assert.equal(apply(endings, memBad), memGood);
+        assert.equal(apply(endings, memGood), memGood);
+        const pairGood = '<state:pair><pair>Test</pair>\n</state:pair>\n<state:tracks>';
+        const pairBad = pairGood.replace('</state:pair>', '</state\u4e0a\u5e1d:pair>');
+        assert.equal(apply(endings, pairBad), pairGood);
+        assert.equal(apply(endings, pairGood), pairGood);
+        for (const other of [memBad.replace('</ent_mem>', ''), memBad.replace('<state:entity_state>', '<state:vent>'),
+            pairBad.replace('</pair>', ''), pairBad.replace('<state:tracks>', '<state:world>'),
+            pairBad.replace('\u4e0a\u5e1d', 'Info'), pairBad.replace('<state:pair>', '<state:thoughts>'),
+            pairBad.replace('<pair>', '</state:pair><state:other><pair>')]) {
+            assert.equal(apply(endings, other), other, 'Repair only an unambiguous ending');
+        }
+        const invOk = '<state:inv>\n<inv>Watch</inv>\n<titles>∅</titles>\n<status>Fine</status>\n</state:inv>\n<state:story_notes>';
+        const invBad = invOk.replace('</status>', '</state:status>');
+        assert.equal(apply(endings, invBad), invOk);
+        assert.equal(apply(endings, invOk), invOk);
+        for (const other of [invBad.replace('<inv>', '<notes>'), invBad.replace('</titles>', ''),
+            invBad.replace('<status>', ''), invBad.replace('</state:inv>', ''),
+            invBad.replace('<state:story_notes>', '<state:other>'), invBad.replace('Fine', 'Fine</status><other>'),
+            'The heading says </state:status>.', '<status>Fine</state:status>']) {
+            assert.equal(apply(endings, other), other, 'Repair only the status ending within an intact inventory');
+        }
+        const notes = '<state:story_notes><heckle>∅</heckle>\n</state:story_notes>\n<state:notebook>';
+        const alias = notes.replace('</state:story_notes>', '</state:storyNotes>');
+        assert.equal(apply(endings, alias), notes);
+        assert.equal(apply(endings, notes), notes);
+        for (const other of [alias.replace('</heckle>', ''), alias.replace('notebook', 'vent'), alias.replace('story_notes', 'onscreen'), alias.replace('<heckle>', '</state:story_notes><state:other><heckle>')]) {
+            assert.equal(apply(endings, other), other, 'An uncertain ending may not absorb another section');
+        }
+        const guard = scripts.get('853dc65e-a67f-5859-96e4-0a6714bae950');
+        assert(guard.markdownOnly && !guard.promptOnly);
+        assert.match(guard.replaceString, /class="pixel-stream-help".*If the response has ended/);
+
+        assert.equal(apply(endings, wrongEnd.replace('</ent_on>', '')), wrongEnd.replace('</ent_on>', ''));
+        const vent = '<state:vent>Standing ovation.</state:vent></internal_states>';
+        assert.equal(apply(endings, vent.replace('</state:vent>', '</state:vent></state:vent>')), vent);
+        const orphan = '<state:vent>A</state:vent></state:vent><state:arc>';
+        assert.equal(apply(endings, orphan), orphan);
+        const prefix = '<state:entityMem><ent_mem><name>Mina</name><mem>First fact lacks source</mem></ent_mem>';
+        const normal = '<ent_mem><name>Lee</name><mem>Second fact | T:12:04 | V:WITNESSED | C:CERTAIN</mem></ent_mem></state:entityMem>';
+        const rendered = displayStates(prefix + normal);
+        assert.equal(rendered.match(/class="s-card mem-card"/g)?.length, 2);
+        assert.equal(rendered.match(/class="mem-entry"/g)?.length, 1);
+        assert(rendered.includes('class="mem-fact">Second fact</div>') && !rendered.includes('class="mem-fact">First fact'));
+        assert(rendered.indexOf('First fact') < rendered.indexOf('Lee') && rendered.indexOf('Lee') < rendered.indexOf('Second fact'));
+        for (const ambiguous of [
+            duplicate.replace('</state:onscreen>', '<state:arc>∅</state:arc>'),
+            duplicate.replace('</ent_on>', '</ent_on>extra'),
+            duplicate.replace('<state:onscreen>', ''),
+            duplicate.replace('<state:offscreen_agendas>', ''),
+        ]) assert.equal(apply(endings, ambiguous), ambiguous);
+    }
     const paired = 'bff45fa6-bc36-46c9-b7e7-fb66ee6c6241';
     assert(scripts.get(paired).markdownOnly && scripts.get(paired).promptOnly);
     assert([...scripts.keys()].indexOf(paired) < [...scripts.keys()].indexOf(thoughtCard.id));
@@ -941,6 +1080,16 @@ if (modularAtlas) {
         + '<tQ4>One step</tQ4>\n<tQ5>∅</tQ5></ent_think>';
     const mistaken = answers.replace('</tQ4>', '</tQ5>');
     assert.equal(apply(paired, mistaken), answers);
+    // A mistyped fifth field is recoverable on screen only when its answer is actually present.
+    const shortTag = mistaken.replaceAll('tQ5>', 't5>').replace('</t5>', '</tQ5>');
+    const renderThought = text => apply(thoughtCard.id, text);
+    assert(renderThought(answers).includes('thought-card'));
+    assert.equal(renderThought(shortTag), renderThought(answers));
+    assert.equal(renderThought(shortTag.replace('∅', 'Phrase')), renderThought(answers.replace('∅', 'Phrase')));
+    const noFifth = shortTag.replace('<t5>∅</t5>', '');
+    assert.equal(renderThought(noFifth + answers), noFifth + renderThought(answers));
+    const repeated = shortTag.replace('<t5>', '<t5>Extra</t5><t5>');
+    assert.equal(renderThought(repeated), repeated, 'Do not merge competing fifth answers');
     assert.equal(apply(paired, answers), answers);
     const compactPair = mistaken.replace('<tQ5>∅', 'Well played.');
     assert.equal(apply(paired, compactPair), answers.replace('∅', 'Well played.'));
@@ -948,6 +1097,26 @@ if (modularAtlas) {
     const missing = mistaken.replace('<tQ5>∅</tQ5>', '');
     assert.equal(apply(paired, missing), missing, 'No invented answers');
     assert.equal(apply(paired, missing + answers), missing + answers, 'Keep interviews separate');
+    if (pagesUseSharedResponse()) {
+        const second = answers.replace('Pixel', 'Vera').replace('One step', 'Another');
+        for (const index of [1, 2, 3, 4]) {
+            for (const wrong of [1, 2, 3, 4, 5]) {
+                const typo = answers.replace('</tQ' + index + '>', '</tQ' + wrong + '>');
+                assert.equal(apply(paired, typo + second), answers + second, 'Keep all five answers and their owner');
+            }
+        }
+        const lostFourth = answers.replace('</tQ3><tQ4>', '</tQ4>');
+        assert.equal(apply(paired, lostFourth), answers);
+        assert.equal(apply(paired, answers.replace('</tQ4>', '</tQ3></tQ3></tQ4>')), answers);
+        const short = answers.replace('<tQ4>One step</tQ4>', '');
+        assert.equal(apply(paired, short), short, 'Never infer absent answers');
+        const adjacent = apply(thoughtCard.id, short + second);
+        assert(adjacent.startsWith(short) && adjacent.includes('Vera') && adjacent.includes('Another'));
+        assert.equal(adjacent.match(/thought-card/g)?.length, 1, 'An incomplete interview never borrows the next answer');
+        assert.equal(apply(paired, answers.replace('<tQ5>', '')), answers.replace('<tQ5>', ''), 'Do not interpret free text as an answer');
+        assert.match(template, /OOC choices, recaps and case status grant no character knowledge/);
+        assert.match(rules, /Protect equivalent clues/);
+    }
     for (const text of ['<state:entityMem>∅</state:entity_state><state:entity_state>',
         '<state:entityMem><ent_mem>Eva</ent_mem></state:entity_state><state:world>',
         '<state:entity_state></state:world></ent_col></state:entityState><state:thoughts>']) {
@@ -1034,6 +1203,19 @@ function openness(names, gate) {
 const directions = '<state:dam>' + openness('Eva→Nora', 'guarded') + openness('Nora→Eva', 'comfortable')
     + openness('Jan→Ulli') + '</state:dam>';
 const bonds = '<state:pair>' + previousBond + currentBond + previousBond + '</state:pair>';
+if (scripts.has('360a9c24-b2f6-4d85-a43b-c779ff2dfe8b')) {
+    const flat = x => displayStates(world + directions + x + '<state:vent>∅</state:vent></internal_states>');
+    const countBonds = x => (flat(x).match(/class="s-card bond-card"/g) || []).length;
+    const tagged = currentBond.replace('<mode>mode:', '<mode>').replace('<status>status:', '<status>');
+    const unlabeled = tagged.replace(/<\/?(?:mode|status)>/g, ' ');
+    assert.equal(countBonds(tagged), 1);
+    assert.equal(countBonds(tagged.replace('🛡️', '🛡')), 1);
+    assert.equal(countBonds(unlabeled), 0);
+    assert.equal(countBonds(tagged.replace('🐍', '…')), 0);
+    assert.equal(countBonds(tagged.replace('<status>', '<wrong>')), 0);
+    assert.equal(countBonds(tagged.replace('<mode>', '<wrong>')), 0);
+    assert.equal(countBonds(tagged + previousBond + currentBond), 3);
+}
 for (const input of [bonds, bonds.replaceAll('\uFE0F', ''), bonds.replace('🛡️-👁️', '👁-🛡️')]) {
     const rendered = displayStates(world + directions + input + '<state:vent>∅</state:vent></internal_states>');
     const cards = type => [...rendered.matchAll(new RegExp('<article class="s-card ' + type + '-card">[\\s\\S]*?</article>', 'g'))].map(m => m[0]);
@@ -1064,6 +1246,54 @@ const moodCard = template.match(/<ent_on>[\s\S]*?<\/ent_on>/)[0]
 const onScreen = displayStates('<state:onscreen>' + moodCard + '</state:onscreen>');
 assert(onScreen.includes('IW1') && onScreen.includes('[Fear→Nervousness→Dread]') && onScreen.includes('SAL 3'));
 assert.doesNotMatch(onScreen, /ParrotEmotion:|SAL sal:/);
+
+if (scripts.has('360a9c24-b2f6-4d85-a43b-c779ff2dfe8b')) {
+    const card = moodCard.replace('<end>∅</end>', '<end>At 18:30</end>').replace('<move>∅</move>', '<move>On foot</move>');
+    const reversed = card.replace(/(<end>[^<>]*<\/end>)\s*(<move>[^<>]*<\/move>)/, '$2$1');
+    assert.notEqual(card, reversed);
+    for (const other of [reversed, card.replaceAll('parrott>', 'parrot>'), card.replaceAll('end>', 'agenda_end>')]) {
+        assert.equal(displayStates(other), displayStates(card));
+    }
+    for (const note of ['Wait until tide > 10', '<em>Wait</em> here']) {
+        for (const x of [card, reversed]) {
+            const row = displayStates(x.replace('On foot', note));
+            assert(row.includes('class="os-name">Eva<') && row.includes(note));
+        }
+    }
+    const mistyped = card.replace('</end>', '</move>');
+    assert.equal(displayStates(mistyped), displayStates(card));
+    const noMove = mistyped.replace('<move>On foot</move>', '');
+    assert(!displayStates(noMove).includes('class="os-cap"'), 'A missing move cannot be inferred');
+    assert.equal((displayStates(noMove + card).match(/class="os-cap"/g) || []).length, 1);
+    const incomplete = card.replace('<end>At 18:30</end>', '');
+    const next = card.replace('Eva', 'Jana').replace('On foot', 'By train');
+    const on = displayStates('<state:onscreen>' + incomplete + next + '</state:onscreen>');
+    assert(on.includes('class="os-name">Jana<') && !on.includes('class="os-name">Eva<'));
+    assert.equal((on.match(/class="os-cap"/g) || []).length, 1);
+    const away = '<ent_off><name>Test</name><loc>Pier</loc><agenda>Read</agenda><why>Work</why>'
+        + '<goal>News</goal><end>Later</end><mood>Calm</mood><tfdy>∅</tfdy><salience>3</salience></ent_off>';
+    const lossy = displayStates('<state:offscreen_agendas><ent_off><name>Other</name></ent_off>' + away + '</state:offscreen_agendas>');
+    assert(lossy.includes('class="off-name">Test<') && !lossy.includes('class="off-name">Other<'));
+    for (const missing of ['', '<fired><bullet>red</bullet></fired>', '<locked>∅</locked><fired>∅</fired>']) {
+        const ck = displayStates('<state:chekhov><chamber><bullet>one</bullet></chamber>'
+            + '<chamber><bullet>two</bullet></chamber>' + missing + '</state:chekhov>');
+        assert.equal((ck.match(/class="ck-section chamber"/g) || []).length, 1);
+        assert.equal((ck.match(/class="ck-bullet"/g) || []).length, missing.includes('<bullet>red') ? 3 : 2);
+    }
+    for (const tag of ['locked', 'fired']) {
+        const entries = '<' + tag + '><bullet>first</bullet></' + tag + '><' + tag + '><bullet>last</bullet></' + tag + '>';
+        const only = displayStates('<state:chekhov>' + entries + '</state:chekhov>');
+        const relevant = only.split('class="ck-section ' + tag + '"')[1].split('</section>')[0];
+        assert(relevant.includes('first') && relevant.includes('last'));
+        const damaged = displayStates('<state:chekhov><' + tag + '>loose</state:chekhov>');
+        assert(!damaged.includes('class="ck-section'));
+        assert.equal(displayStates('<' + tag + '>thread</' + tag + '>'), '<' + tag + '>thread</' + tag + '>');
+    }
+    const notes = '<threads>thread</threads><seeds>seed</seeds><motives>motive</motives>'
+        + '<horizon>soon</horizon><GremlinNote>joke</GremlinNote><heckle>aside</heckle>';
+    assert(displayStates(notes).includes('class="story-board"'));
+    assert.equal(displayStates(notes), displayStates(notes.replaceAll('GremlinNote>', 'gremlin>')));
+}
 
 // Off-screen travel keeps the same record format. Verify per-NPC progress and ETA
 // through the display chain, including a previous save with a legacy budget.
@@ -1130,6 +1360,37 @@ for (const input of [partialMessage, goodMessage, partialMessage + '\n<!-- GFX_E
     partialMessage + goodMessage, partialMessage + '<!-- ART_START -->abc<!-- GFX_END -->',
     '<!-- GFX_START --><div>Prop</div><!-- GFX_END -->']) {
     assert.equal(input.replace(patterns.get(failedState.id), 'unexpected'), input);
+}
+if (scripts.has('360a9c24-b2f6-4d85-a43b-c779ff2dfe8b')) {
+    for (const gap of ['', '\n', '   ', '\r\n   \t\n']) {
+        const save = rawPanel.replace('<internal_states>', '<internal_states>' + gap)
+            .replace('</internal_states>', gap + '</internal_states>');
+        for (const whole of [save, '<!-- GFX_START -->\n' + save + '\n<!-- GFX_END -->']) {
+            const scene = displayStates(whole);
+            assert(!scene.includes(warning) && scene.includes('class="ist-wrap"'));
+        }
+    }
+    const secrets = [
+        rawPanel.replace('<state:world>', '<state:worlds>'),
+        rawPanel.replace('<state:world>', ''),
+        rawPanel.replace('<state:thoughts>', '</state:vent><state:thoughts>'),
+        rawPanel.replace(/<state:world>[\s\S]*?<\/state:world>/, ''),
+    ];
+    for (const damaged of secrets) {
+        const panel = displayStates('Start\n' + damaged + '\nEnd');
+        assert(panel.includes(warning) && !panel.includes(motive));
+        assert(panel.startsWith('Start') && panel.endsWith('End'));
+        const partial = displayStates('Start\n' + damaged.slice(0, damaged.indexOf('<vent>temporary')));
+        assert(!partial.includes(motive) && partial.includes('INTERNAL STATES — LOADING'));
+        const second = displayStates(damaged + '\nNext\n' + rawPanel);
+        assert(second.includes(warning) && second.includes('Next') && (second.match(/ist-summary-title">/g) || []).length === 1);
+    }
+    const notes = '<threads>test</threads><seeds>seed</seeds><motives>motive</motives>'
+        + '<horizon>soon</horizon><GremlinNote>aside</GremlinNote><heckle>∅</heckle>';
+    const other = '<state:story_notes>' + notes.replace('<motives>motive</motives>', '') + '</state:story_notes>';
+    const together = displayStates(other + '<state:story_notes>' + notes.replace('test', 'last') + '</state:story_notes>');
+    assert.equal((together.match(/class="story-board"/g) || []).length, 1);
+    assert(together.includes('class="s-v">last</span>'));
 }
 const consoleView = displayStates(rawPanel);
 const bar = consoleView.match(/<details class="ist-wrap"[^>]*><summary>([\s\S]*?)<\/summary>/);
@@ -1233,6 +1494,18 @@ assert.equal(displayStates('„Bleib da.“'), '„Bleib da.“');
 // Strip only complete quoted spans, retaining the scale of genuine sound effects.
 const plainQuotes = scripts.get('3510b942-66b2-42f3-9166-84e60e742d84');
 assert(plainQuotes?.markdownOnly && !plainQuotes.promptOnly && !plainQuotes.disabled);
+if (pagesUseSharedResponse()) {
+    for (const [box, size] of [['div', '14pt'], ['span', '28px'], ['div', '85%'], ['span', '1.8rem']]) {
+        const styled = '<' + box + ' style="font-size:' + size + ';">';
+        const end = '</' + box + '>';
+        const spoken = '<orchid>„Stopp.“</orchid>';
+        assert.equal(displayStates(styled + spoken + end), displayStates('<' + box + '>' + spoken + end));
+        assert.equal(displayStates(styled + 'Heading' + end), styled + 'Heading' + end);
+        for (const raw of [styled + spoken + ' extra' + end, styled.replace(';">', ';color:red;">') + spoken + end]) {
+            assert(displayStates(raw).includes('font-size:' + size), 'Leave unrelated styling alone');
+        }
+    }
+}
 for (const quote of ['„Bleib da.“', '»Bleib da!«', '"Stay here."', '“Stay here.”', '« Reste ici. »']) {
     for (const effect of ['heavy', 'stretch', 'echo', 'fracture']) {
         assert.equal(displayStates('<' + effect + '>' + quote + '</' + effect + '>'), quote);

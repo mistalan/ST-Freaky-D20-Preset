@@ -1,5 +1,7 @@
 # Pixel – An SFW adventure framework for SillyTavern
 
+Design document. [Current release scope and installation](PIXEL-ALPHA.md#english).
+
 **English** · [Deutsch](KONZEPT.md)
 
 **Updated 17 December 2026 · Phase 2** · [Import and test the Pixel alpha](PIXEL-ALPHA.md#english)
@@ -403,7 +405,7 @@ Only information the player has learned belongs in the title card, Vent, hints a
 
 **Proactive help.** If the player seems stuck or repeats the same attempts without learning anything, enabled hints allow a single natural reminder of an accessible lead. A companion needs both a source and a reason to speak. Otherwise Vexa may offer a hint at a suitable break. After a refusal or no response, wait for a request or a material change in circumstances. This creates no new evidence.
 
-**Help on request.** Start by organizing what the player knows. On request, highlight a connection, then suggest a possible next attempt. With `sfwHints: disabled`, these aids stay off. Ordinary answers to investigative questions, fair clues in the world and established deadlines remain. The preference exists. Episode logic is still planned.
+**Help on request.** Start by organizing what the player knows. On request, highlight a connection, then suggest a possible next attempt. With `sfwHints: disabled`, these aids stay off. Ordinary answers to investigative questions, fair clues in the world and established deadlines remain. Prompt 07 reads this setting for explicit OOC requests. Automatic nudges during a stalled investigation remain a future option.
 
 **Lorebook proposal.** `secrets` references an existing fact. In E03 Nora can choose to explain her motive. Players can also discover it themselves. A mere guess stays open.
 

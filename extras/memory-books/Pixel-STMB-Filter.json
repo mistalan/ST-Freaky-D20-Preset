@@ -1,0 +1,17 @@
+{
+  "id": "ff3d42a0-3d5d-4c40-a441-df98a22c3069",
+  "scriptName": "Pixel · Memory Books only · Skip Internal States",
+  "findRegex": "/(?:<!--\\s*GFX_START\\s*-->\\s*)?<(?:internal_states|state:[\\w.-]+)\\b[^>]*>[\\s\\S]*?(?:<\\/internal_states\\s*>(?:\\s*<!--\\s*GFX_END\\s*-->)?|<!--\\s*GFX_END\\s*-->|(?=\\r?\\n(?:={3}|\\[\\d+\\][ \\t]+[^\\r\\n:]{1,120}:|(?:[^\\s<>|:\\[\\]]{1,36}[ \\t]){0,3}[^\\s<>|:\\[\\]]{1,36}:[ \\t])|(?![\\s\\S])))/gi",
+  "replaceString": "",
+  "trimStrings": [],
+  "placement": [
+    1
+  ],
+  "disabled": true,
+  "markdownOnly": false,
+  "promptOnly": true,
+  "runOnEdit": false,
+  "substituteRegex": 0,
+  "minDepth": null,
+  "maxDepth": null
+}

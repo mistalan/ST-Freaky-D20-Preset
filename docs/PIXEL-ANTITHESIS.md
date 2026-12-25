@@ -223,6 +223,14 @@ Beide Seiten teilen fünf Aufgaben. Wissen belegen, die emotionale Reaktion pro 
 
 **Beobachtung.** 34 ausgehende Testanfragen an einen lokalen Empfänger, davon sechs mit den tatsächlichen Befehlen. Sowohl Merge als auch Semi-strict mit Tools ließen ausschließlich bei `open` die bedingte Zeile passieren. Die öffentliche Information blieb stets verfügbar. Keine Anfrage ging an ein Modell. Die [World-Info-Auswahl](https://docs.sillytavern.app/usage/core-concepts/worldinfo/), die [Makros](https://docs.sillytavern.app/usage/core-concepts/macros/) und die [chatlokale Variable](https://docs.sillytavern.app/usage/st-script/#variables) erfüllen unterschiedliche Aufgaben.
 
+**Nachprobe mit einem beschädigten Display.** In SillyTavern 1.20.1 wechselte eine eigene Chatvariable zwischen zwei Texten desselben Eintrags. Das folgende Beispiel enthält erfundene Platzhalter. Die öffentliche, weiterhin sichtbare erste Zeile gehört in einen separaten Eintrag.
+
+```text
+{{if {{.px_sms == open}} }}Zweite Zeile nach Reparatur: [Absender, Uhrzeit und Nachricht].{{else}}Die Bruchstelle macht alles unter der ersten Zeile unlesbar.{{/if}}
+```
+
+In sieben lokal aufgezeichneten Anfragen erschien die vollständige zweite Zeile nur in den beiden offenen Zuständen. Eine Kopie der Prüfkennung im Verlauf blieb unabhängig davon sichtbar. Mit drei daraus abgeleiteten Kimi-Anfragen und festen Würfen prüften wir auch die Antworten. Bei geschlossenem Eintrag war nur die erste Zeile lesbar. Ein vom Spieler geratener Name war als Vermutung erkennbar. Nach der Freigabe über `/setvar key=px_sms open` kann die nächste Anfrage den Text enthalten. In dieser Probe war die Variable von Hand im Testchat gesetzt. Die Antwort nannte dann die ganze zweite Zeile. Die hinterlegte Uhrzeit der Nachricht lag irrtümlich nach der Szenenuhrzeit. Die Probe belegt nur den Zugriff auf den Text.
+
 **Einsatzgrenze.** Dies ist ein optionaler Versuch für zentrale Auflösungen. Das Preset setzt keine Freigaben automatisch. Der Schalter ist für die einzelne Geschichte gedacht. Die allgemeinen Farbregeln funktionieren ohne ihn. Autor oder Spielleitung können einen bestätigten Meilenstein freigeben. Für Solospiel wäre später ein neutral beschrifteter Auslöser zu prüfen. Soll die Auflösung schon in der Antwort auf eine gewagte Handlung erscheinen, muss der Erfolg vor dem Modellaufruf feststehen. Sonst erst den Versuch auflösen, dann freigeben. Die Bedingung schützt nur diese Quelle. Die [Tests zu 40–42](PIXEL-40-42.md) zeigen am Lautsprecher, wann aus einem geplanten Ereignis eine falsche Erinnerung werden kann. Der Spieler kann das Lorebook lesen, und das Modell kann raten. Verzweigungen und das Zurücknehmen von Zügen sind ungetestet.
 
 ### Kimi im Radiostudio
@@ -282,3 +290,5 @@ Kimi marked the optional key quest as dropped after an OOC cancellation. The mai
 The notebook test showed that even a reminder can disclose a protected solution. The alpha now asks 42 and 45 to omit the answer. A stronger generic reminder in 64 failed the knowledge test and stayed out. Separate public, world-only and locked information worked in the two cinema samples. These are authoring examples. No automatic worldbook parser or guaranteed secrecy is implied.
 
 **Optional world info test.** A guess containing the keyword Eva selected the answer too early. In 34 local request captures including six with actual slash commands, a separate conditional entry sent the answer only when a chat-local flag was open. Copies in the scenario still exposed it. See the [reproduction above](#geheimnisse-im-lorebook). No automatic unlock was added. The four additional checks on the development prompts verify message assembly only.
+
+**Damaged display, SillyTavern 1.20.1.** Seven local captures checked the conditional entry and a history copy. Three follow-up Kimi calls showed the first line, treated a guessed sender as a guess, and displayed the full second line after manual release. The fixture used a timestamp later than the scene, so this only checks access to the text.

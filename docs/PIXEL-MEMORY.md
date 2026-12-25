@@ -1,8 +1,16 @@
 # Pixel · Vexas Randnotizen und die Chronik
 
+[Optionale Memory-Books-Dateien und Einrichtung](../extras/memory-books/)
+
 [Konzept](KONZEPT.md#gedächtnis-und-anzeige) · [40–42](PIXEL-40-42.md) · [English](#english)
 
-**Stand der Arbeitsfassung.** Das Preset kann den laufenden Fall ohne Zusatzmodul führen. Für eine lange Geschichte wollen wir zuerst von Hand geprüfte Rückblicke erproben. Die Erweiterungen wurden weder eingerichtet noch als Voraussetzung eingebaut. Die lokale Installation enthält Memory Books 9.5.0 und DeepLore 2.6.2. Die öffentlich dokumentierten Funktionen können je nach Version abweichen.
+**Stand der Arbeitsfassung.** Das Preset kann den laufenden Fall ohne Zusatzmodul führen. Für eine lange Geschichte wollen wir zuerst von Hand geprüfte Rückblicke erproben. Die Erweiterungen bleiben optional. Lokal geprüft wurden Memory Books 9.6.1 und die Verfügbarkeit von DeepLore 2.6.2. Die öffentlich dokumentierten Funktionen können je nach Version abweichen.
+
+## Versuchsstand vom 25. Dezember
+
+Ein kurzer Andenken-Tracker in Memory Books übernahm nach zwei Szenen Gabe und Reparatur in getrennte Zeilen. Entscheidend war, den vollständigen bisherigen Eintrag beizubehalten und nur belegte Änderungen anzufügen. Ein früher Versuch erfand bereits bei der Gabe eine Bitte. Eine kürzere Variante verlor die Herkunft. Noch keine allgemeine Empfehlung.
+
+Die Probe kombinierte echte Modellantworten mit isoliert ausgeführten Speicher- und Weltinfofunktionen. Der Test mit 1.000 neutralen Nachrichten prüft die Auswahl des fertigen Eintrags. Langfristige automatische Fortschreibung bleibt offen. Bei Quiet sowohl Tracker als auch aktivierbare Szenen prüfen. Für Auszüge aus Spielnachrichten interne Blöcke vor der Übernahme ausschließen und bei unvollständigen Blöcken die Verarbeitung aussetzen.
 
 ## Wohin gehört eine Information?
 
@@ -70,6 +78,25 @@ In allen 16 abgefangenen Anfragen blieb die Zuordnung korrekt. Für D haben wir 
 
 In der Gegenprobe fehlte ein Kontrolltext aus `extra.memory` der einzigen Begrüßung bereits beim ersten Zug. Die [Ladefunktion für Summarize](https://github.com/SillyTavern/SillyTavern/blob/82b64a45c34facbc98ff4b9f33c067d3ccab6a17/public/scripts/extensions/memory/index.js#L357-L371) überspringt die jüngste Nachricht. Die Begrüßung ist daher ein ungünstiger Speicherplatz für die Übergabe.
 
+## Wenn die Schleife länger bleibt als der Chat
+
+Eine wichtige Erinnerung braucht ein Ereignis und die Beteiligten. Im Inventar steht nur, dass Pixel die Schleife besitzt. Für einen späteren Chat genügen zwei geprüfte Notizen.
+
+| Was geschah? | Wer war dabei? |
+|---|---|
+| Miro schenkte Pixel die blaue Schleife und band den ersten Knoten. | Miro und Pixel |
+| Alex reparierte sie und band den schiefen zweiten Knoten. | Alex und Pixel |
+
+Das bewahrt die kleine gemeinsame Geschichte. Für einen wörtlichen Rückruf braucht es zusätzlich den genauen Satz mit Sprecher und Empfänger. Eine weitere Figur erfährt die Geschichte erst, wenn jemand sie ihr erzählt.
+
+**Vor dem Szenenwechsel** die Erinnerung und die tatsächliche nächste Anfrage prüfen. Der Filter `Entity Memory - Cap Per Character` reicht höchstens die ersten 20 Einträge pro Figur weiter. Im Grenztest erreichte Eintrag 20 das Modell, Eintrag 21 blieb im alten Chat. Zusammenfassen ist sinnvoll, wenn die Quellen dabei eindeutig bleiben. Wichtige Einzelheiten rechtzeitig aus dem letzten verlässlichen Stand oder der Originalstelle sichern.
+
+**Lokale Gegenprobe mit SillyTavern 1.20.1.** Zwischen Reparatur und Frage lagen 500 vorab geschriebene Nachrichtenpaare. Nach der Kürzung des Verlaufs nannte Kimi mit dem Inventar allein die falschen Beteiligten. Mit beiden geprüften Erinnerungen ordnete es die zwei Knoten richtig zu. Das waren zwei Modellantworten auf vorbereitete Verläufe. Wie zuverlässig ein Modell die Chronik selbst fortschreibt, ist damit offen.
+
+In einer zweiten Probe enthielt ein eigenes Chat-Lorebook nur zwei Ereignisse. Beim selben vorbereiteten Verlauf stieg die gemessene Eingabe von 131.974 auf 132.057 Tokens. Kimi ordnete wieder beide Knoten richtig zu, erfand aber eine Absicht des Spielers. **Trenne Handlung und Motiv.** Ein schiefer Knoten ist sichtbar. Ob der Spieler ihn absichtlich schief gebunden hat, kann nur er sagen. Die 83 zusätzlichen Tokens gelten für diesen Wortlaut und dieses Modell.
+
+**Eine Quelle je Rückblick wählen.** Für diesen Aufbau empfehlen wir die oben beschriebene Übergabe über `pixelCarry`. Alternativ erreichte eine manuell geprüfte Zusammenfassung über **In-chat @ Depth 2** das Modell. In der geprüften Konfiguration ging sie auch an Quiet. Die beiden Positionen vor und nach dem Hauptprompt blieben mit diesem Preset wirkungslos, da in der Reihenfolge die reservierte Kennung `main` fehlt. Mit beiden Quellen zugleich erschien die Erinnerung doppelt. Ausstehende Lösungen aus allen Rückblicken heraushalten.
+
 ## Welche Werkzeuge passen?
 
 **Memory Books.** Ein gewöhnlicher [Clip](https://github.com/aikohanasaki/SillyTavern-MemoryBooks/blob/main/Start_Here.md#clip) übernimmt eine markierte Passage direkt. Für eine wichtige Zeugenaussage zusätzlich Sprecher, Empfänger und Zeitpunkt festhalten. Für eine abgeschlossene Szene eignet sich eine kurze, überprüfte Zusammenfassung. In der Erprobung die Vorschau einschalten und `Do not auto-hide` wählen. Die automatische Ausblendung könnte den letzten vollständigen Pixel-Spielstand betreffen. Das [Handbuch](https://github.com/aikohanasaki/SillyTavern-MemoryBooks/blob/main/userguides/1%20Memory_Books_AI_Reference_Manual.md) beschreibt eigene Regex-Einstellungen. Vor einem automatischen Rückblick den tatsächlich eingelesenen Text prüfen. Eingeklappte Abschnitte und unveröffentlichte Lösungen dürfen nicht in die Chronik gelangen.
@@ -102,11 +129,21 @@ Mit demselben Spielstand jeweils nur eine Möglichkeit zuschalten. Prüfen, ob e
 
 ## English
 
+[Optional Memory Books files and setup](../extras/memory-books/#english)
+
+**December 25 trial.** Memory Books 9.6.1 retained the gift and the repair in separate entries within one keepsake tracker when asked to return the full previous record plus supported changes. Earlier variants invented a request or lost the origin. The test combined live model outputs with isolated memory and world info functions. Retrieval across 1,000 neutral messages does not measure long-term automatic rewriting. Check both trackers and keyword memories for Quiet. Exclude private state blocks before extraction and skip malformed ones. The extension remains experimental.
+
 **One chat per episode.** The alpha covers one pilot. At closure show a short public recap once. The result and statistics stay fixed. A later handoff can include changes from the epilogue. Archive each recap separately and pass on only a reviewed, current selection. The [German JSON example](../examples/episode-start/carry.example.de.json) illustrates the experiment. It is not a direct import file for Memory Books.
 
 **Optional OOC export.** Two synthetic Kimi replies produced valid JSON. Listing field names alone turned permission to call into a promise and a finding into an achievement. The more specific example above separated both correctly. Review who knows each individual fact. The second sample still implied that Nora knew about a witness’s observation.
 
 **Local test.** Four imported starts shared one chat lorebook in SillyTavern 1.19.1. A constant entry after the card expanded `{{getvar::pixelCarry}}` for normal turns. Each private JSONL header linked the installed book by name in `chat_metadata.world_info`. Its optional `chat_metadata.variables.pixelCarry` held the JSON as a string. The public starter stays clean. Two different promises, an empty control and the second Kimi export stayed separate on first play and after reopening. Quiet omitted the filtered entry before and after each first turn. This verified 16 requests with fixed local replies. Normal OOC can still see the entry. Prior chat history can contain the facts. Summarize skipped a marker in the only greeting on first play. Automatic transfer remains future work.
+
+**Long chat check in SillyTavern 1.20.1.** After 500 scripted message pairs, the inventory alone led Kimi to invent who tied the knots. Two reviewed events restored the correct answer. Miro gave Pixel the bow and tied the first knot. Alex repaired it and tied the crooked second knot. Preserve who witnessed each event and keep exact quotes separately if they matter. This comparison used two model replies to prepared histories. The prompt filter forwarded the first 20 memory entries per character. Entry 21 stayed in the old chat.
+
+A second paired test used a separate chat lorebook with only two events. Input grew from 131,974 to 132,057 tokens on the same prepared history. Kimi again attributed both knots correctly but guessed the player’s intent. **Separate action from motive.** A character can see a crooked knot. Only the player knows if they tied it that way on purpose. The difference of 83 tokens applies to this wording and model.
+
+**Choose one recap source.** We recommend `pixelCarry`. A reviewed Summarize entry with **In-chat @ Depth 2** also arrived, including on Quiet. Both main-prompt positions missed the recap because the preset order lacks the reserved `main` identifier. Enabling both sources duplicated the facts. Keep unrevealed answers out of all recaps.
 
 **Working split.** The notebook keeps durable OOC preferences and temporary corrections. The current save tracks evidence, attributed memories, possessions, deadlines and ongoing connections. A reviewed episode recap can preserve longer-term consequences. Keep unrevealed answers outside searchable collections.
 

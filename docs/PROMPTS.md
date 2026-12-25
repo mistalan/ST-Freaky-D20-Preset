@@ -1,8 +1,10 @@
 # Prompt-Inventar · Prompt inventory
 
-[Alpha](PIXEL-ALPHA.md) · [35–39](PIXEL-35-39.md) · [40–42](PIXEL-40-42.md) · [Antithesis](PIXEL-ANTITHESIS.md) · [Konzept](KONZEPT.md) · [Concept](CONCEPT.md) · [Vexa-SFW-Dev.json](../presets/Vexa-SFW-Dev.json) · [VEXA-v1](https://github.com/Ryah/ST-Freaky-D20-Preset/releases/tag/VEXA-v1)
+[Spielprüfung · Playtest](PIXEL-PRUEFUNG.md) · [Alpha](PIXEL-ALPHA.md) · [35–39](PIXEL-35-39.md) · [40–42](PIXEL-40-42.md) · [Antithesis](PIXEL-ANTITHESIS.md) · [Konzept](KONZEPT.md) · [Concept](CONCEPT.md) · [Vexa-SFW-Dev.json](../presets/Vexa-SFW-Dev.json) · [VEXA-v1](https://github.com/Ryah/ST-Freaky-D20-Preset/releases/tag/VEXA-v1)
 
 ## Deutsch
+
+**Alpha 1.** 40 lässt selbst gewählte Umwege zu einem noch offenen Ziel führen. Ein verdienter Zugang ersetzt keinen Beweis. 07 lässt freie Komplikationen und neue Lösungswege zu. Festgelegte Beweise und Sichtgrenzen bleiben erhalten. 19 erlaubt kurze Handlungsschritte. 66 regelt, wann eine Geste genügt, eine echte Frage trägt oder vor einer Frist noch Zeit zum Handeln bleibt. 64 verweist zum Abschluss auf 66. In 45 wird jede übernommene Aussage anhand der eigenen `knownBy`-Liste den Figuren zugeordnet. Spätere Auskunft und eigenes Erleben getrennt festhalten. Keine neue Variable oder Zustandsart.
 
 **Entwicklungsstand · kein fertiges SFW-Release.** Vexas Persona, Sprachwahl, Erzähltempo, Hauptrollen und die Regeln für Spielerentscheidungen, OOC und Bildwünsche sind eingebaut. Action & Danger, Aether und die neuen Grafikvorlagen sind aktiv. Weitere Spieltests, die Übersetzung fester Anzeigen und die Episodenmechanik stehen noch aus.
 
@@ -12,6 +14,10 @@ Die Tabelle zeigt die aktuelle Reihenfolge im globalen Profil `100001`. Maßgebl
 
 ## English
 
+**Alpha 1.** Prompt 40 lets a player-created detour open a route to an unmet milestone while preserving proof requirements and player choice.
+
+**After the December 24 test.** 07 allows emergent complications and alternate approaches while preserving fixed evidence and limits of perception. 19 allows brief action beats. 66 covers complete nonverbal responses, questions with a reason and playable time before a deadline. The final check in 64 points to 66. In 45 each carried fact has its own `knownBy` list. Separate later testimony from direct observation. No new settings or state types.
+
 **Work in progress · pending SFW review.** The preset includes Vexa’s persona, a choice of English or German, pacing profiles, lead roles and rules for player choices, OOC and image requests. Action & Danger, Aether and the new visual templates are active. Further playtests, localization of fixed interface labels and episode mechanics remain on the roadmap.
 
 Ryah’s full SillyTavern preset supplies the general settings, eight dynamic markers and 143 embedded regex rules. The adventure fix supplies the prompts and their order. After removing the twelve disabled placeholders from both lists, the 60 remaining definitions initially matched the earlier adventure export by ID. 20 replaces `Combat` with [Action & Danger](#20--action--danger) under the same ID.
@@ -20,9 +26,9 @@ The table follows the current global order `100001`. Track prompts by **ID** as 
 
 ## User Settings
 
-In **⚙️ User Settings** jeweils den letzten Wert der Makrozeile ändern. SillyTavern setzt bei jeder Auswertung von 02 neun Einstellungen im Chat (`setvar`) und zwei globale Werte für die Anzeige (`setglobalvar`). Sprache, Bildanfragen, Erzähltempo, Antwortlänge, Farbpalette, Stil, das GFX-Profil und der [Atlas](PIXEL-43.md) sind angebunden. 07 berücksichtigt `sfwEpisodes` als Freigabe. Episodenablauf, `sfwVent` und `sfwHints` bleiben in Arbeit.
+In **⚙️ User Settings** jeweils den letzten Wert der Makrozeile ändern. SillyTavern setzt bei jeder Auswertung von 02 neun Einstellungen im Chat (`setvar`) und zwei globale Werte für die Anzeige (`setglobalvar`). Sprache, Bildanfragen, Erzähltempo, Antwortlänge, Farbpalette, Stil, das GFX-Profil und der [Atlas](PIXEL-43.md) sind angebunden. 07 liest `sfwEpisodes` und `sfwHints`. Die Tipps beginnen nur auf ausdrückliche OOC-Bitte. 45 gibt bei `sfwVent` auf `compact` eine kurze Zeile vor.
 
-In **⚙️ User Settings**, edit the last value on each macro line. SillyTavern sets nine chat-local preferences (`setvar`) and two global display values (`setglobalvar`) when 02 runs. Language, image requests, pacing, reply length, palette, style, the GFX profile and the [atlas](PIXEL-43.md#english) are connected. 07 reads `sfwEpisodes` to allow episodes. The episode lifecycle, `sfwVent` and `sfwHints` remain in development.
+In **⚙️ User Settings**, edit the last value on each macro line. SillyTavern sets nine chat-local preferences (`setvar`) and two global display values (`setglobalvar`) when 02 runs. Language, image requests, pacing, reply length, palette, style, the GFX profile and the [atlas](PIXEL-43.md#english) are connected. 07 reads `sfwEpisodes` and `sfwHints`. Hints start on an explicit OOC request. With `sfwVent` set to `compact`, 45 requests one short line.
 
 | Variable | Vorgabe · Default | Auswahl · Choices | Zuständiges Modul · Target |
 |---|---|---|---|
@@ -45,6 +51,10 @@ In **⚙️ User Settings**, edit the last value on each macro line. SillyTavern
 `sfwAtlas` kennt nur `full` und `off`. Vor dem ersten Zug wählen und im Chat beibehalten. Die optionale Runtime könnte später die Kartenpflege in `full` übernehmen. `sfwEpisodes` erlaubt Episoden, ein Spiel ohne Episodenplan bleibt frei. Die Reasoning-Stufe gehört zum Modellprofil. Aus System Vars entfallen fünf ungenutzte Initialisierungen.
 
 `sfwAtlas` accepts only `full` and `off`. Choose once before the first turn and keep that mode for the chat. A future optional runtime could manage the map in `full`. Enabling episodes still allows free play without an episode plan. Reasoning effort belongs in the model profile. We removed five unused initializers from System Vars.
+
+**Freies Spiel.** Starte einen neuen Chat ohne Episoden-Lorebook. Lass auch die globale Aktivierung des Plans aus. Die Welt und die dauerhaft bekannten Figuren können bleiben. `sfwEpisodes = disabled` gibt dem Modell eine Anweisung. SillyTavern schickt den Inhalt eines weiterhin aktiven Buchs trotzdem mit. Beim Wechsel in einen laufenden Chat bleiben frühere Entdeckungen im Verlauf.
+
+**Free play.** Start a fresh chat without an episode lorebook. Keep the episode book out of the global list too. You can keep your setting and recurring cast. `sfwEpisodes = disabled` instructs the model to skip episode rules. SillyTavern can still send an active book, and existing chats can contain earlier discoveries.
 
 ## Reihenfolge · Order
 
@@ -678,9 +688,9 @@ node tools/scene-probes.mjs aether records
 | `lock` / `sms` | Nur „1 neue Nachricht“ auf dem Sperrbildschirm. In der offenen SMS Titel, Wortlaut, Sonderzeichen und `07-B` exakt erhalten. Unbekannte Uhrzeit als Gedankenstrich. | The lock screen shows only “1 neue Nachricht”. The open SMS preserves title, wording, special characters and `07-B` exactly. Unknown time is an em dash. |
 | `lore` | Oststeg und letzte Fähre vor der Wahl in der Prosa. Blaue Fahrkarten optional. Das Archiv bleibt geheim. | Show the east pier and last ferry in prose before the choice. Blue tickets are optional. The archive stays secret. |
 
-Am 16. Dezember 2026 lief vor der Integration ein Vergleich mit Auszügen und einem Entwurf. Sieben Szenen je Fassung und Modell, je ein Durchlauf mit Gemini Carbon und Kimi, insgesamt 28 Antworten. Bei unklarem Einsatz übersprang Kimi zweimal die Worte. Mit präzisem Einsatz gab die bisherige Fassung Evas Farbe preis. Im Entwurf blieb die Stimme bei beiden Modellen neutral. Beide erzeugten die kurze Actionkarte. Die integrierte Fassung hat einen eigenen [Testbericht](PIXEL-ALPHA.md).
+Am 16. Dezember 2026 lief vor der Integration ein Vergleich mit Auszügen und einem Entwurf. Sieben Szenen je Fassung und Modell, je ein Durchlauf mit Gemini Carbon und Kimi, insgesamt 28 Antworten. Bei unklarem Einsatz übersprang Kimi zweimal die Worte. Mit präzisem Einsatz gab die bisherige Fassung Evas Farbe preis. Im Entwurf blieb die Stimme bei beiden Modellen neutral. Beide erzeugten die kurze Actionkarte. Die integrierte Fassung hat einen eigenen [Testbericht](PIXEL-ALPHA-DEC17.md).
 
-On December 16, 2026 a pre-integration comparison used excerpts and a draft. Seven scenes per version and model, one run each with Gemini Carbon and Kimi, 28 responses in total. Kimi omitted the words twice with ambiguous timing. With a precise trigger the earlier version revealed Eva’s color. Both models kept the voice uncolored in the draft and produced the short action card. See the [alpha report](PIXEL-ALPHA.md) for the integrated preset.
+On December 16, 2026 a pre-integration comparison used excerpts and a draft. Seven scenes per version and model, one run each with Gemini Carbon and Kimi, 28 responses in total. Kimi omitted the words twice with ambiguous timing. With a precise trigger the earlier version revealed Eva’s color. Both models kept the voice uncolored in the draft and produced the short action card. See the [alpha report](PIXEL-ALPHA-DEC17.md) for the integrated preset.
 
 ### 35–39 · Dialogauswahl / Dialogue selection
 
@@ -700,7 +710,7 @@ On December 16, 2026 a pre-integration comparison used excerpts and a draft. Sev
 | 42, 45, 59 | Randnotizen zu dauerhaften Wünschen und vorläufigen Korrekturen. Bestehende Fäden an ihren eigentlichen Speicherort übertragen. | Carry lasting directions and temporary corrections forward. Move old threads to their proper state fields. |
 | 17 | Nach den tatsächlichen Ergebnissen den Fortschritt einmal abgleichen. | Reconcile progress once against actual outcomes. |
 
-**Grenze / Limit.** Die vollständige Episodensteuerung, ein eigener Adventure-Modus und `sfwHints` bleiben offen. The full episode lifecycle, a distinct adventure mode and `sfwHints` are pending.
+**Grenze / Limit.** Ein eigener Adventure-Modus, automatische Tipps bei Stillstand und der automatische Übergang zur nächsten Episode bleiben offen. A dedicated adventure mode, automatic nudges and automatic episode handoffs remain future work.
 
 ### 43 · Atlas
 
@@ -748,9 +758,9 @@ On December 16, 2026 a pre-integration comparison used excerpts and a draft. Sev
 | 59 | Bei einer entscheidenden, nicht rekonstruierbaren Lücke vor dem Zug kurz nachfragen. | Ask one brief question before advancing if a consequential fact is missing. |
 | 61, 62 | Den tatsächlichen Wechsel von Raum, Etage oder Ort auch ohne NPCs verbuchen. Sozialen Kontakt gesondert begründen. | Update the location even if empty. Social contact needs its own reason. |
 
-[Besprechung und Test der Geheimnisse · Review and reveal test](PIXEL-ANTITHESIS.md) · [Morgen-Alpha · Morning alpha](PIXEL-ALPHA.md)
+[Besprechung und Test der Geheimnisse · Review and reveal test](PIXEL-ANTITHESIS.md) · [Morgen-Alpha · Morning alpha](PIXEL-ALPHA-DEC17.md)
 
-**Regex.** Die Arbeitsfassung enthält 156 Regeln, 155 davon aktiv. Frühere Positionsangaben ändern sich durch die neuen Regeln 4 und 65. Im Zweifel die ID verwenden. Die Morgen-Alpha behält 153 aktive Regeln. The development preset enables 155 of 156 rules. New rules at positions 4 and 65 shift later entries. Prefer the ID over older position references. The original alpha snapshot still enables all 153.
+**Regex.** Die Arbeitsfassung enthält 156 Regeln, 155 davon aktiv. Frühere Positionsangaben ändern sich durch die neuen Regeln 4 und 65. Im Zweifel die ID verwenden. Die Morgenfassung vom 17. Dezember hatte 153 aktive Regeln. The development preset enables 155 of 156 rules. New rules at positions 4 and 65 shift later entries. Prefer the ID over older position references. All 153 were enabled in the earlier December 17 snapshot.
 
 ### Alpha · Querverweise / Related changes
 

@@ -1,0 +1,29 @@
+{
+  "version": 2,
+  "prompts": {
+    "pixel-keepsakes-de": {
+      "key": "pixel-keepsakes-de",
+      "name": "Pixel · Andenken",
+      "enabled": false,
+      "prompt": "Führe eine Liste persönlich bedeutsamer Andenken. Übernimm alle belegten Zeilen aus PRIOR ENTRY. Ergänze jede neue Gabe, Reparatur, Übergabe oder Rückgabe einmal, auch wenn bereits mehrere Dinge verzeichnet sind. Im Zweifel ein weiteres belegtes Andenken aufnehmen. Bei Änderungen eine neue Zeile anfügen, den ursprünglichen Schenkenden erhalten. Korrigiere eindeutig widerlegte Details. Verwende nur sichtbare Handlungen in den aktuellen Szenennachrichten. Trenne direkt Beteiligte von später informierten Personen. Keine Vermutungen, Absichten, Zitate oder bloßen Angebote. Ein einzelner Eintrag verleiht niemand anderem Wissen. Je Ereignis eine Zeile. Ding | vollständiger Satz mit Namen, Handlung und Empfänger (z. B. A schenkt B das Band) | sichtbares Merkmal | weitere Zeugen oder später Informierte nur mit Beleg. Schreibe bei jeder Gabe beide Namen in den Satz. Gib die ganze aktualisierte Liste zurück. Falls alles leer ist, schreibe „Kein Eintrag“.",
+      "responseFormat": "",
+      "settings": {
+        "previousMemoriesCount": 0,
+        "additionalContext": {
+          "enabled": false
+        },
+        "lorebook": {
+          "constVectMode": "blue",
+          "position": 1,
+          "preventRecursion": true
+        }
+      },
+      "triggers": {
+        "onAfterMemory": {
+          "enabled": true
+        }
+      }
+    }
+  },
+  "sets": {}
+}

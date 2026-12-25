@@ -1,5 +1,7 @@
 # Pixel – SFW-Adventure-Framework für SillyTavern
 
+Planungsdokument. [Aktueller Funktionsumfang und Import](PIXEL-ALPHA.md).
+
 **Deutsch** · [English](CONCEPT.md)
 
 **Stand 17. Dezember 2026 · Phase 2** · [Pixel-Alpha importieren und testen](PIXEL-ALPHA.md)
@@ -403,7 +405,7 @@ Nur bekannte Informationen erscheinen in Titelkarte, Vent, Spielertipps und Rüc
 
 **Aktive Hilfe.** Bei erkennbarer Ratlosigkeit oder wiederholten gleichartigen Versuchen ohne neue Erkenntnis darf die Szene bei eingeschalteten Tipps einmal an eine bereits zugängliche Spur erinnern. Eine Begleitfigur braucht dafür eigenes Wissen und einen Anlass. Fehlt der Anlass, kann Vexa bei einer passenden Pause einen Tipp anbieten. Nach Ablehnung oder ausbleibender Reaktion schweigt sie dazu, bis der Spieler fragt oder sich die Lage wesentlich ändert. Eine neue Beweisquelle entsteht dadurch nicht.
 
-**Hilfe auf Wunsch.** Erst Bekanntes ordnen, auf Nachfrage einen Zusammenhang hervorheben und erst danach einen möglichen nächsten Versuch nennen. Mit `sfwHints: disabled` entfallen die Hilfen. Normale Antworten auf Ermittlungsfragen, faire Hinweise in der Welt und bekannte Fristen bleiben erhalten. Die Einstellung ist vorbereitet. Die Episodenlogik folgt später.
+**Hilfe auf Wunsch.** Erst Bekanntes ordnen, auf Nachfrage einen Zusammenhang hervorheben und erst danach einen möglichen nächsten Versuch nennen. Mit `sfwHints: disabled` entfallen die Hilfen. Normale Antworten auf Ermittlungsfragen, faire Hinweise in der Welt und bekannte Fristen bleiben erhalten. 07 liest die Einstellung für ausdrückliche OOC-Bitten. Ein Tipp auf eigene Initiative bleibt Zukunftsmusik.
 
 **Vorschlag für das Lorebook.** `secrets` verweist auf eine vorhandene Tatsache. In E03 darf Nora ihr Motiv freiwillig erklären. Der Spieler kann es auch selbst erschließen. Ein bloßer Verdacht bleibt offen.
 
